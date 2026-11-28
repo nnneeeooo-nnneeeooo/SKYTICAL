@@ -4253,12 +4253,12 @@
         "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-11-25-esg-iata.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 9,
+      "serviceFailures": 10,
       "history": [],
-      "updatedUtc": "2026-11-28T11:46Z",
+      "updatedUtc": "2026-11-28T17:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-28T17:46Z",
+      "nextRetryUtc": "2026-11-28T23:46Z",
       "title": "本公司展現ESG領航實力 榮獲七項企業永續大獎 簽約IATA永續採購計畫 成台灣首家航空公司",
       "items": [
         {
@@ -6012,29 +6012,6 @@
       "nextRetryUtc": "2026-11-27T23:34Z",
       "title": "Boeing to win lion’s share of Qantas widebody order over Airbus: Bloomberg"
     },
-    "fd91d3f7703dd959ff6c1eb0": {
-      "sourceUrls": [
-        "https://simpleflying.com/indigo-cancels-all-flights-to-9-international-destinations-see-full-list-now"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 5,
-      "history": [],
-      "updatedUtc": "2026-11-28T12:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-28T18:46Z",
-      "title": "IndiGo Cancels All Flights To 9 International Destinations: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/indigo-cancels-all-flights-to-9-international-destinations-see-full-list-now/",
-          "title": "IndiGo Cancels All Flights To 9 International Destinations: See Full List Now",
-          "summary": "Three were to Europe and the rest within Asia. Find them all now!",
-          "publishedUtc": "2026-11-27T12:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "3ac2708913a10acdc5434b02": {
       "sourceUrls": [
         "https://simpleflying.com/brazilian-boeing-737-becomes-tourist-attraction"
@@ -6782,8 +6759,8 @@
         "https://topics.smt.docomo.ne.jp/article/mrt/region/mrt-3115325"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -6792,8 +6769,10 @@
           "updatedUtc": "2026-11-27T08:46Z"
         }
       ],
-      "updatedUtc": "2026-11-28T07:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-11-28T17:46Z",
+      "nextRetryUtc": "2026-11-28T19:46Z",
+      "failureClass": "provider_failure",
+      "title": "日航機が宮崎空港で着陸をやり直そうとした際、地表に接近 国交省が「重大インシデント」に認定"
     },
     "164a3de6523825a93f105877": {
       "sourceUrls": [
@@ -7042,12 +7021,12 @@
         "https://simpleflying.com/how-much-does-an-ultralight-aircraft-cost-in-the-us"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-11-28T14:58Z",
+      "updatedUtc": "2026-11-28T17:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-28T16:58Z",
+      "nextRetryUtc": "2026-11-28T23:46Z",
       "title": "How Much Does An Ultralight Aircraft Cost In The US?"
     },
     "6b64891280016d5d5629d01c": {
@@ -7424,6 +7403,58 @@
           "sourceKey": "ntsb"
         }
       ]
+    },
+    "fd91d3f7703dd959ff6c1eb0": {
+      "sourceUrls": [
+        "https://simpleflying.com/indigo-cancels-all-flights-to-9-international-destinations-see-full-list-now",
+        "https://simpleflying.com/westjet-cancels-all-flights-to-3-countries-see-full-list-now"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 5,
+          "updatedUtc": "2026-11-28T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-11-28T17:46Z",
+      "nextRetryUtc": "2026-11-28T23:46Z",
+      "failureClass": "source_insufficient",
+      "title": "IndiGo Cancels All Flights To 9 International Destinations: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/indigo-cancels-all-flights-to-9-international-destinations-see-full-list-now/",
+          "title": "IndiGo Cancels All Flights To 9 International Destinations: See Full List Now",
+          "summary": "Three were to Europe and the rest within Asia. Find them all now!",
+          "publishedUtc": "2026-11-27T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/westjet-cancels-all-flights-to-3-countries-see-full-list-now/",
+          "title": "WestJet Cancels All Flights To 3 Countries: See Full List Now",
+          "summary": "The airline existed one of the markets just after one season.",
+          "publishedUtc": "2026-11-28T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "a4a2356ac74aa4c46d52dc21": {
+      "sourceUrls": [
+        "https://simpleflying.com/oldest-boeing-747-400-still-flying-kalitta-n740ck"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-28T17:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-28T19:46Z",
+      "title": "Meet One Of The Oldest Boeing 747-400s Still Flying: Built In 1989 & Still Crossing The Pacific"
     }
   }
 }
