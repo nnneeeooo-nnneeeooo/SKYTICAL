@@ -130,19 +130,6 @@
       "failureClass": "content_validation",
       "title": "Alaska Airlines announces Boeing 737 MAX 8 route linking Anchorage to Tokyo"
     },
-    "781e1755cb366e46127550d8": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-cancels-8-long-haul-nonstop-boeing-787-routes"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-10-29T19:55Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-29T21:55Z",
-      "title": "American Airlines Cancels 8 Long-Haul Nonstop Boeing 787 Routes: See Map Now"
-    },
     "af64bb4f6beac75c33de41d7": {
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-and-air-france-klm-operated-joint-venture-for-a350-component-support-finalised",
@@ -6538,12 +6525,12 @@
         "https://simpleflying.com/podcast-311"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-11-28T10:47Z",
+      "updatedUtc": "2026-11-28T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-28T16:47Z",
+      "nextRetryUtc": "2026-11-29T02:46Z",
       "title": "Episode 311: American Airlines' Lag, Air Force Bridge Jet Record, & More",
       "items": [
         {
@@ -7437,13 +7424,23 @@
         "https://simpleflying.com/american-airlines-threatens-police-first-class-passenger-economy-downgrade"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-11-28T18:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-11-28T20:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-28T20:46Z",
-      "title": "American Airlines Threatens To Call Police On First Class Passenger Over Economy Downgrade"
+      "nextRetryUtc": "2026-11-29T02:46Z",
+      "title": "American Airlines Threatens To Call Police On First Class Passenger Over Economy Downgrade",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-threatens-police-first-class-passenger-economy-downgrade/",
+          "title": "American Airlines Threatens To Call Police On First Class Passenger Over Economy Downgrade",
+          "summary": "The passenger was offered a $300 travel credit following the incident.",
+          "publishedUtc": "2026-11-28T17:59Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "4d9e2ad4a3a250f53529b8f1": {
       "sourceUrls": [
@@ -7583,6 +7580,65 @@
           "publishedUtc": "2026-11-24T08:00Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "f4f20885ad04ca601cfe8ca2": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-airbus-a319-aborts-landing-52-magnitude-earthquake-jolts-lax"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-11-28T20:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-28T22:46Z",
+      "title": "Delta Air Lines Airbus A319 Aborts Landing After 5.2 Magnitude Earthquake Jolts LAX"
+    },
+    "54073f5266c617ed139b7469": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-28T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-29T02:46Z",
+      "title": "American Airlines Is Backtracking On 32 Airbus A319s It Just Stripped Seatback Screens From",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/",
+          "title": "American Airlines Is Backtracking On 32 Airbus A319s It Just Stripped Seatback Screens From",
+          "summary": "A mid-flight policy U-turn leaves 32 refurbished A319s stranded between recent cabin refits and a looming retrofit wave.",
+          "publishedUtc": "2026-11-28T20:01Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "c5e1ecb84901e0198633dfb4": {
+      "sourceUrls": [
+        "https://simpleflying.com/quarter-us-excessive-tarmac-delays-new-york-metro-airports-report"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-28T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-29T02:46Z",
+      "title": "Report: A Quarter Of The US’ Excessive Tarmac Delays Come From New York Metro Airports",
+      "items": [
+        {
+          "url": "https://simpleflying.com/quarter-us-excessive-tarmac-delays-new-york-metro-airports-report/",
+          "title": "Report: A Quarter Of The US’ Excessive Tarmac Delays Come From New York Metro Airports",
+          "summary": "Consumer complaints and recent data reveal air traffic control strain and surge in cancellations that upend nationwide schedules.",
+          "publishedUtc": "2026-11-28T19:55Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
