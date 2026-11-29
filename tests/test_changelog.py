@@ -21,9 +21,11 @@ def main() -> None:
     assert raw["schemaVersion"] == 1
     assert raw["repository"] == "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL"
     assert raw["historyStart"] == "2026-07-26"
-    assert raw["updatedThrough"] == "2026-11-27"
-    assert len(raw["entries"]) == 121
-    briefing_notice = raw["entries"][0]
+    assert raw["updatedThrough"] == "2026-11-30"
+    assert len(raw["entries"]) == 122
+    gallery_notice, briefing_notice = raw["entries"][:2]
+    assert gallery_notice["date"] == raw["updatedThrough"]
+    assert gallery_notice["notice"] == {"importance": "minor", "standalone": True}
     assert briefing_notice["date"] == "2026-11-27"
     assert briefing_notice["commit"] is None
     assert briefing_notice["notice"]["importance"] == "minor"
@@ -81,7 +83,7 @@ def main() -> None:
     assert len(historical) == 118
     assert len(set(historical)) == len(historical)
     assert all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in historical)
-    assert sum(row["commit"] is None for row in raw["entries"]) == 3
+    assert sum(row["commit"] is None for row in raw["entries"]) == 4
     assert next(row for row in raw["entries"] if row["date"] == "2026-10-19" and row["commit"] is None) == {
         "date": "2026-10-19", "kind": "feature", "commit": None,
         "zh": "新增彩蛋。",
@@ -165,9 +167,9 @@ def main() -> None:
     assert [group["date"] for group in zh["groups"]] \
         == sorted(set(dates), reverse=True)
     assert zh["groups"][0]["entries"][0]["title"].startswith(
-        "快報改用 GPT 6 Luna")
+        "切換新聞配圖時，正文位置保持穩定")
     assert en["groups"][0]["entries"][0]["title"].startswith(
-        "Briefings switch to GPT 6 Luna")
+        "Article text stays in place as you switch photos")
     assert en["groups"][-1]["entries"][-1]["title"].startswith(
         "Created SKYTICAL")
     linked = [entry for group in en["groups"] for entry in group["entries"]

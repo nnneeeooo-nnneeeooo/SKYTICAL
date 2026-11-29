@@ -1,27 +1,23 @@
 {% set slides = a.roundup_slides %}
 {% set slide = slides[0] %}
 {% set fallback = base ~ '/assets/skytical-social.png?v=' ~ asset_version %}
+{% set source_label = '圖片來源與授權' if lang == 'zh' else 'Image source and licence' %}
 <script type="application/json" id="hero-candidates">{{ slides | tojson }}</script>
-<div id="hero-carousel" class="hero-carousel roundup-carousel" role="region"
+<div id="hero-carousel" class="hero-carousel article-figure" data-article-gallery role="region"
      aria-roledescription="carousel" data-rotation-ms="2500"
      aria-label="{% if lang == 'zh' %}航空短訊配圖輪播{% else %}Aviation brief images{% endif %}">
-  <a id="hero-story-link" class="hero-story" href="{{ slide.url }}" aria-label="{{ slide.title }}">
-    <img id="hero-story-image" class="hero-img" src="{{ slide.image.url if slide.image else fallback }}"
-         alt="{{ slide.image_alt }}" data-fallback-src="{{ fallback }}" fetchpriority="high" decoding="async"
-         {% if not slide.image %}data-image-fallback="true"{% endif %}>
-    <div id="hero-image-caption" class="text-muted article-caption">{{ slide.image_caption }}</div>
-    <div class="roundup-copy">
-      <span id="hero-story-kicker" class="card-kicker hero-kicker">{{ slide.kicker }}</span>
-      <h2 id="hero-story-title" class="hero-title" aria-live="polite">{{ slide.title }}</h2>
-    </div>
-  </a>
-  <div class="roundup-image-source">
-    <a id="hero-image-source" {% if slide.image and slide.image.link %}href="{{ slide.image.link }}"{% else %}style="visibility:hidden;"{% endif %}
-       target="_blank" rel="noopener noreferrer">{% if lang == 'zh' %}圖片來源與授權{% else %}Image source and licence{% endif %}</a>
+  <div class="article-gallery-stage">
+    <a id="hero-story-link" class="hero-story" href="{{ slide.url }}" aria-label="{{ slide.title }}">
+      <img id="hero-story-image" class="hero-img" src="{{ slide.image.url if slide.image else fallback }}"
+           alt="{{ slide.image_alt }}" data-fallback-src="{{ fallback }}" fetchpriority="high" decoding="async"
+           {% if not slide.image %}data-image-fallback="true"{% endif %}>
+    </a>
+    {% if slides|length > 1 %}
+    <button id="hero-prev" class="hero-nav hero-nav--prev" type="button" aria-label="{% if lang == 'zh' %}上一則配圖{% else %}Previous image{% endif %}">‹</button>
+    <button id="hero-next" class="hero-nav hero-nav--next" type="button" aria-label="{% if lang == 'zh' %}下一則配圖{% else %}Next image{% endif %}">›</button>
+    {% endif %}
   </div>
   {% if slides|length > 1 %}
-  <button id="hero-prev" class="hero-nav hero-nav--prev" type="button" aria-label="{% if lang == 'zh' %}上一則配圖{% else %}Previous image{% endif %}">‹</button>
-  <button id="hero-next" class="hero-nav hero-nav--next" type="button" aria-label="{% if lang == 'zh' %}下一則配圖{% else %}Next image{% endif %}">›</button>
   <div id="hero-dots" class="hero-dots" aria-label="{% if lang == 'zh' %}選擇短訊配圖{% else %}Choose a brief image{% endif %}">
     {% for slide in slides %}
     <button type="button" class="hero-dot{% if loop.first %} active{% endif %}" data-hero-index="{{ loop.index0 }}"
@@ -30,8 +26,25 @@
     {% endfor %}
   </div>
   {% endif %}
-  <noscript><style>.roundup-carousel > .hero-story,.roundup-carousel > .hero-nav,.roundup-carousel > .hero-dots,.roundup-carousel > .roundup-image-source{display:none}</style>
+  <div class="article-gallery-copy">
+    {% for slide in slides %}
+    <div data-gallery-slide{% if not loop.first %} inert{% endif %}>
+      <div class="text-muted article-caption article-gallery-caption">
+        <div>
+          {{ slide.image_caption }}
+          {% if slide.image and slide.image.link %}<a href="{{ slide.image.link }}" target="_blank" rel="noopener noreferrer">{{ source_label }}</a>{% endif %}
+        </div>
+        <span class="article-gallery-error">{% if lang == 'zh' %}圖片暫時無法載入，先顯示 SKYTICAL 預設圖片。{% else %}Image temporarily unavailable. Showing the SKYTICAL default image.{% endif %}</span>
+      </div>
+      <div class="roundup-copy">
+        <span class="card-kicker hero-kicker">{{ slide.kicker }}</span>
+        <h2 class="hero-title"><a href="{{ slide.url }}">{{ slide.title }}</a></h2>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <noscript><style>[data-article-gallery] > :is(.article-gallery-stage,.hero-dots,.article-gallery-copy){display:none}</style>
     <p>{% if lang == 'zh' %}所有短訊配圖：{% else %}All brief images:{% endif %}</p>
-    {% for slide in slides %}<figure><img src="{{ slide.image.url if slide.image else fallback }}" alt="{{ slide.image_alt }}" loading="lazy" class="roundup-fallback-image"><figcaption>{{ slide.title }} · {{ slide.image_caption }} {% if slide.image and slide.image.link %}<a href="{{ slide.image.link }}" rel="noopener noreferrer" target="_blank">{% if lang == 'zh' %}圖片來源與授權{% else %}Image source and licence{% endif %}</a>{% endif %}</figcaption></figure>{% endfor %}
+    {% for slide in slides %}<figure><img src="{{ slide.image.url if slide.image else fallback }}" alt="{{ slide.image_alt }}" loading="lazy" class="roundup-fallback-image"><figcaption>{{ slide.title }} · {{ slide.image_caption }} {% if slide.image and slide.image.link %}<a href="{{ slide.image.link }}" rel="noopener noreferrer" target="_blank">{{ source_label }}</a>{% endif %}</figcaption></figure>{% endfor %}
   </noscript>
 </div>
