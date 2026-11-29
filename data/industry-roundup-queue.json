@@ -1221,6 +1221,100 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-29T17:07Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261129-1706-5",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261129-1707-american-airlines-backtracks-on-32-airbu",
+        "publishedUtc": "2026-11-29T17:07Z",
+        "cat": "biz",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "美國航空據報逆轉32架空中巴士A319的椅背螢幕政策",
+          "summary": "美國航空據報對32架空中巴士A319的椅背螢幕政策轉向",
+          "body": [
+            "Simple Flying 報導，美國航空據報在32架空中巴士A319客機剛拆除椅背螢幕後出現政策轉向。報導將這項發展形容為政策急轉彎，並稱這批A319已翻修。",
+            "報導把這批飛機置於近期客艙翻修與即將到來的改裝浪潮之間。報導將客艙翻修描述為近期工作，並將改裝浪潮形容為即將到來，而非已完成的客艙改裝工程。"
+          ]
+        },
+        "en": {
+          "title": "American Airlines Backtracks on 32 Airbus A319s After Seatback Screen Removal",
+          "summary": "American Airlines reportedly reverses its seatback-screen policy for 32 Airbus A319s.",
+          "body": [
+            "Simple Flying reports that American Airlines is backtracking on 32 Airbus A319s after the airline recently stripped seatback screens from those aircraft. The development is described as a mid-flight policy U-turn, and the A319s as refurbished.",
+            "The report places the group between recent cabin refits and a looming retrofit wave. It describes the refits as recent and the retrofit wave as forthcoming, not as completed work for the same aircraft group."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — American Airlines Is Backtracking On 32 Airbus A319s It Jus…",
+            "url": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-28T20:01Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "American Airlines is backtracking on 32 Airbus A319s from which it had just stripped seatback screens.",
+            "sourceQuote": "American Airlines Is Backtracking On 32 Airbus A319s It Just Stripped Seatback Screens From",
+            "sourceUrl": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The summary characterizes the development as a mid-flight policy U-turn.",
+            "sourceQuote": "A mid-flight policy U-turn",
+            "sourceUrl": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The summary describes 32 refurbished A319s as stranded between recent cabin refits and a looming retrofit wave.",
+            "sourceQuote": "32 refurbished A319s stranded between recent cabin refits and a looming retrofit wave",
+            "sourceUrl": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "airlines": [
+            "American Airlines"
+          ],
+          "aircraft_models": [
+            "Airbus A319"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "American Airlines",
+            "sourceQuote": "American Airlines Is Backtracking On 32 Airbus A319s It Just Stripped Seatback Screens From",
+            "sourceUrl": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Airbus A319",
+            "sourceQuote": "Airbus A319s",
+            "sourceUrl": "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
