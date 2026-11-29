@@ -4618,29 +4618,6 @@
         }
       ]
     },
-    "8831736a3b8d4f4cf6fe94cd": {
-      "sourceUrls": [
-        "https://simpleflying.com/klm-axes-all-flights-to-this-uk-airport"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-11-26T21:10Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-27T03:10Z",
-      "title": "KLM Axes All Flights To This UK Airport: See Map Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/klm-axes-all-flights-to-this-uk-airport/",
-          "title": "KLM Axes All Flights To This UK Airport: See Map Now",
-          "summary": "The airline started offering flights here in April only.",
-          "publishedUtc": "2026-11-26T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "a8f82eadf4fe2ffe3ed4d2b5": {
       "sourceUrls": [
         "https://simpleflying.com/western-global-boeing-747-runway-excursion-tokyo"
@@ -6985,29 +6962,6 @@
         }
       ]
     },
-    "642538b9e39d7e1a602d65fa": {
-      "sourceUrls": [
-        "https://www.asahi.co.jp/webnews/pages/ann_000551295.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-28T21:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-29T03:46Z",
-      "title": "成田空港でシステム障害搭乗手続きに不具合が発生",
-      "items": [
-        {
-          "url": "https://www.asahi.co.jp/webnews/pages/ann_000551295.html",
-          "title": "成田空港でシステム障害搭乗手続きに不具合が発生",
-          "summary": "",
-          "publishedUtc": "2026-11-28T03:56Z",
-          "source": "朝日放送",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "3bc3bd55e78e2a30a64633dd": {
       "sourceUrls": [
         "https://simpleflying.com/overran-fedex-md-11-maintenance-expections-expected-return-service-soon"
@@ -8099,6 +8053,100 @@
       "status": "waiting",
       "nextRetryUtc": "2026-11-29T21:46Z",
       "title": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing"
+    },
+    "8831736a3b8d4f4cf6fe94cd": {
+      "sourceUrls": [
+        "https://simpleflying.com/allegiant-air-cancels-all-flights-usa-3rd-largest-city",
+        "https://simpleflying.com/klm-axes-all-flights-to-this-uk-airport"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-11-26T21:10Z"
+        }
+      ],
+      "updatedUtc": "2026-11-29T20:16Z",
+      "nextRetryUtc": "2026-11-30T02:16Z",
+      "failureClass": "source_insufficient",
+      "title": "Allegiant Air Cancels All Flights To USA's 3rd-Largest City: See Map Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/allegiant-air-cancels-all-flights-usa-3rd-largest-city/",
+          "title": "Allegiant Air Cancels All Flights To USA's 3rd-Largest City: See Map Now",
+          "summary": "The airline’s departure from Chicago is not quite as straightforward as it sounds.",
+          "publishedUtc": "2026-11-29T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/klm-axes-all-flights-to-this-uk-airport/",
+          "title": "KLM Axes All Flights To This UK Airport: See Map Now",
+          "summary": "The airline started offering flights here in April only.",
+          "publishedUtc": "2026-11-26T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "642538b9e39d7e1a602d65fa": {
+      "sourceUrls": [
+        "https://www.asahi.co.jp/webnews/pages/ann_000551295.html",
+        "https://www.kfb.co.jp/news/article/17088812"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-28T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-11-29T20:16Z",
+      "nextRetryUtc": null
+    },
+    "584aee08d4e04156780167f0": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-aircraft-replacing-airbus-a319s-at-delta-united"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-29T20:16Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T02:16Z",
+      "title": "The Aircraft Replacing Airbus A319s At Delta Air Lines & United Airlines",
+      "items": [
+        {
+          "url": "https://simpleflying.com/the-aircraft-replacing-airbus-a319s-at-delta-united/",
+          "title": "The Aircraft Replacing Airbus A319s At Delta Air Lines & United Airlines",
+          "summary": "Both carriers are shifting A319 flying to newer narrowbodies that balance efficiency, capacity and range.",
+          "publishedUtc": "2026-11-29T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "893dbe720b4f4009939e35ba": {
+      "sourceUrls": [
+        "https://news.web.nhk/newsweb/na/nd-20261130de83400"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-11-29T20:16Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-29T22:16Z",
+      "title": "マレーシアの国際空港で22歳の日本人女性が転落死"
     }
   }
 }
