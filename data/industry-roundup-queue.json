@@ -1408,6 +1408,295 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-29T14:47Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261129-1446-1",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261129-1447-financial-times-reports-us-air-force-fen",
+        "publishedUtc": "2026-11-29T14:47Z",
+        "cat": "mil",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "《金融時報》報導美國空軍在 RAF Lakenheath 應對六架無人機",
+          "summary": "據報美國空軍11月13日於RAF Lakenheath應對六架無人機，威脅不明",
+          "body": [
+            "《金融時報》報導，六架無人機被目擊在 RAF Lakenheath 飛行，美國空軍應對這些無人機；該基地是美國空軍 48th Fighter Wing 的駐地。事件發生於2026年11月13日。",
+            "《金融時報》於2026年11月28日報導，美國空軍部署反無人機技術，並指出人員被告知採取掩蔽措施。六架無人機未被尋獲，威脅性質目前仍不明。",
+            "英國國防部表示，情況迅速獲得處理，RAF Lakenheath 的安全與部隊防護措施恢復正常。"
+          ]
+        },
+        "en": {
+          "title": "Financial Times Reports US Air Force Fended Off Six Drones at RAF Lakenheath",
+          "summary": "US Air Force reportedly responded to six drones at RAF Lakenheath on November 13; threat details remain unknown.",
+          "body": [
+            "The Financial Times reported that six drones were seen flying at RAF Lakenheath, where the US Air Force’s 48th Fighter Wing is based, and that the USAF fended them off. The incident occurred on November 13, 2026.",
+            "The Financial Times reported on November 28, 2026, that the USAF deployed counter-drone technology. Staff were also told to take cover. The six drones were not recovered, and the nature of the threat they posed remains unknown.",
+            "The UK Ministry of Defense said the situation was quickly resolved, with RAF Lakenheath returning to normal security and force protection measures."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — US Air Force fend off drones at RAF base hosting 48th Fight…",
+            "url": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T14:24Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "The Financial Times reported that the US Air Force fended off six drones seen flying at RAF Lakenheath, where its 48th Fighter Wing is based.",
+            "sourceQuote": "The US Air Force (USAF) fended off six drones that were seen flying at Royal Air Force (RAF) Lakenheath where its 48th Fighter Wing is based, according to the Financial Times.",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The incident occurred on November 13, 2026.",
+            "sourceQuote": "The incident occurred on November 13, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The Financial Times reported on November 28, 2026, that the US Air Force deployed counter-drone technology.",
+            "sourceQuote": "On November 28, 2026, the Financial Times reported that the US Air Force deployed counter-drone technology",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "Staff were told to take cover.",
+            "sourceQuote": "staff were told to take cover",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "The six drones were not recovered, and the nature of the threat they posed is unknown.",
+            "sourceQuote": "The six drones were not recovered, so the exact nature of the threat they posed is currently unknown.",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F6",
+            "claim": "The UK’s Ministry of Defense said the situation was quickly resolved and RAF Lakenheath returned to normal security and force protection measures.",
+            "sourceQuote": "the situation was quickly resolved, with RAF Lakenheath returning to normal security and force protection measures,” the UK’s Ministry of Defense said.",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [
+          "unconfirmed_or_developing"
+        ],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "US Air Force",
+            "USAF",
+            "Royal Air Force",
+            "48th Fighter Wing",
+            "Financial Times",
+            "UK’s Ministry of Defense"
+          ],
+          "locations": [
+            "RAF Lakenheath"
+          ],
+          "event_dates": [
+            "November 13, 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "US Air Force",
+            "sourceQuote": "The US Air Force (USAF)",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "organizations",
+            "value": "USAF",
+            "sourceQuote": "USAF",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Royal Air Force",
+            "sourceQuote": "Royal Air Force (RAF) Lakenheath",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "organizations",
+            "value": "48th Fighter Wing",
+            "sourceQuote": "where its 48th Fighter Wing is based",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Financial Times",
+            "sourceQuote": "according to the Financial Times",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "organizations",
+            "value": "UK’s Ministry of Defense",
+            "sourceQuote": "the UK’s Ministry of Defense said",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "locations",
+            "value": "RAF Lakenheath",
+            "sourceQuote": "RAF Lakenheath",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 13, 2026",
+            "sourceQuote": "The incident occurred on November 13, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/us-air-force-drones-raf-lakenheath-48th-fighter-wing"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-29T14:47Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261129-1446-4",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261129-1447-southwest-airlines-ranks-lowest-for-on-t",
+        "publishedUtc": "2026-11-29T14:47Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/11/southwest-delayed.jpg",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "西南航空2026年10月準點率僅68.9% 於北美主要航空公司中墊底",
+          "summary": "西南航空2026年10月航班準點率僅68.9%；幾乎每三班即有一班延誤逾15分鐘。",
+          "body": [
+            "根據航空數據分析機構 Cirium 最新發布的航班準點率報告，總部位於達拉斯的西南航空（Southwest Airlines）在2026年10月的航班準點率僅有68.9%。這項數據使該航司在北美10家主要航空公司中排名墊底，表現明顯落後於其他同業競爭對手。",
+            "報告進一步指出，西南航空在10月份完成的航班中，有近三分之一的航班比預定抵達時間延誤至少15分鐘。這項結果顯示出該公司當月在北美地區主要航空公司中的營運準點狀況處於落後位置。"
+          ]
+        },
+        "en": {
+          "title": "Southwest Airlines Ranks Lowest for On-Time Arrivals in North America in October 2026",
+          "summary": "Southwest Airlines logged a 68.9% on-time arrival rate in October 2026, ranking last in North America.",
+          "body": [
+            "According to Cirium's latest On-Time Performance Report, Southwest Airlines recorded an on-time arrival rate of just 68.9% in October 2026. This rendered the Dallas-based carrier the least punctual operator among North America's 10 leading airlines for the month, placing it well behind rival carriers.",
+            "The report revealed that almost one in three completed flights operated by Southwest arrived at least 15 minutes behind schedule during October 2026. The performance positioned the airline at the bottom of the regional rankings for on-time arrivals among major carriers across North America."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Southwest Airlines Named Least Punctual Carrier Among 10 Ai…",
+            "url": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T13:33Z",
+        "writer": "gemini:gemini-3.5-flash",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Southwest Airlines recorded an on-time arrival rate of 68.9% in October 2026, ranking lowest among North America's 10 leading airlines.",
+            "sourceQuote": "Southwest Airlines was the least punctual of North America's 10 leading airlines in October 2026, with just 68.9% of its flights arriving on time.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "According to Cirium's latest On-Time Performance Report, almost one in three completed Southwest flights arrived at least 15 minutes behind schedule, placing the Dallas-based carrier behind competitors.",
+            "sourceQuote": "According to Cirium's latest On-Time Performance Report, almost one in three completed Southwest flights arrived at least 15 minutes behind schedule, putting the Dallas-based carrier well behind its competitors.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Cirium"
+          ],
+          "airlines": [
+            "Southwest Airlines"
+          ],
+          "locations": [
+            "Dallas",
+            "North America"
+          ],
+          "event_dates": [
+            "October 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Cirium",
+            "sourceQuote": "According to Cirium's latest On-Time Performance Report, almost one in three completed Southwest flights arrived at least 15 minutes behind schedule, putting the Dallas-based carrier well behind its competitors.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          },
+          {
+            "entityType": "airlines",
+            "value": "Southwest Airlines",
+            "sourceQuote": "Southwest Airlines was the least punctual of North America's 10 leading airlines in October 2026, with just 68.9% of its flights arriving on time.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          },
+          {
+            "entityType": "locations",
+            "value": "North America",
+            "sourceQuote": "Southwest Airlines was the least punctual of North America's 10 leading airlines in October 2026, with just 68.9% of its flights arriving on time.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Dallas",
+            "sourceQuote": "According to Cirium's latest On-Time Performance Report, almost one in three completed Southwest flights arrived at least 15 minutes behind schedule, putting the Dallas-based carrier well behind its competitors.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "October 2026",
+            "sourceQuote": "Southwest Airlines was the least punctual of North America's 10 leading airlines in October 2026, with just 68.9% of its flights arriving on time.",
+            "sourceUrl": "https://simpleflying.com/video/southwest-airlines-named-least-punctual-carrier-among-10-airlines-in-north-america/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
