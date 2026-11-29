@@ -431,6 +431,295 @@
       "writer": "rules:verified-industry-roundup",
       "generationMode": "verified-source-compilation",
       "sourcePublishedUtc": "2026-11-28T02:00Z"
+    },
+    {
+      "id": "a-20261129-1646-qantas-first-airbus-a380-completes-six-t",
+      "publishedUtc": "2026-11-29T16:46Z",
+      "cat": "feature",
+      "primarySource": "Aerospace Global News",
+      "image": {
+        "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/11/1280px-Qantas_VH-OQA_Airbus_A380-842_at_Sydney_Airport.jpg",
+        "link": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+        "provider": "Aerospace Global News",
+        "subject": "Qantas VH-OQA Airbus A380",
+        "sourceCaption": "Qantas VH-OQA Airbus A380",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/11/1280px-Qantas_VH-OQA_Airbus_A380-842_at_Sydney_Airport.jpg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "澳洲航空首架空中巴士A380七天完成六趟跨太平洋航班",
+        "summary": "澳洲航空首架A380七天完成六趟跨太平洋航班，累計飛行89小時23分。",
+        "body": [
+          "Aerospace Global News透過Flightradar24追蹤空中巴士A380 VH-OQA「Nancy-Bird Walton」，追蹤期為2026年11月17日至23日。VH-OQA是澳洲航空於2008年接收的首架A380；紀錄涵蓋航班、周轉與航線變化。",
+          "該機一週內完成六趟跨太平洋航班，航點包括雪梨、Dallas/Fort Worth與洛杉磯。統計列出兩趟Dallas往返及一趟洛杉磯航程，合計89小時23分，平均每趟航班略少於15小時。",
+          "一趟Dallas航程中，飛機抵達Dallas後略多於九小時便搭乘QF8返回雪梨；該返程飛行16小時41分，是紀錄中最長。11月21日，該機航線從Dallas改至洛杉磯，去程QF11飛行12小時50分，為追蹤期間最短。"
+        ]
+      },
+      "en": {
+        "title": "Qantas’ first Airbus A380 completes six trans-Pacific flights in seven days",
+        "summary": "Qantas’ first A380 completed six trans-Pacific flights in seven days, logging 89 hours 23 minutes airborne.",
+        "body": [
+          "Aerospace Global News tracked Qantas’ first Airbus A380, VH-OQA “Nancy-Bird Walton,” with Flightradar24 from 17 to 23 November 2026. Qantas took delivery of VH-OQA as its first A380 in 2008; the seven-day log followed flights, turnarounds and route changes.",
+          "During the week, the aircraft completed six trans-Pacific flights between Sydney, Dallas/Fort Worth and Los Angeles. The flights totalled 89 hours 23 minutes airborne, just under 15 hours each; the schedule comprised two Dallas round trips and one trip to Los Angeles.",
+          "On one Dallas rotation, the aircraft landed in Dallas after 14 hours 37 minutes and left for Sydney on QF8 just over nine hours later. The return lasted 16 hours 41 minutes, the longest in the log. On 21 November, Dallas gave way to Los Angeles; outbound QF11 took 12 hours 50 minutes, the shortest recorded flight."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Aerospace Global News — Tracking Qantas’ first A380: Six trans-Pacific flights in s…",
+          "url": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-11-29T00:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "VH-OQA was the first A380 Qantas took delivery of in 2008.",
+          "sourceQuote": "VH-OQA, the very first A380 Qantas took delivery of in 2008",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Aerospace Global News tracked VH-OQA “Nancy-Bird Walton” with Flightradar24 for seven days, following flights, turnarounds and route changes between 17 and 23 November 2026.",
+          "sourceQuote": "Aerospace Global News tracked VH-OQA “Nancy-Bird Walton” for seven days using Flightradar24 data, following every flight, turnaround and route change between 17- 23 November 2026.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The aircraft completed six trans-Pacific flights between Sydney, Dallas/Fort Worth and Los Angeles, spending almost 90 hours in the air.",
+          "sourceQuote": "The result was a week that saw the aircraft complete six trans-Pacific flights between Sydney, Dallas/Fort Worth and Los Angeles, spending almost 90 hours in the air.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Two Dallas round trips and one trip to Los Angeles totalled 89 hours 23 minutes airborne, just under 15 hours per flight.",
+          "sourceQuote": "Two Dallas round trips and one to Los Angeles added up to 89 hours and 23 minutes in the air, or just under 15 hours per flight.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "After landing in Dallas, the aircraft departed for Sydney on QF8 just over nine hours later; the return took 16 hours 41 minutes and was the longest flight in the log.",
+          "sourceQuote": "The aircraft landed in Dallas after 14 hours and 37 minutes and left for Sydney on QF8 just over nine hours later. The return took 16 hours and 41 minutes, the longest flight in our log.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "On 21 November, VH-OQA switched from Dallas to Los Angeles; outbound QF11 was the shortest flight in the log at 12 hours 50 minutes.",
+          "sourceQuote": "For VH-OQA, Dallas gave way to Los Angeles on 21 November. The outbound QF11 was the shortest flight in our log, at 12 hours and 50 minutes.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Aerospace Global News",
+          "Flightradar24"
+        ],
+        "airlines": [
+          "Qantas"
+        ],
+        "aircraft_models": [
+          "Airbus A380"
+        ],
+        "locations": [
+          "Sydney",
+          "Dallas/Fort Worth",
+          "Dallas",
+          "Los Angeles"
+        ],
+        "flight_numbers": [
+          "QF8",
+          "QF11"
+        ],
+        "registration_numbers": [
+          "VH-OQA"
+        ],
+        "event_dates": [
+          "17- 23 November 2026",
+          "2008",
+          "21 November"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Aerospace Global News",
+          "sourceQuote": "Aerospace Global News tracked VH-OQA “Nancy-Bird Walton” for seven days",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Flightradar24",
+          "sourceQuote": "using Flightradar24 data",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Qantas",
+          "sourceQuote": "VH-OQA, the very first A380 Qantas took delivery of in 2008",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Airbus A380",
+          "sourceQuote": "Qantas’ first Airbus A380 is now 18 years old",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Sydney",
+          "sourceQuote": "between Sydney, Dallas/Fort Worth and Los Angeles",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Dallas/Fort Worth",
+          "sourceQuote": "between Sydney, Dallas/Fort Worth and Los Angeles",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Dallas",
+          "sourceQuote": "The aircraft landed in Dallas after 14 hours and 37 minutes",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Los Angeles",
+          "sourceQuote": "between Sydney, Dallas/Fort Worth and Los Angeles",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "flight_numbers",
+          "value": "QF8",
+          "sourceQuote": "left for Sydney on QF8 just over nine hours later",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "flight_numbers",
+          "value": "QF11",
+          "sourceQuote": "The outbound QF11 was the shortest flight in our log, at 12 hours and 50 minutes.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "registration_numbers",
+          "value": "VH-OQA",
+          "sourceQuote": "tracked VH-OQA “Nancy-Bird Walton” for seven days",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "17- 23 November 2026",
+          "sourceQuote": "between 17- 23 November 2026",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "2008",
+          "sourceQuote": "VH-OQA, the very first A380 Qantas took delivery of in 2008",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "21 November",
+          "sourceQuote": "For VH-OQA, Dallas gave way to Los Angeles on 21 November",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+        }
+      ],
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/11/1280px-Qantas_VH-OQA_Airbus_A380-842_at_Sydney_Airport.jpg",
+          "link": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+          "provider": "Aerospace Global News",
+          "subject": "Qantas VH-OQA Airbus A380",
+          "sourceCaption": "Qantas VH-OQA Airbus A380",
+          "kind": "file_photo",
+          "matched": "source:caption",
+          "captionSource": "source-image-metadata"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Qantas_a380_vh-oqa_takeoff_heathrow_arp.jpg/1280px-Qantas_a380_vh-oqa_takeoff_heathrow_arp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6943260",
+          "credit": "Adrian Pingstone ( talk )",
+          "license": "Public domain",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Qantas Airbus A380",
+          "subject": "Qantas Airbus A380",
+          "description": "Qantas a380 vh-oqa takeoff heathrow arp",
+          "photoYear": 2009
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/VH-OQA_Airbus_A380_Qantas_%287921173424%29.jpg/1280px-VH-OQA_Airbus_A380_Qantas_%287921173424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32554998",
+          "credit": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Qantas Airbus A380",
+          "subject": "Qantas Airbus A380",
+          "description": "VH-OQA Airbus A380 Qantas (7921173424)",
+          "photoYear": 2012
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/VH-OQA_Airbus_A380_Qantas_%287921167266%29.jpg/1280px-VH-OQA_Airbus_A380_Qantas_%287921167266%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32555003",
+          "credit": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Qantas Airbus A380",
+          "subject": "Qantas Airbus A380",
+          "description": "VH-OQA Airbus A380 Qantas (7921167266)",
+          "photoYear": 2012
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/VH-OQA_Airbus_A380_Qantas_%287921175380%29.jpg/1280px-VH-OQA_Airbus_A380_Qantas_%287921175380%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32554995",
+          "credit": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Qantas Airbus A380",
+          "subject": "Qantas Airbus A380",
+          "description": "VH-OQA Airbus A380 Qantas (7921175380)",
+          "photoYear": 2012
+        }
+      ]
     }
   ]
 }
