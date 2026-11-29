@@ -518,7 +518,7 @@ html[lang^="zh"] .feed-category {
 .article-figure { margin: 0 0 22px; }
 .article-gallery-stage {
   position: relative; overflow: hidden;
-  aspect-ratio: 16 / 9; max-height: 460px;
+  width: 100%; aspect-ratio: 16 / 9; max-height: 460px;
 }
 .article-gallery-stage .hero-story { position: absolute; inset: 0; }
 .article-gallery-stage div.hero-story { cursor: default; }
@@ -527,7 +527,7 @@ html[lang^="zh"] .feed-category {
 
 /* Inactive text stays in the same grid cell to reserve the tallest caption. */
 .article-gallery-copy, .article-gallery-caption { display: grid; overflow-wrap: anywhere; }
-.article-gallery-copy > *, .article-gallery-caption > * { grid-area: 1 / 1; min-width: 0; }
+.article-gallery-copy > *, .article-gallery-caption > * { grid-area: 1 / 1; min-width: 0; align-self: start; }
 .article-gallery-copy > [inert], .article-gallery-error { visibility: hidden; }
 [data-gallery-image-error] .article-gallery-caption > :first-child {
   visibility: hidden;
