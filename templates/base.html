@@ -49,6 +49,16 @@ gtag('config', '{{ ga4_measurement_id }}', {
   allow_google_signals: false,
   allow_ad_personalization_signals: false
 });
+document.addEventListener('click', function (event) {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest('a[data-article-topic], a[data-rss-subscribe]');
+  if (!link) return;
+  if (link.hasAttribute('data-article-topic')) {
+    gtag('event', 'article_topic_click', {topic_slug: link.dataset.articleTopic});
+  } else {
+    gtag('event', 'rss_link_click');
+  }
+});
 </script>
 {% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ favicon }}" data-pixel-href="{{ base }}/assets/skytical-mark-8bit.svg?v={{ asset_version }}">
@@ -222,6 +232,7 @@ gtag('config', '{{ ga4_measurement_id }}', {
         <p class="text-muted footer-build">{{ t.lastBuild }} {{ build.stamp }} UTC</p>
         <a class="btn btn-secondary footer-changelog-button" href="{{ changelog_url }}">{{ t.footerChangelog }} →</a>
         <a class="btn btn-secondary footer-changelog-button" href="{{ policy_url }}">{{ t.policyLink }} →</a>
+        <a class="btn btn-secondary footer-changelog-button" href="{{ feed_url }}" data-rss-subscribe>{{ t.rssSubscribe }} →</a>
       </div>
       <div>
         <h6 class="footer-heading">{{ t.footerSources }}</h6>

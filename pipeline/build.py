@@ -306,6 +306,8 @@ L = {
         "topicKicker": "Aviation Topics",
         "topicCount": "則相關新聞",
         "topicNavLabel": "航空新聞主題",
+        "articleTopics": "延伸閱讀主題",
+        "rssSubscribe": "訂閱 RSS",
         "taiwanFocusTitle": "臺灣航空焦點",
         "taiwanFocusMore": "更多臺灣新聞 →",
         "taiwanFocusEmpty": "近 7 天暫無臺灣航空新聞，查看歷來報導。",
@@ -467,6 +469,8 @@ L = {
         "topicKicker": "Aviation Topics",
         "topicCount": "related stories",
         "topicNavLabel": "Aviation news topics",
+        "articleTopics": "Explore related topics",
+        "rssSubscribe": "Subscribe via RSS",
         "taiwanFocusTitle": "Taiwan aviation focus",
         "taiwanFocusMore": "More Taiwan news →",
         "taiwanFocusEmpty": "No Taiwan aviation stories in the past 7 days. Browse the archive.",
@@ -4509,12 +4513,18 @@ def main() -> int:
             render(env, "news_index.html", rel_path(lang, out_rel), news_ctx)
             pages += 1
 
+        article_topics = {}
         for slug, topic in TOPICS.items():
             topic_rows = topic_articles(lang_articles, slug)
             topic_views = [art_view(article, lang) for article in topic_rows]
             copy = topic[lang]
+            topic_path = f"topics/{slug}/"
+            topic_link = {"slug": slug, "url": page_url(lang, topic_path),
+                          "label": copy["title"]}
+            for row in topic_rows:
+                article_topics.setdefault(row["id"], []).append(topic_link)
             ctx = base_ctx(
-                lang, "topics", f"topics/{slug}/",
+                lang, "topics", topic_path,
                 title=f"{copy['title']}｜{t['siteName']}",
                 description=copy["description"], ticker=ticker, build=build)
             ctx["structured_data"] = breadcrumb_structured_data(lang, [
@@ -4666,6 +4676,7 @@ def main() -> int:
                     ctx["social_image_type"] = None
                 ctx["structured_data"] = article_structured_data(lang, v)
                 ctx["a"] = v
+                ctx["article_topics"] = article_topics.get(a["id"], [])
                 render(env, "article.html",
                        rel_path(lang, f"news/{a['id']}/index.html"), ctx)
                 if public_article_id(a["id"]) != a["id"]:

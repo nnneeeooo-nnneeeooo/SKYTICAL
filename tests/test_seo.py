@@ -229,6 +229,23 @@ def main() -> None:
     for slug in build.TOPICS:
         assert f'href="/topics/{slug}/"' in article
 
+    topic_member = next(row for row in build.topic_articles(articles, "taiwan-aviation")
+                        if {"zh", "en"} <= set(row["available_languages"]))
+    expected_topics = [slug for slug in build.TOPICS
+                       if build.topic_articles([topic_member], slug)]
+    article_id = build.public_article_id(topic_member["id"])
+    for lang, sub in (("zh", ""), ("en", "en/")):
+        page_html = (ROOT / "site" / sub / "news" / article_id / "index.html").read_text(
+            encoding="utf-8")
+        page = BeautifulSoup(page_html, "html.parser")
+        topic_links = page.select('nav[aria-labelledby="article-topics-heading"] a')
+        assert [link["data-article-topic"] for link in topic_links] == expected_topics
+        for link, slug in zip(topic_links, expected_topics):
+            assert link["href"] == build.page_url(lang, f"topics/{slug}/")
+            assert link.get_text() == build.TOPICS[slug][lang]["title"]
+        assert page.select_one(".site-footer a[data-rss-subscribe]")["href"] == (
+            build.page_url(lang, "feed.xml"))
+
     policy = (ROOT / "site" / "editorial-policy" / "index.html").read_text(
         encoding="utf-8")
     assert "編輯、更正與聯絡政策" in policy
