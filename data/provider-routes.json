@@ -12,10 +12,10 @@
     },
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T08:46Z",
-      "checkedUtc": "2026-11-29T02:46Z",
+      "untilUtc": "2026-11-29T14:46Z",
+      "checkedUtc": "2026-11-29T08:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "zh.body[0] contains Simplified Chinese characters",
+      "diagnostic": "zh.body[1] contains Simplified Chinese characters",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T08:46Z",
-      "checkedUtc": "2026-11-29T02:46Z",
+      "untilUtc": "2026-11-29T14:46Z",
+      "checkedUtc": "2026-11-29T08:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T08:46Z",
-      "checkedUtc": "2026-11-29T02:46Z",
+      "untilUtc": "2026-11-29T14:46Z",
+      "checkedUtc": "2026-11-29T08:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T07:49Z",
-      "checkedUtc": "2026-11-29T07:48Z",
+      "untilUtc": "2026-11-29T08:47Z",
+      "checkedUtc": "2026-11-29T08:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-11-29T07:48Z",
-      "untilUtc": "2026-11-29T07:49Z",
+      "checkedUtc": "2026-11-29T08:46Z",
+      "untilUtc": "2026-11-29T08:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
