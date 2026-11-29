@@ -25,7 +25,10 @@ def main() -> None:
     assert len(raw["entries"]) == 122
     gallery_notice, briefing_notice = raw["entries"][:2]
     assert gallery_notice["date"] == raw["updatedThrough"]
-    assert gallery_notice["notice"] == {"importance": "minor", "standalone": True}
+    assert gallery_notice["notice"]["importance"] == "minor"
+    assert gallery_notice["notice"]["standalone"] is True
+    for lang in ("zh", "en"):
+        assert gallery_notice["notice"]["title"][lang] == gallery_notice[lang].splitlines()[0]
     assert briefing_notice["date"] == "2026-11-27"
     assert briefing_notice["commit"] is None
     assert briefing_notice["notice"]["importance"] == "minor"
