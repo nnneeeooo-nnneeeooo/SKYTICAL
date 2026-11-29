@@ -6967,12 +6967,12 @@
         "https://simpleflying.com/american-airlines-backtracking-32-airbus-a319s-stripped-seatback-screens"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-11-29T04:01Z",
+      "updatedUtc": "2026-11-29T10:36Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-29T10:01Z",
+      "nextRetryUtc": "2026-11-29T16:36Z",
       "title": "American Airlines Is Backtracking On 32 Airbus A319s It Just Stripped Seatback Screens From",
       "items": [
         {
@@ -6990,12 +6990,12 @@
         "https://simpleflying.com/quarter-us-excessive-tarmac-delays-new-york-metro-airports-report"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-11-29T04:01Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-11-29T10:36Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-29T10:01Z",
+      "nextRetryUtc": "2026-11-30T10:36Z",
       "title": "Report: A Quarter Of The US’ Excessive Tarmac Delays Come From New York Metro Airports",
       "items": [
         {
@@ -7644,6 +7644,7 @@
     },
     "a6d0b926ee8cb70b76f457e6": {
       "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/84752",
         "https://www.mnd.gov.tw/news/plaact/84980",
         "https://www.mnd.gov.tw/news/plaact/85057",
         "https://www.mnd.gov.tw/news/plaact/85554",
@@ -7655,12 +7656,6 @@
       "serviceFailures": 1,
       "status": "waiting",
       "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-26T06:46Z"
-        },
         {
           "status": "waiting",
           "contentFailures": 0,
@@ -7684,18 +7679,24 @@
           "contentFailures": 0,
           "serviceFailures": 1,
           "updatedUtc": "2026-11-29T07:48Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-29T10:17Z"
         }
       ],
-      "updatedUtc": "2026-11-29T10:17Z",
-      "nextRetryUtc": "2026-11-29T16:17Z",
+      "updatedUtc": "2026-11-29T10:36Z",
+      "nextRetryUtc": "2026-11-29T16:36Z",
       "failureClass": "source_insufficient",
       "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
       "items": [
         {
-          "url": "https://www.mnd.gov.tw/news/plaact/84980",
+          "url": "https://www.mnd.gov.tw/news/plaact/84752",
           "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
           "summary": "",
-          "publishedUtc": "2026-11-29T05:21Z",
+          "publishedUtc": "2026-11-29T03:51Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
         },
@@ -7704,6 +7705,14 @@
           "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
           "summary": "",
           "publishedUtc": "2026-11-28T02:34Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/84980",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-11-29T05:21Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
         },
@@ -7730,6 +7739,42 @@
           "publishedUtc": "2026-11-27T02:36Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "4179aa907c028bd2ab74c286": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/cathay-80-iconic-hong-kong-airline-keeping-up-with-the-times"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-29T10:36Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-29T12:36Z",
+      "title": "Cathay at 80: How the iconic Hong Kong airline is keeping up with the times News"
+    },
+    "6ac69c1ecfa79832816a898c": {
+      "sourceUrls": [
+        "https://ryukyushimpo.jp/national/entry-5620026.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-29T10:36Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-29T16:36Z",
+      "title": "ポーランド籍の男2人、容疑で逮捕 那覇空港の荷物から違法薬物 豊見城署",
+      "items": [
+        {
+          "url": "https://ryukyushimpo.jp/national/entry-5620026.html",
+          "title": "ポーランド籍の男2人、容疑で逮捕 那覇空港の荷物から違法薬物 豊見城署",
+          "summary": "",
+          "publishedUtc": "2026-11-28T20:00Z",
+          "source": "琉球新報デジタル",
+          "sourceKey": "japansafety"
         }
       ]
     }
