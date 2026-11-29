@@ -85,7 +85,7 @@
         <span>{% if a.article_format == "announcement" %}{{ t.ruleNote }}{% else %}{{ t.genNote }}{% if a.writer_model %} • {% if a.roundup_kind == "industry" %}{% if lang == "zh" %}原稿模型：{% else %}Original-report models: {% endif %}{% endif %}{{ a.writer_model }}{% else %}{{ t.genNotePunct }}{% endif %}{% endif %}</span>
       </div>
     </div>
-    {% if article_topics %}
+    {% if article_topics | default([]) %}
     <nav class="article-sources" aria-labelledby="article-topics-heading">
       <h2 class="article-sources-heading" id="article-topics-heading">{{ t.articleTopics }}</h2>
       <div class="footer-tags">
