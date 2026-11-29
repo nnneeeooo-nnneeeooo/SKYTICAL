@@ -129,8 +129,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T18:46Z",
-      "checkedUtc": "2026-11-29T12:46Z",
+      "untilUtc": "2026-11-30T00:46Z",
+      "checkedUtc": "2026-11-29T18:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-11-29T17:46Z",
-      "untilUtc": "2026-11-29T17:47Z",
+      "checkedUtc": "2026-11-29T18:46Z",
+      "untilUtc": "2026-11-29T18:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T18:46Z",
-      "checkedUtc": "2026-11-29T12:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "zh.body[1] contains Simplified Chinese characters",
+      "untilUtc": "2026-11-29T18:47Z",
+      "checkedUtc": "2026-11-29T18:46Z",
+      "failureClass": "rate_limit",
+      "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
       "schemaMode": null
     },

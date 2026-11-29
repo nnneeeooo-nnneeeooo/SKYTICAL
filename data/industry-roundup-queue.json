@@ -1491,6 +1491,117 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-29T18:46Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261129-1846-1",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261129-1846-us-airlines-launch-seasonal-mediterranea",
+        "publishedUtc": "2026-11-29T18:46Z",
+        "cat": "biz",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/10/new.png",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "美國航空公司2026年啟航季節性地中海與亞洲新長程航線",
+          "summary": "美國航空公司於2026年開通季節性地中海及亞洲長程航線，重塑夏季航班與樞紐策略",
+          "body": [
+            "Simple Flying報導，美國航空公司於2026年推出全新長程航線，此舉標誌著美國航空在2026年的航線擴張。根據Simple Flying的報導，這些航線包括跨大西洋與跨太平洋的長程航線。",
+            "季節性地中海連接與長程亞洲航線已加入美國航空的夏季航班，重新塑造了樞紐策略。這些季節性連接提升了美國與地中海地區的旅客往返，同時長程亞洲航線加強了美國與亞洲主要城市的直飛服務。",
+            "因此，未來夏季的航班時刻表將更為密集，樞紐機場的客流量預計將顯著上升。這些新航線的推出顯示美國航空公司正調整其樞紐佈局，以因應市場需求與季節性旅客流。"
+          ]
+        },
+        "en": {
+          "title": "US Airlines Launch Seasonal Mediterranean and Asian Long‑Haul Routes in 2026",
+          "summary": "US carriers added seasonal Mediterranean and long‑haul Asian routes in 2026, reshaping summer schedules and hub strategies",
+          "body": [
+            "Simple Flying reports that US airlines launched new long‑haul routes in 2026, including seasonal Mediterranean links and long‑haul Asian services. The new routes mark an expansion of the network that year and indicate a strategic shift in hub utilization.",
+            "These seasonal Mediterranean connections improve connectivity between US hubs and European destinations, while the long‑haul Asian services strengthen direct links to major Asian cities. Both have reshaped summer schedules and hub strategies for US carriers.",
+            "As a result, summer flight timetables are expected to become more intensive, and hub airports anticipate higher passenger volumes. The changes reflect US airlines’ response to market demand and seasonal passenger flows."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — The New Long-Haul Routes US Airlines Launched In 2026",
+            "url": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T18:01Z",
+        "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "US airlines launched new long‑haul routes in 2026",
+            "sourceQuote": "The New Long-Haul Routes US Airlines Launched In 2026",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "Seasonal Mediterranean links and long‑haul Asian services reshaped US carriers' summer schedules and hub strategies",
+            "sourceQuote": "Seasonal Mediterranean links and long-haul Asian services reshaped US carriers' summer schedules and hub strategies.",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "locations": [
+            "Mediterranean",
+            "Asian",
+            "US"
+          ],
+          "event_dates": [
+            "2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "locations",
+            "value": "Mediterranean",
+            "sourceQuote": "Seasonal Mediterranean links and long-haul Asian services reshaped US carriers' summer schedules and hub strategies.",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Asian",
+            "sourceQuote": "Seasonal Mediterranean links and long-haul Asian services reshaped US carriers' summer schedules and hub strategies.",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/"
+          },
+          {
+            "entityType": "locations",
+            "value": "US",
+            "sourceQuote": "The New Long-Haul Routes US Airlines Launched In 2026",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2026",
+            "sourceQuote": "The New Long-Haul Routes US Airlines Launched In 2026",
+            "sourceUrl": "https://simpleflying.com/new-long-haul-routes-us-airlines-launched-2026/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
