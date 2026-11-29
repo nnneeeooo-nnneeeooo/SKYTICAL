@@ -270,13 +270,13 @@
     }
     var heroImage = document.getElementById("hero-story-image");
     var heroImageCaption = document.getElementById("hero-image-caption");
-    var heroImageSource = document.getElementById("hero-image-source");
     var heroKicker = document.getElementById("hero-story-kicker");
     var heroTitle = document.getElementById("hero-story-title");
     var heroSummary = document.querySelector(
       ".summary-preview--hero .summary-preview__text"
     );
     var heroCarousel = document.getElementById("hero-carousel");
+    var gallerySlides = heroCarousel ? heroCarousel.querySelectorAll("[data-gallery-slide]") : [];
     var heroPrev = document.getElementById("hero-prev");
     var heroNext = document.getElementById("hero-next");
     var heroDots = Array.prototype.slice.call(
@@ -296,18 +296,10 @@
       heroImage.setAttribute("data-image-fallback", "true");
       heroImage.alt = "SKYTICAL";
       heroImage.src = heroImage.dataset.fallbackSrc;
-      if (heroImageSource) heroImageSource.style.visibility = "hidden";
+      if (gallerySlides.length) heroCarousel.setAttribute("data-gallery-image-error", "");
       if (heroImageCaption) heroImageCaption.textContent = isZh ?
         "圖片暫時無法載入，先顯示 SKYTICAL 預設圖片。" :
         "Image temporarily unavailable; showing the SKYTICAL default image.";
-      if (heroCarousel && heroCarousel.hasAttribute("data-article-gallery")) {
-        var description = heroCarousel.querySelector("[data-image-description]");
-        if (description) description.textContent = isZh ?
-          "圖片暫時無法載入，先顯示 SKYTICAL 預設圖片。" :
-          "Image temporarily unavailable; showing the SKYTICAL default image.";
-        heroCarousel.querySelectorAll("[data-image-kind],[data-image-credit],[data-image-license],[data-image-model]")
-          .forEach(function (node) { node.hidden = true; });
-      }
     });
     if (window.matchMedia && window.matchMedia("(max-width: 720px), (max-width: 1100px) and (orientation: portrait)").matches) {
       heroRotationMs = Math.max(heroRotationMs, 10000);
@@ -366,46 +358,35 @@
 
     function renderPriorityHero(story) {
       if (!story || !heroImage) return;
-      heroLink.href = story.url || "#";
-      heroLink.setAttribute("aria-label", story.title || "SKYTICAL");
-      if (story.external) {
-        heroLink.target = "_blank";
-        heroLink.rel = "noopener";
-      } else {
-        heroLink.removeAttribute("target");
-        heroLink.removeAttribute("rel");
+      if (heroLink.tagName === "A") {
+        heroLink.href = story.url || "#";
+        heroLink.setAttribute("aria-label", story.title || "SKYTICAL");
+        if (story.external) {
+          heroLink.target = "_blank";
+          heroLink.rel = "noopener";
+        } else {
+          heroLink.removeAttribute("target");
+          heroLink.removeAttribute("rel");
+        }
+      }
+      if (gallerySlides.length) {
+        heroCarousel.removeAttribute("data-gallery-image-error");
+        gallerySlides.forEach(function (slide, index) {
+          slide.toggleAttribute("inert", index !== heroIndex);
+        });
       }
       var image = story.image && story.image.url ? story.image : null;
       if (image) {
-        heroImage.src = image.url;
         heroImage.alt = story.image_alt || "";
         heroImage.removeAttribute("data-image-fallback");
+        heroImage.src = image.url;
       } else {
-        heroImage.src = heroImage.dataset.fallbackSrc;
         heroImage.alt = story.image_alt || "SKYTICAL";
         heroImage.setAttribute("data-image-fallback", "true");
+        heroImage.src = heroImage.dataset.fallbackSrc;
       }
       if (heroImageCaption) {
         heroImageCaption.textContent = story.image_caption || "";
-      }
-      if (heroImageSource) {
-        if (image && image.link) heroImageSource.href = image.link;
-        else heroImageSource.removeAttribute("href");
-        heroImageSource.style.visibility = image && image.link ? "visible" : "hidden";
-      }
-      if (heroCarousel && heroCarousel.hasAttribute("data-article-gallery")) {
-        [
-          ["description", image && image.subject], ["kind", image && story.kind_label],
-          ["credit", image && image.credit ? "© " + image.credit : ""],
-          ["license", image && image.license], ["model", image && story.model_label]
-        ].forEach(function (field) {
-          var node = heroCarousel.querySelector("[data-image-" + field[0] + "]");
-          if (node) { node.textContent = field[1] || ""; node.hidden = !field[1]; }
-        });
-        if (heroImageSource) {
-          heroImageSource.hidden = !image || !image.link;
-          heroImageSource.textContent = image && image.provider || (isZh ? "圖片來源" : "Photo source");
-        }
       }
       if (heroKicker) heroKicker.textContent = story.kicker || "";
       if (heroTitle) heroTitle.textContent = story.title || "";
@@ -470,21 +451,23 @@
 
     if (heroCandidates.length) {
       renderPriorityHero(heroCandidates[heroIndex]);
-      reserveHeroLayout();
-      window.addEventListener("resize", reserveHeroLayout);
-      if (window.ResizeObserver && heroCarousel) {
-        var heroLayoutWidth = heroCarousel.clientWidth;
-        new ResizeObserver(function () {
-          var width = heroCarousel.clientWidth;
-          if (width !== heroLayoutWidth) {
-            heroLayoutWidth = width;
-            reserveHeroLayout();
-          }
-        }).observe(heroCarousel);
-      }
-      if (document.fonts) {
-        document.fonts.ready.then(reserveHeroLayout);
-        document.fonts.addEventListener("loadingdone", reserveHeroLayout);
+      if (!gallerySlides.length) {
+        reserveHeroLayout();
+        window.addEventListener("resize", reserveHeroLayout);
+        if (window.ResizeObserver && heroCarousel) {
+          var heroLayoutWidth = heroCarousel.clientWidth;
+          new ResizeObserver(function () {
+            var width = heroCarousel.clientWidth;
+            if (width !== heroLayoutWidth) {
+              heroLayoutWidth = width;
+              reserveHeroLayout();
+            }
+          }).observe(heroCarousel);
+        }
+        if (document.fonts) {
+          document.fonts.ready.then(reserveHeroLayout);
+          document.fonts.addEventListener("loadingdone", reserveHeroLayout);
+        }
       }
       if (heroCandidates.length > 1) {
         if (heroPrev) heroPrev.addEventListener("click", function () {
