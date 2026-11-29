@@ -233,6 +233,7 @@ L = {
         "newsSub": "依發布時間排列的本站航空新聞索引。",
         "paginationLabel": "新聞分頁", "previousPage": "上一頁",
         "nextPage": "下一頁", "pageLabel": "第 {page} / {pages} 頁",
+        "headerSearchHeadlineHint": "搜尋「{title}」",
         "headerSearchHintQueries": {
             "輸入「JX」查看星宇航空的新聞。": "JX",
             "輸入「CAL」用 ICAO 代碼查華航新聞。": "CAL",
@@ -388,6 +389,7 @@ L = {
         "newsSub": "An archive of SKYTICAL aviation news, ordered by publication time.",
         "paginationLabel": "News pagination", "previousPage": "Previous",
         "nextPage": "Next", "pageLabel": "Page {page} of {pages}",
+        "headerSearchHeadlineHint": "Search “{title}”",
         "headerSearchHintQueries": {
             "Enter “JX” to find STARLUX Airlines news.": "JX",
             "Enter “CAL” to find China Airlines news by ICAO code.": "CAL",
@@ -1539,6 +1541,29 @@ def header_search_placeholders(lang: str) -> tuple[str, ...]:
         if is_search_question(row[1], "zh") and is_search_question(row[2], "en")
     )
     return (*questions, *L[lang]["headerSearchHintQueries"])
+
+
+def header_search_headline_hints(articles, lang: str) -> dict[str, str]:
+    """Pair a readable headline example with its exact indexed title."""
+    hints = {}
+    limit = 26 if lang == "zh" else 58
+    breaks = r"[：；。]|\s+(?=[\u3400-\u9fff])" if lang == "zh" else r": | [–—] "
+    for article in articles:
+        if lang not in article["available_languages"] or article["article_format"] == "roundup":
+            continue
+        title = article[lang]["title"]
+        example = re.sub(r"\s+", " ", title).strip().rstrip("。")
+        if len(example) > limit:
+            end = max((match.start() for match in re.finditer(breaks, example)
+                       if match.start() <= limit), default=0)
+            example = example[:end].rstrip()
+        if not 8 <= len(example) <= limit:
+            continue
+        hint = L[lang]["headerSearchHeadlineHint"].format(title=example)
+        hints.setdefault(hint, title)
+        if len(hints) == 12:
+            break
+    return hints
 
 
 def notification_summary(value: str, lang: str, title: str = "") -> str:
@@ -3909,7 +3934,9 @@ def base_ctx(lang, page, sub, *, title, description, ticker, build,
              hreflang=True, alternate_languages=None):
     t = dict(L[lang])
     alternate_languages = set(alternate_languages or ("zh", "en"))
-    prompts = list(header_search_placeholders(lang))
+    headline_hints = build.get("header_search_headlines", {}).get(lang, {})
+    prompts = [*headline_hints, *header_search_placeholders(lang)]
+    t["headerSearchHintQueries"] = {**headline_hints, **t["headerSearchHintQueries"]}
     t["headerSearchPlaceholders"] = prompts
     t["headerSearchPlaceholder"] = prompts[0]
     nav_defs = [("home", ""), ("news", "news/"), ("briefings", "briefings/"),
@@ -4349,6 +4376,9 @@ def main() -> int:
         "utc_hm": clock_12(now),
         "tpe_hm": clock_12(tpe_now),
         "stamp": f"{now:%Y-%m-%d} {clock_12(now)}",
+        "header_search_headlines": {
+            lang: header_search_headline_hints(articles, lang) for lang in ("zh", "en")
+        },
     }
     cat_keys = ["all", "safety", "reg", "biz", "ops", "mil", "feature"]
     sev_keys = ["week", "all", "acc", "ser", "inc"]

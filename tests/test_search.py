@@ -243,15 +243,22 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
         r"data-search-placeholders='([^']+)'", zh).group(1))
     en_placeholders = json.loads(re.search(
         r"data-search-placeholders='([^']+)'", en).group(1))
-    assert zh_placeholders == list(build.header_search_placeholders("zh"))
-    assert en_placeholders == list(build.header_search_placeholders("en"))
+    local_headlines = build.collect_articles()
+    for lang, placeholders in (("zh", zh_placeholders), ("en", en_placeholders)):
+        headline_hints = build.header_search_headline_hints(local_headlines, lang)
+        assert headline_hints
+        assert placeholders == [*headline_hints, *build.header_search_placeholders(lang)]
     for lang, page, placeholders in (
         ("zh", zh, zh_placeholders), ("en", en, en_placeholders),
     ):
         hints = json.loads(re.search(
             r"data-search-hint-queries='([^']+)'", page).group(1))
-        assert hints == build.L[lang]["headerSearchHintQueries"]
-        assert set(hints.values()) == {"JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"}
+        code_hints = build.L[lang]["headerSearchHintQueries"]
+        headline_hints = build.header_search_headline_hints(local_headlines, lang)
+        assert hints == {**headline_hints, **code_hints}
+        assert set(code_hints.values()) == {"JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"}
+        indexed_titles = {row["title"][lang] for row in payload["items"] if lang in row["url"]}
+        assert set(headline_hints.values()) <= indexed_titles
         questions = [prompt for prompt in placeholders if prompt not in hints]
         assert all(build.is_search_question(prompt, lang) for prompt in questions)
         assert all(suggestion_has_result(prompt, payload["items"]) for prompt in questions)
@@ -412,6 +419,12 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
             assert "缺少來源文章" not in isolated["items"][0]["search"]
             assert build.header_search_placeholders("zh") == tuple(
                 build.L["zh"]["headerSearchHintQueries"])
+            title = "星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款"
+            article = sample_article(title)
+            hints = build.header_search_headline_hints([article], "zh")
+            assert hints == {"搜尋「星宇航空決議辦理現金增資發行3億股」": title}
+            assert not build.header_search_headline_hints(
+                [dict(article, available_languages=["en"])], "zh")
     finally:
         build.DATA_DIR = original_data_dir
         build.daily_search_prompt_rows.cache_clear()
