@@ -21,10 +21,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
+      "untilUtc": "2026-11-30T02:58Z",
+      "checkedUtc": "2026-11-29T20:58Z",
       "failureClass": "unexpected",
-      "diagnostic": "F1 claim date is not supported by its sourceQuote",
+      "diagnostic": "headlineSupportedBy references a fact that did not verify",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -75,10 +75,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
+      "untilUtc": "2026-11-30T02:58Z",
+      "checkedUtc": "2026-11-29T20:58Z",
       "failureClass": "unexpected",
-      "diagnostic": "zh.body[2] contains Simplified Chinese characters",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=137 content characters, en=62 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,10 +219,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "untilUtc": "2026-11-30T02:58Z",
+      "checkedUtc": "2026-11-29T20:58Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
+      "untilUtc": "2026-11-30T02:58Z",
+      "checkedUtc": "2026-11-29T20:58Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
+      "untilUtc": "2026-11-30T02:58Z",
+      "checkedUtc": "2026-11-29T20:58Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-11-29T20:46Z",
       "untilUtc": "2026-11-29T20:47Z",
+      "checkedUtc": "2026-11-29T20:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -318,8 +318,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-11-29T20:47Z",
-      "checkedUtc": "2026-11-29T14:47Z",
+      "checkedUtc": "2026-11-29T20:58Z",
+      "untilUtc": "2026-11-30T02:58Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
