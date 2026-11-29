@@ -8109,42 +8109,6 @@
         }
       ]
     },
-    "893dbe720b4f4009939e35ba": {
-      "sourceUrls": [
-        "https://news.web.nhk/newsweb/na/nd-20261130de83400"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-29T20:16Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-29T22:16Z",
-      "title": "マレーシアの国際空港で22歳の日本人女性が転落死"
-    },
-    "cc05b0d31753727e76a4570b": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54897139&opt=0",
-        "https://avherald.com/h?article=5489d4b7&opt=0",
-        "https://avherald.com/h?article=548c7f73&opt=0",
-        "https://avherald.com/h?article=548ca6df&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-11-29T19:46Z"
-        }
-      ],
-      "updatedUtc": "2026-11-29T21:46Z",
-      "nextRetryUtc": "2026-11-29T23:46Z",
-      "failureClass": "provider_failure",
-      "title": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing"
-    },
     "088fa7122367a50e51b5ce1d": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/627df1f4ddde3139427a6786b0796288b975326a",
@@ -8182,6 +8146,90 @@
           "title": "Major US Airlines Are On Pace To Hire 8,000 Pilots In 2026, Nearly Double 2025's Total",
           "summary": "Airline hiring forecasts climb to record heights.",
           "publishedUtc": "2026-11-29T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "cc05b0d31753727e76a4570b": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54897139&opt=0",
+        "https://avherald.com/h?article=5489d4b7&opt=0",
+        "https://avherald.com/h?article=548c7f73",
+        "https://avherald.com/h?article=548c7f73&opt=0",
+        "https://avherald.com/h?article=548ca6df&opt=0",
+        "https://avherald.com/h?article=548cc06c&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-11-29T19:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-29T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-11-29T22:46Z",
+      "nextRetryUtc": null
+    },
+    "893dbe720b4f4009939e35ba": {
+      "sourceUrls": [
+        "https://news.web.nhk/newsweb/na/nd-20261130de83400",
+        "https://www.fnn.jp/articles/-/1161755"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-11-29T20:16Z"
+        }
+      ],
+      "updatedUtc": "2026-11-29T22:46Z",
+      "nextRetryUtc": null
+    },
+    "d263323324c3a5f428dafdac": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-11-29T22:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T00:46Z",
+      "title": "Delta Air Lines Scrambles For Pilot Substitutes After 3 Declare Themselves Too Fatigued To Fly"
+    },
+    "7873dbe6c2e9b27528b79bc2": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-boeing-737-still-boasts-a-mid-1950s-cabin-design-that-was-made-for-a-quadjet"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-29T22:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T04:46Z",
+      "title": "The Boeing 737 Still Boasts A Mid-1950s Cabin Design That Was Made For A Quadjet",
+      "items": [
+        {
+          "url": "https://simpleflying.com/the-boeing-737-still-boasts-a-mid-1950s-cabin-design-that-was-made-for-a-quadjet/",
+          "title": "The Boeing 737 Still Boasts A Mid-1950s Cabin Design That Was Made For A Quadjet",
+          "summary": "A fuselage developed for the four-engine 707 shaped the cabin of Boeing's best-selling aircraft six decades later.",
+          "publishedUtc": "2026-11-29T22:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
