@@ -96,19 +96,17 @@
     ].join(" "));
   }
 
-  function scoreRecord(record, criteria, minimumMatches) {
+  function scoreRecord(record, criteria, minimumMatches, title, titleRank) {
     var haystack = recordSearchText(record);
     var matchedTerms = criteria.terms.filter(function (term) {
       return termMatches(haystack, term);
     });
-    if (matchedTerms.length < minimumMatches) {
+    if (!titleRank && matchedTerms.length < minimumMatches) {
       return -1;
     }
-    var title = normalize(localized(record, "title", criteria.lang));
     var summary = normalize(localized(record, "summary", criteria.lang));
     var score = 1;
-    if (criteria.normalizedQuery && title === criteria.normalizedQuery) score += 200;
-    else if (criteria.normalizedQuery && title.indexOf(criteria.normalizedQuery) !== -1) score += 100;
+    if (criteria.normalizedQuery && title.includes(criteria.normalizedQuery)) score += 100;
     matchedTerms.forEach(function (term) {
       if (termMatches(title, term)) score += 20;
       if (termMatches(summary, term)) score += 6;
@@ -125,9 +123,16 @@
       if (criteria.airlineKey && airlines.indexOf(criteria.airlineKey) === -1) {
         return { record: record, score: -1 };
       }
+      var title = normalize(localized(record, "title", criteria.lang));
+      var query = criteria.normalizedQuery;
+      // Match headline text even when the keyword tokenizer splits CJK and
+      // adjacent numbers differently. Prefer lead phrases over roundup mentions.
+      var titleRank = query && title === query ? 2 :
+        query.length >= 8 && title.startsWith(query) ? 1 : 0;
       return {
         record: record,
-        score: scoreRecord(record, criteria, minimumMatches)
+        titleRank: titleRank,
+        score: scoreRecord(record, criteria, minimumMatches, title, titleRank)
       };
     }).filter(function (row) {
       return row.score >= 0;
@@ -181,6 +186,7 @@
       matches = matchingRecords(records, criteria, terms.length - 1);
     }
     matches.sort(function (left, right) {
+      if (right.titleRank !== left.titleRank) return right.titleRank - left.titleRank;
       if (right.score !== left.score) return right.score - left.score;
       return String(right.record.published || "").localeCompare(
         String(left.record.published || ""));

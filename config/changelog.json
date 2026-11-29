@@ -8,6 +8,21 @@
       "date": "2026-11-30",
       "kind": "fix",
       "commit": null,
+      "zh": "搜尋欄新增新聞標題提示\n搜尋欄現在會顯示已刊登的新聞標題或其中一段。輸入提示中的標題片段即可找對應報導。航空公司、機場代碼等搜尋範例也會繼續顯示。",
+      "en": "Search now suggests news headlines\nThe search box now suggests headlines or excerpts from published stories. Enter the suggested headline text to find the corresponding article. Examples such as airline and airport codes are still available.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "搜尋欄新增新聞標題提示",
+          "en": "Search now suggests news headlines"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "commit": null,
       "zh": "切換新聞配圖時，正文位置保持穩定\n多張配圖的新聞和航空短訊現在使用固定的圖片區。直式和橫式照片都會完整顯示，圖說和來源會在下方同步更新，切換時正文也會留在原位。",
       "en": "Article text stays in place as you switch photos\nArticles and aviation brief roundups with multiple photos now use a fixed image frame. Portrait and landscape photos are shown in full, captions and credits update below, and the article text stays in place.",
       "notice": {

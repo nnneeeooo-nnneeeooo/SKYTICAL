@@ -120,6 +120,18 @@ assert.strictEqual(find("DE new routes").highlightQuery, "new routes");
 assert.deepStrictEqual(ids(find("DE new routes")), ["recent", "older"]);
 assert.deepStrictEqual(ids(find("DE airport")), []);
 assert.deepStrictEqual(ids(find("ZZ")), []);
+// A complete multilingual headline and its leading phrase beat a recap
+// that embeds the same headline, including numbers joined to Han characters.
+{
+  const title = "星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款";
+  const recent = [
+    {id:"roundup", title:{zh:"航空短訊彙整 " + title}, search:"3 億", published:"2026-11-28"},
+    {id:"article", title:{zh:title}, published:"2026-11-27"}
+  ];
+  for (const query of [title, "星宇航空決議辦理現金增資", "星宇航空決議辦理現金增資發行3億股"]) {
+    assert.equal(ids(find(query, "zh", recent))[0], "article", query);
+  }
+}
 // Three-term fallback runs only if strict matching finds nothing.
 assert.deepStrictEqual(ids(find("new routes missing")), ["recent", "older", "exact"]);
 assert.deepStrictEqual(ids(find("routes missing")), []);
@@ -169,6 +181,8 @@ const headerController = appSource.slice(appSource.indexOf('  /* — global head
 for (const [hint, query, hintQueries, searchPage] of [
   ['選舉返鄉期間，離島航班的訂位情況如何？', '選舉返鄉期間，離島航班的訂位情況如何？', {}, false],
   ['How full are island flights for election travel?', 'How full are island flights for election travel?', {}, true],
+  ['搜尋「星宇航空決議辦理現金增資發行3億股」', '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款',
+    {'搜尋「星宇航空決議辦理現金增資發行3億股」': '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款'}, false],
   ['輸入「JX」查看星宇航空的新聞。', 'JX', {'輸入「JX」查看星宇航空的新聞。': 'JX'}, false],
   ['Enter “GPT 6.1 Sol” to find articles written by that model.', 'GPT 6.1 Sol',
     {'Enter “GPT 6.1 Sol” to find articles written by that model.': 'GPT 6.1 Sol'}, true]

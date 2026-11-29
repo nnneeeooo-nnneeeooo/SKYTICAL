@@ -22,8 +22,13 @@ def main() -> None:
     assert raw["repository"] == "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL"
     assert raw["historyStart"] == "2026-07-26"
     assert raw["updatedThrough"] == "2026-11-30"
-    assert len(raw["entries"]) == 122
-    gallery_notice, briefing_notice = raw["entries"][:2]
+    assert len(raw["entries"]) == 123
+    search_notice, gallery_notice, briefing_notice = raw["entries"][:3]
+    assert search_notice["date"] == raw["updatedThrough"]
+    assert search_notice["notice"]["importance"] == "minor"
+    assert search_notice["notice"]["standalone"] is True
+    for lang in ("zh", "en"):
+        assert search_notice["notice"]["title"][lang] == search_notice[lang].splitlines()[0]
     assert gallery_notice["date"] == raw["updatedThrough"]
     assert gallery_notice["notice"]["importance"] == "minor"
     assert gallery_notice["notice"]["standalone"] is True
@@ -86,7 +91,7 @@ def main() -> None:
     assert len(historical) == 118
     assert len(set(historical)) == len(historical)
     assert all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in historical)
-    assert sum(row["commit"] is None for row in raw["entries"]) == 4
+    assert sum(row["commit"] is None for row in raw["entries"]) == 5
     assert next(row for row in raw["entries"] if row["date"] == "2026-10-19" and row["commit"] is None) == {
         "date": "2026-10-19", "kind": "feature", "commit": None,
         "zh": "新增彩蛋。",
@@ -170,9 +175,9 @@ def main() -> None:
     assert [group["date"] for group in zh["groups"]] \
         == sorted(set(dates), reverse=True)
     assert zh["groups"][0]["entries"][0]["title"].startswith(
-        "切換新聞配圖時，正文位置保持穩定")
+        "搜尋欄新增新聞標題提示")
     assert en["groups"][0]["entries"][0]["title"].startswith(
-        "Article text stays in place as you switch photos")
+        "Search now suggests news headlines")
     assert en["groups"][-1]["entries"][-1]["title"].startswith(
         "Created SKYTICAL")
     linked = [entry for group in en["groups"] for entry in group["entries"]
