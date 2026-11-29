@@ -3,8 +3,13 @@
   "platforms": {
     "cloudflare": {
       "failureClass": "quota",
-      "cooldownUntilUtc": "2026-11-29T00:46Z",
-      "updatedUtc": "2026-11-28T18:46Z"
+      "cooldownUntilUtc": "2026-11-29T08:49Z",
+      "updatedUtc": "2026-11-29T02:49Z"
+    },
+    "openai": {
+      "failureClass": "transient",
+      "cooldownUntilUtc": "2026-11-29T04:49Z",
+      "updatedUtc": "2026-11-29T03:49Z"
     }
   }
 }
