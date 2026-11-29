@@ -6515,52 +6515,6 @@
         }
       ]
     },
-    "a6d0b926ee8cb70b76f457e6": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/plaact/88347",
-        "https://www.mnd.gov.tw/news/plaact/88359",
-        "https://www.mnd.gov.tw/news/plaact/88366"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-26T06:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-27T08:46Z"
-        }
-      ],
-      "updatedUtc": "2026-11-28T07:46Z",
-      "nextRetryUtc": "2026-11-28T13:46Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/88366",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-11-28T02:34Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/88359",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-11-27T02:36Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "630bfbfcaf6cff5469211360": {
       "sourceUrls": [
         "https://newsdig.tbs.co.jp/articles/mrt/3115325?display=1",
@@ -7467,25 +7421,35 @@
         "https://simpleflying.com/how-345-minute-etops-approvals-twin-engine-boeing-777s-fly-routes-once-reserved-4-engine-jets"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-11-29T04:47Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-11-29T07:30Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-29T06:47Z",
-      "title": "How Did 345-Minute ETOPS Approvals Let Twin-Engine Boeing 777s Fly Routes Once Reserved For 4-Engine Jets?"
+      "nextRetryUtc": "2026-11-29T13:30Z",
+      "title": "How Did 345-Minute ETOPS Approvals Let Twin-Engine Boeing 777s Fly Routes Once Reserved For 4-Engine Jets?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-345-minute-etops-approvals-twin-engine-boeing-777s-fly-routes-once-reserved-4-engine-jets/",
+          "title": "How Did 345-Minute ETOPS Approvals Let Twin-Engine Boeing 777s Fly Routes Once Reserved For 4-Engine Jets?",
+          "summary": "How did 345-minute ETOPS reshape aviation? Discover how Boeing 777s opened long-haul routes once dominated by four-engine jets and cut airline costs!",
+          "publishedUtc": "2026-11-29T02:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "4ce2007bbe8c0bbaba4b3f58": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/afe/202611290032.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-11-29T04:47Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-11-29T07:30Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-29T06:47Z",
+      "nextRetryUtc": "2026-11-29T13:30Z",
       "title": "台灣搶美無人機關稅利多 業者：拚進核心供應鏈"
     },
     "458e4220ad3d3b785fc7895c": {
@@ -7711,8 +7675,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -7745,8 +7709,60 @@
           "updatedUtc": "2026-11-28T15:46Z"
         }
       ],
-      "updatedUtc": "2026-11-29T06:53Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-11-29T07:30Z",
+      "nextRetryUtc": "2026-11-29T13:30Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fabout%2Femployment%2FPages%2Fopen%2Easpx",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-28T13:18Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D7738%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-29T03:37Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D13882%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-27T09:32Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D47905%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-25T10:28Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fpublictn%2Fpublictn%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-27T09:22Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D82636%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-28T03:47Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "bb1ca568b89e22d15dfb80f2": {
       "sourceUrls": [
@@ -7768,6 +7784,67 @@
           "publishedUtc": "2026-11-29T06:45Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "a6d0b926ee8cb70b76f457e6": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/85554",
+        "https://www.mnd.gov.tw/news/plaact/88347",
+        "https://www.mnd.gov.tw/news/plaact/88359",
+        "https://www.mnd.gov.tw/news/plaact/88366"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-26T06:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-27T08:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-28T07:46Z"
+        }
+      ],
+      "updatedUtc": "2026-11-29T07:30Z",
+      "nextRetryUtc": "2026-11-29T13:30Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/85554",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-11-29T04:21Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/88366",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-11-28T02:34Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/88359",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-11-27T02:36Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }
