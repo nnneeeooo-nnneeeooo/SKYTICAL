@@ -1,5 +1,4 @@
-/* SKYTICAL client behavior: clocks, theme toggle, client-side filters.
-   Language switching is pure links — nothing to do here. */
+/* SKYTICAL client behavior: clocks, theme toggle, navigation and filters. */
 (function () {
   "use strict";
 
@@ -209,6 +208,22 @@
     window.addEventListener("resize", setMarqueeDuration);
   }
 
+  function updateLanguageLinks(key, value) {
+    document.querySelectorAll(".seg-lang a[href]").forEach(function (link) {
+      var target = new URL(link.href);
+      if (value) target.searchParams.set(key, value);
+      else target.searchParams.delete(key);
+      link.href = target.href;
+    });
+  }
+
+  if (headerSearchInput && document.getElementById("news-search-app")) {
+    updateLanguageLinks("q", new URLSearchParams(window.location.search).get("q"));
+    headerSearchInput.addEventListener("input", function () {
+      updateLanguageLinks("q", headerSearchInput.value.trim());
+    });
+  }
+
   /* — home: category filter over feed rows ([data-cat]) — */
   var catBtns = Array.prototype.slice.call(document.querySelectorAll("[data-filter-cat]"));
   catBtns.forEach(function (b) {
@@ -239,6 +254,7 @@
     if (countEl) countEl.textContent = String(n);
     var emptyEl = document.getElementById("inc-empty");
     if (emptyEl) emptyEl.classList.toggle("is-hidden", n > 0);
+    updateLanguageLinks("filter", v === "all" ? "" : v);
     if (updateUrl && window.history && window.history.replaceState) {
       var url = new URL(window.location.href);
       if (v === "all") url.searchParams.delete("filter");
