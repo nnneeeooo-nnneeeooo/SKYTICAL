@@ -1,32 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "4a142d38ced88172aa583c77": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/airbus-nine-month-results-deliveries-proffits"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-10-31T19:39Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-01T01:39Z",
-      "title": "Airbus delivery slowdown squeezes profits, full-year target unchanged"
-    },
-    "e8b294a9c35618a0e802c821": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/signature-aviation-fbo-fees-pricing-aopa"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-10-31T19:39Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T21:39Z",
-      "title": "Signature moves to simplify FBO fees after years of pilot complaints"
-    },
     "e0b748d3511cf7802576c9a0": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/archer-ita-airways-electric-air-taxis-italy",
@@ -66,32 +40,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-11-01T00:55Z",
       "title": "Delta Air Lines To Grow Austin Footprint Further With New Flights To Bentonville In 2027"
-    },
-    "c0320e61ed3831e14be4c5d0": {
-      "sourceUrls": [
-        "https://simpleflying.com/united-airlines-opening-flight-attendant-bases-cities-almost-no-one-expect"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-10-31T19:39Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T21:39Z",
-      "title": "Why United Airlines Is Opening Up Flight Attendant Bases In Cities Almost No One Would Expect"
-    },
-    "38638ac6589c2d56d0acf226": {
-      "sourceUrls": [
-        "https://simpleflying.com/worlds-most-efficient-single-aisle-aircraft-has-airbus-worried-26"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-10-31T19:39Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T21:39Z",
-      "title": "Why Might The World's Most Efficient Single-Aisle Aircraft Have Airbus Worried?"
     },
     "1e07d660f5a65bc7a8dcd71c": {
       "sourceUrls": [
@@ -5693,12 +5641,12 @@
         "https://simpleflying.com/lawmakers-criticize-faa-deploying-new-untested-ai-tool-days-before-nationwide-grounding"
       ],
       "contentFailures": 0,
-      "serviceFailures": 11,
+      "serviceFailures": 12,
       "history": [],
-      "updatedUtc": "2026-11-30T13:46Z",
+      "updatedUtc": "2026-11-30T19:50Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T19:46Z",
+      "nextRetryUtc": "2026-12-01T01:50Z",
       "title": "Lawmakers Criticize FAA Deploying New “Untested” AI Tool Days Before Nationwide Grounding",
       "items": [
         {
@@ -8550,32 +8498,6 @@
         }
       ]
     },
-    "61c13683975885541d636d74": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548c7f73",
-        "https://avherald.com/h?article=548ca6df&opt=0",
-        "https://avherald.com/h?article=548cc06c",
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548deae2",
-        "https://avherald.com/h?article=548dfb2b",
-        "https://avherald.com/h?article=548dfb2b&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-30T18:31Z"
-        }
-      ],
-      "updatedUtc": "2026-11-30T19:11Z",
-      "nextRetryUtc": "2026-11-30T21:11Z",
-      "failureClass": "provider_failure",
-      "title": "Incident: Indigo A21N at Srinagar on Nov 30th 2026, touchdown before touchdown zone"
-    },
     "fed834c09c30c36a44faf100": {
       "sourceUrls": [
         "https://simpleflying.com/what-the-busiest-airport-in-north-america"
@@ -8598,6 +8520,39 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "61c13683975885541d636d74": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548c7f73",
+        "https://avherald.com/h?article=548ca6df&opt=0",
+        "https://avherald.com/h?article=548cc06c",
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548deae2",
+        "https://avherald.com/h?article=548deae2&opt=0",
+        "https://avherald.com/h?article=548dfb2b",
+        "https://avherald.com/h?article=548dfb2b&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T18:31Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T19:11Z"
+        }
+      ],
+      "updatedUtc": "2026-11-30T19:50Z",
+      "nextRetryUtc": "2026-11-30T21:50Z",
+      "failureClass": "provider_failure",
+      "title": "Incident: Indigo A21N at Srinagar on Nov 30th 2026, touchdown before touchdown zone"
     }
   }
 }
