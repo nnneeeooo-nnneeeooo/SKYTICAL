@@ -1275,6 +1275,108 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T06:46Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261130-0646-5",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-0646-delta-air-lines-taps-reserve-crews-to-ea",
+        "publishedUtc": "2026-11-30T06:46Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/11/shutterstock_2546012999_cropped-enhanced_cropped.jpg",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "達美航空調用備援機師 以緩解三名機師通報疲勞造成的排班限制",
+          "summary": "達美航空在亞特蘭大與明尼阿波利斯調用備援機師，以緩解疲勞通報造成的排班限制。",
+          "body": [
+            "達美航空在三名機師通報疲勞、表示自己過度疲倦而無法飛行後，尋求替補機師。三名機師的疲勞通報造成排班限制，使航空公司需要安排替補人力。",
+            "備援機師團隊在亞特蘭大與明尼阿波利斯被調用，目的是緩解相關排班限制。這項措施以備援人力回應三名機師的疲勞通報，並支援航空公司的排班安排。相關人力調度旨在減輕上述排班壓力。"
+          ]
+        },
+        "en": {
+          "title": "Delta Air Lines Taps Reserve Crews to Ease Schedule Constraints After Three Pilots Call Out Fatigued",
+          "summary": "Delta Air Lines tapped reserve crews in Atlanta and Minneapolis to ease schedule constraints after three fatigue call-outs.",
+          "body": [
+            "Delta Air Lines sought pilot substitutes after three pilots declared themselves too fatigued to fly. Their fatigue-related call-outs caused schedule constraints for the airline, creating a need to arrange replacement staffing.",
+            "Reserve pilot crews were tapped in Atlanta and Minneapolis. Delta Air Lines' response used reserve crews in both locations as the substitute staffing measure, with the stated purpose of easing scheduling pressure associated with the three pilots' fatigue-related call-outs."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Delta Air Lines Scrambles For Pilot Substitutes After 3 Dec…",
+            "url": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T22:33Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Delta Air Lines sought pilot substitutes after three pilots declared themselves too fatigued to fly.",
+            "sourceQuote": "Delta Air Lines Scrambles For Pilot Substitutes After 3 Declare Themselves Too Fatigued To Fly",
+            "sourceUrl": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "Reserve pilot crews were tapped in Atlanta and Minneapolis to alleviate schedule constraints caused by three pilots calling out fatigued.",
+            "sourceQuote": "Reserve pilot crews were tapped in Atlanta and Minneapolis to alleviate schedule constraints caused by three pilots calling out fatigued.",
+            "sourceUrl": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "airlines": [
+            "Delta Air Lines"
+          ],
+          "locations": [
+            "Atlanta",
+            "Minneapolis"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "Delta Air Lines",
+            "sourceQuote": "Delta Air Lines",
+            "sourceUrl": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Atlanta",
+            "sourceQuote": "Atlanta",
+            "sourceUrl": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Minneapolis",
+            "sourceQuote": "Minneapolis",
+            "sourceUrl": "https://simpleflying.com/delta-air-lines-scrambles-pilot-substitutes3-declare-themselves-too-fatigued-fly/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
