@@ -63,6 +63,7 @@ from common import (
     group_has_material,
     is_google_news_url,
     is_major_event_story,
+    is_transport_headline,
     is_transport_story,
     iso_minute,
     load_json,
@@ -1850,6 +1851,11 @@ def _validated_draft(provider, group: dict, tries: int, ai_calls=None,
                 if run_trace is not None:
                     run_trace.add_duration("evidenceBinding", evidence_started)
                 problem_stage = "evidenceBinding"
+                if problem is None and not is_transport_headline(candidate):
+                    problem = ("Headlines omit the aviation subject. Name the "
+                               "source-verified aircraft, operator or aviation "
+                               "activity explicitly in both headlines.")
+                    problem_stage = "headlineScope"
                 if problem is None:
                     readability_started = time.perf_counter()
                     problem = roundup_readability_problem(
