@@ -1377,6 +1377,180 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T09:46Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261130-0946-2",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-0946-rzeszow-jasionka-airport-rze-resumes-ope",
+        "publishedUtc": "2026-11-30T09:46Z",
+        "cat": "ops",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "Rzeszów-Jasionka Airport（RZE）暫停飛航作業後已恢復",
+          "summary": "Rzeszów-Jasionka Airport（RZE）暫停飛航作業後已恢復",
+          "body": [
+            "波蘭於2026年11月30日凌晨向東部盧布林地區居民發布空襲警報。Poland’s Armed Forces Operational Command（DORSZ）表示，最接近波蘭邊境的俄羅斯無人機攻擊，發生在距 Dorohusk 僅7公里處；Dorohusk 是 Chełm County 的邊境城鎮。",
+            "Polish Air Navigation Services Agency（PANSA）宣佈，Rzeszów-Jasionka Airport（RZE）的飛航作業因軍事航空活動暫停。該機構之後確認作業已恢復。DORSZ表示，波蘭已啟動防空資產，並稱相關措施屬預防性。該司令部另表示，未發現波蘭領空遭侵犯。"
+          ]
+        },
+        "en": {
+          "title": "Rzeszów-Jasionka Airport (RZE) resumes operations after flight suspension",
+          "summary": "Rzeszów-Jasionka Airport (RZE) suspended flight operations; airport operations later resumed.",
+          "body": [
+            "Poland issued air attack alerts to residents of the eastern Lublin region early on November 30, 2026. Poland’s Armed Forces Operational Command (DORSZ) said the Russian drone strike closest to the Polish border occurred just 7 kilometers from Dorohusk, a border town in Chełm County.",
+            "The Polish Air Navigation Services Agency (PANSA) announced that flight operations at Rzeszów-Jasionka Airport (RZE) had been suspended due to military aviation activity. The agency later confirmed that operations had resumed. DORSZ said it had activated Polish air-defense assets and described the measures as preventive. It also said no violations of Polish airspace had been detected."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Russian drone strikes near Polish border town, residents ur…",
+            "url": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-30T07:56Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Poland issued air attack alerts to residents of its eastern Lublin region early on November 30, 2026.",
+            "sourceQuote": "Poland issued air attack alerts to residents of its eastern Lublin region early on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "DORSZ said the Russian drone strike closest to the Polish border occurred just 7 kilometers from Dorohusk, a border town in Chełm County.",
+            "sourceQuote": "Operational Command (DORSZ) said the Russian drone strike closest to the Polish border occurred just 7 kilometers (4.3 miles) from Dorohusk, a border town in Chełm County",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "PANSA announced that flight operations at Rzeszów-Jasionka Airport had been suspended due to military aviation activity.",
+            "sourceQuote": "The Polish Air Navigation Services Agency (PANSA) announced that flight operations at Rzeszów-Jasionka Airport had been suspended due to military aviation activity.",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "The agency later confirmed that operations had resumed.",
+            "sourceQuote": "The agency later confirmed that operations had resumed.",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "DORSZ said it had activated Polish air defense assets and described the measures as preventive.",
+            "sourceQuote": "DORSZ said it had activated Polish air defense assets through its Air Operations Center in response to the Russian strikes, describing the measures as preventive.",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F6",
+            "claim": "DORSZ said no violations of Polish airspace had been detected.",
+            "sourceQuote": "DORSZ said no violations of Polish airspace had been detected.",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Poland’s Armed Forces Operational Command (DORSZ)",
+            "Polish Air Navigation Services Agency (PANSA)"
+          ],
+          "airports": [
+            "Rzeszów-Jasionka Airport"
+          ],
+          "locations": [
+            "Poland",
+            "eastern Lublin region",
+            "Dorohusk",
+            "Chełm County",
+            "Polish airspace"
+          ],
+          "event_dates": [
+            "November 30, 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Poland’s Armed Forces Operational Command (DORSZ)",
+            "sourceQuote": "Poland’s Armed Forces Operational Command (DORSZ)",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Polish Air Navigation Services Agency (PANSA)",
+            "sourceQuote": "Polish Air Navigation Services Agency (PANSA)",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "airports",
+            "value": "Rzeszów-Jasionka Airport",
+            "sourceQuote": "Rzeszów-Jasionka Airport (RZE)",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "locations",
+            "value": "Poland",
+            "sourceQuote": "Poland issued air attack alerts to residents of its eastern Lublin region early on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "locations",
+            "value": "eastern Lublin region",
+            "sourceQuote": "Poland issued air attack alerts to residents of its eastern Lublin region early on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "locations",
+            "value": "Dorohusk",
+            "sourceQuote": "Operational Command (DORSZ) said the Russian drone strike closest to the Polish border occurred just 7 kilometers (4.3 miles) from Dorohusk, a border town in Chełm County",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "locations",
+            "value": "Chełm County",
+            "sourceQuote": "Operational Command (DORSZ) said the Russian drone strike closest to the Polish border occurred just 7 kilometers (4.3 miles) from Dorohusk, a border town in Chełm County",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "locations",
+            "value": "Polish airspace",
+            "sourceQuote": "DORSZ said no violations of Polish airspace had been detected.",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 30, 2026",
+            "sourceQuote": "Poland issued air attack alerts to residents of its eastern Lublin region early on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/poland-air-attack-alerts-russian-drone-strike-border"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
