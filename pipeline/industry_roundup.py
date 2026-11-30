@@ -16,7 +16,7 @@ from roundup_images import CONTEXT_FIELDS
 QUEUE_PATH = DATA_DIR / "industry-roundup-queue.json"
 TAIPEI = timezone(timedelta(hours=8))  # Taiwan has no daylight-saving time.
 MAX_AGE = timedelta(hours=48)
-MAX_ITEMS = 8
+MAX_ITEMS = 3
 
 
 def _urls(article: dict) -> set[str]:
@@ -85,7 +85,7 @@ def collect_published(state, published_articles, now):
             continue
         group = {"items": [{"title": en["title"] + " " + zh["title"],
                             "summary": en["summary"] + " " + zh["summary"]}]}
-        if publication_route(group, {"articleFormat": "brief"}).route != "industry_roundup":
+        if publication_route(group).route != "industry_roundup":
             continue
         added += add(state, copy.deepcopy(article), now, reason="published_short_excerpt",
                      published_excerpt=True)

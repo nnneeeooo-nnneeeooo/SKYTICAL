@@ -40,7 +40,7 @@ def test_disruptions_get_discovery_drafting_and_standalone_priority(title):
     assert common.is_major_event_story(event)
     assert news_policy(event).priority == "urgent"
     assert news_policy(event).paid_allowed
-    assert publication_route(event, {"articleFormat": "brief"}).route == "standalone"
+    assert publication_route(event).route == "standalone"
 
 
 @pytest.mark.parametrize("title", [
