@@ -1175,6 +1175,150 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T00:46Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261130-0046-5",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-0046-22-year-old-japanese-woman-dies-in-fall",
+        "publishedUtc": "2026-11-30T00:46Z",
+        "cat": "safety",
+        "primarySource": "NHKニュース",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "馬來西亞吉隆坡國際機場一名22歲日本女性墜落身亡 當地警方調查中",
+          "summary": "吉隆坡國際機場第2航廈29日有日本女性墜落身亡；當地警方正調查經過。",
+          "body": [
+            "綜合日本放送協會（NHK）與富士新聞網（FNN）報導，馬來西亞首都吉隆坡近郊的國際機場航廈於29日發生一起墜落死亡事件，一名22歲日本女性從高處墜落後身亡，當地警方目前正就當時的詳細情況展開調查。",
+            "富士新聞網引述多家當地媒體報導指出，該名22歲日本女性於29日在吉隆坡國際機場第2航廈，從3樓陽臺墜落至行李裝卸區後死亡。當地警方已聯繫日本大使館，持續釐清墜落的具體經過。",
+            "此外，報導也提到，吉隆坡國際機場第2航廈在今年5月也曾發生2名外籍人士接連墜落身亡的事件。"
+          ]
+        },
+        "en": {
+          "title": "22-year-old Japanese woman dies in fall at Kuala Lumpur airport as police investigate",
+          "summary": "A 22-year-old Japanese woman died in a fall at Kuala Lumpur International Airport; police are investigating.",
+          "body": [
+            "A 22-year-old Japanese woman died on November 29 after falling at an international airport terminal near Malaysia's capital, Kuala Lumpur, according to NHK. Local police are investigating the circumstances surrounding the incident.",
+            "Citing multiple local media outlets, FNN reported that the woman fell from a third-floor balcony into a baggage loading and unloading area at Terminal 2 of Kuala Lumpur International Airport (KUL). Local police have contacted the Japanese Embassy and are investigating the detailed circumstances of the fall.",
+            "According to the FNN report, two foreign nationals also fell and died in succession at the same Terminal 2 in May this year."
+          ]
+        },
+        "sources": [
+          {
+            "name": "NHKニュース — マレーシアの国際空港で22歳の日本人女性が転落死",
+            "url": "https://news.web.nhk/newsweb/na/nd-20261130de83400"
+          },
+          {
+            "name": "FNNプライムオンライン — マレーシアのクアラルンプール国際空港で22歳の日本人女性が転落死か 5月にも外国人2人が転落し死亡",
+            "url": "https://www.fnn.jp/articles/-/1161755"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T21:16Z",
+        "writer": "gemini:gemini-4-hydrogen",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "29日，一名22歲日本女性在馬來西亞首都吉隆坡近郊的國際機場航廈墜落身亡，當地警方正在調查當時情況。",
+            "sourceQuote": "マレーシアの首都クアラルンプール近郊にある国際空港のターミナルで29日、22歳の日本人の女性が転落して死亡し、現地の警察が当時の状況を調べています。",
+            "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261130de83400",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "多家當地媒體報導，該名22歲日本女性於29日在吉隆坡國際機場第2航廈從3樓陽台墜落至行李裝卸區身亡。",
+            "sourceQuote": "複数の現地メディアは、29日、クアラルンプール国際空港の第2ターミナルで、22歳の日本人女性が3階のバルコニーから荷物の積み降ろし場に転落し、死亡したと伝えました。",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "當地警方已聯繫日本大使館，正針對墜落的詳細經過進行調查。",
+            "sourceQuote": "現地の警察は、日本大使館に連絡し、転落の詳しい経緯を調べているということです。",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "吉隆坡國際機場第2航廈在今年5月也曾發生2名外籍人士接連墜落身亡的事件。",
+            "sourceQuote": "この空港の第2ターミナルでは、今年5月にも外国人2人が相次いで転落し、死亡しています。",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [
+          "casualties_or_injuries",
+          "investigation"
+        ],
+        "eventStatus": "under_investigation",
+        "entities": {
+          "organizations": [
+            "日本大使館"
+          ],
+          "airports": [
+            "クアラルンプール国際空港"
+          ],
+          "locations": [
+            "マレーシア",
+            "クアラルンプール"
+          ],
+          "event_dates": [
+            "29日",
+            "今年5月"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "日本大使館",
+            "sourceQuote": "現地の警察は、日本大使館に連絡し、転落の詳しい経緯を調べているということです。",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755"
+          },
+          {
+            "entityType": "airports",
+            "value": "クアラルンプール国際空港",
+            "sourceQuote": "複数の現地メディアは、29日、クアラルンプール国際空港の第2ターミナルで",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755"
+          },
+          {
+            "entityType": "locations",
+            "value": "マレーシア",
+            "sourceQuote": "マレーシアの首都クアラルンプール近郊にある国際空港のターミナルで29日",
+            "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261130de83400"
+          },
+          {
+            "entityType": "locations",
+            "value": "クアラルンプール",
+            "sourceQuote": "マレーシアの首都クアラルンプール近郊にある国際空港のターミナルで29日",
+            "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261130de83400"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "29日",
+            "sourceQuote": "マレーシアの首都クアラルンプール近郊にある国際空港のターミナルで29日、22歳の日本人の女性が転落して死亡し",
+            "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261130de83400"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "今年5月",
+            "sourceQuote": "この空港の第2ターミナルでは、今年5月にも外国人2人が相次いで転落し、死亡しています。",
+            "sourceUrl": "https://www.fnn.jp/articles/-/1161755"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
