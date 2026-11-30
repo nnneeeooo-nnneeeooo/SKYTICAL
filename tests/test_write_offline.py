@@ -694,6 +694,14 @@ def test_extract_json_and_validate_draft():
           and len(repaired["zh"]["title"]) > 38
           and repaired["zh"]["summary"] == semicolon_summary["zh"]["summary"],
           "opaque headline gets one bounded repair and accepts a clear long title")
+    missing_subject = json.loads(json.dumps(DRAFT_BIZ))
+    missing_subject["zh"]["title"] = "六月全球貨運需求年增8.2%"
+    missing_subject["en"]["title"] = "June global freight demand rises 8.2%"
+    missing_subject_provider = FakeProvider("gemini", [missing_subject, DRAFT_BIZ])
+    repaired, facts = write._validated_draft(missing_subject_provider, cargo_group, tries=2)
+    check(missing_subject_provider.calls == 2 and facts
+          and repaired["zh"]["title"] == DRAFT_BIZ["zh"]["title"],
+          "verified copy with a non-aviation headline is repaired before publication")
     short = json.loads(json.dumps(DRAFT_BIZ))
     short["zh"]["body"] = ["短文。"] * write.MIN_BODY_PARAGRAPHS
     retrying_provider = FakeProvider("gemini", [short, DRAFT_BIZ])

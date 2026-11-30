@@ -645,12 +645,15 @@ _TRANSPORT_HEADLINE_ZH_TERMS = (
     "教練機", "航展", "登機門", "候機廳",
     "史基浦", "達美", "墨航", "電磁彈射", "蒸汽彈射",
 )
+# Do not mistake an early-warning mechanism (預警機制) for an aircraft.
+_AIRBORNE_EARLY_WARNING_ZH_RE = re.compile(r"[預预]警(?:管制機|機(?!制|構|關|器)|机(?!制|构|关|器))")
 _TRANSPORT_HEADLINE_EN_RE = re.compile(
     r"\b(?:air\s+force|airshow|air\s+show|aircrew|red\s+arrows?|"
     r"seaglider|schiphol|farnborough|gulfstream|cessna|lockheed|"
     r"recaro|collins|delta|rafale|fighter|embraer|e[-‑]jets?|"
     r"atr|wizz\s+air|westjet|airadvisor|rolls[-\s]+royce|trent\s+7000|"
-    r"emals|steam\s+catapults?|"
+    r"emals|steam\s+catapults?|awacs|aew(?:\s*(?:&|and|-)\s*)?c|"
+    r"airborne\s+early\s+warning|saab[\s-]+(?:340[ab]?|2000)|"
     r"air\s+base|airbase)\b",
     re.IGNORECASE,
 )
@@ -823,6 +826,7 @@ def is_transport_headline(*records) -> bool:
     return (any(term in headline for term in _TRANSPORT_ZH_TERMS)
             or _TRANSPORT_EN_RE.search(headline) is not None
             or any(term in headline for term in _TRANSPORT_HEADLINE_ZH_TERMS)
+            or _AIRBORNE_EARLY_WARNING_ZH_RE.search(headline) is not None
             or _TRANSPORT_HEADLINE_EN_RE.search(headline) is not None
             or _AIRCRAFT_MODEL_RE.search(headline) is not None
             or _headline_names_airline(headline, records))

@@ -1453,7 +1453,7 @@ def collect_articles():
                               else "bad article entry skipped")
                     print(f"build: {path.name}: {reason}")
                 elif not is_transport_headline(normalized):
-                    print(f"build: {path.name}: non-transport headline skipped")
+                    print(f"build: {path.name}: {art['id']}: non-transport headline skipped")
                 else:
                     arts.append(art)
     by_id = {}

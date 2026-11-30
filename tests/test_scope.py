@@ -74,6 +74,28 @@ def test_air_passenger_demand_and_aircraft_maintenance_are_in_scope():
         "Embraer and Envoy Air extend heavy maintenance agreement for E-Jets in the U.S."))
 
 
+def test_airborne_early_warning_models_and_terms_are_in_scope():
+    for title in (
+        "烏克蘭首度公開 Saab 340 預警機服役畫面",
+        "Ukraine releases first footage of Saab 340 AWACS in service",
+        "瑞典空軍展示新型預警管制機",
+        "Sweden presents the Saab 2000",
+        "Sweden presents a Saab 340B",
+        "Ukraine releases its first AEW & C footage",
+        "Ukraine releases its first AEWC footage",
+        "烏克蘭首度公開瑞典捐贈的預警機",
+        "乌克兰首度公开瑞典捐赠的预警机",
+    ):
+        assert common.is_transport_headline({"title": title}), title
+    for title in (
+        "地震預警機制更新", "金融風險預警機構成立", "天然氣預警機關調整",
+        "地震预警机制更新", "AEW announces a wrestling event",
+        "Saab unveils revised annual results", "New warning system for coastal flooding",
+        "Saab 340 flight simulator video game comes to Steam",
+    ):
+        assert not common.is_transport_headline({"title": title}), title
+
+
 def main() -> None:
     political = story(
         "府：總統視導漢光是責任與義務 作秀之說污名化國軍",
