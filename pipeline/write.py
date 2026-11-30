@@ -1063,7 +1063,7 @@ def group_prompt(group: dict) -> str:
     route = publication_route(group)
     if route.route == "industry_roundup":
         lines.append(
-            "This edition contains at most eight independent updates. "
+            f"This edition contains at most {industry_roundup.MAX_ITEMS} independent updates. "
             "Write zh.title and en.title as compact, self-contained item headlines "
             "that can be joined with the other item headlines into the edition title. "
             "Aim for 12–24 Chinese/alphanumeric characters in zh.title and "
@@ -3429,7 +3429,7 @@ def main() -> None:
             if article is None:
                 model_groups.append(group)
                 continue
-            route = publication_route(group, article)
+            route = publication_route(group)
             if route.route == "industry_roundup":
                 if industry_roundup.add(
                         roundup_state, article, now, reason=route.reason,
@@ -3735,7 +3735,7 @@ def main() -> None:
                 print(f"write: revised existing article {article['id']} "
                       "with later same-event source coverage")
             else:
-                route = publication_route(group, article)
+                route = publication_route(group)
                 if route.route == "industry_roundup" and article.get("cat") != "feature":
                     if industry_roundup.add(
                             roundup_state, article, now, reason=route.reason,

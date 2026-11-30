@@ -89,14 +89,20 @@ def test_queue_deduplication_and_daily_compilation() -> None:
     assert industry_roundup.compile_due(state, tomorrow, []) is None
 
 
-def test_short_news_protects_taiwan_safety_and_regulatory():
-    brief = {"articleFormat": "brief"}
-    assert publication_route(group("Airline adds new lounge seating"), brief).route == "industry_roundup"
-    assert publication_route(group("Airline cuts seasonal routes" )).route == "industry_roundup"
+def test_routing_uses_news_value_instead_of_word_count():
+    assert publication_route(group("Airline adds new lounge seating")).reason == "routine_lounge_seating"
+    assert publication_route(group("Airline cuts seasonal routes")).route == "industry_roundup"
+    assert publication_route(group("Airline announces a new long-haul route")).route == "standalone"
+    southwest = group("Southwest Airlines Named Least Punctual Carrier Among 10 Airlines in North America")
+    assert publication_route(southwest).reason == "comparative_punctuality"
+    for title in ("マレーシアの国際空港で22歳の日本人女性が転落死",
+                  "Woman dies after falling at Kuala Lumpur airport",
+                  "吉隆坡國際機場一名女性墜落身亡"):
+        assert publication_route(group(title)).reason == "airport_fatality"
     for title in ("EVA Air adds lounge seating", "Airliner emergency landing",
                   "FAA issues airworthiness directive",
                   "Bomb threats hit 25 European flights, trigger fighter escorts"):
-        assert publication_route(group(title), brief).route == "standalone", title
+        assert publication_route(group(title)).route == "standalone", title
 
 
 def test_six_hour_editions_and_one_visible_carousel_slot():
@@ -105,9 +111,8 @@ def test_six_hour_editions_and_one_visible_carousel_slot():
     for n in range(1, 5):
         industry_roundup.add(state, article(n), now)
     first = industry_roundup.compile_due(state, now, [])
-    assert first and len(first["roundupItems"]) == 4
-    for n in (5, 6):
-        industry_roundup.add(state, article(n), now)
+    assert first and len(first["roundupItems"]) == 3
+    industry_roundup.add(state, article(5), now)
     assert industry_roundup.compile_due(state, now + timedelta(hours=1), [first]) is None
     second = industry_roundup.compile_due(state, now + timedelta(hours=6), [first])
     assert second and second["id"] != first["id"]
@@ -122,32 +127,32 @@ def test_six_hour_editions_and_one_visible_carousel_slot():
     assert not build.headline_carousel_articles(prepared, now - timedelta(hours=1), pinned_ids=[])
 
 
-def test_event_dedup_and_eight_item_cap():
+def test_event_dedup_and_three_item_cap():
     now = datetime(2026, 11, 6, 2, tzinfo=timezone.utc)
     state = {"lastEdition": "", "items": []}
-    for n in range(1, 12):
+    for n in range(1, 9):
         industry_roundup.add(state, article(n), now, event_key=f"event-{n}")
     compiled = industry_roundup.compile_due(state, now, [
         {"roundupItems": [{"eventKey": "event-1"}], "sources": []}])
-    assert len(compiled["roundupItems"]) == 8
+    assert len(compiled["roundupItems"]) == 3
     assert all(row["eventKey"] != "event-1" for row in compiled["roundupItems"])
-    assert len(state["items"]) == 2
+    assert len(state["items"]) == 4
     assert state["history"][0]["reason"] == "already_published"
     for lang, prefix, separator in (("zh", "航空短訊彙整：", "、"),
                                     ("en", "Aviation briefs: ", "; ")):
         assert compiled[lang]["title"] == prefix + separator.join(
-            article(n)[lang]["title"] for n in range(2, 10))
+            article(n)[lang]["title"] for n in range(2, 5))
     # Overflow remains queued and is consumed in later editions, never dropped.
     second = industry_roundup.compile_due(state, now + timedelta(hours=6), [compiled])
     assert [r["articleId"] for r in second["roundupItems"]] == [
-        article(n)["id"] for n in (10, 11)]
-    assert len(state["items"]) == 0
+        article(n)["id"] for n in (5, 6, 7)]
+    assert [r["article"]["id"] for r in state["items"]] == [article(8)["id"]]
 
 
 def test_roundup_writer_uses_concise_complete_headlines():
     import write
     prompt = write.group_prompt(group("SITA to acquire CAE airline operations software business"))
-    assert "at most eight independent updates" in prompt
+    assert "at most 3 independent updates" in prompt
     assert "12–24" in prompt and "5–9" in prompt
     assert "Keep attribution" in prompt
     assert "Never truncate a sentence" in prompt
@@ -195,9 +200,9 @@ def test_published_muse_copy_is_excerpted_once_with_original_links():
     for n in (1, 2):
         a = article(n)
         a.update(publishedUtc=now.isoformat(), cat="biz", writer="scheduled:Meta Muse", facts=[])
-        a["zh"]["title"] = f"歐洲航空公司新增地方航班{n}"
-        a["en"]["title"] = f"Airline adds regional flights in Europe {n}"
-        a["zh"]["summary"] = f"航空公司新增航班{n}，連接次要機場。"
+        a["zh"]["title"] = f"歐洲航空公司縮減季節航線{n}"
+        a["en"]["title"] = f"Airline cuts seasonal routes in Europe {n}"
+        a["zh"]["summary"] = f"航空公司調整航班{n}，減少次要機場的班次。"
         rows.append(a)
     original = copy.deepcopy(rows)
     state = {"lastEdition": "", "items": []}
@@ -219,6 +224,10 @@ def test_published_muse_copy_is_excerpted_once_with_original_links():
     excluded[0]["cat"] = "safety"
     excluded[1]["zh"]["title"] = "長榮航空新增臺北航班"
     assert industry_roundup.collect_published(state, excluded, now) == 0
+    standalone = copy.deepcopy(rows[0])
+    standalone["en"]["title"] = "Southwest Airlines ranks last for on-time arrivals"
+    standalone["zh"]["title"] = "西南航空準點率於北美主要航空公司墊底"
+    assert industry_roundup.collect_published(state, [standalone], now) == 0
     # Waiving new-draft facts cannot introduce text absent from a published original.
     assert industry_roundup.collect_published(state, rows, now) == 2
     state["items"][0]["article"]["zh"]["summary"] = "unpublished changed copy"
@@ -287,9 +296,9 @@ if __name__ == "__main__":
     test_owner_examples_and_urgent_overrides()
     test_queue_deduplication_and_daily_compilation()
     test_published_source_wins_and_expired_item_is_dropped()
-    test_short_news_protects_taiwan_safety_and_regulatory()
+    test_routing_uses_news_value_instead_of_word_count()
     test_six_hour_editions_and_one_visible_carousel_slot()
-    test_event_dedup_and_eight_item_cap()
+    test_event_dedup_and_three_item_cap()
     test_roundup_writer_uses_concise_complete_headlines()
     test_roundup_does_not_displace_pin_or_taiwan_focus()
     test_component_followup_cannot_overwrite_multi_event_edition()

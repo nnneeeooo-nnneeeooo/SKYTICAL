@@ -29,7 +29,7 @@ class PublicationRoute:
     reason: str
 
 
-def publication_route(group: dict, article: dict | None = None) -> PublicationRoute:
+def publication_route(group: dict) -> PublicationRoute:
     """Conservatively route routine industry updates before publication.
 
     An unclear story stays standalone. The rules use current source headlines
@@ -51,10 +51,19 @@ def publication_route(group: dict, article: dict | None = None) -> PublicationRo
                r"safety alert|bomb threats?|fighter escorts?|hijack\w*|evacuat\w*)\b"
                r"|空難|傷亡|緊急|事故|調查|適航指令|最終規則|炸彈威脅|劫機|疏散", title):
         return PublicationRoute("standalone", "safety_or_regulatory_headline")
-    if article and article.get("articleFormat") == "brief":
-        return PublicationRoute("industry_roundup", "verified_short_update")
+    if (matches(r"\b(?:airport|terminal)\b|機場|航廈|机场|航站楼|空港|ターミナル", title)
+            and matches(r"\b(?:died|dies|deaths?|killed)\b|身亡|死亡|転落死|墜落死", title)):
+        return PublicationRoute("standalone", "airport_fatality")
+    if (matches(r"\b(?:on[- ]time (?:performance|arrivals?|rates?)|punctual\w*)\b|準點率|正點率",
+                title)
+            and matches(r"\b(?:ranks?|ranked|ranking|least punctual|most punctual|"
+                        r"among \d+|lowest|highest|last place|first place)\b"
+                        r"|排名|名列|墊底|垫底", text)):
+        return PublicationRoute("standalone", "comparative_punctuality")
     if policy.priority == "niche":
         return PublicationRoute("industry_roundup", policy.reason)
+    if matches(r"\blounge seating\b|貴賓室座位", title):
+        return PublicationRoute("industry_roundup", "routine_lounge_seating")
     if (matches(r"\b(?:XML|API|publication history)\b|資料格式|出版歷史", title)
             and matches(r"\b(?:rules?|publications?|documents?)\b|規則|文件", title)):
         return PublicationRoute("industry_roundup", "document_format_update")
