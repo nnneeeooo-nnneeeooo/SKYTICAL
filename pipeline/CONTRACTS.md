@@ -433,8 +433,9 @@ does not invalidate the rest of the batch.
 
 Published article pages may include up to three same-language related links.
 The hourly build refreshes Gemini Embedding 2 vectors for recent individual
-stories, using only their published titles and summaries. The other Pages
-builds can read the same Actions cache. Content changes invalidate individual
+stories, using only their published titles and summaries. A manually dispatched
+article build can refresh them with `refresh_article_embeddings` as well.
+All Pages builds can read the same Actions cache. Content changes invalidate individual
 vectors. Missing embeddings omit the corresponding links and do not block the
 build. The cache is build-only and no vectors or credentials enter site output.
 
