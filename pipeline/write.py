@@ -1063,9 +1063,9 @@ def group_prompt(group: dict) -> str:
     route = publication_route(group)
     if route.route == "industry_roundup":
         lines.append(
-            "This edition contains at most three independent updates. "
+            "This edition contains at most eight independent updates. "
             "Write zh.title and en.title as compact, self-contained item headlines "
-            "that can be joined with the other two headlines into the edition title. "
+            "that can be joined with the other item headlines into the edition title. "
             "Aim for 12–24 Chinese/alphanumeric characters in zh.title and "
             "5–9 words in en.title, as soft targets. Name the subject and main "
             "development; put comparisons, background and secondary details in "

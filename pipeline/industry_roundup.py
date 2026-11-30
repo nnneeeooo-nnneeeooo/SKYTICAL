@@ -16,7 +16,7 @@ from roundup_images import CONTEXT_FIELDS
 QUEUE_PATH = DATA_DIR / "industry-roundup-queue.json"
 TAIPEI = timezone(timedelta(hours=8))  # Taiwan has no daylight-saving time.
 MAX_AGE = timedelta(hours=48)
-MAX_ITEMS = 3
+MAX_ITEMS = 8
 
 
 def _urls(article: dict) -> set[str]:
