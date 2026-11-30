@@ -1319,6 +1319,177 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T03:04Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261130-0304-7",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-0304-eirtrade-receives-the-first-former-tui-b",
+        "publishedUtc": "2026-11-30T03:04Z",
+        "cat": "biz",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "EirTrade迎來首架前TUI波音737-800，拆解作業已展開",
+          "summary": "EirTrade迎來首架前TUI波音737-800，拆解作業進行中",
+          "body": [
+            "前TUI波音737-800是一批14架飛機中首架抵達EirTrade Aviation的飛機。這架2011年的波音737-800目前正進行拆解，所收集的材料預計將提供給EirTrade的737NG客戶羣。",
+            "EirTrade Aviation於2026年11月27日表示，這項最新資產收購將強化其新一代航空材料庫存。其餘13架將分階段交付，最後一架將於2027年第一季結束前加入EirTrade；多數飛機將交付至EirTrade位於Knock的Ireland West Airport設施。"
+          ]
+        },
+        "en": {
+          "title": "EirTrade receives the first former TUI Boeing 737-800; teardown is underway",
+          "summary": "EirTrade receives the first former TUI Boeing 737-800 in a batch of 14; teardown is underway.",
+          "body": [
+            "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation. The 2011 Boeing 737-800 is already undergoing teardown, and the material collected is set to be made available to EirTrade’s 737NG customer base.",
+            "EirTrade Aviation said on November 27, 2026, that its latest asset acquisition would strengthen its inventory of next-generation aviation material. The remaining 13 aircraft will be delivered in phases, with the last joining EirTrade by the end of the first quarter in 2027. A majority will be delivered to EirTrade’s facility in Knock, Ireland West Airport."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Former TUI Boeing 737 first of 14 aircraft batch set for te…",
+            "url": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-29T15:16Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation.",
+            "sourceQuote": "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The 2011 Boeing 737-800 is already undergoing teardown.",
+            "sourceQuote": "The 2011 Boeing 737-800 is already undergoing teardown",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "Collected material is set to be made available to EirTrade’s 737NG customer base.",
+            "sourceQuote": "the material collected set to be made available to EirTrade’s 737NG customer base",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "The remaining 13 aircraft will be delivered in phases, with the last joining EirTrade by the end of the first quarter in 2027.",
+            "sourceQuote": "The remaining 13 aircraft will be delivered in phases with the last joining EirTrade by the end of the first quarter in 2027",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "The majority will be delivered to EirTrade’s facility in Knock, Ireland West Airport.",
+            "sourceQuote": "The majority will be delivered to EirTrade’s facility in Knock, Ireland West Airport",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F6",
+            "claim": "On November 27, 2026, EirTrade Aviation said its latest asset acquisition will strengthen its inventory of next-generation aviation material.",
+            "sourceQuote": "On November 27, 2026, EirTrade Aviation said its latest asset acquisition will “strengthen its inventory of next-generation aviation material",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [
+          "financial_or_order_claim"
+        ],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "EirTrade Aviation",
+            "TUI"
+          ],
+          "aircraft_models": [
+            "Boeing 737-800",
+            "737NG"
+          ],
+          "airports": [
+            "Ireland West Airport"
+          ],
+          "locations": [
+            "Knock"
+          ],
+          "event_dates": [
+            "November 27, 2026",
+            "the end of the first quarter in 2027"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "EirTrade Aviation",
+            "sourceQuote": "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "organizations",
+            "value": "TUI",
+            "sourceQuote": "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Boeing 737-800",
+            "sourceQuote": "A former TUI Boeing 737-800 is the first of a 14 aircraft batch to arrive at EirTrade Aviation",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "737NG",
+            "sourceQuote": "the material collected set to be made available to EirTrade’s 737NG customer base",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "airports",
+            "value": "Ireland West Airport",
+            "sourceQuote": "The majority will be delivered to EirTrade’s facility in Knock, Ireland West Airport",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "locations",
+            "value": "Knock",
+            "sourceQuote": "The majority will be delivered to EirTrade’s facility in Knock, Ireland West Airport",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 27, 2026",
+            "sourceQuote": "On November 27, 2026, EirTrade Aviation said its latest asset acquisition will “strengthen its inventory of next-generation aviation material",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "the end of the first quarter in 2027",
+            "sourceQuote": "The remaining 13 aircraft will be delivered in phases with the last joining EirTrade by the end of the first quarter in 2027",
+            "sourceUrl": "https://www.aerotime.aero/articles/former-tui-boeing-737-aircraft-teardown-eirtrade"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
