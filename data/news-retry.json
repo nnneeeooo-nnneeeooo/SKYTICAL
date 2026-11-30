@@ -7159,12 +7159,12 @@
         "https://simpleflying.com/austrian-airlines-last-boeing-767s-track"
       ],
       "contentFailures": 0,
-      "serviceFailures": 5,
+      "serviceFailures": 6,
       "history": [],
-      "updatedUtc": "2026-11-30T10:15Z",
+      "updatedUtc": "2026-11-30T17:05Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T16:15Z",
+      "nextRetryUtc": "2026-11-30T23:05Z",
       "title": "Austrian Airlines’ Last Boeing 767s: Where To Track Them Before They Retire",
       "items": [
         {
@@ -8376,12 +8376,12 @@
         "https://www.airbus.com/en/newsroom/stories/2026-11-pilots-perspectives-how-frontline-experience-powers-parapublic-missions"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-11-30T10:46Z",
+      "updatedUtc": "2026-11-30T17:05Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T16:46Z",
+      "nextRetryUtc": "2026-11-30T23:05Z",
       "title": "Pilots’ perspectives: how frontline experience powers parapublic missions",
       "items": [
         {
@@ -8635,16 +8635,60 @@
     },
     "9d1ab9d606c6b6c2c2e3aad0": {
       "sourceUrls": [
+        "https://simpleflying.com/embraer-e195-e2-automatic-takeoff-system-certified",
         "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-30T16:08Z",
-      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T18:08Z",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T16:08Z"
+        }
+      ],
+      "updatedUtc": "2026-11-30T17:05Z",
+      "nextRetryUtc": "2026-11-30T19:05Z",
+      "failureClass": "provider_failure",
       "title": "Embraer E195-E2 becomes world’s first airliner certified for automatic takeoff"
+    },
+    "dcf6f582464a06a3feb86f29": {
+      "sourceUrls": [
+        "https://simpleflying.com/true-boeing-777-9-seat-over-400-passengers-typical-2-class-layout"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T17:05Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T23:05Z",
+      "title": "Is It True That The Boeing 777-9 Will Seat Over 400 Passengers In A Typical 2-Class Layout?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/true-boeing-777-9-seat-over-400-passengers-typical-2-class-layout/",
+          "title": "Is It True That The Boeing 777-9 Will Seat Over 400 Passengers In A Typical 2-Class Layout?",
+          "summary": "How most airlines will actually configure the 777-9.",
+          "publishedUtc": "2026-11-30T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "f4b43cbe906f102f994a5871": {
+      "sourceUrls": [
+        "https://simpleflying.com/riyadh-air-airbus-a321lr-a321neo-cabins-lie-flat-suites"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-11-30T17:05Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T19:05Z",
+      "title": "First Look: Riyadh Air Unveils Airbus A321LR Lie-Flat Suites With Doors & 80-Inch Beds"
     }
   }
 }
