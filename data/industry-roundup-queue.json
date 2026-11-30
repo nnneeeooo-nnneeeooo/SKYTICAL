@@ -1104,6 +1104,177 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T05:47Z",
+      "routeReason": "verified_short_update",
+      "sourceGroupId": "g-20261130-0547-1",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-0547-air-india-extends-suspension-of-flights",
+        "publishedUtc": "2026-11-30T05:47Z",
+        "cat": "ops",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "印度航空延長吉達、達曼與利雅德航班暫停至2026年12月31日",
+          "summary": "印度航空表示，吉達、達曼與利雅德航班將持續暫停至2026年12月31日。",
+          "body": [
+            "印度航空於2026年11月29日告知旅客，往返吉達、達曼與利雅德的航班將持續暫停至2026年12月31日。該公司表示，延長暫停是考量「區域當前情勢」；航空公司先前曾宣佈，沙烏地阿拉伯航班營運將於2026年11月30日恢復。",
+            "持有已確認訂位的旅客，若訂位於2026年11月27日或之前開立、行程日期不晚於2026年12月31日，可選擇一次免費改期，或取消並取得全額退款。選擇改期者可將沙烏地阿拉伯境內仍營運的任何印度航空航點設為行程起點或終點，改訂旅程須於2027年1月14日前完成。"
+          ]
+        },
+        "en": {
+          "title": "Air India extends suspension of flights to and from Jeddah, Dammam and Riyadh until Dec. 31, 2026",
+          "summary": "Air India says flights to and from Jeddah, Dammam and Riyadh remain suspended until December 31, 2026.",
+          "body": [
+            "Air India told customers on November 29, 2026, that flights to and from Jeddah, Dammam and Riyadh would remain suspended until December 31, 2026. The airline cited the prevailing situation in the region. The carrier had previously announced that operations to Saudi Arabia would resume on November 30, 2026.",
+            "Customers with confirmed bookings issued on or before November 27, 2026, for travel through December 31, 2026, may choose a one-time complimentary date change or a full refund upon cancellation.",
+            "Customers who reschedule may travel to or from any operational Air India station in Saudi Arabia, with revised travel to be completed by January 14, 2027."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Air India extends flight ban to Saudi Arabia due to ‘prevai…",
+            "url": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-30T04:01Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Air India told customers on November 29, 2026, that flights to and from Jeddah, Dammam and Riyadh would remain suspended until December 31, 2026.",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The carrier had previously announced that operations to Saudi Arabia would resume on November 30, 2026.",
+            "sourceQuote": "The carrier had previously announced that operations to Saudi Arabia would resume on November 30, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "Customers holding confirming bookings issued on or before November 27, 2026, for travel up to December 31, 2026, can choose a one-time complimentary date change or a full refund upon cancellation.",
+            "sourceQuote": "customers holding confirming bookings issued on or before November 27, 2026, for travel up to December 31, 2026, can opt for a one-time complimentary date change or a full refund upon cancellation.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "Air India said customers choosing to reschedule may travel to or from any operational Air India station in Saudi Arabia, with revised travel to be completed by 14 January 2027.",
+            "sourceQuote": "“Guests choosing to reschedule their travel may do so to or from any operational Air India station in Saudi Arabia, with revised travel to be completed by 14 January 2027,” Air India said.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "Air India extended its flight suspension to cities in Saudi Arabia in view of the prevailing situation in the region.",
+            "sourceQuote": "Air India has extended its flight suspension to cities in Saudi Arabia in “view of the prevailing situation in the region”.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "airlines": [
+            "Air India"
+          ],
+          "locations": [
+            "Jeddah",
+            "Dammam",
+            "Riyadh",
+            "Saudi Arabia"
+          ],
+          "event_dates": [
+            "November 27, 2026",
+            "November 29, 2026",
+            "November 30, 2026",
+            "December 31, 2026",
+            "14 January 2027"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "Air India",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "locations",
+            "value": "Jeddah",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "locations",
+            "value": "Dammam",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "locations",
+            "value": "Riyadh",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "locations",
+            "value": "Saudi Arabia",
+            "sourceQuote": "The carrier had previously announced that operations to Saudi Arabia would resume on November 30, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 27, 2026",
+            "sourceQuote": "customers holding confirming bookings issued on or before November 27, 2026, for travel up to December 31, 2026, can opt for a one-time complimentary date change or a full refund upon cancellation.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 29, 2026",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 30, 2026",
+            "sourceQuote": "The carrier had previously announced that operations to Saudi Arabia would resume on November 30, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "December 31, 2026",
+            "sourceQuote": "On November 29, 2026, Air India told customers flights to and from Jeddah, Dammam and Riyadh will remain suspended until December 31, 2026.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "14 January 2027",
+            "sourceQuote": "“Guests choosing to reschedule their travel may do so to or from any operational Air India station in Saudi Arabia, with revised travel to be completed by 14 January 2027,” Air India said.",
+            "sourceUrl": "https://www.aerotime.aero/articles/air-india-extends-flight-ban-saudi-arabia"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
