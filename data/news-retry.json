@@ -7307,12 +7307,12 @@
         "https://simpleflying.com/austrian-airlines-last-boeing-767s-track"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-11-30T03:04Z",
+      "updatedUtc": "2026-11-30T10:15Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T09:04Z",
+      "nextRetryUtc": "2026-11-30T16:15Z",
       "title": "Austrian Airlines’ Last Boeing 767s: Where To Track Them Before They Retire",
       "items": [
         {
@@ -7922,12 +7922,12 @@
         "https://simpleflying.com/the-aircraft-replacing-airbus-a319s-at-delta-united"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-11-30T02:46Z",
+      "updatedUtc": "2026-11-30T10:15Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T08:46Z",
+      "nextRetryUtc": "2026-11-30T16:15Z",
       "title": "The Aircraft Replacing Airbus A319s At Delta Air Lines & United Airlines",
       "items": [
         {
@@ -8281,29 +8281,6 @@
         }
       ]
     },
-    "0b05381c99950c062671abec": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-30T02:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-30T08:46Z",
-      "title": "石油貯蔵施設近くで大規模火災 香港島と主要空港の中間の青衣島（AP通信）",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743",
-          "title": "石油貯蔵施設近くで大規模火災 香港島と主要空港の中間の青衣島（AP通信）",
-          "summary": "",
-          "publishedUtc": "2026-11-30T00:27Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "8953cd45ff8650d97da8dbe2": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/d4fc340c047774073969fd4d9859023faade35a5"
@@ -8508,6 +8485,48 @@
           "publishedUtc": "2026-11-30T09:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "0b05381c99950c062671abec": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743",
+        "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743/images/000"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T02:46Z"
+        }
+      ],
+      "updatedUtc": "2026-11-30T10:15Z",
+      "nextRetryUtc": null
+    },
+    "165eebd3a6d86cb70d4a8fcb": {
+      "sourceUrls": [
+        "https://803.mnd.gov.tw/cat2/esg/%E3%80%90esg117%E3%80%91%E4%BB%A5%E6%95%B8%E6%93%9A%E7%AE%A1%E7%90%86%E8%83%BD%E6%BA%90%EF%BC%8C%E8%AE%93%E6%B0%B8%E7%BA%8C%E9%86%AB%E7%99%82%E6%9B%B4%E9%80%B2%E4%B8%80%E6%AD%A5%EF%BC%81"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T10:15Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T16:15Z",
+      "title": "【ESG117】以數據管理能源，讓永續醫療更進一步！",
+      "items": [
+        {
+          "url": "https://803.mnd.gov.tw/cat2/esg/%E3%80%90esg117%E3%80%91%E4%BB%A5%E6%95%B8%E6%93%9A%E7%AE%A1%E7%90%86%E8%83%BD%E6%BA%90%EF%BC%8C%E8%AE%93%E6%B0%B8%E7%BA%8C%E9%86%AB%E7%99%82%E6%9B%B4%E9%80%B2%E4%B8%80%E6%AD%A5%EF%BC%81/",
+          "title": "【ESG117】以數據管理能源，讓永續醫療更進一步！",
+          "summary": "",
+          "publishedUtc": "2026-11-30T06:59Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }
