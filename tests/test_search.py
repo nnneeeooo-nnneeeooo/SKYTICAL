@@ -256,6 +256,14 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
         code_hints = build.L[lang]["headerSearchHintQueries"]
         headline_hints = build.header_search_headline_hints(local_headlines, lang)
         assert hints == {**headline_hints, **code_hints}
+        headline_display = json.loads(re.search(
+            r"data-search-headlines='([^']+)'", page).group(1))
+        assert headline_display == {
+            example: build.compact_text(" ".join(title.split()))
+            for example, title in headline_hints.items()
+        }
+        assert all(title.startswith(example) for example, title in headline_display.items())
+        assert not set(code_hints) & headline_display.keys()
         assert set(code_hints.values()) == {"JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"}
         indexed_titles = {row["title"][lang] for row in payload["items"] if lang in row["url"]}
         assert set(headline_hints.values()) <= indexed_titles
@@ -422,7 +430,7 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
             title = "星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款"
             article = sample_article(title)
             hints = build.header_search_headline_hints([article], "zh")
-            assert hints == {"搜尋「星宇航空決議辦理現金增資發行3億股」": title}
+            assert hints == {"星宇航空決議辦理現金增資發行3億股": title}
             assert not build.header_search_headline_hints(
                 [dict(article, available_languages=["en"])], "zh")
     finally:

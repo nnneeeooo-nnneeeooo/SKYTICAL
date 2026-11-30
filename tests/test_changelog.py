@@ -175,9 +175,9 @@ def main() -> None:
     assert [group["date"] for group in zh["groups"]] \
         == sorted(set(dates), reverse=True)
     assert zh["groups"][0]["entries"][0]["title"].startswith(
-        "搜尋欄新增新聞標題提示")
+        "手機搜尋提示與首頁按鈕更新")
     assert en["groups"][0]["entries"][0]["title"].startswith(
-        "Search now suggests news headlines")
+        "Mobile search and homepage controls updated")
     assert en["groups"][-1]["entries"][-1]["title"].startswith(
         "Created SKYTICAL")
     linked = [entry for group in en["groups"] for entry in group["entries"]

@@ -39,6 +39,7 @@ def main() -> None:
     assert 'class="site-nav" id="site-nav"' in home
     for html, prefix in ((home, ""), (en_home, "/en")):
         document = BeautifulSoup(html, "html.parser")
+        assert document.select_one(".page.page--home")
         header = document.select_one(".header-search-row")
         assert header is not None
         assert [child.get("class", [""])[0] for child in header.find_all(recursive=False)] == [
@@ -75,6 +76,7 @@ def main() -> None:
     assert 'aria-label="重點摘要"' in home
     assert "<span>重點摘要</span>" not in home
     assert 'class="article-page"' in article
+    assert 'class="page page--home"' not in article
     assert 'class="summary-preview' not in article
     assert 'class="article-source-row"' in article
     feed_summaries = re.findall(
