@@ -170,6 +170,8 @@ jobs:
 
   deploy:
     needs: build
+    # workflow_dispatch skips chronology. Publish when the build still succeeds.
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
       group: skytical-pages-publish
