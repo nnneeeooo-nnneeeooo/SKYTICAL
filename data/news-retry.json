@@ -93,19 +93,6 @@
       "nextRetryUtc": "2026-11-02T09:48Z",
       "title": "Archer Aviation and ITA Airways unveil plan to bring air taxi network to Italy"
     },
-    "7c46eae0dc78f27523cb9541": {
-      "sourceUrls": [
-        "https://simpleflying.com/mid-size-florida-hub-betting-delta-air-lines-international-gateway"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-10-31T02:45Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T04:45Z",
-      "title": "The Mid-Size Florida Hub Betting $1.5 Billion That Delta Air Lines Will Turn It Into An International Gateway"
-    },
     "d830c1443de1c0f0bf2e72f7": {
       "sourceUrls": [
         "https://simpleflying.com/delta-united-jetblue-ftc-probe-passenger-data-personalized-fares"
@@ -7924,7 +7911,7 @@
         "https://simpleflying.com/klm-axes-all-flights-to-this-uk-airport"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -7934,8 +7921,8 @@
           "updatedUtc": "2026-11-26T21:10Z"
         }
       ],
-      "updatedUtc": "2026-11-29T20:16Z",
-      "nextRetryUtc": "2026-11-30T02:16Z",
+      "updatedUtc": "2026-11-30T02:46Z",
+      "nextRetryUtc": "2026-11-30T08:46Z",
       "failureClass": "source_insufficient",
       "title": "Allegiant Air Cancels All Flights To USA's 3rd-Largest City: See Map Now",
       "items": [
@@ -7993,12 +7980,12 @@
         "https://simpleflying.com/the-aircraft-replacing-airbus-a319s-at-delta-united"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-11-29T20:16Z",
+      "updatedUtc": "2026-11-30T02:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T02:16Z",
+      "nextRetryUtc": "2026-11-30T08:46Z",
       "title": "The Aircraft Replacing Airbus A319s At Delta Air Lines & United Airlines",
       "items": [
         {
@@ -8013,12 +8000,13 @@
     },
     "088fa7122367a50e51b5ce1d": {
       "sourceUrls": [
+        "https://article.auone.jp/2bb8dd59-4832-4cff-bf76-765ab47233cf",
         "https://news.yahoo.co.jp/articles/627df1f4ddde3139427a6786b0796288b975326a",
         "https://www.sun-tv.co.jp/suntvnews/news/2026/11/30/98151"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -8027,8 +8015,28 @@
           "updatedUtc": "2026-11-29T16:29Z"
         }
       ],
-      "updatedUtc": "2026-11-29T21:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-11-30T02:46Z",
+      "nextRetryUtc": "2026-11-30T08:46Z",
+      "failureClass": "source_insufficient",
+      "title": "神戸空港で「空の日」イベント 普段は立ち入れないエリアへバスツアー",
+      "items": [
+        {
+          "url": "https://www.sun-tv.co.jp/suntvnews/news/2026/11/30/98151/",
+          "title": "神戸空港で「空の日」イベント 普段は立ち入れないエリアへバスツアー",
+          "summary": "",
+          "publishedUtc": "2026-11-29T21:33Z",
+          "source": "サンテレビ",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://article.auone.jp/2bb8dd59-4832-4cff-bf76-765ab47233cf",
+          "title": "神戸空港で「空の日」イベント 普段は立ち入れないエリアへバスツアー",
+          "summary": "",
+          "publishedUtc": "2026-11-29T21:36Z",
+          "source": "au Webポータル",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "7858decd8573e3cca09479ef": {
       "sourceUrls": [
@@ -8291,6 +8299,42 @@
           "summary": "",
           "publishedUtc": "2026-11-30T00:24Z",
           "source": "TBS NEWS DIG",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "ba1ad3da3464b0391ae7f3e4": {
+      "sourceUrls": [
+        "https://simpleflying.com/who-operates-worlds-busiest-airbus-a320"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T02:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T04:46Z",
+      "title": "Who Operates The World's Busiest Airbus A320? It Might Not Be Who You Think"
+    },
+    "0b05381c99950c062671abec": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-11-30T08:46Z",
+      "title": "石油貯蔵施設近くで大規模火災 香港島と主要空港の中間の青衣島（AP通信）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/fbe17bdd24c082934f72a111682de69cd54cc743",
+          "title": "石油貯蔵施設近くで大規模火災 香港島と主要空港の中間の青衣島（AP通信）",
+          "summary": "",
+          "publishedUtc": "2026-11-30T00:27Z",
+          "source": "Yahoo!ニュース",
           "sourceKey": "japansafety"
         }
       ]
