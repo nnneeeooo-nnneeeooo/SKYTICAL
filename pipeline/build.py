@@ -62,7 +62,7 @@ from search_prompts import is_search_question
 from article_schema import normalize_article_record
 from article_embeddings import related_articles
 from admin_page import render_admin_page, editorial_article
-from text_spacing import compact_html
+from text_spacing import compact_html, compact_text
 from update_notice import notice_data
 from public_article import (
     public_article_id, public_news_path, public_asset_url, public_site_url,
@@ -234,7 +234,6 @@ L = {
         "newsSub": "依發布時間排列的本站航空新聞索引。",
         "paginationLabel": "新聞分頁", "previousPage": "上一頁",
         "nextPage": "下一頁", "pageLabel": "第 {page} / {pages} 頁",
-        "headerSearchHeadlineHint": "搜尋「{title}」",
         "headerSearchHintQueries": {
             "輸入「JX」查看星宇航空的新聞。": "JX",
             "輸入「CAL」用 ICAO 代碼查華航新聞。": "CAL",
@@ -393,7 +392,6 @@ L = {
         "newsSub": "An archive of SKYTICAL aviation news, ordered by publication time.",
         "paginationLabel": "News pagination", "previousPage": "Previous",
         "nextPage": "Next", "pageLabel": "Page {page} of {pages}",
-        "headerSearchHeadlineHint": "Search “{title}”",
         "headerSearchHintQueries": {
             "Enter “JX” to find STARLUX Airlines news.": "JX",
             "Enter “CAL” to find China Airlines news by ICAO code.": "CAL",
@@ -1553,6 +1551,7 @@ def header_search_placeholders(lang: str) -> tuple[str, ...]:
 def header_search_headline_hints(articles, lang: str) -> dict[str, str]:
     """Pair a readable headline example with its exact indexed title."""
     hints = {}
+    reserved = {compact_text(prompt) for prompt in header_search_placeholders(lang)}
     limit = 26 if lang == "zh" else 58
     breaks = r"[：；。]|\s+(?=[\u3400-\u9fff])" if lang == "zh" else r": | [–—] "
     for article in articles:
@@ -1566,7 +1565,9 @@ def header_search_headline_hints(articles, lang: str) -> dict[str, str]:
             example = example[:end].rstrip()
         if not 8 <= len(example) <= limit:
             continue
-        hint = L[lang]["headerSearchHeadlineHint"].format(title=example)
+        hint = compact_text(example)
+        if hint in reserved:
+            continue
         hints.setdefault(hint, title)
         if len(hints) == 12:
             break
@@ -3944,6 +3945,9 @@ def base_ctx(lang, page, sub, *, title, description, ticker, build,
     headline_hints = build.get("header_search_headlines", {}).get(lang, {})
     prompts = [*headline_hints, *header_search_placeholders(lang)]
     t["headerSearchHintQueries"] = {**headline_hints, **t["headerSearchHintQueries"]}
+    t["headerSearchHeadlines"] = {
+        hint: compact_text(" ".join(title.split())) for hint, title in headline_hints.items()
+    }
     t["headerSearchPlaceholders"] = prompts
     t["headerSearchPlaceholder"] = prompts[0]
     nav_defs = [("home", ""), ("news", "news/"), ("briefings", "briefings/"),

@@ -113,6 +113,57 @@
   });
   reflectTheme();
 
+  function fitMobileSearchHeadline(input, example, headline) {
+    var mobile = window.matchMedia("(max-width: 720px)");
+    var metrics = document.createElement("canvas").getContext("2d");
+    if (!metrics) return;
+    var lang = document.documentElement.lang;
+    var units = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter(lang, { granularity: "word" }).segment(headline), function (item) {
+        return item.segment;
+      })
+      : Array.from(headline);
+    var wordCharacter = /[\p{Script=Latin}\d]/u;
+
+    function update() {
+      var display = example;
+      if (mobile.matches && input.clientWidth) {
+        var style = getComputedStyle(input);
+        var placeholder = getComputedStyle(input, "::placeholder");
+        metrics.font = [placeholder.fontStyle, placeholder.fontWeight, placeholder.fontSize, placeholder.fontFamily].join(" ");
+        metrics.letterSpacing = placeholder.letterSpacing === "normal" ? "0px" : placeholder.letterSpacing;
+        metrics.wordSpacing = placeholder.wordSpacing === "normal" ? "0px" : placeholder.wordSpacing;
+        var room = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 3;
+        display = headline;
+        if (metrics.measureText(headline).width > room) {
+          var count = units.length;
+          while (count > 0 && metrics.measureText(units.slice(0, count).join("").trimEnd() + "…").width > room) count--;
+          if (wordCharacter.test(units[count] || "")) {
+            while (count > 0 && wordCharacter.test(units[count - 1])) count--;
+          }
+          display = units.slice(0, count).join("").trimEnd();
+          // Prefer a complete clause when its pause is close to the cut.
+          var pause = isZh ? display.search(/[，；。！？][^，；。！？]{0,8}$/u) : -1;
+          if (pause >= display.length * .68) display = display.slice(0, pause);
+          display = display.replace(/[，、；：,;:]$/u, "") + "…";
+        }
+      }
+      if (input.placeholder !== display) input.placeholder = display;
+    }
+
+    if (typeof ResizeObserver === "function") new ResizeObserver(update).observe(input);
+    else window.addEventListener("resize", update);
+    mobile.addEventListener("change", update);
+    new MutationObserver(update).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-theme"]
+    });
+    if (document.fonts) {
+      document.fonts.ready.then(update);
+      document.fonts.addEventListener("loadingdone", update);
+    }
+    update();
+  }
+
   /* — global header search: random suggestion, submit fallback and clear — */
   var headerSearchForm = document.getElementById("news-search-form");
   var headerSearchInput = document.getElementById("news-search-input");
@@ -131,6 +182,7 @@
     } catch (e) { /* keep the server-rendered fallback */ }
     headerSearchInput.placeholder = desktopSearchPlaceholder;
     suggestedQuery = desktopSearchPlaceholder;
+    var mobileHeadline = "";
     try {
       var hintQueries = JSON.parse(
         headerSearchInput.getAttribute("data-search-hint-queries") || "{}"
@@ -138,7 +190,14 @@
       if (Object.prototype.hasOwnProperty.call(hintQueries, desktopSearchPlaceholder)) {
         suggestedQuery = hintQueries[desktopSearchPlaceholder];
       }
+      var headlines = JSON.parse(headerSearchInput.getAttribute("data-search-headlines") || "{}");
+      if (Object.prototype.hasOwnProperty.call(headlines, desktopSearchPlaceholder)) {
+        mobileHeadline = headlines[desktopSearchPlaceholder];
+      }
     } catch (e) { /* keep the displayed question as the query */ }
+    if (mobileHeadline) {
+      fitMobileSearchHeadline(headerSearchInput, desktopSearchPlaceholder, mobileHeadline);
+    }
   }
   if (headerSearchForm && headerSearchInput) {
     headerSearchForm.addEventListener("submit", function (event) {

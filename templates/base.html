@@ -85,7 +85,7 @@ document.addEventListener('click', function (event) {
 <script src="{{ base }}/assets/tablet.js?v={{ asset_version }}" defer></script>
 </head>
 <body>
-<div class="page">
+<div class="page{% block page_class %}{% endblock %}">
   <div class="header-search-row">
     <div class="brand-shell">
       <div class="brand-row">
@@ -135,7 +135,8 @@ document.addEventListener('click', function (event) {
              placeholder="{{ t.headerSearchPlaceholder }}"
              data-mobile-placeholder="{{ t.searchButton }}"
              data-search-placeholders='{{ t.headerSearchPlaceholders | tojson }}'
-             data-search-hint-queries='{{ t.headerSearchHintQueries | tojson }}'>
+             data-search-hint-queries='{{ t.headerSearchHintQueries | tojson }}'
+             data-search-headlines='{{ t.headerSearchHeadlines | tojson }}'>
       <button id="news-search-clear" class="header-search-clear" type="button"
               aria-label="{{ t.searchClear }}" title="{{ t.searchClear }}">×</button>
       <button class="header-search-submit" type="submit"

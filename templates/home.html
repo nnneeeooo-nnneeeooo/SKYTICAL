@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_summary.html" import notification_summary %}
+{% block page_class %} page--home{% endblock %}
 {% block content %}
   {% if hero_candidates %}
   <script type="application/json" id="hero-candidates">{{ hero_candidates | tojson }}</script>

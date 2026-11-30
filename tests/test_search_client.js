@@ -173,16 +173,17 @@ for (const query of ["!!!", "。？！", "✈️", "  ---  "]) {
 
 console.log("test_search_client: OK");
 
-// The shipped header must show the same suggestion on narrow and wide screens.
+// Only article suggestions use the width fitter. Every suggestion submits its original query.
 {
 const vm = require('node:vm');
 const appSource = require('node:fs').readFileSync(require('node:path').join(__dirname, '../static/app.js'), 'utf8');
 const headerController = appSource.slice(appSource.indexOf('  /* — global header search:'), appSource.indexOf('  /* — mobile navigation:'));
-for (const [hint, query, hintQueries, searchPage] of [
+for (const [hint, query, hintQueries, searchPage, fitted] of [
   ['選舉返鄉期間，離島航班的訂位情況如何？', '選舉返鄉期間，離島航班的訂位情況如何？', {}, false],
   ['How full are island flights for election travel?', 'How full are island flights for election travel?', {}, true],
-  ['搜尋「星宇航空決議辦理現金增資發行3億股」', '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款',
-    {'搜尋「星宇航空決議辦理現金增資發行3億股」': '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款'}, false],
+  ['星宇航空決議辦理現金增資發行3億股', '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款',
+    {'星宇航空決議辦理現金增資發行3億股': '星宇航空決議辦理現金增資發行3億股 募資主要用於償還銀行借款'},
+    false, '星宇航空決議辦理現金增資…'],
   ['輸入「JX」查看星宇航空的新聞。', 'JX', {'輸入「JX」查看星宇航空的新聞。': 'JX'}, false],
   ['Enter “GPT 6.1 Sol” to find articles written by that model.', 'GPT 6.1 Sol',
     {'Enter “GPT 6.1 Sol” to find articles written by that model.': 'GPT 6.1 Sol'}, true]
@@ -190,11 +191,17 @@ for (const [hint, query, hintQueries, searchPage] of [
   function control() { return {events:{},addEventListener(type, fn){this.events[type]=fn;}}; }
   const input = Object.assign(control(), {placeholder:'搜尋新聞', value:'', name:'q',
     getAttribute(name) {
-      return JSON.stringify(name === 'data-search-placeholders' ? [hint] : hintQueries);
+      if (name === 'data-search-placeholders') return JSON.stringify([hint]);
+      if (name === 'data-search-hint-queries') return JSON.stringify(hintQueries);
+      return JSON.stringify(fitted ? { [hint]: query } : {});
     }, dispatchEvent(){}, focus(){}});
   const form = Object.assign(control(), {action:'https://skytical.tech/search/'});
   const clear = control(); let navigation;
-  const context = vm.createContext({URL, Event:class {}, document:{
+  const context = vm.createContext({URL, Event:class {}, fitMobileSearchHeadline(control, example, title) {
+    assert.equal(example, hint);
+    assert.equal(title, query);
+    control.placeholder = fitted;
+  },document:{
     getElementById(id) {
       return {
         'news-search-form': form, 'news-search-input': input, 'news-search-clear': clear,
@@ -203,7 +210,7 @@ for (const [hint, query, hintQueries, searchPage] of [
     }
   },window:{location:{href:'https://skytical.tech/',assign(url){navigation=url;}}}});
   vm.runInContext(headerController,context);
-  assert.equal(input.placeholder,hint);
+  assert.equal(input.placeholder,fitted || hint);
   form.events.submit({preventDefault(){}});
   assert.equal(input.value, query);
   if (searchPage) assert.equal(navigation, undefined);
@@ -211,7 +218,7 @@ for (const [hint, query, hintQueries, searchPage] of [
   input.value='787'; navigation=null;
   form.events.submit({preventDefault(){throw Error('Typed query must not be replaced');}});
   assert.equal(input.value,'787'); assert.equal(navigation,null);
-  clear.events.click(); assert.equal(input.value,''); assert.equal(input.placeholder,hint);
+  clear.events.click(); assert.equal(input.value,''); assert.equal(input.placeholder,fitted || hint);
 }
 console.log('PASS header search: questions, example queries, typed query and clear');
 }
