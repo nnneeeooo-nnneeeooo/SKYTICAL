@@ -95,6 +95,16 @@
       </div>
     </nav>
     {% endif %}
+    {% if related_articles | default([]) %}
+    <nav class="article-sources" aria-labelledby="related-articles-heading">
+      <h2 class="article-sources-heading" id="related-articles-heading">{{ t.relatedArticles }}</h2>
+      <ul>
+        {% for related in related_articles %}
+        <li><a href="{{ related.url }}">{{ related.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
   </div>
 {% endblock %}
 {% block body_scripts %}

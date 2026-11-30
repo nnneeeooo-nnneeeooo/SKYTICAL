@@ -431,6 +431,13 @@ full-text matching. Previously displayed suggestions stay searchable after the
 daily set rotates; a missing historical article only drops its own aliases and
 does not invalidate the rest of the batch.
 
+Published article pages may include up to three same-language related links.
+The hourly build refreshes Gemini Embedding 2 vectors for recent individual
+stories, using only their published titles and summaries. The other Pages
+builds can read the same Actions cache. Content changes invalidate individual
+vectors. Missing embeddings omit the corresponding links and do not block the
+build. The cache is build-only and no vectors or credentials enter site output.
+
 ## data/search-prompts.json  (written by search_prompts.py, read by build.py)
 
 A daily set of up to six bilingual search-box questions. `targetDateTpe` prevents

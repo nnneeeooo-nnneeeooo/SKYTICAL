@@ -1,6 +1,16 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-11-23
+更新日期：2026-11-30
+
+## Gemini 撰稿與相關報導（2026-11-30）
+
+| 專案 | 最近提交／Stars | 語言／授權 | 可借鑑做法與導入成本 |
+| --- | --- | --- | --- |
+| [Gemini API Cookbook](https://github.com/google-gemini/cookbook) | 2026-11-30／18.1k | Python、JavaScript／Apache-2.0 | 比對 Embedding 2 相似度與 URL Context 的 API 範例。範例可作後續檢查，站方可沿用既有 REST 客戶端。 |
+| [Google Gen AI SDK](https://github.com/googleapis/python-genai) | 2026-11-30／4.1k | Python／Apache-2.0 | 統一生成和嵌入 API 的型別與呼叫方式。可供後續評估，遷移會動到目前的錯誤分類、額度和回退邏輯。 |
+| [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | 2026-11-30／19.3k | Python／Apache-2.0 | 用向量相似度查找相關文件，亦可當成日後離線品質比較的候選。自架時需額外安裝模型與推論依賴。 |
+
+這次沿用現有 Gemini 撰稿客戶端與靜態建站。Hydrogen 依既有來源及發稿規則撰稿，已取得正文的允許來源可在同一次呼叫使用 URL Context。Embedding 2 比對已發文章的雙語標題及摘要，GitHub Actions 快取向量，文章頁僅輸出相關文章連結。沒有移植第三方程式碼或新增套件。
 
 
 ## 排程 workflow 準時觸發（2026-11-23）

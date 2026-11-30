@@ -89,6 +89,13 @@ jobs:
           python pipeline/image_selection.py
           python tests/test_recent_image_quality.py
 
+      - name: Restore published article embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/skytical/article-embeddings.json
+          key: skytical-article-embeddings-v1-${{ github.run_id }}
+          restore-keys: skytical-article-embeddings-v1-
+
       - name: Build site from committed data
         env:
           AVWIRE_USAGE_TOKEN: ${{ secrets.AVWIRE_USAGE_TOKEN }}

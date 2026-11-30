@@ -143,6 +143,8 @@ def test_nvidia_model_profiles():
 
 def test_model_priority_defaults():
     scheduled = FREE_DRAFT_MODEL_ORDER + OPENAI_MODEL_ORDER
+    check(scheduled[0] == "gemini:gemini-4-hydrogen",
+          "Hydrogen is the first scheduled draft route")
     check(len(scheduled) == 31 and set(scheduled) == ALLOWED_MODEL_ROUTES,
           "all and only the 31 owner-approved routes are in the hourly list")
     check(set(providers.MODEL_ORDER) == ALLOWED_MODEL_ROUTES
@@ -771,6 +773,52 @@ def test_gemini_schema_compatibility():
               f'HTTP {status} retries remain bounded and exclude auth/quota/transient failures')
 
 
+def test_hydrogen_uses_url_context_inside_normal_draft():
+    import write
+
+    approved_url = "https://www.faa.gov/newsroom/example"
+    group = {"items": [
+        {"url": approved_url, "fulltext": "Pipeline-verified source text"},
+        {"url": "https://www.faa.gov/newsroom/only-a-feed", "summary": "Headline only"},
+        {"url": "https://www.faa.gov/newsroom/older", "fulltext": "Background",
+         "backgroundCompanion": True},
+        {"url": "https://example.org/story", "fulltext": "Unapproved host"},
+    ]}
+    for route in ("gemini-4-hydrogen", "gemini-3.6-flash"):
+        calls = []
+
+        def fake_post(url, json=None, **kwargs):
+            calls.append(json)
+            return gemini_ok([{"text": GOOD}])
+
+        provider = providers.GeminiProvider(route)
+        result = with_post(fake_post, lambda: write._draft_from_sources(provider, group, "Normal draft prompt"))
+        check(result == {"ok": 1} and len(calls) == 1, "normal draft result is preserved")
+        check(calls[0]["contents"][0]["parts"][0]["text"] == "Normal draft prompt",
+              "normal prompt remains the primary input")
+        if route == "gemini-4-hydrogen":
+            check(calls[0]["tools"] == [{"urlContext": {}}], "Hydrogen adds URL Context only")
+            context = calls[0]["contents"][0]["parts"][1]["text"]
+            check(approved_url in context and all(row["url"] not in context for row in group["items"][1:]),
+                  "only verified, allowlisted current-story URLs are added")
+        else:
+            check("tools" not in calls[0], "existing providers use the normal payload")
+
+    calls = []
+
+    def reject_tool(url, json=None, **kwargs):
+        calls.append(json)
+        if "tools" in json:
+            return FakeResponse({"error": {"message": "Unsupported tool"}}, status=400)
+        return gemini_ok([{"text": GOOD}])
+
+    hydrogen = providers.GeminiProvider("gemini-4-hydrogen")
+    result = with_post(reject_tool, lambda: hydrogen.draft("sys", "standard draft", SCHEMA,
+                                                          source_urls=[approved_url]))
+    check(result == {"ok": 1} and len(calls) == 2 and "tools" not in calls[1],
+          "a tool request rejection falls back to the ordinary Hydrogen draft")
+
+
 def test_gemini_thought_parts_excluded():
     """Thought parts (reasoning trace) never reach the parser or output."""
     def fake_post(url, json=None, timeout=None, headers=None):
@@ -835,6 +883,7 @@ def main():
         test_nvidia_reasoning_trace_never_parsed,
         test_nvidia_format_repair,
         test_gemini_model_profiles,
+        test_hydrogen_uses_url_context_inside_normal_draft,
         test_gemini_schema_compatibility,
         test_gemini_thought_parts_excluded,
         test_gemini_format_repair,
