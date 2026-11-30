@@ -2,6 +2,11 @@ name: manual-article-deploy
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh_article_embeddings:
+        description: "Refresh related-story embeddings before building"
+        type: boolean
+        default: false
   pull_request:
     branches: [main]
     paths:
@@ -89,8 +94,18 @@ jobs:
           python pipeline/image_selection.py
           python tests/test_recent_image_quality.py
 
+      - name: Restore published article embeddings
+        id: article-embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/skytical/article-embeddings.json
+          key: skytical-article-embeddings-v1-${{ github.run_id }}
+          restore-keys: skytical-article-embeddings-v1-
+
       - name: Build site from committed data
         env:
+          GEMINI_API_KEY: ${{ inputs.refresh_article_embeddings && secrets.GEMINI_API_KEY || '' }}
+          SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS: ${{ inputs.refresh_article_embeddings && 'true' || 'false' }}
           AVWIRE_USAGE_TOKEN: ${{ secrets.AVWIRE_USAGE_TOKEN }}
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
           AVWIRE_MANUAL_TOKEN: ${{ secrets.AVWIRE_MANUAL_TOKEN }}
@@ -106,6 +121,13 @@ jobs:
           python tests/test_image_captions.py
           python pipeline/build.py
           python pipeline/radar_snapshot.py --optional
+
+      - name: Save refreshed article embeddings
+        if: ${{ inputs.refresh_article_embeddings && hashFiles('.cache/skytical/article-embeddings.json') != '' && steps.article-embeddings.outputs.cache-matched-key != format('skytical-article-embeddings-v1-{0}', hashFiles('.cache/skytical/article-embeddings.json')) }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/skytical/article-embeddings.json
+          key: skytical-article-embeddings-v1-${{ hashFiles('.cache/skytical/article-embeddings.json') }}
 
       - name: Scan publishable output
         run: |

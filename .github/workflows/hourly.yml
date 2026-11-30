@@ -20,6 +20,7 @@ on:
       - "config/free_provider_probe.json"
       - "pipeline/article_schema.py"
       - "pipeline/build.py"
+      - "pipeline/article_embeddings.py"
       - "pipeline/admin_page.py"
       - "static/admin*.js"
       - "static/admin.css"
@@ -163,6 +164,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python pipeline/paid_budget_sync.py refresh
 
+      - name: Restore published article embeddings
+        id: article-embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/skytical/article-embeddings.json
+          key: skytical-article-embeddings-v1-${{ github.run_id }}
+          restore-keys: skytical-article-embeddings-v1-
+
       - name: Run pipeline
         env:
           AVWIRE_PAID_BUDGET_ENABLED: "true"
@@ -173,6 +182,7 @@ jobs:
           NEWS_WEB_SEARCH: "true"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS: "true"
           # one NIM key serves every model on the platform; the long name is
           # the secret the owner created for it
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY || secrets.API_1_NVIDIA_NEMOTRON_3_ULTRA_550B_A55B }}
@@ -258,6 +268,13 @@ jobs:
           python pipeline/data_merge.py guard "origin/${GITHUB_REF_NAME}"
           python pipeline/build.py
           python pipeline/radar_snapshot.py --optional
+
+      - name: Save published article embeddings
+        if: ${{ hashFiles('.cache/skytical/article-embeddings.json') != '' && steps.article-embeddings.outputs.cache-matched-key != format('skytical-article-embeddings-v1-{0}', hashFiles('.cache/skytical/article-embeddings.json')) }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/skytical/article-embeddings.json
+          key: skytical-article-embeddings-v1-${{ hashFiles('.cache/skytical/article-embeddings.json') }}
 
       - name: Save paid API budget recovery snapshot
         if: always()

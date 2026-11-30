@@ -38,6 +38,7 @@ from collections import Counter
 from datetime import timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from opencc import OpenCC
 from admin_page import editorial_article
@@ -80,10 +81,12 @@ import archive_context
 import airport_codes
 from announcement_brief import candidate_item, compile_announcement, WRITER as ANNOUNCEMENT_WRITER
 import provider_health
-from fulltext import FULLTEXT_PROMPT_CHARS, MAX_FETCHES_PER_RUN, enrich_pending
+from fulltext import ALLOWED_HOSTS, FULLTEXT_PROMPT_CHARS, MAX_FETCHES_PER_RUN, enrich_pending
+from model_config import GEMINI_HYDROGEN_MODEL
 import source_recovery
 from source_recovery import recover as recover_sources
 from providers import (
+    GeminiProvider,
     ProviderAuthError,
     ProviderError,
     ProviderQuotaError,
@@ -1153,13 +1156,32 @@ def group_prompt(group: dict) -> str:
     return "\n".join(lines)
 
 
+def _draft_from_sources(provider, group: dict, user_prompt: str):
+    if isinstance(provider, GeminiProvider) and provider.model == GEMINI_HYDROGEN_MODEL:
+        urls = []
+        for item in group.get("items") or []:
+            if item.get("backgroundCompanion") or not item.get("fulltext"):
+                continue
+            url = str(item.get("url") or "").strip()
+            try:
+                parsed = urlsplit(url)
+            except ValueError:
+                continue
+            if parsed.scheme == "https" and parsed.netloc.lower() in ALLOWED_HOSTS and url not in urls:
+                urls.append(url)
+                if len(urls) == 2:
+                    break
+        return provider.draft(SYSTEM_PROMPT, user_prompt, DRAFT_SCHEMA, source_urls=urls)
+    return provider.draft(SYSTEM_PROMPT, user_prompt, DRAFT_SCHEMA)
+
+
 def draft_group(provider, group: dict):
     """One LLM call for one group through the given provider.
 
     Returns the parsed draft dict, or None on a genuine content refusal /
     safety block. Provider errors propagate to the caller.
     """
-    return provider.draft(SYSTEM_PROMPT, group_prompt(group), DRAFT_SCHEMA)
+    return _draft_from_sources(provider, group, group_prompt(group))
 
 
 _DEFAULT_DRAFT_GROUP = draft_group
@@ -1771,8 +1793,7 @@ def _validated_draft(provider, group: dict, tries: int, ai_calls=None,
                 allowance = _provider_attempt_allowance(
                     provider, deadline, max_attempt_seconds)
                 with draft_timeout(allowance):
-                    candidate = provider.draft(
-                        SYSTEM_PROMPT, user_prompt, DRAFT_SCHEMA)
+                    candidate = _draft_from_sources(provider, group, user_prompt)
             else:
                 candidate = draft_group(provider, group)
             if run_trace is not None:

@@ -1,6 +1,8 @@
 """Authorized SKYTICAL model routes and caller-specific fallback orders."""
 
 BRIEFING_OPENAI_MODEL = "gpt-6-luna"
+GEMINI_HYDROGEN_MODEL = "gemini-4-hydrogen"
+GEMINI_HYDROGEN_ROUTE = f"gemini:{GEMINI_HYDROGEN_MODEL}"
 
 # Exact provider/model pairs authorized for outbound model requests.
 ALLOWED_MODEL_ROUTES = frozenset({
@@ -8,7 +10,7 @@ ALLOWED_MODEL_ROUTES = frozenset({
     "gemini:gemini-3.6-flash",
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
     "groq:qwen/qwen3.8-27b",
-    "gemini:gemini-4-hydrogen",
+    GEMINI_HYDROGEN_ROUTE,
     "gemini:gemini-3.8-flash",
     "gemini:gemini-3.5-flash",
     "gemini:gemini-3.5-flash-lite",
@@ -138,13 +140,13 @@ _AUTOMATIC_MODEL_ORDER = (
 # Candidate routes for the scheduled news writer. The live account catalog and
 # publication probe decide which entries can participate in each run.
 _FREE_DRAFT_MODEL_ORDER = (
+    GEMINI_HYDROGEN_ROUTE,
     "gemini:gemini-3.6-flash",
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
     "cloudflare:@cf/openai/gpt-oss-120b",
     "gemini:gemini-3.8-flash",
     "groq:qwen/qwen3.8-27b",
     "openrouter:inclusionai/ling-3.2-flash:free",
-    "gemini:gemini-4-hydrogen",
     "gemini:gemini-3.5-flash",
     "gemini:gemini-3.5-flash-lite",
     "gemini:gemini-3.1-flash-lite",

@@ -60,6 +60,7 @@ from model_config import (
 from image_captions import clean_description
 from search_prompts import is_search_question
 from article_schema import normalize_article_record
+from article_embeddings import related_articles
 from admin_page import render_admin_page, editorial_article
 from text_spacing import compact_html, compact_text
 from update_notice import notice_data
@@ -306,6 +307,7 @@ L = {
         "topicCount": "則相關新聞",
         "topicNavLabel": "航空新聞主題",
         "articleTopics": "延伸閱讀主題",
+        "relatedArticles": "相關報導",
         "rssSubscribe": "訂閱 RSS",
         "taiwanFocusTitle": "臺灣航空焦點",
         "taiwanFocusMore": "更多臺灣新聞 →",
@@ -468,6 +470,7 @@ L = {
         "topicCount": "related stories",
         "topicNavLabel": "Aviation news topics",
         "articleTopics": "Explore related topics",
+        "relatedArticles": "Related coverage",
         "rssSubscribe": "Subscribe via RSS",
         "taiwanFocusTitle": "Taiwan aviation focus",
         "taiwanFocusMore": "More Taiwan news →",
@@ -4277,6 +4280,8 @@ def main() -> int:
     now = now_utc()
 
     articles = collect_articles()
+    related_ids = related_articles(
+        articles, refresh=os.environ.get("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS") == "true")
     published_ids = {a["id"] for a in articles}
     flashes = prep_flashes(load_json(DATA_DIR / "flashes.json", None),
                            published_ids, {
@@ -4681,6 +4686,12 @@ def main() -> int:
                 ctx["structured_data"] = article_structured_data(lang, v)
                 ctx["a"] = v
                 ctx["article_topics"] = article_topics.get(a["id"], [])
+                ctx["related_articles"] = [
+                    {"title": article_lookup[article_id][lang]["title"],
+                     "url": page_url(lang, f"news/{article_id}/")}
+                    for article_id in related_ids.get(a["id"], ())
+                    if lang in article_lookup[article_id]["available_languages"]
+                ][:3]
                 render(env, "article.html",
                        rel_path(lang, f"news/{a['id']}/index.html"), ctx)
                 if public_article_id(a["id"]) != a["id"]:
