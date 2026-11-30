@@ -93,19 +93,6 @@
       "nextRetryUtc": "2026-11-02T09:48Z",
       "title": "Archer Aviation and ITA Airways unveil plan to bring air taxi network to Italy"
     },
-    "838ef6ad4dfddab316629c42": {
-      "sourceUrls": [
-        "https://simpleflying.com/a350-so-advanced-airbus-built-hidden-room-under-cockpit-house-digital-equipment"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-10-31T17:51Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T19:51Z",
-      "title": "The A350 Is So Advanced That Airbus Built A Hidden Room Under The Cockpit To House Its Digital Equipment"
-    },
     "c199001a255661c0a79d937b": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/passenger-rights-lawsuit-dot-flight-delay-costs"
@@ -131,19 +118,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-10-31T20:22Z",
       "title": "Three killed in midair helicopter collision at Oregon airport"
-    },
-    "bd2330602df2b4062406d78c": {
-      "sourceUrls": [
-        "https://simpleflying.com/united-airlines-eyes-flights-to-uzbekistan-kazakhstan"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-10-31T17:51Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-10-31T19:51Z",
-      "title": "United Airlines Eyes 1st Flights To Uzbekistan & Kazakhstan: Here's Why"
     },
     "195395c3eae42239b328e9ac": {
       "sourceUrls": [
@@ -7395,12 +7369,12 @@
         "https://simpleflying.com/united-airlines-bid-farewell-iconic-boeing-737-only-fly-again-year-later"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-11-30T11:42Z",
+      "updatedUtc": "2026-11-30T18:09Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T17:42Z",
+      "nextRetryUtc": "2026-12-01T00:09Z",
       "title": "United Airlines Bid Farewell To The Iconic Boeing 737 Only To Fly It Again Just A Year Later",
       "items": [
         {
@@ -7711,13 +7685,13 @@
       "sourceUrls": [
         "https://simpleflying.com/the-aircraft-replacing-airbus-a319s-at-delta-united"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-11-30T10:15Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-11-30T18:09Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-11-30T16:15Z",
+      "nextRetryUtc": "2026-11-30T20:09Z",
       "title": "The Aircraft Replacing Airbus A319s At Delta Air Lines & United Airlines",
       "items": [
         {
@@ -8545,45 +8519,6 @@
         }
       ]
     },
-    "e2185f3f2b08e1b04c11d3bb": {
-      "sourceUrls": [
-        "https://simpleflying.com/ryanair-cancels-25-routes-from-the-uk",
-        "https://simpleflying.com/wizz-air-launches-40-routes-in-7-days"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 3,
-          "updatedUtc": "2026-11-30T05:58Z"
-        }
-      ],
-      "updatedUtc": "2026-11-30T14:07Z",
-      "nextRetryUtc": "2026-11-30T20:07Z",
-      "failureClass": "source_insufficient",
-      "title": "Ryanair Cancels 25 UK Routes In December: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/ryanair-cancels-25-routes-from-the-uk/",
-          "title": "Ryanair Cancels 25 UK Routes In December: See Full List Now",
-          "summary": "This is based on Many of the routes absent from this December's schedule will continue to operate at other times of the year.",
-          "publishedUtc": "2026-11-30T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/wizz-air-launches-40-routes-in-7-days/",
-          "title": "Wizz Air Launches 40 New Routes In Just 7 Days: See Full List Now",
-          "summary": "Just in time for the holidays!",
-          "publishedUtc": "2026-11-29T13:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "5416684045e8fc1bd357422d": {
       "sourceUrls": [
         "https://simpleflying.com/london-heathrow-moves-83-million-passengers-year-2-runways"
@@ -8697,6 +8632,106 @@
           "publishedUtc": "2026-11-30T15:54Z",
           "source": "조선일보",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "e2185f3f2b08e1b04c11d3bb": {
+      "sourceUrls": [
+        "https://simpleflying.com/breeze-airways-drops-15-routes",
+        "https://simpleflying.com/ryanair-cancels-25-routes-from-the-uk",
+        "https://simpleflying.com/wizz-air-launches-40-routes-in-7-days"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-11-30T05:58Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T14:07Z"
+        }
+      ],
+      "updatedUtc": "2026-11-30T18:09Z",
+      "nextRetryUtc": "2026-12-01T00:09Z",
+      "failureClass": "source_insufficient",
+      "title": "Ryanair Cancels 25 UK Routes In December: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/ryanair-cancels-25-routes-from-the-uk/",
+          "title": "Ryanair Cancels 25 UK Routes In December: See Full List Now",
+          "summary": "This is based on Many of the routes absent from this December's schedule will continue to operate at other times of the year.",
+          "publishedUtc": "2026-11-30T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/breeze-airways-drops-15-routes/",
+          "title": "Breeze Airways Drops 15 Routes: See Full List Now",
+          "summary": "Fifteen routes reshaped into permanent cuts and seasonal services as load factors steer capacity toward busy markets.",
+          "publishedUtc": "2026-11-30T18:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/wizz-air-launches-40-routes-in-7-days/",
+          "title": "Wizz Air Launches 40 New Routes In Just 7 Days: See Full List Now",
+          "summary": "Just in time for the holidays!",
+          "publishedUtc": "2026-11-29T13:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "f2105bd51cef9773e7e0ef42": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-pilots-slow-oceanic-crossings"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T18:09Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T00:09Z",
+      "title": "Why Pilots Reduce Speed Before Crossing Into Oceanic Airspace",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-pilots-slow-oceanic-crossings/",
+          "title": "Why Pilots Reduce Speed Before Crossing Into Oceanic Airspace",
+          "summary": "Oceanic airspace is a challenging place to be, far away from civilization and communication outposts. Before entering, pilots reduce speed, but why?",
+          "publishedUtc": "2026-11-30T17:28Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "82931f8d54d4446015401689": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-11-30T18:09Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T00:09Z",
+      "title": "German cybersecurity agency examines claim RSA-2048 encryption was cracked",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30/",
+          "title": "German cybersecurity agency examines claim RSA-2048 encryption was cracked",
+          "summary": "",
+          "publishedUtc": "2026-11-30T15:19Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
