@@ -1,0 +1,236 @@
+{
+  "articles": [
+    {
+      "id": "a-20261129-2347-roundup-five-independent-aviation-incide",
+      "publishedUtc": "2026-11-29T23:47Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "五起彼此獨立航空事件彙整 涉及2026年11月26日至29日",
+        "summary": "PAL等五家業者涉及五起獨立航空事件，日期為2026年11月26日至29日",
+        "body": [
+          "五起事件彼此獨立，現有資料未指出它們之間有關聯。",
+          "1. PAL一架空中巴士A320（ICAO機型代碼A320）於2026年11月29日飛行途中發生液壓故障，著陸時輪胎爆裂。",
+          "2. Skywest一架CRJ2型飛機於2026年11月28日飛行途中發生顯示器故障。",
+          "3. United一架空中巴士A321neo（ICAO機型代碼A21N）於2026年11月28日在丹佛出現引擎震動。",
+          "4. FAST Congo一架L410型飛機於2026年11月27日在Dilolo進場時接觸樹木。",
+          "5. 易捷航空一架空中巴士A321neo（ICAO機型代碼A21N）於2026年11月26日在愛丁堡飛行中發生引擎關閉。"
+        ]
+      },
+      "en": {
+        "title": "Roundup: Five Independent Aviation Incidents in Late November 2026",
+        "summary": "PAL and four other operators were involved in five independent aviation incidents from 26 to 29 November 2026.",
+        "body": [
+          "The five events are independent; no relationship among them is stated.",
+          "1. A PAL Airbus A320 (ICAO type code A320) had a hydraulic failure en route on 29 November 2026; tyres burst on landing.",
+          "2. A Skywest CRJ2 aircraft had a display failure en route on 28 November 2026.",
+          "3. A United Airbus A321neo (ICAO type code A21N) experienced engine vibrations at Denver on 28 November 2026.",
+          "4. A FAST Congo L410 aircraft contacted trees on approach at Dilolo on 27 November 2026.",
+          "5. An Easyjet Airbus A321neo (ICAO type code A21N) experienced an engine shutdown in flight at Edinburgh on 26 November 2026."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: PAL A320 enroute on Nov 29th 2026, hydraulic fail…",
+          "url": "https://avherald.com/h?article=548c7f73"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Skywest CRJ2 enroute on Nov 28th 2026, display fa…",
+          "url": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: United A21N at Denver on Nov 28th 2026, engine vi…",
+          "url": "https://avherald.com/h?article=548cc06c&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, conta…",
+          "url": "https://avherald.com/h?article=5489d4b7&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Easyjet A21N at Edinburgh on Nov 26th 2026, engin…",
+          "url": "https://avherald.com/h?article=54897139&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-11-29T18:34Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A PAL A320 was en route on Nov 29th 2026 with a hydraulic failure; tyres burst on landing.",
+          "sourceQuote": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing",
+          "sourceUrl": "https://avherald.com/h?article=548c7f73",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "A Skywest CRJ2 was en route on Nov 28th 2026 and had a display failure.",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "A United A21N at Denver on Nov 28th 2026 experienced engine vibrations.",
+          "sourceQuote": "Incident: United A21N at Denver on Nov 28th 2026, engine vibrations",
+          "sourceUrl": "https://avherald.com/h?article=548cc06c&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "A FAST Congo L410 at Dilolo on Nov 27th 2026 contacted trees on approach.",
+          "sourceQuote": "Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, contacted trees on approach",
+          "sourceUrl": "https://avherald.com/h?article=5489d4b7&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "An Easyjet A21N at Edinburgh on Nov 26th 2026 had an engine shut down in flight.",
+          "sourceQuote": "Incident: Easyjet A21N at Edinburgh on Nov 26th 2026, engine shut down in flight",
+          "sourceUrl": "https://avherald.com/h?article=54897139&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "PAL",
+          "Skywest",
+          "United",
+          "FAST Congo",
+          "Easyjet"
+        ],
+        "aircraft_models": [
+          "A320",
+          "CRJ2",
+          "A21N",
+          "L410"
+        ],
+        "locations": [
+          "Denver",
+          "Dilolo",
+          "Edinburgh"
+        ],
+        "event_dates": [
+          "Nov 29th 2026",
+          "Nov 28th 2026",
+          "Nov 27th 2026",
+          "Nov 26th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "PAL",
+          "sourceQuote": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing",
+          "sourceUrl": "https://avherald.com/h?article=548c7f73"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Skywest",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "United",
+          "sourceQuote": "Incident: United A21N at Denver on Nov 28th 2026, engine vibrations",
+          "sourceUrl": "https://avherald.com/h?article=548cc06c&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "FAST Congo",
+          "sourceQuote": "Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, contacted trees on approach",
+          "sourceUrl": "https://avherald.com/h?article=5489d4b7&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Easyjet",
+          "sourceQuote": "Incident: Easyjet A21N at Edinburgh on Nov 26th 2026, engine shut down in flight",
+          "sourceUrl": "https://avherald.com/h?article=54897139&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A320",
+          "sourceQuote": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing",
+          "sourceUrl": "https://avherald.com/h?article=548c7f73"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "CRJ2",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A21N",
+          "sourceQuote": "Incident: United A21N at Denver on Nov 28th 2026, engine vibrations",
+          "sourceUrl": "https://avherald.com/h?article=548cc06c&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "L410",
+          "sourceQuote": "Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, contacted trees on approach",
+          "sourceUrl": "https://avherald.com/h?article=5489d4b7&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Denver",
+          "sourceQuote": "Incident: United A21N at Denver on Nov 28th 2026, engine vibrations",
+          "sourceUrl": "https://avherald.com/h?article=548cc06c&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Dilolo",
+          "sourceQuote": "Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, contacted trees on approach",
+          "sourceUrl": "https://avherald.com/h?article=5489d4b7&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Edinburgh",
+          "sourceQuote": "Incident: Easyjet A21N at Edinburgh on Nov 26th 2026, engine shut down in flight",
+          "sourceUrl": "https://avherald.com/h?article=54897139&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Nov 29th 2026",
+          "sourceQuote": "Incident: PAL A320 enroute on Nov 29th 2026, hydraulic failure, tyres burst on landing",
+          "sourceUrl": "https://avherald.com/h?article=548c7f73"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Nov 28th 2026",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Nov 27th 2026",
+          "sourceQuote": "Incident: FAST Congo L410 at Dilolo on Nov 27th 2026, contacted trees on approach",
+          "sourceUrl": "https://avherald.com/h?article=5489d4b7&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Nov 26th 2026",
+          "sourceQuote": "Incident: Easyjet A21N at Edinburgh on Nov 26th 2026, engine shut down in flight",
+          "sourceUrl": "https://avherald.com/h?article=54897139&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
