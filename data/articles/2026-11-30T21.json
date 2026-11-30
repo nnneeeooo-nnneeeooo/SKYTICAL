@@ -1,0 +1,464 @@
+{
+  "articles": [
+    {
+      "id": "a-20261130-2146-roundup-four-independent-aviation-incide",
+      "publishedUtc": "2026-11-30T21:46Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "四起彼此獨立航空事件彙整：United、Condor、澳洲航空與Skywest",
+        "summary": "United等四家業者於2026年11月28日各發生一起航空事件",
+        "body": [
+          "四起事件彼此獨立，均發生於2026年11月28日；資料未指出事件之間有關聯。",
+          "1. United的波音737 MAX 9（ICAO機型代碼B39M）於2026年11月28日在Seattle出現APU火警指示。",
+          "2. Condor的空中巴士A330-900（ICAO機型代碼A339）於2026年11月28日在Cape Town發生客艙未能增壓的情況。",
+          "3. 澳洲航空的波音787-9（ICAO機型代碼B789）於2026年11月28日在Melbourne離場時留下碎片。",
+          "4. Skywest的CRJ2航機於2026年11月28日在航路上發生顯示故障。"
+        ]
+      },
+      "en": {
+        "title": "Roundup: Four independent aviation incidents involving United, Condor, Qantas and Skywest",
+        "summary": "United, Condor, Qantas and Skywest each had a separate incident on Nov. 28, 2026.",
+        "body": [
+          "The four aviation incidents are independent events dated Nov. 28, 2026; no relationship among them is stated.",
+          "1. United's Boeing 737 MAX 9 (ICAO type code B39M) had an APU fire indication at Seattle on Nov. 28, 2026.",
+          "2. Condor's Airbus A330-900 (ICAO type code A339) had a cabin that did not pressurize at Cape Town on Nov. 28, 2026.",
+          "3. Qantas's Boeing 787-9 (ICAO type code B789) left debris behind on departure at Melbourne on Nov. 28, 2026.",
+          "4. Skywest's CRJ2 aircraft had a display failure en route on Nov. 28, 2026."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: United B39M at Seattle on Nov 28th 2026, APU fire…",
+          "url": "https://avherald.com/h?article=548e1c5f&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Condor A339 at Cape Town on Nov 28th 2026, cabin…",
+          "url": "https://avherald.com/h?article=548e16d3&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Qantas B789 at Melbourne on Nov 28th 2026, left d…",
+          "url": "https://avherald.com/h?article=548dfb2b"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Skywest CRJ2 enroute on Nov 28th 2026, display fa…",
+          "url": "https://avherald.com/h?article=548ca6df&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-11-28T08:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A United B39M incident at Seattle on Nov 28th 2026 involved an APU fire indication.",
+          "sourceQuote": "Incident: United B39M at Seattle on Nov 28th 2026, APU fire indication",
+          "sourceUrl": "https://avherald.com/h?article=548e1c5f&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "A Condor A339 incident at Cape Town on Nov 28th 2026 involved a cabin that did not pressurize.",
+          "sourceQuote": "Incident: Condor A339 at Cape Town on Nov 28th 2026, cabin did not pressurize",
+          "sourceUrl": "https://avherald.com/h?article=548e16d3&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "A Qantas B789 incident at Melbourne on Nov 28th 2026 involved debris left behind on departure.",
+          "sourceQuote": "Incident: Qantas B789 at Melbourne on Nov 28th 2026, left debris behind on departure",
+          "sourceUrl": "https://avherald.com/h?article=548dfb2b",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "A Skywest CRJ2 incident en route on Nov 28th 2026 involved a display failure.",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "United",
+          "Condor",
+          "Qantas",
+          "Skywest"
+        ],
+        "aircraft_models": [
+          "B39M",
+          "A339",
+          "B789",
+          "CRJ2"
+        ],
+        "locations": [
+          "Seattle",
+          "Cape Town",
+          "Melbourne"
+        ],
+        "event_dates": [
+          "Nov 28th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "United",
+          "sourceQuote": "Incident: United B39M at Seattle on Nov 28th 2026, APU fire indication",
+          "sourceUrl": "https://avherald.com/h?article=548e1c5f&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Condor",
+          "sourceQuote": "Incident: Condor A339 at Cape Town on Nov 28th 2026, cabin did not pressurize",
+          "sourceUrl": "https://avherald.com/h?article=548e16d3&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Qantas",
+          "sourceQuote": "Incident: Qantas B789 at Melbourne on Nov 28th 2026, left debris behind on departure",
+          "sourceUrl": "https://avherald.com/h?article=548dfb2b"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Skywest",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B39M",
+          "sourceQuote": "Incident: United B39M at Seattle on Nov 28th 2026, APU fire indication",
+          "sourceUrl": "https://avherald.com/h?article=548e1c5f&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A339",
+          "sourceQuote": "Incident: Condor A339 at Cape Town on Nov 28th 2026, cabin did not pressurize",
+          "sourceUrl": "https://avherald.com/h?article=548e16d3&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B789",
+          "sourceQuote": "Incident: Qantas B789 at Melbourne on Nov 28th 2026, left debris behind on departure",
+          "sourceUrl": "https://avherald.com/h?article=548dfb2b"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "CRJ2",
+          "sourceQuote": "Incident: Skywest CRJ2 enroute on Nov 28th 2026, display failure",
+          "sourceUrl": "https://avherald.com/h?article=548ca6df&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Seattle",
+          "sourceQuote": "Incident: United B39M at Seattle on Nov 28th 2026, APU fire indication",
+          "sourceUrl": "https://avherald.com/h?article=548e1c5f&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Cape Town",
+          "sourceQuote": "Incident: Condor A339 at Cape Town on Nov 28th 2026, cabin did not pressurize",
+          "sourceUrl": "https://avherald.com/h?article=548e16d3&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Melbourne",
+          "sourceQuote": "Incident: Qantas B789 at Melbourne on Nov 28th 2026, left debris behind on departure",
+          "sourceUrl": "https://avherald.com/h?article=548dfb2b"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Nov 28th 2026",
+          "sourceQuote": "Nov 28th 2026",
+          "sourceUrl": "https://avherald.com/h?article=548e1c5f&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261130-2146-anac-certifies-embraers-e195-e2-automati",
+      "publishedUtc": "2026-11-30T21:46Z",
+      "cat": "reg",
+      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/11/Embraer-and-Brazils-National-Civil-Aviation-Agency-ANAC-mark-the-certification-of-the-E195-E2s-automatic-takeoff-system-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+        "subject": "E195-E2",
+        "sourceCaption": "Embraer and Brazil’s National Civil Aviation Agency (ANAC) mark the certification of the E195-E2’s automatic takeoff system. (Credit: Embraer)",
+        "credit": "Embraer",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/11/eats-anac-certified_091-2100x1401-b4850662-c689-46a6-b66f-618bff41b10a-enhanced-1796054285108.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/embraer-e195-e2-automatic-takeoff-system-certified/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "巴西航空工業E195-E2自動起飛系統獲ANAC認證",
+        "summary": "ANAC已認證巴西航空工業E195-E2自動起飛系統，FAA認證仍待完成。",
+        "body": [
+          "巴西國家民航局（ANAC）已認證巴西航空工業的Auto Takeoff System（EATS，自動起飛系統），這項軟體功能可自動執行飛機的抬頭動作與初始爬升。巴西航空工業於2026年11月30日宣佈認證，並表示E195-E2將成為全球首架採用這項技術的商用飛機。",
+          "ANAC於2026年9月21日的第812號決議引入特殊條件，涵蓋自動起飛時旋轉速度的變化。",
+          "美國認證仍待完成。美國聯邦航空總署（FAA）於2026年10月27日公佈針對E2TS在E195-E2上的擬議特殊條件；公眾意見徵詢期於2026年11月27日結束。"
+        ]
+      },
+      "en": {
+        "title": "ANAC Certifies Embraer’s E195-E2 Automatic Takeoff System",
+        "summary": "ANAC certifies Embraer’s E195-E2 automatic takeoff system; FAA certification remains pending.",
+        "body": [
+          "Brazil’s National Civil Aviation Agency (ANAC) has certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates an aircraft’s rotation and initial climb. Embraer announced the certification on November 30, 2026, saying the E195-E2 would become the world’s first commercial aircraft to incorporate the technology.",
+          "ANAC’s Resolution No. 812, dated September 21, 2026, introduced a special condition covering variations in rotation speed during automated takeoffs.",
+          "U.S. certification remains pending. On October 27, 2026, the FAA published proposed special conditions for the E2TS on the E195-E2; the public comment period closed on November 27, 2026."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — Embraer E195-E2 becomes world’s first airliner certified fo…",
+          "url": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "name": "Simple Flying — Embraer's E195-E2 Becomes The World's First Airliner Certif…",
+          "url": "https://simpleflying.com/embraer-e195-e2-automatic-takeoff-system-certified/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-11-30T16:18Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Brazil’s National Civil Aviation Agency (ANAC) certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates aircraft rotation and initial climb.",
+          "sourceQuote": "Brazil’s National Civil Aviation Agency (ANAC) has certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates an aircraft’s rotation and initial climb.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Embraer announced the certification on November 30, 2026, saying the E195-E2 would become the world’s first commercial aircraft to incorporate the technology.",
+          "sourceQuote": "Embraer announced the certification on November 30, 2026, saying the E195-E2 would become the world’s first commercial aircraft to incorporate the technology.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Resolution No. 812, dated September 21, 2026, introduced a special condition covering rotation-speed variations during automated takeoffs.",
+          "sourceQuote": "In Resolution No. 812, dated September 21, 2026, the Brazilian regulator introduced a special condition covering variations in rotation speed during automated takeoffs.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "U.S. certification was still pending at the time of the report.",
+          "sourceQuote": "US certification still pending",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The FAA published proposed special conditions for E2TS on the E195-E2 on October 27, 2026; the public comment period closed on November 27, 2026.",
+          "sourceQuote": "In the United States, the FAA published proposed special conditions for the E2TS on the E195-E2 on October 27, 2026, with a public comment period that closed on November 27, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "regulatory_action",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Brazil’s National Civil Aviation Agency (ANAC)",
+          "Embraer",
+          "FAA"
+        ],
+        "aircraft_models": [
+          "E195-E2"
+        ],
+        "locations": [
+          "Brazil",
+          "United States"
+        ],
+        "event_dates": [
+          "November 30, 2026",
+          "September 21, 2026",
+          "October 27, 2026",
+          "November 27, 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Brazil’s National Civil Aviation Agency (ANAC)",
+          "sourceQuote": "Brazil’s National Civil Aviation Agency (ANAC) has certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates an aircraft’s rotation and initial climb.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Embraer",
+          "sourceQuote": "Brazil’s National Civil Aviation Agency (ANAC) has certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates an aircraft’s rotation and initial climb.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "organizations",
+          "value": "FAA",
+          "sourceQuote": "In the United States, the FAA published proposed special conditions for the E2TS on the E195-E2 on October 27, 2026, with a public comment period that closed on November 27, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "E195-E2",
+          "sourceQuote": "Embraer announced the certification on November 30, 2026, saying the E195-E2 would become the world’s first commercial aircraft to incorporate the technology.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "locations",
+          "value": "Brazil",
+          "sourceQuote": "Brazil’s National Civil Aviation Agency (ANAC) has certified Embraer’s Auto Takeoff System (EATS), a software-based function that automates an aircraft’s rotation and initial climb.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "locations",
+          "value": "United States",
+          "sourceQuote": "In the United States, the FAA published proposed special conditions for the E2TS on the E195-E2 on October 27, 2026, with a public comment period that closed on November 27, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "November 30, 2026",
+          "sourceQuote": "Embraer announced the certification on November 30, 2026, saying the E195-E2 would become the world’s first commercial aircraft to incorporate the technology.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "September 21, 2026",
+          "sourceQuote": "In Resolution No. 812, dated September 21, 2026, the Brazilian regulator introduced a special condition covering variations in rotation speed during automated takeoffs.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "October 27, 2026",
+          "sourceQuote": "In the United States, the FAA published proposed special conditions for the E2TS on the E195-E2 on October 27, 2026, with a public comment period that closed on November 27, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "November 27, 2026",
+          "sourceQuote": "In the United States, the FAA published proposed special conditions for the E2TS on the E195-E2 on October 27, 2026, with a public comment period that closed on November 27, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        }
+      ],
+      "evidenceVersion": 2,
+      "airportCodeEvidence": [
+        {
+          "name": "London City Airport",
+          "code": "LCY",
+          "sourceQuote": "London City Airport (LCY)",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "name": "Key West International Airport",
+          "code": "EYW",
+          "sourceQuote": "Key West International Airport (EYW)",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        },
+        {
+          "name": "Santos Dumont Airport",
+          "code": "SDU",
+          "sourceQuote": "Santos Dumont Airport (SDU)",
+          "sourceUrl": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.aerotime.aero/images/2026/11/Embraer-and-Brazils-National-Civil-Aviation-Agency-ANAC-mark-the-certification-of-the-E195-E2s-automatic-takeoff-system-1200x800.jpg",
+          "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "subject": "E195-E2",
+          "sourceCaption": "Embraer and Brazil’s National Civil Aviation Agency (ANAC) mark the certification of the E195-E2’s automatic takeoff system. (Credit: Embraer)",
+          "credit": "Embraer",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "event_photo",
+          "matched": "source:aerotime"
+        },
+        {
+          "url": "https://www.aerotime.aero/images/2026/11/A-LOT-Polish-Airlines-Embraer-E195-E2-takes-off-from-Zurich-Airport-1200x675.jpg",
+          "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "subject": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background",
+          "sourceCaption": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background. A LOT Polish Airlines Embraer E195-E2 takes off from Zurich Airport. (Credit: André Gerwing / Wikimedia Commons)",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "file_photo",
+          "matched": "source:aerotime"
+        },
+        {
+          "url": "https://www.aerotime.aero/images/2026/11/A-LOT-Polish-Airlines-Embraer-E195-E2-takes-off-from-Zurich-Airport-800x533.jpg.webp",
+          "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+          "subject": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background",
+          "sourceCaption": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background. A LOT Polish Airlines Embraer E195-E2 takes off from Zurich Airport. (Credit: André Gerwing / Wikimedia Commons)",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "file_photo",
+          "matched": "source:aerotime"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Porter_Airlines_E195-E2.jpg/1280px-Porter_Airlines_E195-E2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147608790",
+          "credit": "Siyuan He",
+          "license": "Public domain",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "E195-E2 aircraft",
+          "subject": "E195-E2",
+          "description": "Porter Airlines E195-E2",
+          "photoYear": 2024
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_%28DSC02878%29.jpg/1280px-Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_%28DSC02878%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/122898929",
+          "credit": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "E195-E2 aircraft",
+          "subject": "E195-E2",
+          "description": "Berlin Brandenburg Airport KLM Cityhopper Embraer E195-E2 PH-NXC (DSC02878)",
+          "photoYear": 2022
+        }
+      ]
+    }
+  ]
+}
