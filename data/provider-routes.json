@@ -129,8 +129,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-11-30T18:56Z",
-      "checkedUtc": "2026-11-30T12:56Z",
+      "checkedUtc": "2026-11-30T19:11Z",
+      "untilUtc": "2026-12-01T01:11Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -228,8 +228,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-11-30T18:23Z",
-      "checkedUtc": "2026-11-30T12:23Z",
+      "untilUtc": "2026-12-01T01:11Z",
+      "checkedUtc": "2026-11-30T19:11Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -237,8 +237,8 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-11-30T18:23Z",
-      "checkedUtc": "2026-11-30T12:23Z",
+      "untilUtc": "2026-12-01T01:11Z",
+      "checkedUtc": "2026-11-30T19:11Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -246,10 +246,10 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-11-30T18:23Z",
-      "checkedUtc": "2026-11-30T12:23Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-01T01:11Z",
+      "checkedUtc": "2026-11-30T19:11Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-11-30T18:31Z",
       "untilUtc": "2026-11-30T18:32Z",
+      "checkedUtc": "2026-11-30T18:31Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
