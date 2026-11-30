@@ -141,6 +141,201 @@
         "evidenceVersion": 2
       },
       "publishedExcerptId": null
+    },
+    {
+      "enqueuedUtc": "2026-11-30T20:59Z",
+      "routeReason": "routine_development_or_military_test",
+      "sourceGroupId": "g-20261130-2059-3",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261130-2059-airbus-helicopters-begins-modified-h145",
+        "publishedUtc": "2026-11-30T20:59Z",
+        "cat": "biz",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "空中巴士啟動改裝H145示範機飛行測試",
+          "summary": "空中巴士於2026年11月30日在德國Donauwörth展開飛行測試。",
+          "body": [
+            "示範機上有一名安全駕駛員與一名飛行測試工程師。空中巴士表示，測試初期會讓兩人繼續留在機上，以監控系統、蒐集感測器資料，並檢查直升機在飛行中如何偵測及避開障礙物。",
+            "這項飛行測試將開發支援兩款無人直升機的飛行系統：歐洲的U145與美國的MQ-72C Lakota Connector。另就任務系統而言，空中巴士計畫與歐洲合作夥伴為U145整合另一套任務系統；此前在德州進行的H145飛行，則測試為美國海軍陸戰隊Lakota Connector計畫開發中的專用任務系統。"
+          ]
+        },
+        "en": {
+          "title": "Airbus Helicopters Begins Modified H145 Demonstrator Flight Tests",
+          "summary": "Airbus Helicopters began flight tests in Donauwörth, Germany, on November 30, 2026.",
+          "body": [
+            "A safety pilot and a flight-test engineer were aboard the demonstrator. Airbus said both will remain on board during early testing to monitor the systems, collect sensor data, and check how the helicopter detects and avoids obstacles in flight.",
+            "The campaign will develop flight systems for two uncrewed helicopters: the U145 in Europe and the MQ-72C Lakota Connector in the United States. Airbus plans to integrate a separate mission system for the U145 with European partners. Earlier H145 flights in Texas tested the mission system being developed specifically for the US Marine Corps’ Lakota Connector program."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Airbus begins flight tests of autonomous H145 demonstrator",
+            "url": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-11-30T20:38Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Airbus Helicopters began flight testing a modified H145 in Donauwörth, Germany, on November 30, 2026.",
+            "sourceQuote": "Airbus Helicopters began flight testing a modified H145 in Donauwörth, Germany, on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The flight systems being developed are intended to underpin two uncrewed helicopters: the U145 in Europe and the MQ-72C Lakota Connector in the United States.",
+            "sourceQuote": "to develop the flight systems that will underpin two uncrewed helicopters, the U145 in Europe and the MQ-72C Lakota Connector in the United States.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "A safety pilot and a flight-test engineer were aboard the demonstrator.",
+            "sourceQuote": "A safety pilot and a flight-test engineer were aboard the demonstrator.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "Airbus said it will keep both aboard during early testing to monitor systems, collect sensor data, and check obstacle detection and avoidance in flight.",
+            "sourceQuote": "Airbus said it will keep both on board during early testing to monitor the systems, collect sensor data and check how the helicopter detects and avoids obstacles in flight.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "Airbus plans to integrate a separate mission system for the U145 with European partners.",
+            "sourceQuote": "Airbus plans to integrate a separate mission system for the U145 with European partners.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F6",
+            "claim": "Earlier H145 flights in Texas tested the mission system being developed specifically for the US Marine Corps’ Lakota Connector program.",
+            "sourceQuote": "Earlier H145 flights in Texas tested the mission system being developed specifically for the US Marine Corps’ Lakota Connector program.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Airbus",
+            "Airbus Helicopters",
+            "US Marine Corps"
+          ],
+          "aircraft_models": [
+            "H145",
+            "U145",
+            "MQ-72C Lakota Connector"
+          ],
+          "locations": [
+            "Donauwörth",
+            "Germany",
+            "Europe",
+            "United States",
+            "Texas"
+          ],
+          "event_dates": [
+            "November 30, 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Airbus",
+            "sourceQuote": "Airbus begins flight tests of autonomous H145 demonstrator",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Airbus Helicopters",
+            "sourceQuote": "Airbus Helicopters began flight testing a modified H145",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "organizations",
+            "value": "US Marine Corps",
+            "sourceQuote": "US Marine Corps’ Lakota Connector program",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "H145",
+            "sourceQuote": "modified H145",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "U145",
+            "sourceQuote": "the U145 in Europe",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "MQ-72C Lakota Connector",
+            "sourceQuote": "the MQ-72C Lakota Connector in the United States",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "locations",
+            "value": "Donauwörth",
+            "sourceQuote": "in Donauwörth, Germany",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "locations",
+            "value": "Germany",
+            "sourceQuote": "Donauwörth, Germany",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "locations",
+            "value": "Europe",
+            "sourceQuote": "the U145 in Europe",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "locations",
+            "value": "United States",
+            "sourceQuote": "in the United States",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "locations",
+            "value": "Texas",
+            "sourceQuote": "in Texas",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "November 30, 2026",
+            "sourceQuote": "on November 30, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [
