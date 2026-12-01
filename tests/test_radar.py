@@ -54,7 +54,7 @@ def main() -> None:
         assert page.index('/assets/radar-aircraft.js?v=') < page.index('/assets/radar.js?v=')
         assert 'id="radar-expand"' in page
         assert 'id="radar-reset"' in page
-        assert 'data-api-url="/assets/radar.json"' in page
+        assert 'data-api-url="https://skytical-radar-feed.workspace-672550.chatgpt.site/radar.json"' in page
         assert 'data-max-snapshot-age-ms="1800000"' in page
         assert "https://api.adsbdb.com/v0/callsign" in page
         assert 'data-default-callsign-mode="iata"' in page
@@ -258,6 +258,8 @@ def main() -> None:
     assert "group: radar-snapshot-pr-${{ github.event.pull_request.number }}" in (
         radar_workflow
     )
+    assert "gh run download" not in radar_workflow
+    assert "upload-file site/assets/radar.json" in radar_workflow
     assert "group: skytical-radar-build" in radar_workflow
     assert "python pipeline/radar_snapshot.py --optional" in radar_workflow
     assert "should_deploy=false" in radar_workflow
