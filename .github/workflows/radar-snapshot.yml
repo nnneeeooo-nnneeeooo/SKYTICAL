@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      rebuild_site:
+        description: Rebuild the entire site (recovery only)
+        type: boolean
+        default: false
   pull_request:
     paths:
       - ".github/workflows/radar-snapshot.yml"
@@ -64,7 +69,7 @@ jobs:
           python tests/test_radar.py
 
   build:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: skytical-radar-build
@@ -76,28 +81,43 @@ jobs:
       should_deploy: ${{ steps.snapshot.outputs.should_deploy }}
     steps:
       - uses: actions/checkout@v5
+        if: github.event_name == 'push' || inputs.rebuild_site == true
+      - uses: actions/checkout@v5
+        if: github.event_name != 'push' && inputs.rebuild_site != true
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/adsb.py
+            /pipeline/common.py
+            /pipeline/radar_snapshot.py
 
       - name: Enable GitHub Pages
+        if: github.event_name == 'push' || inputs.rebuild_site == true
         uses: actions/configure-pages@v6
         with:
           enablement: true
 
-      - uses: actions/setup-python@v6
+      - if: github.event_name == 'push' || inputs.rebuild_site == true
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - if: github.event_name == 'push' || inputs.rebuild_site == true
+        run: pip install -r requirements.txt
+      - if: github.event_name != 'push' && inputs.rebuild_site != true
+        run: python -c "import requests" || python -m pip install requests
 
       - name: Restore published article embeddings
+        if: github.event_name == 'push' || inputs.rebuild_site == true
         uses: actions/cache/restore@v4
         with:
           path: .cache/skytical/article-embeddings.json
           key: skytical-article-embeddings-v1-${{ github.run_id }}
           restore-keys: skytical-article-embeddings-v1-
 
-      - name: Test and build current radar snapshot
-        id: snapshot
+      - name: Build full site for code changes or recovery
+        if: github.event_name == 'push' || inputs.rebuild_site == true
         env:
           AVWIRE_USAGE_TOKEN: ${{ secrets.AVWIRE_USAGE_TOKEN }}
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
@@ -105,10 +125,13 @@ jobs:
           SKYTICAL_TRAFFIC_APP_URL: ${{ vars.SKYTICAL_TRAFFIC_APP_URL }}
           SKYTICAL_COPILOT_ENABLED: ${{ vars.SKYTICAL_COPILOT_ENABLED || 'false' }}
           BRIEFING_INCLUDE_ARTICLES: ${{ vars.BRIEFING_INCLUDE_ARTICLES }}
+        run: python pipeline/build.py
+
+      - name: Generate filtered radar snapshot
+        id: snapshot
+        env:
           ADSBLOL_API_KEY: ${{ secrets.ADSBLOL_API_KEY }}
         run: |
-          python tests/test_radar_snapshot.py
-          python pipeline/build.py
           python pipeline/radar_snapshot.py --optional
           if [ -f site/assets/radar.json ]; then
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
@@ -120,9 +143,11 @@ jobs:
       - name: Scan publishable output
         if: steps.snapshot.outputs.should_deploy == 'true'
         run: |
+          paths=(site/)
+          if [ -d data ]; then paths+=(data/); fi
           scan() {
             set +e
-            matches=$(grep -rIHnEo "$1" site/ data/ | awk -F: '
+            matches=$(grep -rIHnEo "$1" "${paths[@]}" | awk -F: '
               {
                 path = $1
                 value = $3
@@ -152,8 +177,16 @@ jobs:
           scan "reasoning_content|<think>" "reasoning trace"
           echo "scan: site/ and data/ clean"
 
+      - uses: actions/upload-artifact@v7
+        if: steps.snapshot.outputs.should_deploy == 'true' && (github.event_name != 'push' && inputs.rebuild_site != true)
+        with:
+          name: radar-update
+          path: site/assets/radar.json
+          retention-days: 1
+          if-no-files-found: error
+
       - uses: actions/upload-pages-artifact@v5
-        if: steps.snapshot.outputs.should_deploy == 'true'
+        if: steps.snapshot.outputs.should_deploy == 'true' && (github.event_name == 'push' || inputs.rebuild_site == true)
         with:
           path: site
           include-hidden-files: true
@@ -168,9 +201,53 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: read
+      deployments: read
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Update only the radar member of the live Pages archive
+        if: github.event_name != 'push' && inputs.rebuild_site != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          # Resolve the production artifact while holding the same publish lock
+          # as every full-site deployment. A queued build is never a base.
+          deployments=$(gh api "repos/$repo/deployments?environment=github-pages&per_page=100" --jq '.[].id')
+          base=""
+          for deployment in $deployments; do
+            status=$(gh api "repos/$repo/deployments/$deployment/statuses?per_page=1")
+            if [[ $(jq -r '.[0].state' <<< "$status") == success ]]; then
+              url=$(jq -r '.[0].log_url' <<< "$status")
+              prefix="$GITHUB_SERVER_URL/$repo/actions/runs/"
+              [[ $url == "$prefix"* ]]
+              run=${url#"$prefix"}
+              base=${run%%/*}
+              [[ $base =~ ^[0-9]+$ ]]
+              break
+            fi
+          done
+          [[ -n $base ]]
+          gh run download "$base" -R "$repo" -n github-pages -D archive
+          gh run download "$GITHUB_RUN_ID" -R "$repo" -n radar-update -D delta/assets
+          archive=archive/artifact.tar
+          tar -tf "$archive" > members.txt
+          grep -Fxq ./index.html members.txt
+          if grep -Fxq ./assets/radar.json members.txt; then
+            tar --delete -f "$archive" ./assets/radar.json
+          fi
+          tar -rf "$archive" -C delta ./assets/radar.json
+          echo "Updated radar using deployed run $base"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'push' && inputs.rebuild_site != true
+        with:
+          name: github-pages
+          path: archive/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - uses: actions/deploy-pages@v5
         id: deployment
