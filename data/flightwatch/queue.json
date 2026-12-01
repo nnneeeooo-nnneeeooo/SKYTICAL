@@ -1,1 +1,49 @@
-[]
+[
+  {
+    "eventId": "fw-72c70702d8341584",
+    "queuedUtc": "2026-12-01T05:10:15Z",
+    "notBeforeUtc": "2026-12-01T05:40:15Z",
+    "bootstrap": false,
+    "primaryProvider": "ADSB.lol",
+    "crossCheck": "confirmed_by_primary_only",
+    "airport": {
+      "icao": "RCSS",
+      "iata": "TSA",
+      "name_zh": "臺北松山機場",
+      "name_en": "Taipei Songshan Airport"
+    },
+    "aircraft": {
+      "hex": "71c549",
+      "registration": "HL8549",
+      "type": "B738",
+      "type_name": "Boeing 737-800",
+      "callsign": "ESR887"
+    },
+    "operator": {
+      "icao": "ESR",
+      "iata": "ZE",
+      "name": "Eastar Jet",
+      "name_zh": "易斯達航空",
+      "country_or_region": "KR"
+    },
+    "arrival": {
+      "status": "confirmed_arrival",
+      "firstSeenUtc": "2026-12-01T04:55:15Z",
+      "confirmedUtc": "2026-12-01T05:10:15Z",
+      "basis": "位於機場地理圍欄內且 alt_baro 為 ground",
+      "observations": 4
+    },
+    "rarity": {
+      "score": 60,
+      "reasons": [
+        "營運者 ESR 非 RCSS 常態業者 (+35)",
+        "過去 180 天無相同營運者+機型+機場紀錄 (+25)",
+        "過去 365 天此註冊號未曾抵達 RCSS (+15)",
+        "常見機型 (-15)"
+      ],
+      "watchlisted": false,
+      "combo180": 0,
+      "reg365": 0
+    }
+  }
+]
