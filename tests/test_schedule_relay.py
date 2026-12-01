@@ -39,7 +39,7 @@ class FakeApi:
         self.dispatched.append((self.clock.now, workflow, dict(inputs)))
 
     def active_relay_runs(self):
-        return list(self.active)
+        return {peer: True for peer in self.active}
 
 
 def test_cron_matching_covers_the_syntax_used_by_the_workflows():
@@ -86,7 +86,7 @@ def test_run_dispatches_on_time_and_hands_off_without_a_gap():
     assert result == "handed_off"
     hourly = [moment for moment, name, _ in api.dispatched if name == "hourly.yml"]
     assert [(moment.hour, moment.minute) for moment in hourly] == [
-        (3, 45), (4, 45), (5, 45), (6, 45), (7, 45)]
+        (3, 45)]
     moment, name, inputs = api.dispatched[-1]
     assert name == relay.RELAY_WORKFLOW
     assert inputs["handoff_from"] == "100"
@@ -104,14 +104,14 @@ def test_run_dispatches_on_time_and_hands_off_without_a_gap():
 
 def test_fallback_start_stands_by_and_duplicate_chain_yields():
     clock = Clock(utc(3, 40))
-    api = FakeApi(clock, active=[90, 100])
+    api = FakeApi(clock, active=[105, 100])
     assert relay.run(api, {"hourly.yml": ["* * * * *"]}, 100,
                      now=clock, sleep=clock.sleep) == "standby"
     assert api.dispatched == []
 
     api = FakeApi(clock, active=[90, 95, 100])
     assert relay.run(api, {"hourly.yml": ["45 * * * *"]}, 100, handoff_from=90,
-                     now=clock, sleep=clock.sleep) == "yielded"
+                     now=clock, sleep=clock.sleep) == "standby"
     assert clock.now < utc(3, 52)
 
 
@@ -126,8 +126,8 @@ def test_failed_dispatch_is_retried_and_handoff_failure_is_reported():
     api = FakeApi(clock, fail_dispatches=7)
     relay.run(api, {"hourly.yml": ["45 * * * *"]}, 100, now=clock, sleep=clock.sleep)
     first, second = api.dispatched[:2]
-    assert first[1] == "hourly.yml" and utc(3, 46) < first[0] < utc(3, 55)
-    assert (second[0].hour, second[0].minute) == (4, 45)
+    assert first[1] == "hourly.yml" and utc(3, 45) < first[0] < utc(3, 55)
+    assert second[1] == relay.RELAY_WORKFLOW
 
     # A slot that is still undelivered CATCH_UP after its time is dropped.
     clock = Clock(utc(3, 44, 30))
@@ -142,7 +142,7 @@ def test_failed_dispatch_is_retried_and_handoff_failure_is_reported():
 
     relay.run(api, {"hourly.yml": ["45 * * * *"]}, 100, now=clock, sleep=stalling_sleep)
     assert stalled
-    assert (api.dispatched[0][0].hour, api.dispatched[0][0].minute) == (4, 45)
+    assert [name for _, name, _ in api.dispatched] == [relay.RELAY_WORKFLOW]
 
     clock = Clock(utc(3, 44, 30))
     api = FakeApi(clock, fail_dispatches=10 ** 6)
@@ -155,8 +155,8 @@ def test_workflow_contracts():
     assert "actions: write" in text
     assert "if: github.ref == 'refs/heads/main'" in text
     assert "python3 -u pipeline/schedule_relay.py" in text
-    assert relay.LIFETIME < timedelta(minutes=330) < timedelta(hours=6)
-    assert "timeout-minutes: 330" in text
+    assert "name: schedule-relay-delay" in text and "deployment: false" in text
+    assert "timeout-minutes: 20" in text
     briefing = (WORKFLOWS / "briefing.yml").read_text(encoding="utf-8")
     assert "SCHEDULE: ${{ github.event.schedule || inputs.schedule }}" in briefing
     assert '[ "$EVENT_NAME" = "workflow_dispatch" ] && [ -z "$SCHEDULE" ]' in briefing

@@ -1,8 +1,8 @@
 name: schedule-relay
+run-name: ${{ inputs.handoff_from && 'schedule-relay handoff' || 'schedule-relay watchdog' }}
 
-# GitHub drops most schedule events for this repository. One long-lived job
-# dispatches the cron workflows listed in pipeline/schedule_relay.py on time
-# and starts its own successor; the cron below only restarts a broken chain.
+# Each successor waits four minutes in GitHub before acquiring a runner.
+# Native cron restarts a broken chain. The final minute aligns to UTC.
 
 on:
   schedule:
@@ -31,7 +31,10 @@ jobs:
   relay:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    environment:
+      name: schedule-relay-delay
+      deployment: false
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
