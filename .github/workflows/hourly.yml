@@ -48,6 +48,12 @@ on:
     branches: [main]
     paths-ignore:
       - "data/**" # bot data commits must not retrigger the workflow
+      # These changes have their own workflow or PR checks. They do not
+      # require another full news collection, writing and publishing cycle.
+      - ".github/workflows/radar-snapshot.yml"
+      - ".github/workflows/schedule-relay.yml"
+      - "pipeline/schedule_relay.py"
+      - "tests/**"
 
 jobs:
   regression:
