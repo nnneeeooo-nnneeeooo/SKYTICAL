@@ -27,30 +27,6 @@
       "nextRetryUtc": "2026-11-04T18:07Z",
       "title": "United Boeing 757 Declares Mayday As Fuel Runs Low After Aborted Landing At San Francisco"
     },
-    "ea4118995e79ac2c55ef15ad": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54574d3e",
-        "https://avherald.com/h?article=545754b0&opt=0",
-        "https://avherald.com/h?article=545dfb98",
-        "https://avherald.com/h?article=545e0149&opt=0",
-        "https://avherald.com/h?article=545e05c3&opt=0",
-        "https://avherald.com/h?article=545e0a7c",
-        "https://avherald.com/h?article=5465b58e&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-10-30T08:44Z"
-        }
-      ],
-      "updatedUtc": "2026-11-01T16:56Z",
-      "nextRetryUtc": null
-    },
     "d916a3c30f2f1c74e84634b6": {
       "sourceUrls": [
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2594&lang=1",
@@ -6845,12 +6821,12 @@
         "https://simpleflying.com/austrian-airlines-last-boeing-767s-track"
       ],
       "contentFailures": 0,
-      "serviceFailures": 9,
+      "serviceFailures": 10,
       "history": [],
-      "updatedUtc": "2026-12-01T11:46Z",
+      "updatedUtc": "2026-12-01T17:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T17:46Z",
+      "nextRetryUtc": "2026-12-01T23:46Z",
       "title": "Austrian Airlines’ Last Boeing 767s: Where To Track Them Before They Retire",
       "items": [
         {
@@ -8740,35 +8716,6 @@
         }
       ]
     },
-    "165c1e0fb8c84467e136058d": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/282fe95d147b586a488579922aab6b663ef86581/images/000",
-        "https://www.asahi.com/articles/ASVD1130VVD1TIPE005M.html",
-        "https://www.asahi.com/sp/articles/photo/AS20261201001930.html",
-        "https://www.asahi.com/sp/articles/photo/AS20261201001930.html?iref=sp_photo_gallery_2"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-01T03:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-01T07:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-01T14:56Z",
-      "nextRetryUtc": "2026-12-01T16:56Z",
-      "failureClass": "provider_failure",
-      "title": "福岡空港近くで火災、黒煙上がる 「複数の車両と廃材から出火」通報 [福岡県]"
-    },
     "86ecd9cbaa2085de430999ff": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/6a2a92623e6dd43440b0f06fdc4243470ea3e998",
@@ -8960,22 +8907,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-01T21:46Z",
       "title": "Ostnes Helicopters orders 13 Airbus helicopters in record deal"
-    },
-    "d5b98c577c30cb57358c0747": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/faa-airbus-a220-freezing-fog-takeoff-ban",
-        "https://simpleflying.com/faa-airbus-a220-takeoff-ban-freezing-fog-engine-stall",
-        "https://www.aerotime.aero/articles/faa-airbus-a220-freezing-fog-takeoff-restriction",
-        "https://www.reuters.com/business/aerospace-defense/faa-says-airbus-a220s-cannot-take-off-freezing-fog-2026-11-30"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-01T13:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-01T15:46Z",
-      "title": "FAA restricts Airbus A220 takeoffs in freezing fog over engine stall risk"
     },
     "34af39a0e8bcfa7e97f674c4": {
       "sourceUrls": [
@@ -9212,6 +9143,53 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "165c1e0fb8c84467e136058d": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/282fe95d147b586a488579922aab6b663ef86581/images/000",
+        "https://www.asahi.com/articles/ASVD1130VVD1TIPE005M.html",
+        "https://www.asahi.com/sp/articles/photo/AS20261201001871.html",
+        "https://www.asahi.com/sp/articles/photo/AS20261201001930.html",
+        "https://www.asahi.com/sp/articles/photo/AS20261201001930.html?iref=sp_photo_gallery_2"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T07:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T14:56Z"
+        }
+      ],
+      "updatedUtc": "2026-12-01T17:46Z",
+      "nextRetryUtc": null
+    },
+    "002eb3056220950646acc0b7": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-transat-cancels-all-flights-to-3-european-destinations"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T17:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T19:46Z",
+      "title": "Air Transat Cancels All Flights To 3 European Destinations: See Full List Now"
     }
   }
 }
