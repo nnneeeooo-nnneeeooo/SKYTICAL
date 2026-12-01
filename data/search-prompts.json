@@ -1,13 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-11-30T16:57Z",
-  "targetDateTpe": "2026-12-01",
+  "generatedUtc": "2026-12-01T16:20Z",
+  "targetDateTpe": "2026-12-02",
   "sourceWindow": "month_to_date",
-  "generationMode": "deterministic",
-  "provider": null,
-  "sourceArticleIds": [],
+  "generationMode": "llm",
+  "provider": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sourceArticleIds": [
+    "a-20261201-1559-emirates-unveils-pitch-side-sofa-using-r",
+    "a-20261201-1246-ostnes-helicopters-signs-largest-light-s",
+    "a-20261201-1046-faa-extends-airbus-a220-freezing-fog-tak",
+    "a-20261201-0946-new-york-jfk-jfk-boeing-747-flight-sets",
+    "a-20261201-0846-defense-minister-gu-taitung-chihhang-she",
+    "a-20261201-0646-boeing-mq-28-ghost-bat-successfully-exec"
+  ],
   "prompts": {
-    "zh": [],
-    "en": []
+    "zh": [
+      "阿聯酋航空為里昂隊打造的退役飛機零件沙發是什麼？",
+      "Ostnes 簽最大單引擎訂單共多少架？",
+      "FAA 擴大 A220 霧淞起飛限制至能見度多少公尺？",
+      "紐約JFK波音747航班因惡劣天氣創下多少小時紀錄？",
+      "顧立雄表示志航基地機堡預計哪一年完工？",
+      "波音MQ-28幽靈蝙蝠無人機首次對地攻擊測試投放什麼炸彈？"
+    ],
+    "en": [
+      "What is Emirates' pitch‑side sofa made from retired parts for Lyon?",
+      "How many helicopters are in Ostnes' largest single‑engine order?",
+      "To what visibility does the FAA extend A220 freezing‑fog takeoff limits?",
+      "How many hours was the JFK Boeing 747 flight record set in bad weather?",
+      "When does Minister Gu expect the Chihhang shelter to be completed?",
+      "What bomb did Boeing MQ-28 Ghost Bat drop in its first strike test?"
+    ]
   }
 }
