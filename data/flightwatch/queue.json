@@ -1,1 +1,49 @@
-[]
+[
+  {
+    "eventId": "fw-306432e0bc830a98",
+    "queuedUtc": "2026-12-01T22:25:11Z",
+    "notBeforeUtc": "2026-12-01T22:55:11Z",
+    "bootstrap": false,
+    "primaryProvider": "ADSB.lol",
+    "crossCheck": "confirmed_by_primary_only",
+    "airport": {
+      "icao": "RCTP",
+      "iata": "TPE",
+      "name_zh": "臺灣桃園國際機場",
+      "name_en": "Taiwan Taoyuan International Airport"
+    },
+    "aircraft": {
+      "hex": "78926d",
+      "registration": "B-LDV",
+      "type": "A333",
+      "type_name": "Airbus A330-300",
+      "callsign": "AHK680"
+    },
+    "operator": {
+      "icao": "AHK",
+      "iata": "LD",
+      "name": "Air Hong Kong",
+      "name_zh": "香港華民航空",
+      "country_or_region": "HK"
+    },
+    "arrival": {
+      "status": "confirmed_arrival",
+      "firstSeenUtc": "2026-12-01T21:55:12Z",
+      "confirmedUtc": "2026-12-01T22:25:11Z",
+      "basis": "位於機場地理圍欄內且 alt_baro 為 ground",
+      "observations": 7
+    },
+    "rarity": {
+      "score": 60,
+      "reasons": [
+        "營運者 AHK 非 RCTP 常態業者 (+35)",
+        "過去 180 天無相同營運者+機型+機場紀錄 (+25)",
+        "過去 365 天此註冊號未曾抵達 RCTP (+15)",
+        "常見機型 (-15)"
+      ],
+      "watchlisted": false,
+      "combo180": 0,
+      "reg365": 0
+    }
+  }
+]
