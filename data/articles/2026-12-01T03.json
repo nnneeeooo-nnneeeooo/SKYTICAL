@@ -250,6 +250,113 @@
           "photoYear": 2026
         }
       ]
+    },
+    {
+      "id": "a-20261201-0346-fire-in-fukuoka-s-higashi-ward-black-smo",
+      "publishedUtc": "2026-12-01T03:46Z",
+      "cat": "ops",
+      "primarySource": "NHKニュース",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "福岡市東區發生火警、黑煙升起 鄰近福岡機場照常運作",
+        "summary": "福岡市東區接獲廢材置場火警通報，消防滅火中，福岡機場照常運作。",
+        "body": [
+          "NHK於2026年12月1日刊出的報導引述警方與消防單位表示，福岡市東區社領在1日上午11時過後接獲火警通報；通報內容稱廢材置場有火勢。消防人員目前正進行滅火作業。",
+          "NHK報導標題另指出，福岡市東區有黑煙升起，並稱鄰近火警地點的福岡機場照常運作。報導當時的航空營運狀況維持正常，消防人員仍在持續處理火警。"
+        ]
+      },
+      "en": {
+        "title": "Fire in Fukuoka's Higashi Ward; black smoke rises, nearby Fukuoka Airport (FUK) operating normally",
+        "summary": "Firefighters tackle a reported waste-site fire in Fukuoka; nearby Fukuoka Airport operates normally.",
+        "body": [
+          "NHK's report, published Dec. 1, cited police and fire authorities as saying they received a fire report shortly after 11 a.m. on the 1st in Higashi Ward, Fukuoka City. The report said the fire was coming from a waste-material storage site. Firefighters were carrying out extinguishing operations.",
+          "NHK's headline also said black smoke was rising in the ward and that nearby Fukuoka Airport (FUK) was operating as usual at the time of the report."
+        ]
+      },
+      "sources": [
+        {
+          "name": "NHKニュース — 東区で火災 黒煙あがる 近くの福岡空港は通常どおり運航",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261201de84208"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-01T03:12Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Police and fire authorities said a fire report was received shortly after 11 a.m. on the 1st in Higashi Ward, Fukuoka City, stating that fire was coming from a waste-material storage site.",
+          "sourceQuote": "警察や消防によりますと、1日午前11時すぎ、福岡市東区社領で「廃材置き場から火が出ている」と通報がありました。",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Firefighters were carrying out firefighting operations.",
+          "sourceQuote": "消防が消火活動にあたっています。",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "A fire and rising black smoke were reported in Higashi Ward.",
+          "sourceQuote": "東区で火災 黒煙あがる",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Nearby Fukuoka Airport was operating as usual.",
+          "sourceQuote": "近くの福岡空港は通常どおり運航",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airports": [
+          "福岡空港"
+        ],
+        "locations": [
+          "福岡市東区社領"
+        ],
+        "event_dates": [
+          "1日午前11時すぎ"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airports",
+          "value": "福岡空港",
+          "sourceQuote": "近くの福岡空港は通常どおり運航",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208"
+        },
+        {
+          "entityType": "locations",
+          "value": "福岡市東区社領",
+          "sourceQuote": "福岡市東区社領",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "1日午前11時すぎ",
+          "sourceQuote": "1日午前11時すぎ",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261201de84208"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
