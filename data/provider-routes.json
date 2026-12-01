@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T11:46Z",
-      "checkedUtc": "2026-12-01T05:46Z",
+      "untilUtc": "2026-12-01T17:46Z",
+      "checkedUtc": "2026-12-01T11:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "summarySupportedBy references a fact that did not verify",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,8 +66,8 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-01T10:53Z",
       "untilUtc": "2026-12-01T16:53Z",
+      "checkedUtc": "2026-12-01T10:53Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -129,10 +129,10 @@
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T11:13Z",
-      "checkedUtc": "2026-12-01T05:13Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "untilUtc": "2026-12-01T17:46Z",
+      "checkedUtc": "2026-12-01T11:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T10:47Z",
-      "checkedUtc": "2026-12-01T10:46Z",
+      "untilUtc": "2026-12-01T11:47Z",
+      "checkedUtc": "2026-12-01T11:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T10:47Z",
-      "checkedUtc": "2026-12-01T10:46Z",
+      "checkedUtc": "2026-12-01T11:46Z",
+      "untilUtc": "2026-12-01T11:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T11:46Z",
-      "checkedUtc": "2026-12-01T05:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-01T17:46Z",
+      "checkedUtc": "2026-12-01T11:46Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },

@@ -6845,12 +6845,12 @@
         "https://simpleflying.com/austrian-airlines-last-boeing-767s-track"
       ],
       "contentFailures": 0,
-      "serviceFailures": 8,
+      "serviceFailures": 9,
       "history": [],
-      "updatedUtc": "2026-12-01T05:46Z",
+      "updatedUtc": "2026-12-01T11:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T11:46Z",
+      "nextRetryUtc": "2026-12-01T17:46Z",
       "title": "Austrian Airlines’ Last Boeing 767s: Where To Track Them Before They Retire",
       "items": [
         {
@@ -8308,12 +8308,12 @@
         "https://simpleflying.com/why-22-russian-built-jets-have-sat-rotting-at-mexican-airports-2020"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-01T05:13Z",
+      "updatedUtc": "2026-12-01T11:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T11:13Z",
+      "nextRetryUtc": "2026-12-01T17:46Z",
       "title": "Why 22 Russian-Built Jets Have Sat Rotting At Mexican Airports Since 2020",
       "items": [
         {
@@ -8384,19 +8384,6 @@
           "sourceKey": "japansafety"
         }
       ]
-    },
-    "317ea52d72bbc9a46d45c237": {
-      "sourceUrls": [
-        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=34115-Embraer-Auto-Takeoff-System-Earns-Anac-Certification"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-01T00:47Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-01T02:47Z",
-      "title": "Embraer Auto Takeoff System Earns Anac Certification"
     },
     "59a72d2dd03b5c981036d738": {
       "sourceUrls": [
@@ -8897,6 +8884,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-01T12:46Z",
       "title": "Boeing MQ-28 Ghost Bat combat drone completes first air-to-ground weapon test"
+    },
+    "317ea52d72bbc9a46d45c237": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/embraer-anac-certification-e195-e2-automatic-takeoff",
+        "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=34115-Embraer-Auto-Takeoff-System-Earns-Anac-Certification"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T00:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-01T11:46Z",
+      "nextRetryUtc": "2026-12-01T13:46Z",
+      "failureClass": "content_validation",
+      "title": "Embraer E195-E2 becomes world’s first airliner certified for automatic takeoff"
+    },
+    "a0f71b38f48c8022419021a0": {
+      "sourceUrls": [
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-and-milestone-sign-framework-agreement-to-streamline-helicopter-fleet-transitions"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-01T11:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T13:46Z",
+      "title": "Airbus and Milestone sign framework agreement to streamline helicopter fleet…"
+    },
+    "ec1745d69e51eaa2c9deee82": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T11:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T17:46Z",
+      "title": "Escalating Ukrainian drone attacks shrink traffic at Moscow airports",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/",
+          "title": "Escalating Ukrainian drone attacks shrink traffic at Moscow airports",
+          "summary": "",
+          "publishedUtc": "2026-12-01T07:04Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
