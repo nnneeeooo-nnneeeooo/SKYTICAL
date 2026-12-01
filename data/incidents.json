@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-11-13",
+    "sev": "ser",
+    "aircraft": "multiple",
+    "operator": "multiple",
+    "phase": {
+      "zh": "地面待命 / 飛行中斷",
+      "en": "Ground operations / flight suspension"
+    },
+    "location": {
+      "zh": "美國",
+      "en": "United States"
+    },
+    "desc": {
+      "zh": "網路路由器不相容及電信中斷導致美國全美實施地面停飛並取消超過一萬個航班。",
+      "en": "Network router incompatibility and telecom disruption triggered a nationwide ground stop across the United States and over ten thousand flight cancellations."
+    },
+    "status": "closed",
+    "sources": [
+      "AeroTime",
+      "Reuters"
+    ],
+    "articleId": "a-20261201-2246-l3harris-blames-network-router-incompati"
+  },
+  {
     "date": "2026-11-25",
     "sev": "inc",
     "aircraft": "MD-11",
@@ -1371,28 +1395,5 @@
       "AeroTime"
     ],
     "articleId": "a-20260911-1506-amazon-air-cargo-jet-overruns-miami-runw"
-  },
-  {
-    "date": "2026-09-10",
-    "sev": "inc",
-    "aircraft": "Boeing 757-200",
-    "operator": "Delta Air Lines",
-    "phase": {
-      "zh": "巡航",
-      "en": "Inflight"
-    },
-    "location": {
-      "zh": "紐約JFK",
-      "en": "New York-JFK"
-    },
-    "desc": {
-      "zh": "航機因機艙加壓問題折返紐約JFK機場",
-      "en": "Aircraft returned to New York-JFK due to cabin pressurization issues."
-    },
-    "status": "open",
-    "sources": [
-      "Simple Flying"
-    ],
-    "articleId": "a-20260911-0041-delta-boeing-757-200-returns-to-new-york"
   }
 ]
