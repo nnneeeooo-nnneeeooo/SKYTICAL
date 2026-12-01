@@ -66,6 +66,17 @@ class RecoveryTests(unittest.TestCase):
                          {"zh": {"body": [123]}})
         self.assertIsNone(normalize_reader_copy(None, Converter()))
 
+    def test_reader_copy_handles_opencc_chained_traditional_mappings(self):
+        from opencc import OpenCC
+
+        converter = OpenCC("s2t")
+        source = {"zh": {"body": ["于飞"]}, "facts": [{"sourceQuote": "于飞"}]}
+        self.assertEqual(converter.convert("于飞"), "于飛")
+        result = normalize_reader_copy(source, converter)
+        self.assertEqual(result["zh"]["body"], ["於飛"])
+        self.assertEqual(result["zh"]["summary"], "於飛")
+        self.assertEqual(result["facts"], source["facts"])
+
     def test_retry_keeps_sources_and_feedback_without_padding_permission(self):
         prompt = repair_prompt("SOURCE: unchanged verbatim material", "en.summary missing")
         self.assertTrue(prompt.startswith("SOURCE: unchanged verbatim material"))

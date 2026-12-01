@@ -11,6 +11,19 @@ def normalize_reader_copy(draft, converter):
     """Convert only displayed Chinese; verbatim quotes and entities stay intact."""
     if not isinstance(draft, dict):
         return draft
+
+    def convert(text):
+        # OpenCC phrase conversion can expose character mappings on a second
+        # pass: e.g. 於 becomes available once 于飞 has become 于飛.
+        # A bounded loop covers chained mappings and leaves any unresolved
+        # text to the existing language validator.
+        for _ in range(4):
+            converted = converter.convert(text)
+            if converted == text:
+                break
+            text = converted
+        return text
+
     result = deepcopy(draft)
     # Reuse existing copy for an omitted summary; no new claims or quotes.
     # Its existing summarySupportedBy references still face evidence checks.
@@ -24,19 +37,19 @@ def normalize_reader_copy(draft, converter):
     if isinstance(zh, dict):
         for key in ("title", "summary"):
             if isinstance(zh.get(key), str):
-                zh[key] = converter.convert(zh[key])
+                zh[key] = convert(zh[key])
         if isinstance(zh.get("body"), list):
-            zh["body"] = [converter.convert(p) if isinstance(p, str) else p
+            zh["body"] = [convert(p) if isinstance(p, str) else p
                           for p in zh["body"]]
     flash = result.get("flash")
     if isinstance(flash, dict) and isinstance(flash.get("zh"), str):
-        flash["zh"] = converter.convert(flash["zh"])
+        flash["zh"] = convert(flash["zh"])
     incident = result.get("incident")
     if isinstance(incident, dict):
         for key in ("phase", "location", "desc"):
             block = incident.get(key)
             if isinstance(block, dict) and isinstance(block.get("zh"), str):
-                block["zh"] = converter.convert(block["zh"])
+                block["zh"] = convert(block["zh"])
     return result
 
 
