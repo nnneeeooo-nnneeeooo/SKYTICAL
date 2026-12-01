@@ -25,6 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/flightwatch.py
+            /pipeline/adsb.py
+            /pipeline/common.py
+            /config/tw_civil_airports.json
+            /config/normal_airport_operations.json
+            /config/airline_icao_codes.json
+            /config/rare_aircraft_watchlist.json
+            /config/aircraft_types.json
+            /data/flightwatch/
           ref: ${{ github.ref }} # branch tip, not the trigger commit: a queued run must see the previous run's state
 
       - uses: actions/setup-python@v6

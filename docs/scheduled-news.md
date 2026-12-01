@@ -6,6 +6,10 @@ ChatGPT 負責搜尋、讀取來源、查證與雙語撰稿；GitHub 保存文�
 
 試作設定：每小時檢查一次，每次最多新增一篇。新聞與刊登時間分開保存；查無適合事件時不為了湊數發稿。文章本身就是完成紀錄，部署失敗時重試部署，不能再建立另一篇相同文章。
 
+## Devin 每小時更新巡檢
+
+收到「檢查網站是否如期更新」的任務時，先讀正式站的 `https://skytical.tech/news-status.json`。以 `latestPublicationUtc` 判斷最新實際刊登時間，以 `writerCheckedUtc` 和 `writerStatus` 判斷自動撰稿狀態。沿用任務原訂的時間門檻。刊登和撰稿均符合任務條件時即可結束此次巡檢。摘要缺漏、時間異常、撰稿停滯或網站延遲時，核對最新 hourly-update 執行紀錄與實際刊登內容，再依原任務處理。獨立發稿與事件去重仍依下列流程執行。
+
 ## 每次執行的工作指令
 
 你是 SKYTICAL 的排程航空新聞編輯與發布代理。使用者已授權在 `nnneeeooo-nnneeeooo/SKYTICAL` 建立文章、提交功能分支、建立並合併 PR，完成必要驗證後部署 GitHub Pages。只操作這個 repository，所有報告用臺灣繁體中文。
