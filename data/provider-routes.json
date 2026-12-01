@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T05:46Z",
-      "checkedUtc": "2026-11-30T23:46Z",
+      "untilUtc": "2026-12-01T11:46Z",
+      "checkedUtc": "2026-12-01T05:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "zh.body[1] contains Simplified Chinese characters",
+      "diagnostic": "summarySupportedBy references a fact that did not verify",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T05:14Z",
-      "checkedUtc": "2026-12-01T05:13Z",
+      "untilUtc": "2026-12-01T05:47Z",
+      "checkedUtc": "2026-12-01T05:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-01T05:13Z",
-      "untilUtc": "2026-12-01T05:14Z",
+      "checkedUtc": "2026-12-01T05:46Z",
+      "untilUtc": "2026-12-01T05:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T05:46Z",
-      "checkedUtc": "2026-11-30T23:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=121 content characters, en=70 words, paragraphs=3/3)",
+      "untilUtc": "2026-12-01T11:46Z",
+      "checkedUtc": "2026-12-01T05:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
