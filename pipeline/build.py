@@ -4366,6 +4366,14 @@ def main() -> int:
             json.dumps(record, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    latest = max((a["published_dt"] for a in articles), default=None)
+    writer = stats_raw.get("newsWriter")
+    writer = writer if isinstance(writer, dict) else {}
+    (SITE_DIR / "news-status.json").write_text(json.dumps({
+        "latestPublicationUtc": latest.isoformat() if latest else None,
+        "writerCheckedUtc": writer.get("updatedUtc"),
+        "writerStatus": writer.get("status"),
+    }, separators=(",", ":")), encoding="utf-8")
     (SITE_DIR / "search-index.json").write_text(
         json.dumps(search_index_payload(articles, now), ensure_ascii=False,
                    separators=(",", ":")),

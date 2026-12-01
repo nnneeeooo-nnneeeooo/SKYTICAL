@@ -34,6 +34,11 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/schedule_relay.py
+            /.github/workflows/*.yml
 
       - name: Relay due schedules
         env:
