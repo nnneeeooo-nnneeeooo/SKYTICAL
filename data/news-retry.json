@@ -8852,7 +8852,7 @@
         "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
         "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=34115-Embraer-Auto-Takeoff-System-Earns-Anac-Certification"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "status": "waiting",
       "history": [
@@ -8863,8 +8863,8 @@
           "updatedUtc": "2026-12-01T00:47Z"
         }
       ],
-      "updatedUtc": "2026-12-01T11:46Z",
-      "nextRetryUtc": "2026-12-01T13:46Z",
+      "updatedUtc": "2026-12-01T13:46Z",
+      "nextRetryUtc": "2026-12-01T19:46Z",
       "failureClass": "content_validation",
       "title": "Embraer E195-E2 becomes world’s first airliner certified for automatic takeoff"
     },
@@ -8872,13 +8872,13 @@
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-and-milestone-sign-framework-agreement-to-streamline-helicopter-fleet-transitions"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-01T11:46Z",
+      "updatedUtc": "2026-12-01T13:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T13:46Z",
+      "nextRetryUtc": "2026-12-01T19:46Z",
       "title": "Airbus and Milestone sign framework agreement to streamline helicopter fleet…"
     },
     "ec1745d69e51eaa2c9deee82": {
@@ -8966,6 +8966,59 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-01T14:46Z",
       "title": "L3Harris blames network router incompatibility for airline grounding in US"
+    },
+    "f06f73edc2a2fa8a2f79c1b4": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/ostnes-helicopters-airbus-h125-h130-record-order",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-ostnes-helicopters-places-its-largest-order-yet-for-airbus-light-single-engine-helicopter-family"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-01T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T15:46Z",
+      "title": "Ostnes Helicopters orders 13 Airbus helicopters in record deal"
+    },
+    "d5b98c577c30cb57358c0747": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/faa-airbus-a220-freezing-fog-takeoff-ban",
+        "https://simpleflying.com/faa-airbus-a220-takeoff-ban-freezing-fog-engine-stall",
+        "https://www.aerotime.aero/articles/faa-airbus-a220-freezing-fog-takeoff-restriction",
+        "https://www.reuters.com/business/aerospace-defense/faa-says-airbus-a220s-cannot-take-off-freezing-fog-2026-11-30"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-01T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T15:46Z",
+      "title": "FAA restricts Airbus A220 takeoffs in freezing fog over engine stall risk"
+    },
+    "34af39a0e8bcfa7e97f674c4": {
+      "sourceUrls": [
+        "https://simpleflying.com/video/westjet-passenger-tries-to-bribe-crew-for-premium-seat-turns-aggressive-when-told-no"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T19:46Z",
+      "title": "WestJet Passenger Tries To Bribe Crew For Premium Seat, Turns Aggressive When Told No",
+      "items": [
+        {
+          "url": "https://simpleflying.com/video/westjet-passenger-tries-to-bribe-crew-for-premium-seat-turns-aggressive-when-told-no/",
+          "title": "WestJet Passenger Tries To Bribe Crew For Premium Seat, Turns Aggressive When Told No",
+          "summary": "A recent WestJet passenger tried his luck with cabin crew in late-October, attempting to bribe a flight attendant to be upgraded to a premium seat. The flight, operating as WestJet flight 2555, was a scheduled service from Cancun to Toronto Pearson.",
+          "publishedUtc": "2026-12-01T13:27Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
