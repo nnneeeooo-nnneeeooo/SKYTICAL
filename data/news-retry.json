@@ -8431,45 +8431,6 @@
         }
       ]
     },
-    "0e98be73cbc35b7790434253": {
-      "sourceUrls": [
-        "https://www.chosun.com/jp/politics-national-jp/2026/12/01/DYZINZ56EZDNHIV5DR3LAJMBM4",
-        "https://www.chosunonline.com/site/data/html_dir/2026/12/01/2026120180009.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-30T17:39Z"
-        }
-      ],
-      "updatedUtc": "2026-12-01T03:05Z",
-      "nextRetryUtc": "2026-12-01T09:05Z",
-      "failureClass": "source_insufficient",
-      "title": "ロシア軍機対応で出撃したF16C、帰還時に滑走路逸脱…韓国空軍は公表せず",
-      "items": [
-        {
-          "url": "https://www.chosunonline.com/site/data/html_dir/2026/12/01/2026120180009.html",
-          "title": "ロシア軍機対応で出撃したF16C、帰還時に滑走路逸脱…韓国空軍は公表せず",
-          "summary": "",
-          "publishedUtc": "2026-12-01T00:20Z",
-          "source": "朝鮮日報",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.chosun.com/jp/politics-national-jp/2026/12/01/DYZINZ56EZDNHIV5DR3LAJMBM4/",
-          "title": "ロシア軍機対応で出撃したF-16C、帰還中に滑走路逸脱…空軍は公表せず",
-          "summary": "",
-          "publishedUtc": "2026-11-30T15:54Z",
-          "source": "조선일보",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "8e8e4c731848dc290b74bba6": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/2e75816b2239f5f441f895bf51eb4562dc5bc7fe"
@@ -8499,12 +8460,12 @@
         "https://www.cna.com.tw/newsworld/article/20261201n001"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-01T06:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-01T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T12:46Z",
+      "nextRetryUtc": "2026-12-01T14:46Z",
       "title": "長榮航台北直飛印度德里首3班全滿 促商務與觀光交流"
     },
     "2a254ffbfa2eebb9dc631784": {
@@ -8877,12 +8838,12 @@
         "https://www.aerotime.aero/articles/boeing-mq-28-ghost-bat-first-air-to-ground-strike"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-01T10:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-01T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T12:46Z",
+      "nextRetryUtc": "2026-12-01T14:46Z",
       "title": "Boeing MQ-28 Ghost Bat combat drone completes first air-to-ground weapon test"
     },
     "317ea52d72bbc9a46d45c237": {
@@ -8942,6 +8903,69 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "0e98be73cbc35b7790434253": {
+      "sourceUrls": [
+        "https://www.chosun.com/jp/politics-national-jp/2026/12/01/DYZINZ56EZDNHIV5DR3LAJMBM4",
+        "https://www.chosun.com/jp/politics-national-jp/2026/12/01/DYZINZ56EZDNHIV5DR3LAJMBM4?outputType=native",
+        "https://www.chosunonline.com/site/data/html_dir/2026/12/01/2026120180009.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-11-30T17:39Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T03:05Z"
+        }
+      ],
+      "updatedUtc": "2026-12-01T12:46Z",
+      "nextRetryUtc": null
+    },
+    "c2d1111793e61c20a686b5a1": {
+      "sourceUrls": [
+        "https://simpleflying.com/china-airlines-flight-review"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T18:46Z",
+      "title": "A Boeing 777, An Airbus A321neo & A Category 5 Typhoon: My China Airlines Flight Experience",
+      "items": [
+        {
+          "url": "https://simpleflying.com/china-airlines-flight-review/",
+          "title": "A Boeing 777, An Airbus A321neo & A Category 5 Typhoon: My China Airlines Flight Experience",
+          "summary": "China Airlines operates a diverse range of aircraft, connecting Taiwan to destinations across the Indo-Pacific and beyond.",
+          "publishedUtc": "2026-12-01T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "9521100f2acf9a3d49ab33a5": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/l3harris-network-router-incompatibility-airline-grounding-usa",
+        "https://www.reuters.com/business/aerospace-defense/l3harris-blames-router-incompatibility-us-ground-stop-2026-12-01"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T12:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T14:46Z",
+      "title": "L3Harris blames network router incompatibility for airline grounding in US"
     }
   }
 }
