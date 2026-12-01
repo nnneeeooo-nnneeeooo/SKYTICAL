@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-01T17:46Z",
       "untilUtc": "2026-12-01T23:46Z",
+      "checkedUtc": "2026-12-01T17:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T16:47Z",
-      "checkedUtc": "2026-12-01T16:46Z",
+      "untilUtc": "2026-12-01T18:47Z",
+      "checkedUtc": "2026-12-01T18:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T16:47Z",
-      "checkedUtc": "2026-12-01T16:46Z",
+      "checkedUtc": "2026-12-01T18:46Z",
+      "untilUtc": "2026-12-01T18:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-01T17:46Z",
-      "checkedUtc": "2026-12-01T11:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-02T00:46Z",
+      "checkedUtc": "2026-12-01T18:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=116 content characters, en=76 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
