@@ -77,6 +77,7 @@ jobs:
     permissions:
       contents: read
       pages: write
+      id-token: write
     outputs:
       should_deploy: ${{ steps.snapshot.outputs.should_deploy }}
     steps:
@@ -176,6 +177,20 @@ jobs:
           scan "nvapi-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|sk-ant-[A-Za-z0-9_-]{16,}|sk-or-v1-[A-Za-z0-9_-]{16,}|oc_sk_[A-Za-z0-9_-]{16,}|Bearer [A-Za-z0-9_./+-]{20,}" "secret-like string"
           scan "reasoning_content|<think>" "reasoning trace"
           echo "scan: site/ and data/ clean"
+
+      - name: Publish the filtered radar JSON
+        if: steps.snapshot.outputs.should_deploy == 'true'
+        run: |
+          set -euo pipefail
+          token=$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=skytical-radar-feed" | jq -er .value)
+          echo "::add-mask::$token"
+          curl --fail-with-body --silent --show-error --retry 2 \
+            -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            --upload-file site/assets/radar.json \
+            --write-out 'Radar upload: %{size_upload} bytes, HTTP %{http_code}\n' \
+            https://skytical-radar-feed.workspace-672550.chatgpt.site/radar.json
 
       - uses: actions/upload-artifact@v7
         if: steps.snapshot.outputs.should_deploy == 'true' && (github.event_name != 'push' && inputs.rebuild_site != true)
