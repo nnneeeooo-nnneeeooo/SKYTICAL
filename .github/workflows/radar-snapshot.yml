@@ -72,7 +72,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
-      group: skytical-radar-build
+      group: skytical-radar-build-${{ (github.event_name == 'push' || inputs.rebuild_site == true) && 'site' || 'feed' }}
       cancel-in-progress: true
     permissions:
       contents: read
