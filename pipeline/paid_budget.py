@@ -32,21 +32,17 @@ def enabled():
 
 
 def policy():
-    """Rates and a notification threshold only; neither day nor month is capped."""
+    """Load pricing, the Taipei daily cap and the usage notification threshold."""
     with CONFIG_PATH.open(encoding="utf-8") as stream:
         row = json.load(stream)
-    # Preserve the original strict configuration validation, now without
-    # treating the daily notification threshold as a monetary spending cap.
     for key, value in row.items():
-        if key == "daily_limit_usd" and value is None:
-            continue
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise BudgetDenied("invalid paid usage accounting configuration")
     for key in ("daily_warning_usd", "input_usd_per_million", "output_usd_per_million"):
         if row.get(key, 0) <= 0:
             raise BudgetDenied("invalid paid usage accounting configuration")
-    if row.get("daily_limit_usd") is not None:
-        raise BudgetDenied("daily spending must remain uncapped")
+    if "daily_limit_usd" not in row:
+        raise BudgetDenied("missing paid daily spending cap")
     return row
 
 
@@ -131,11 +127,14 @@ def _model_policy(model):
 def reserve(payload, purpose="draft", model=OPENAI_DEFAULT_MODEL, now=None):
     if not enabled():
         return None
+    if (os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("GITHUB_REF_NAME", "main") != "main"):
+        raise BudgetDenied("paid CI requests require the shared main branch budget")
     if purpose not in {"draft", "review", "summary"}:
         raise BudgetDenied("unknown paid budget purpose")
     cfg = _model_policy(model)
     tools = payload.get("max_tool_calls", 0) if payload.get("tools") else 0
-    if payload.get("tools") and not tools:
+    if payload.get("tools") and (type(tools) is not int or tools <= 0):
         raise BudgetDenied("unbounded paid tools")
     # UTF-8 bytes conservatively bound prompt tokens, with room for framing.
     inputs = len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) + 4096
@@ -147,6 +146,10 @@ def reserve(payload, purpose="draft", model=OPENAI_DEFAULT_MODEL, now=None):
     day, month = local.date().isoformat(), local.strftime("%Y-%m")
     with _locked() as row:
         daily = row["days"].setdefault(day, {})
+        if daily.get("total", 0) + amount > _micros(cfg["daily_limit_usd"]):
+            raise BudgetDenied(
+                f"OpenAI daily budget cannot cover this request "
+                f"(US${cfg['daily_limit_usd']:.2f}, {day} Taipei)")
         monthly = row["months"].setdefault(month, {})
         token = uuid.uuid4().hex
         row["reservations"][token] = {"day": day, "month": month, "purpose": purpose, "micros": amount}

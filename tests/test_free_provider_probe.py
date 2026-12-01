@@ -59,6 +59,14 @@ def main():
             result = probe.prepare_routes(attempted, now, validate, force=True)
         assert [x.model for x in result] == [nim.model, probe.FALLBACK_MODEL, paid.model]
         assert attempted == result, 'added free fallback remains in usage accounting'
+        rows = probe.load_routes()
+        assert rows[nim.label]['probeVersion'] > probe.PROBE_VERSION
+        rows[nim.label]['probeVersion'] = probe.PROBE_VERSION
+        probe.save_json(probe.HEALTH_PATH, {'routes': rows})
+        assert nim.label not in probe.load_routes()
+        with patch.object(probe, 'catalog', return_value={nim.model}):
+            assert nim in probe.prepare_routes([nim, paid], now, validate, time_budget=240)
+        assert calls[-1][0] == nim.label and calls[-1][2]['tries'] == 2
         blocked = providers.OpenRouterProvider('particle-ai/particle-1:free')
         attempted = [blocked, paid]
         with patch.object(probe.requests, 'get') as get:

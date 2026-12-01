@@ -6,8 +6,8 @@ site. This is deliberately scoped to the briefing only - articles are
 still written exclusively from pipeline-fetched material.
 
 Guard rails (code, not prompt-trust):
-- Production uses OpenAI Fallback Responses web_search with MAX reasoning;
-  the previous Gemini path remains an explicit compatibility fallback.
+- Free-first production tries Gemini search before the optional OpenAI
+  Responses web_search fallback.
 - Cited URLs NEVER come from model text: each item must reference the
   grounding chunks the search tool actually retrieved (sourceChunks indices), and
   the rendered links are those chunk URIs. A typed/hallucinated URL has
@@ -35,6 +35,7 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 import requests
+from requests.exceptions import RequestException
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import is_google_news_url, squash_text  # noqa: E402
@@ -267,8 +268,24 @@ def _hard_quota_exhausted(response_text: str) -> bool:
 
 def call_grounded(window) -> tuple[dict | None, SimpleNamespace | None]:
     """Grounded search with model-level quota/unavailability fallback."""
-    if os.environ.get("BRIEFING_GROUNDED_PROVIDER", "").strip().lower() == "openai":
+    from editorial_policy import free_first_enabled
+
+    allow_openai = os.environ.get("BRIEFING_GROUNDED_PROVIDER", "").strip().lower() == "openai"
+    if allow_openai and not free_first_enabled():
         return call_openai_grounded(window)
+    try:
+        data, provider = _call_gemini_grounded(window)
+    except (RuntimeError, ValueError, RequestException):
+        if not allow_openai:
+            raise
+        print("briefing: Gemini grounding unavailable; checking OpenAI budget")
+    else:
+        if data is not None or not allow_openai:
+            return data, provider
+    return call_openai_grounded(window)
+
+
+def _call_gemini_grounded(window):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None, None
@@ -291,11 +308,15 @@ def call_grounded(window) -> tuple[dict | None, SimpleNamespace | None]:
     for model in GROUNDED_MODELS:
         if not model_route_allowed("gemini", model):
             continue
-        resp = requests.post(
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent",
-            json=payload, timeout=TIMEOUT,
-            headers={"x-goog-api-key": key})
+        try:
+            resp = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent",
+                json=payload, timeout=TIMEOUT,
+                headers={"x-goog-api-key": key})
+        except RequestException as exc:
+            failures.append(f"{model}={type(exc).__name__}")
+            continue
         if resp.status_code == 200:
             data = resp.json()
             meta = data.get("usageMetadata") or {}

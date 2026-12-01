@@ -87,6 +87,7 @@ import source_recovery
 from source_recovery import recover as recover_sources
 from providers import (
     GeminiProvider,
+    NVIDIA_DEFAULT_MODEL,
     ProviderAuthError,
     ProviderError,
     ProviderQuotaError,
@@ -1157,6 +1158,17 @@ def group_prompt(group: dict) -> str:
 
 
 def _draft_from_sources(provider, group: dict, user_prompt: str):
+    if (getattr(provider, "name", "") == "nvidia"
+            and getattr(provider, "model", "") == NVIDIA_DEFAULT_MODEL):
+        user_prompt += (
+            "\n\nBefore emitting JSON, assemble the evidence first. "
+            "Copy each sourceQuote unchanged from one contiguous passage with its exact URL. "
+            "Write one claim per quote, including only names, dates and quantities found in it. "
+            "Reference only those verified current-source fact IDs in the headline and summary. "
+            "Prefer a source-supported publish_brief when the evidence is short. "
+            "Provide zh and en summaries, body arrays of strings and a boolean flash.hot. "
+            "Use 臺灣繁體中文 for reader-facing zh fields. Leave quotes, URLs and evidence values unchanged."
+        )
     if isinstance(provider, GeminiProvider) and provider.model == GEMINI_HYDROGEN_MODEL:
         urls = []
         for item in group.get("items") or []:
@@ -1731,6 +1743,24 @@ def _preferred_attempt_cap(provider):
 
 def _free_attempt_cap(route_count):
     return max(MAX_MODEL_ATTEMPT_SECONDS, FREE_DRAFT_TIME_TARGET_PER_STORY / route_count)
+
+
+def _editorial_audit(group, draft, writer, alive, deadline, free_first):
+    paid = next((provider for provider in alive if provider.name == "openai"), None)
+    if free_first:
+        free = [provider for provider in alive
+                if is_free_provider(provider) and provider.label != writer.label]
+        free.sort(key=lambda provider: provider.name == writer.name)
+        for provider in free:
+            with draft_timeout(MAX_MODEL_ATTEMPT_SECONDS):
+                result = luna_editorial.audit(provider, draft, group)
+            if result["status"] != "unavailable":
+                return result, provider
+        if not luna_editorial.important(group):
+            # Routine drafts already cleared every machine evidence gate.
+            return {"status": "unavailable", "issues": []}, None
+    with draft_timeout(_provider_attempt_allowance(paid, deadline)):
+        return luna_editorial.audit(paid, draft, group), paid
 
 
 def _probe_draft(provider, group, **kwargs):
@@ -3582,7 +3612,7 @@ def main() -> None:
                 tries = 2 if (is_fallback or provider is story_providers[0]
                               or not fallback_repair_used) else 1
                 if free_first and not is_fallback:
-                    tries = 1
+                    tries = getattr(provider, "validation_attempts", 1)
                     attempt_cap = _free_attempt_cap(free_count)
                 elif luna_editorial.enabled() and not is_fallback:
                     tries = 1  # switch platforms before spending time on repairs
@@ -3712,28 +3742,34 @@ def main() -> None:
                     final_model)
                 continue
             if luna_editorial.selected(group):
-                reviewer = next((p for p in accounted_providers if p.name == "openai" and p in alive), None)
                 result = {"status": "unavailable", "issues": []}
+                optional_audit = free_first and not luna_editorial.important(group)
+                required_reaudit = False
                 try:
-                    with draft_timeout(_provider_attempt_allowance(reviewer, draft_deadline)):
-                        result = luna_editorial.audit(reviewer, draft, group)
+                    result, reviewer = _editorial_audit(
+                        group, draft, writer, alive, draft_deadline, free_first)
                     if result["status"] == "issues" and reviewer is not None:
+                        required_reaudit = True
                         import json
                         feedback = json.dumps({"previousDraft": draft, "verifiedIssues": result["issues"]}, ensure_ascii=False)
+                        rewriter = writer if free_first and is_free_provider(writer) else reviewer
                         draft, verified = _validated_draft(
-                            reviewer, group, 1, ai_calls, run_trace,
-                            deadline=draft_deadline, editorial_feedback=feedback)
+                            rewriter, group, 1, ai_calls, run_trace,
+                            deadline=group_deadline if free_first else draft_deadline,
+                            editorial_feedback=feedback)
                         if draft is None or draft.get("status") == "reject":
                             result = {"status": "issues", "issues": []}
                         else:
-                            writer = reviewer
-                            with draft_timeout(_provider_attempt_allowance(reviewer, draft_deadline)):
-                                result = luna_editorial.audit(reviewer, draft, group)
+                            writer = rewriter
+                            result, _ = _editorial_audit(
+                                group, draft, writer, alive, draft_deadline, free_first)
                 except DraftInvalid:
                     result = {"status": "issues", "issues": []}
                 except Exception:
                     result = {"status": "unavailable", "issues": []}
-                if result["status"] != "pass":
+                if (result["status"] != "pass" and
+                        not (optional_audit and not required_reaudit
+                             and result["status"] == "unavailable")):
                     skipped += 1
                     retry_ledger.failure(group, content=result["status"] == "issues")
                     run_trace.finish("retry_pending", "editorial_audit_held", writer.label)

@@ -864,6 +864,9 @@ class NvidiaProvider:
         self.model = (model or os.environ.get("AVWIRE_NVIDIA_MODEL")
                       or NVIDIA_DEFAULT_MODEL)
         self.label = f"{self.name}:{self.model}"
+        if self.name == "nvidia" and self.model == NVIDIA_DEFAULT_MODEL:
+            self.validation_attempts = 2
+            self.include_previous_draft_in_retry = False
         self.http_calls = 0  # real API spend incl. format-repair calls
         self.repair_calls = 0
         self.http_duration_ms = 0

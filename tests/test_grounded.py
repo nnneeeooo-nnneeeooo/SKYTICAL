@@ -335,6 +335,16 @@ check("OpenAI usage shim records paid call and prevents duplicate upper-layer re
       and shim.usage["outputTokens"] == 45
       and (not usage or len(usage_calls) == 1))
 
+from unittest.mock import Mock, patch
+
+free_result = ({"free": True}, None)
+with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true"}), \
+        patch.object(grounded, "_call_gemini_grounded", return_value=free_result) as free_search, \
+        patch.object(grounded, "call_openai_grounded", new=Mock()) as paid_search:
+    check("free-first grounding uses Gemini before the configured OpenAI fallback",
+          grounded.call_grounded(window) == free_result
+          and free_search.call_count == 1 and not paid_search.called)
+
 # No key is a clean zero-network result; incomplete responses are not adapted.
 del os.environ["OPENAI_API_KEY"]
 before = len(captured_openai)

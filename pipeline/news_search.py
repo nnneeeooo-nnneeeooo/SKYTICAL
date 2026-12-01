@@ -1,7 +1,6 @@
-"""Bounded OpenAI news discovery; only independently fetched pages enter dedupe.
+"""Bounded model-assisted discovery; only independently fetched pages enter dedupe.
 
-Search summaries and model-supplied dates are never article evidence. Calls
-and provenance use the actual gpt-6-luna model identifier.
+Search summaries and model-supplied dates are never article evidence.
 """
 from __future__ import annotations
 import json
@@ -16,6 +15,7 @@ from bs4 import BeautifulSoup
 from common import DATA_DIR, SOURCES, load_json, save_json, now_utc, parse_iso, iso_minute, norm_url
 import fulltext
 import grounded
+from editorial_policy import free_first_enabled
 
 STATE_PATH = DATA_DIR / 'news-search.json'
 MAX_PAGES = 8
@@ -124,8 +124,10 @@ def cached_items(now=None, path=None):
 def main():
     if os.environ.get('NEWS_WEB_SEARCH', '').lower() != 'true':
         return
-    if not os.environ.get('OPENAI_API_KEY'):
-        print('news-search: skipped (OpenAI credentials unavailable)')
+    free_first = free_first_enabled()
+    key_name = 'GEMINI_API_KEY' if free_first else 'OPENAI_API_KEY'
+    if not os.environ.get(key_name):
+        print('news-search: skipped (search credentials unavailable)')
         return
     now = now_utc()
     state = load_json(STATE_PATH, {})
@@ -141,7 +143,15 @@ def main():
     save_json(STATE_PATH, state)
     try:
         window = SimpleNamespace(window_start=now - timedelta(hours=24), window_end=now)
-        data, _ = grounded.call_openai_grounded(window)
+        if free_first:
+            data, provider = grounded.call_grounded(window)
+        else:
+            data, provider = grounded.call_openai_grounded(window)
+        if data is None:
+            raise RuntimeError('no model search result')
+        if provider is not None and not getattr(provider, 'usage_recorded', False):
+            import usage
+            usage.record_providers([provider])
         sections, _ = grounded.sanitize_items(data, [], {}, now, window)
         urls = list(dict.fromkeys(norm_url(s['url']) for rows in sections.values()
                                  for item in rows for s in item['sources']
@@ -150,6 +160,8 @@ def main():
         for url in urls:
             item = fetch_candidate(url, now)
             if item:
+                if provider is not None:
+                    item['discoveredBy'] = provider.label
                 found.append(item)
         # Preserve still-fresh discoveries until expiry, even if a later sweep is empty.
         by_url = {norm_url(x['url']): x for x in state['items']}
