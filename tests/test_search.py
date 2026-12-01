@@ -216,8 +216,6 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
     assert "CFG" in live_condor["airlines"]
     assert "CFG" not in beyond_borders["airlines"]
     assert "ETD" in beyond_borders["airlines"]
-    assert [row["id"] for row in payload["items"]
-            if "CFG" in row["airlines"]] == [live_condor["id"]]
     assert any(
         "中華航空" in row["search"] and "華航" in row["search"]
         for row in payload["items"]

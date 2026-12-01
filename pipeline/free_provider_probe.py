@@ -16,7 +16,7 @@ from common import DATA_DIR, ROOT, iso_minute, load_json, now_utc, parse_iso, sa
 from draft_recovery import draft_timeout
 from editorial_policy import is_free_provider
 from model_config import model_route_allowed
-from providers import (NvidiaProvider, ProviderError, classify_failure,
+from providers import (NVIDIA_DEFAULT_MODEL, NvidiaProvider, ProviderError, classify_failure,
                        safe_api_error, safe_failure_message)
 
 HEALTH_PATH = DATA_DIR / "provider-routes.json"
@@ -24,8 +24,13 @@ FIXTURE_PATH = ROOT / "config" / "free_provider_probe.json"
 PROBE_SECONDS = 180
 # API signatures/prompts change independently of the model ID.
 PROBE_VERSION = 3
+NEMOTRON_ULTRA_ROUTE = f"nvidia:{NVIDIA_DEFAULT_MODEL}"
 FALLBACK_MODEL = "qwen/qwen3.5-397b-a17b"
 MODEL_QUOTA_PROVIDERS = frozenset({"gemini", "groq"})
+
+
+def _probe_version(label):
+    return PROBE_VERSION + (label == NEMOTRON_ULTRA_ROUTE)
 
 
 def load_routes():
@@ -39,7 +44,7 @@ def load_routes():
             parse_iso(row["untilUtc"])
         except (KeyError, TypeError, ValueError):
             continue
-        if row.get("probeVersion") == PROBE_VERSION:
+        if row.get("probeVersion") == _probe_version(label):
             kept[label] = {k: row.get(k) for k in (
                 "status", "untilUtc", "checkedUtc", "failureClass", "diagnostic", "probeVersion", "schemaMode")}
     return kept
@@ -56,7 +61,7 @@ def record(label, *, passed=False, failure="provider_failure", diagnostic="", no
                    "untilUtc": iso_minute(now + cooldown),
                    "failureClass": None if passed else failure,
                    "diagnostic": None if passed else safe_failure_message(diagnostic),
-                   "probeVersion": PROBE_VERSION,
+                   "probeVersion": _probe_version(label),
                    "schemaMode": schema_mode if schema_mode in {"native", "prompt"} else None}
     save_json(HEALTH_PATH, {"schemaVersion": 1, "routes": rows})
     return rows[label]
@@ -189,9 +194,10 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
             if deadline - started < 30:
                 deferred += 1
                 continue
-            tries = 1 if time_budget is not None else 2
+            tries = getattr(provider, "validation_attempts", 1) if time_budget is not None else 2
             draft, facts = validate(provider, fixture, tries=tries,
-                                    deadline=min(deadline, started + tries * PROBE_SECONDS),
+                                    deadline=min(deadline, started + (
+                                        PROBE_SECONDS if time_budget is not None else tries * PROBE_SECONDS)),
                                     max_attempt_seconds=PROBE_SECONDS)
             passed = (isinstance(draft, dict) and draft.get("status") in {"publish", "publish_brief"} and bool(facts))
             if not passed:

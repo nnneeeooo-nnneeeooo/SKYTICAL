@@ -56,10 +56,12 @@ def _ask(content, *, max_output_tokens=2048):
         "input": [{"role": "user", "content": content}],
         "text": {"format": {"type": "json_object"}},
     }
-    response = requests.post(
-        API_URL, headers={"Authorization": f"Bearer {key}",
-                          "Content-Type": "application/json"},
-        json=payload, timeout=(10, 120))
+    from paid_budget import post
+    response = post(
+        lambda url, body, **kwargs: requests.post(url, json=body, **kwargs),
+        API_URL, payload, model=MODEL,
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        timeout=(10, 120))
     return _text(response)
 
 

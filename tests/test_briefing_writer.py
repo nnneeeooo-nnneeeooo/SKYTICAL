@@ -114,6 +114,21 @@ check("valid output is a single initial MAX-effort batch",
       len(provider.calls) == 1 and provider.calls[0]["repair"] is False
       and provider.calls[0]["schema"] == writer.SCHEMA)
 
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+bad_free = SimpleNamespace(name="gemini", model="first-free", label="gemini:first-free",
+                           max_attempt_seconds=60, draft=Mock(return_value={"items": []}))
+good_free = SimpleNamespace(name="nvidia", model="second-free", label="nvidia:second-free",
+                            max_attempt_seconds=60, draft=Mock(return_value={"items": [valid_row()]}))
+unused_paid = FakeProvider([])
+with patch.object(writer, "_free_writers", return_value=[bad_free, good_free]):
+    free_ok, free_brief = run_with(unused_paid)
+check("free writers run in order and valid free output avoids OpenAI",
+      free_ok and bad_free.draft.call_count == good_free.draft.call_count == 1
+      and not unused_paid.calls
+      and free_brief["generation_model"]["model"] == good_free.model)
+
 # Punctuation-only defects are normalized in one batch and summaries retain
 # their valid semicolon punctuation.
 punctuation_row = valid_row(

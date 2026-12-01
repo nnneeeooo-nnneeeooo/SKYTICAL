@@ -21,6 +21,7 @@ PAYLOAD = {"input": "source", "max_output_tokens": 48000}
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("AVWIRE_PAID_BUDGET_ENABLED", "true")
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
     monkeypatch.setattr(budget, "DATA_DIR", tmp_path)
     monkeypatch.setattr(sync, "PATH", tmp_path / "paid-budget.json")
     monkeypatch.setattr(sync, "BASE", tmp_path / ".paid-budget-base.json")
@@ -79,31 +80,40 @@ def test_invalid_explicit_output_limit_is_rejected(invalid):
         budget.reserve({"input": "source", "max_output_tokens": invalid}, now=NOW)
 
 
-def test_uncapped_output_allows_monthly_and_optional_spending():
-    seed(day=39000000, month=79000000, optional=50000000)
+def test_daily_cap_is_shared_by_all_purposes_without_a_monthly_cap():
+    seed(day=0, month=79000000, optional=50000000)
     for purpose in ("draft", "review", "summary"):
         assert budget.reserve({"input": "source"}, purpose, now=NOW)
     assert read()["months"]["2026-11"]["total"] > 79000000
-
-
-def test_no_monthly_or_daily_cap_blocks_http():
-    seed(day=29999000, month=99999000)
-    response = Mock()
-    response.json.return_value = {
-        "usage": {"input_tokens": 20000, "output_tokens": 10000}}
-    sender = Mock(return_value=response)
+    sender = Mock()
     with patch.object(budget, "datetime") as clock:
         clock.now.return_value = NOW
-        assert budget.post(sender, "unused", PAYLOAD) is response
-    sender.assert_called_once()
-    assert read()["months"]["2026-11"]["total"] > 99999000
+        with pytest.raises(budget.BudgetDenied, match="US[$]0.25"):
+            budget.post(sender, "unused", {"input": "source"}, purpose="review")
+    sender.assert_not_called()
 
 
-def test_unlimited_daily_budget_allows_spending_above_old_cap():
-    seed(day=5000000, month=5000000)
-    assert budget.policy()["daily_limit_usd"] is None
+def test_daily_cap_accepts_exact_fit_and_resets_at_taipei_midnight():
+    from datetime import timedelta
+
+    probe = budget.reserve(PAYLOAD, now=NOW)
+    amount = read()["reservations"][probe]["micros"]
+    seed(day=250000 - amount, month=250000 - amount)
     assert budget.reserve(PAYLOAD, now=NOW)
-    assert read()["days"]["2026-11-01"]["total"] > 5000000
+    assert read()["days"]["2026-11-01"]["total"] == 250000
+    with pytest.raises(budget.BudgetDenied):
+        budget.reserve(PAYLOAD, now=NOW)
+    assert budget.reserve(PAYLOAD, now=NOW + timedelta(days=1))
+    assert read()["days"]["2026-11-02"]["total"] == amount
+
+
+def test_paid_ci_cannot_use_a_separate_branch_budget(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF_NAME", "feature")
+    sender = Mock()
+    with pytest.raises(budget.BudgetDenied, match="shared main branch"):
+        budget.post(sender, "unused", PAYLOAD)
+    sender.assert_not_called()
 
 
 def test_review_and_summary_have_no_separate_spending_caps():
@@ -144,8 +154,8 @@ def test_corrupt_ledger_fails_closed(bad):
 
 
 def test_search_and_unknown_model_are_bounded():
-    token = budget.reserve({**PAYLOAD, "tools": [{"type": "web_search"}], "max_tool_calls": 4}, now=NOW)
-    assert read()["reservations"][token]["micros"] > 190000
+    with pytest.raises(budget.BudgetDenied, match="daily budget"):
+        budget.reserve({**PAYLOAD, "tools": [{"type": "web_search"}], "max_tool_calls": 4}, now=NOW)
     with pytest.raises(budget.BudgetDenied):
         budget.reserve({**PAYLOAD, "tools": [{}]}, now=NOW)
     with pytest.raises(budget.BudgetDenied):
@@ -164,16 +174,18 @@ def test_luna_usage_is_reserved_and_settled_at_luna_rates():
 
 def test_two_dollar_settled_warning_is_emitted_once(capsys):
     seed(day=1990000, month=1990000)
-    for _ in range(3):
-        token = budget.reserve(PAYLOAD, now=NOW)
-        budget.settle(token, {"usage": {"input_tokens": 20000, "output_tokens": 10000}})
+    with patch.object(budget, "policy", return_value={**budget.policy(), "daily_limit_usd": 3}):
+        for _ in range(3):
+            token = budget.reserve(PAYLOAD, now=NOW)
+            budget.settle(token, {"usage": {"input_tokens": 20000, "output_tokens": 10000}})
     assert capsys.readouterr().out.count("::warning::") == 1
     assert read()["days"]["2026-11-01"]["warned_usd2"] == 1
 
 
 def test_preflight_reservation_does_not_trigger_two_dollar_warning(capsys):
     seed(day=1900000, month=1900000)
-    token = budget.reserve({"input": "source"}, now=NOW)
+    with patch.object(budget, "policy", return_value={**budget.policy(), "daily_limit_usd": 3}):
+        token = budget.reserve({"input": "source"}, now=NOW)
     assert token
     assert "warned_usd2" not in read()["days"]["2026-11-01"]
     assert "::warning::" not in capsys.readouterr().out
@@ -184,8 +196,9 @@ def test_legacy_low_warning_does_not_suppress_new_two_dollar_threshold(capsys):
     row = read()
     row["days"]["2026-11-01"]["warned"] = 1
     budget.save_json(budget._path(), row)
-    token = budget.reserve(PAYLOAD, now=NOW)
-    budget.settle(token, {"usage": {"input_tokens": 20000, "output_tokens": 10000}})
+    with patch.object(budget, "policy", return_value={**budget.policy(), "daily_limit_usd": 3}):
+        token = budget.reserve(PAYLOAD, now=NOW)
+        budget.settle(token, {"usage": {"input_tokens": 20000, "output_tokens": 10000}})
     assert capsys.readouterr().out.count("::warning::") == 1
     assert read()["days"]["2026-11-01"]["warned_usd2"] == 1
 
@@ -221,16 +234,22 @@ def test_sync_does_not_overwrite_concurrent_remote_change(monkeypatch):
     put.assert_not_called()
 
 
-def test_shared_file_lock_tracks_parallel_uncapped_reservations():
+def test_shared_file_lock_prevents_parallel_reservations_exceeding_cap():
     from concurrent.futures import ThreadPoolExecutor
 
+    def reserve(_):
+        try:
+            return budget.reserve(PAYLOAD, now=NOW)
+        except budget.BudgetDenied:
+            return None
+
     with ThreadPoolExecutor(max_workers=8) as pool:
-        tokens = list(pool.map(lambda _: budget.reserve(PAYLOAD, now=NOW), range(8)))
+        tokens = [token for token in pool.map(reserve, range(16)) if token]
     row = read()
-    assert len(tokens) == len(set(tokens)) == 8
+    assert len(tokens) == len(set(tokens)) == 10
     assert row["days"]["2026-11-01"]["total"] == sum(
         hold["micros"] for hold in row["reservations"].values())
-    assert row["days"]["2026-11-01"]["total"] > 150000
+    assert 225000 < row["days"]["2026-11-01"]["total"] <= 250000
 
 
 def test_ci_persists_every_request_hold_then_settled_usage(monkeypatch):
@@ -324,7 +343,7 @@ def test_two_dollar_issue_notification_is_assigned_and_deduplicated(monkeypatch)
         notice = post.call_args.kwargs["json"]
         assert notice["title"] == "SKYTICAL OpenAI API daily USD 2 alert 2026-11-01"
         assert notice["assignees"] == ["owner"]
-        assert "不會限制或停止 API" in notice["body"]
+        assert "每日呼叫另受臺灣時間的站內預算限制" in notice["body"]
 
         found.json.return_value = {"items": [{"title": "SKYTICAL Terra API daily USD 2 alert 2026-11-01"}]}
         sync._notify_daily_usage(repo, headers, read(), now=NOW)

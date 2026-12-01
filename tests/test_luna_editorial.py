@@ -50,17 +50,40 @@ def test_dead_routes_do_not_receive_calls():
     assert [p.name for p in editorial.routes(story(), rows, rows[1:])] == ["nvidia", "openai"]
 
 
-def test_scheduled_routes_prioritize_terra_by_story_importance(monkeypatch):
+def test_scheduled_routes_try_all_eligible_free_models_before_luna(monkeypatch):
     monkeypatch.setenv("AVWIRE_FREE_FIRST", "true")
     first = provider("gemini", "gemini-3.6-flash")
     second = provider("nvidia")
     third = provider("cloudflare")
-    terra = provider("openai", "gpt-6-luna")
-    rows = [first, second, third, terra]
-    assert list(editorial.routes(story(), rows, rows)) == [first, second, terra, third]
+    sibling = provider("gemini", "gemini-3.5-flash")
+    luna = provider("openai", "gpt-6-luna")
+    rows = [luna, first, second, third, sibling]
+    expected = [first, second, third, sibling, luna]
+    assert list(editorial.routes(story(), rows, rows)) == expected
     urgent = story("Airliner crash at airport")
-    assert list(editorial.routes(urgent, rows, rows)) == [terra, first, second, third]
-    assert list(editorial.routes(urgent, rows, rows[:-1])) == rows[:-1]
+    assert list(editorial.routes(urgent, rows, rows)) == expected
+    assert list(editorial.routes(urgent, rows, rows[1:])) == rows[1:]
+
+
+def test_free_editorial_audit_uses_independent_models_before_openai(monkeypatch):
+    import write
+    from unittest.mock import Mock
+
+    writer = provider("gemini", "gemini-3.6-flash")
+    writer.label = "gemini:gemini-3.6-flash"
+    sibling = provider("gemini", "gemini-3.5-flash")
+    sibling.label = "gemini:gemini-3.5-flash"
+    free = provider("nvidia")
+    free.label = "nvidia:test"
+    paid = provider("openai", "gpt-6-luna")
+    paid.label = "openai:gpt-6-luna"
+    result = {"status": "pass", "issues": []}
+    audit = Mock(side_effect=[{"status": "unavailable", "issues": []}, result])
+    monkeypatch.setattr(editorial, "audit", audit)
+    assert write._editorial_audit(
+        story(), {}, writer, [paid, writer, sibling, free], float("inf"), True
+    ) == (result, sibling)
+    assert [call.args[0] for call in audit.call_args_list] == [free, sibling]
 
 
 def test_ordinary_only_grants_luna_not_other_paid_providers():

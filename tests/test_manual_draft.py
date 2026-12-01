@@ -17,7 +17,6 @@ import build  # noqa: E402
 import manual_draft  # noqa: E402
 import write  # noqa: E402
 from model_config import (  # noqa: E402
-    AUTOMATIC_MODEL_ORDER,
     MODEL_DISPLAY_NAMES,
     MODEL_ORDER,
     manual_reasoning_profile,
@@ -867,11 +866,9 @@ def test_static_security_contract():
           and "encrypted envelopes only" in workflow
           and "data/manual-jobs/outbox 2>/dev/null || true" in workflow,
           "Actions uses Secrets, checks ciphertext and tolerates empty queues")
-    configured_order = (
-        f"AVWIRE_PROVIDER_ORDER: {','.join(AUTOMATIC_MODEL_ORDER)}")
-    check('AVWIRE_FREE_FIRST: "true"' in hourly and "AVWIRE_PROVIDER_ORDER:" not in hourly
-          and configured_order in briefing,
-          "hourly publishing uses the shared free-first list; briefings retain their explicit order")
+    check(all('AVWIRE_FREE_FIRST: "true"' in job and "AVWIRE_PROVIDER_ORDER:" not in job
+              for job in (hourly, briefing)),
+          "hourly publishing and briefings use the shared free-first list")
     check("AVWIRE_PROVIDER_ORDER: ${{ vars.AVWIRE_PROVIDER_ORDER }},openai:gpt-6-luna"
           in copilot,
           "Copilot appends GPT 6 after its configured provider order")

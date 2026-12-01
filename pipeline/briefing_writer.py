@@ -169,9 +169,48 @@ def make_provider():
     return BriefingWriterProvider(model=os.environ.get("BRIEFING_WRITER_MODEL") or BRIEFING_OPENAI_MODEL)
 
 
+def _free_writers():
+    from editorial_policy import free_first_enabled, is_free_provider
+
+    if not free_first_enabled():
+        return []
+    from common import now_utc, parse_iso
+    from free_provider_probe import load_routes
+    from model_config import FREE_DRAFT_MODEL_ORDER
+    from provider_health import active_platforms
+    from providers import build_providers
+
+    now = now_utc()
+    routes = load_routes()
+    cooled = active_platforms(now)
+    return [provider for provider in build_providers(",".join(FREE_DRAFT_MODEL_ORDER))
+            if is_free_provider(provider) and provider.name not in cooled
+            and (row := routes.get(provider.label))
+            and row["status"] == "verified" and parse_iso(row["untilUtc"]) > now]
+
+
+def _free_briefing_rows(providers, payload, evidence, window_start):
+    from draft_recovery import draft_timeout
+    from providers import ProviderAuthError
+
+    blocked = set()
+    for provider in providers:
+        if provider.name in blocked:
+            continue
+        try:
+            with draft_timeout(provider.max_attempt_seconds):
+                result = provider.draft(SYSTEM_PROMPT, payload, SCHEMA)
+            return _validate(result, evidence, window_start), provider
+        except ProviderAuthError:
+            blocked.add(provider.name)
+        except Exception as exc:
+            print(f"briefing writer: {provider.label} failed ({type(exc).__name__})")
+    return None, None
+
+
 def write_briefing(briefing: dict, articles: list[dict], old: dict | None = None) -> bool:
     """Return success; any failure leaves complete extractive copy usable."""
-    from providers import ProviderAuthError, ProviderQuotaError, extract_json
+    from providers import ProviderAuthError, ProviderBudgetError, ProviderQuotaError, extract_json
     lookup = {a.get("id"): a for a in articles}
     items = [item for section in briefing["sections"].values() for item in section
              if item.get("article_id") in lookup]
@@ -186,10 +225,14 @@ def write_briefing(briefing: dict, articles: list[dict], old: dict | None = None
     evidence = {item["article_id"]: _evidence(lookup[item["article_id"]]) for item in items}
     digest = hashlib.sha256(json.dumps(evidence, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     provider = make_provider()
+    free = _free_writers()
     generation_model = {"provider": "openai", "model": provider.model, "reasoning_effort": "max"}
+    old_model = (old or {}).get("generation_model") or {}
     if (old and old.get("writer_input_digest") == digest
             and old.get("generation_mode") == "model_written"
-            and old.get("generation_model") == generation_model):
+            and (old_model == generation_model
+                 or any((old_model.get("provider"), old_model.get("model")) == (p.name, p.model)
+                        for p in free))):
         cached = {item.get("article_id"): item for section in (old.get("sections") or {}).values() for item in section}
         cached_headlines = {key: normalize_zh_headline(value.get("headline"))
                             for key, value in cached.items()}
@@ -203,7 +246,7 @@ def write_briefing(briefing: dict, articles: list[dict], old: dict | None = None
             for key in ("generation_mode", "generation_model", "writer_input_digest"):
                 briefing[key] = old[key]
             return True
-    if not provider.available():
+    if not free and not provider.available():
         briefing["warnings"].append("briefing writer unavailable; retained verified article copy")
         briefing["status"] = "partial"
         return False
@@ -216,26 +259,35 @@ def write_briefing(briefing: dict, articles: list[dict], old: dict | None = None
         limit = 2
     error = None
     try:
-        for attempt in range(limit):
-            try:
-                prompt = payload if attempt == 0 else payload + "\n上次輸出未通過檢查：" + str(error) + "。請重新僅依原文輸出所有文章。"
-                text = provider._responses_call(SYSTEM_PROMPT, prompt, SCHEMA, repair=attempt > 0)
-                rows = _validate(extract_json(text or ""), evidence, briefing["window_start"])
-                for item in items:
-                    row = rows[item["article_id"]]
-                    for source_key, target_key in (("headline_zh", "headline"), ("summary_zh", "summary"), ("headline_en", "headline_en"),
-                                                   ("summary_en", "summary_en"), ("keyword_zh", "keyword_zh"), ("keyword_en", "keyword_en")):
-                        item[target_key] = clean_copy(row[source_key])
-                    item["writer_evidence"] = row["evidence"]
-                briefing["generation_mode"] = "model_written"
-                briefing["generation_model"] = generation_model
-                briefing["writer_input_digest"] = digest
-                return True
-            except (ProviderAuthError, ProviderQuotaError):
-                raise
-            except Exception as exc:
-                error = exc
-        raise ValueError(str(error))
+        rows, free_writer = _free_briefing_rows(free, payload, evidence, briefing["window_start"])
+        if free_writer is not None:
+            generation_model = {
+                "provider": free_writer.name, "model": free_writer.model,
+                "reasoning_effort": getattr(free_writer, "reasoning_effective", "provider_default"),
+            }
+        elif provider.available():
+            for attempt in range(limit):
+                try:
+                    prompt = payload if attempt == 0 else payload + "\n上次輸出未通過檢查：" + str(error) + "。請重新僅依原文輸出所有文章。"
+                    text = provider._responses_call(SYSTEM_PROMPT, prompt, SCHEMA, repair=attempt > 0)
+                    rows = _validate(extract_json(text or ""), evidence, briefing["window_start"])
+                    break
+                except (ProviderAuthError, ProviderBudgetError, ProviderQuotaError):
+                    raise
+                except Exception as exc:
+                    error = exc
+        if rows is None:
+            raise ValueError(str(error) if error else "no available writer passed validation")
+        for item in items:
+            row = rows[item["article_id"]]
+            for source_key, target_key in (("headline_zh", "headline"), ("summary_zh", "summary"), ("headline_en", "headline_en"),
+                                           ("summary_en", "summary_en"), ("keyword_zh", "keyword_zh"), ("keyword_en", "keyword_en")):
+                item[target_key] = clean_copy(row[source_key])
+            item["writer_evidence"] = row["evidence"]
+        briefing["generation_mode"] = "model_written"
+        briefing["generation_model"] = generation_model
+        briefing["writer_input_digest"] = digest
+        return True
     except Exception as exc:
         briefing["warnings"].append("briefing writer fallback: " + type(exc).__name__)
         briefing["status"] = "partial"
@@ -243,6 +295,6 @@ def write_briefing(briefing: dict, articles: list[dict], old: dict | None = None
     finally:
         try:
             import usage
-            usage.record_providers([provider])
+            usage.record_providers([*free, provider])
         except Exception:
             pass

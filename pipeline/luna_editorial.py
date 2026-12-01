@@ -1,4 +1,4 @@
-"""Evidence-bound bilingual audit and deterministic early Terra routing."""
+"""Evidence-bound bilingual audit and paid drafting fallback."""
 from __future__ import annotations
 
 import hashlib
@@ -49,28 +49,9 @@ def routes(group, providers, alive):
     """Resuming after a yield means that provider did not produce a draft."""
     from editorial_policy import free_first_enabled
     if free_first_enabled():
-        from model_config import OPENAI_DEFAULT_MODEL
-        terra = next((p for p in providers
-                      if p.name == "openai" and p.model == OPENAI_DEFAULT_MODEL), None)
-        if not enabled() or terra is None:
-            yield from (provider for provider in providers if provider in alive)
-            return
-        failed = set()
-        tried_terra = important(group)
-        if tried_terra and terra in alive:
-            yield terra
-        fallback_after = policy()["ordinary_failed_platforms"]
-        for provider in providers:
-            if provider is terra or provider not in alive:
-                continue
-            if not tried_terra and len(failed) >= fallback_after and terra in alive:
-                tried_terra = True
-                yield terra
-            if provider in alive:
-                yield provider
-                failed.add(provider.name)
-        if not tried_terra and terra in alive:
-            yield terra
+        from editorial_policy import eligible_providers
+        yield from (provider for provider in eligible_providers(group, providers)
+                    if provider in alive)
         return
     remaining = list(providers)
     failed = set()
@@ -155,12 +136,18 @@ def audit(provider, draft, group):
     if not sources or provider is None or not provider.available():
         return {"status": "unavailable", "issues": []}
     payload = {"draft": {lang: draft.get(lang) for lang in ("zh", "en")}, "sources": sources}
+    from editorial_policy import is_free_provider
+    from providers import extract_json
+
     purpose = getattr(provider, "budget_purpose", "draft")
+    prompt = json.dumps(payload, ensure_ascii=False)
     try:
-        from providers import extract_json
-        provider.budget_purpose = "review"
-        result = validate(extract_json(provider._responses_call(
-            SYSTEM, json.dumps(payload, ensure_ascii=False), SCHEMA, repair=False) or ""), draft, sources)
+        if is_free_provider(provider):
+            candidate = provider.draft(SYSTEM, prompt, SCHEMA)
+        else:
+            provider.budget_purpose = "review"
+            candidate = extract_json(provider._responses_call(SYSTEM, prompt, SCHEMA, repair=False) or "")
+        result = validate(candidate, draft, sources)
     except Exception:
         result = {"status": "unavailable", "issues": []}
     finally:
