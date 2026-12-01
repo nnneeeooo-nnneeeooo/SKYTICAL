@@ -8460,12 +8460,12 @@
         "https://www.cna.com.tw/newsworld/article/20261201n001"
       ],
       "contentFailures": 2,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T12:46Z",
+      "updatedUtc": "2026-12-01T14:56Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T14:46Z",
+      "nextRetryUtc": "2026-12-01T20:56Z",
       "title": "長榮航台北直飛印度德里首3班全滿 促商務與觀光交流"
     },
     "2a254ffbfa2eebb9dc631784": {
@@ -8748,8 +8748,8 @@
         "https://www.asahi.com/sp/articles/photo/AS20261201001930.html?iref=sp_photo_gallery_2"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -8764,8 +8764,10 @@
           "updatedUtc": "2026-12-01T07:46Z"
         }
       ],
-      "updatedUtc": "2026-12-01T10:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-01T14:56Z",
+      "nextRetryUtc": "2026-12-01T16:56Z",
+      "failureClass": "provider_failure",
+      "title": "福岡空港近くで火災、黒煙上がる 「複数の車両と廃材から出火」通報 [福岡県]"
     },
     "86ecd9cbaa2085de430999ff": {
       "sourceUrls": [
@@ -8845,28 +8847,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-01T20:46Z",
       "title": "Boeing MQ-28 Ghost Bat combat drone completes first air-to-ground weapon test"
-    },
-    "317ea52d72bbc9a46d45c237": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/embraer-anac-certification-e195-e2-automatic-takeoff",
-        "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
-        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=34115-Embraer-Auto-Takeoff-System-Earns-Anac-Certification"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-01T00:47Z"
-        }
-      ],
-      "updatedUtc": "2026-12-01T13:46Z",
-      "nextRetryUtc": "2026-12-01T19:46Z",
-      "failureClass": "content_validation",
-      "title": "Embraer E195-E2 becomes world’s first airliner certified for automatic takeoff"
     },
     "a0f71b38f48c8022419021a0": {
       "sourceUrls": [
@@ -8959,12 +8939,12 @@
         "https://www.reuters.com/business/aerospace-defense/l3harris-blames-router-incompatibility-us-ground-stop-2026-12-01"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T12:46Z",
+      "updatedUtc": "2026-12-01T14:56Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-01T14:46Z",
+      "nextRetryUtc": "2026-12-01T20:56Z",
       "title": "L3Harris blames network router incompatibility for airline grounding in US"
     },
     "f06f73edc2a2fa8a2f79c1b4": {
@@ -9088,6 +9068,52 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "317ea52d72bbc9a46d45c237": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/embraer-anac-certification-e195-e2-automatic-takeoff",
+        "https://embraer.com/media-center/en?mediatype=NEWS&detail=34115",
+        "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=34115-Embraer-Auto-Takeoff-System-Earns-Anac-Certification"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-01T00:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 2,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T13:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-01T14:56Z",
+      "nextRetryUtc": "2026-12-01T16:56Z",
+      "failureClass": "provider_failure",
+      "title": "Embraer E195-E2 becomes world’s first airliner certified for automatic takeoff"
+    },
+    "61c13683975885541d636d74": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548c7f73",
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548deae2&opt=0",
+        "https://avherald.com/h?article=548e1fda",
+        "https://avherald.com/h?article=548e23ad"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-01T14:56Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-01T16:56Z",
+      "title": "Incident: Easyjet A320 at Edinburgh on Nov 30th 2026, dropped nosewheel in flight"
     }
   }
 }
