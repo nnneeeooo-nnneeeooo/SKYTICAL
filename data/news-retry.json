@@ -8848,12 +8848,12 @@
         "https://www.reuters.com/business/aerospace-defense/fedex-orders-16-boeing-cargo-jets-ahead-md-11-retirement-2026-12-01"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-02T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T06:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T06:46Z",
+      "nextRetryUtc": "2026-12-03T06:46Z",
       "title": "FedEx orders 16 Boeing cargo jets ahead of MD-11 retirement",
       "items": [
         {
@@ -9406,8 +9406,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -9440,8 +9440,10 @@
           "updatedUtc": "2026-12-02T00:26Z"
         }
       ],
-      "updatedUtc": "2026-12-02T02:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-02T06:46Z",
+      "nextRetryUtc": "2026-12-02T08:46Z",
+      "failureClass": "provider_failure",
+      "title": "- NTSB (.gov)"
     },
     "a6d0b926ee8cb70b76f457e6": {
       "sourceUrls": [
@@ -9634,12 +9636,12 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-02T04:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-02T06:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T06:46Z",
+      "nextRetryUtc": "2026-12-02T08:46Z",
       "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
     },
     "9521100f2acf9a3d49ab33a5": {
@@ -9695,6 +9697,32 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T07:46Z",
       "title": "American Airlines invites AAdvantage members to donate miles this Giving Tuesday"
+    },
+    "ac7886f2cfd2166c61176c41": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612020166.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T06:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T08:46Z",
+      "title": "長榮航重啟德里直航省下約5小時 台商也盼班加羅爾開航"
+    },
+    "c4c2d34b8e5c6e6aafd4ea9e": {
+      "sourceUrls": [
+        "https://simpleflying.com/united-airlines-only-carrier-holding-on-jet-failed-market-25-years-ago"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T06:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T08:46Z",
+      "title": "United Airlines Is The Only US Carrier Holding On To A Jet That Failed The Market 25 Years Ago"
     }
   }
 }
