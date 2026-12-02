@@ -8898,12 +8898,12 @@
         "https://simpleflying.com/qantas-boeing-787-santiago-flight-to-nowhere-2nd-time-4-days"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T20:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T13:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T02:46Z",
+      "nextRetryUtc": "2026-12-02T19:46Z",
       "title": "Not Again: Santiago-Bound Qantas Boeing 787 Flies 6.5 Hours To Nowhere For 2nd Time In 4 Days",
       "items": [
         {
@@ -8944,12 +8944,12 @@
         "https://simpleflying.com/delta-air-lines-unveils-shortest-transatlantic-flights-for-6-years"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T21:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T13:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T03:46Z",
+      "nextRetryUtc": "2026-12-02T19:46Z",
       "title": "Delta Air Lines Unveils Shortest Transatlantic Flights In 6 Years: See Map Now",
       "items": [
         {
@@ -9848,19 +9848,6 @@
         }
       ]
     },
-    "2d0771b03c31d74d64a5e3e0": {
-      "sourceUrls": [
-        "https://www.airbus.com/en/newsroom/press-releases/2026-12-tahiti-nui-helicopters-signs-for-four-airbus-h135-helicopters"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-02T11:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T13:46Z",
-      "title": "Tahiti Nui Helicopters signs for four Airbus H135 helicopters"
-    },
     "3d41d4991983c2fab28df8a1": {
       "sourceUrls": [
         "https://simpleflying.com/boeing-787-dreamliner-cost-airbus-a330neo"
@@ -9883,30 +9870,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "e6801b17fe8cc068afc6fd5c": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548e1fda&opt=0",
-        "https://avherald.com/h?article=548e23ad",
-        "https://avherald.com/h?article=548f8918&opt=0",
-        "https://avherald.com/h?article=548fa851",
-        "https://avherald.com/h?article=548fc6ec",
-        "https://avherald.com/h?article=54908b51"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-01T22:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-02T12:46Z",
-      "nextRetryUtc": null
     },
     "9dcd671302a00f5acaae4aca": {
       "sourceUrls": [
@@ -9943,6 +9906,94 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T14:46Z",
       "title": "Polish fighter jets intercept Russian spy plane over Baltic Sea"
+    },
+    "2d0771b03c31d74d64a5e3e0": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/tahiti-nui-helicopters-orders-four-airbus-h135s-for-tourism-and-medevac-missions",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-tahiti-nui-helicopters-signs-for-four-airbus-h135-helicopters"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T11:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T13:46Z",
+      "nextRetryUtc": "2026-12-02T15:46Z",
+      "failureClass": "content_validation",
+      "title": "Tahiti Nui Helicopters orders four Airbus H135s for tourism and medevac missions"
+    },
+    "e6801b17fe8cc068afc6fd5c": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548e1fda&opt=0",
+        "https://avherald.com/h?article=548e23ad",
+        "https://avherald.com/h?article=548e23ad&opt=0",
+        "https://avherald.com/h?article=548f8918&opt=0",
+        "https://avherald.com/h?article=548fa851",
+        "https://avherald.com/h?article=548fc6ec",
+        "https://avherald.com/h?article=54908b51"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T22:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T13:46Z",
+      "nextRetryUtc": null
+    },
+    "62953bc2fe342bbbbe6a247e": {
+      "sourceUrls": [
+        "https://simpleflying.com/video/why-did-emirates-order-the-boeing-777x-and-not-more-airbus-a350s"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T19:46Z",
+      "title": "Why Did Emirates Order The Boeing 777X And Not More Airbus A350s?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/video/why-did-emirates-order-the-boeing-777x-and-not-more-airbus-a350s/",
+          "title": "Why Did Emirates Order The Boeing 777X And Not More Airbus A350s?",
+          "summary": "For Emirates, one of the largest long-haul airlines in the world, it has 30 A350 airframes in service and 43 remaining on order for a total of 73. However, it also has orders for over 200 Boeing 777X aircraft. This plane, however, has less range. So why, exactly, is Emirates committing so heavily to the 777X and not the immensely popular A350?",
+          "publishedUtc": "2026-12-02T13:32Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "0ba86c025bf91eb79af3c83b": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/acn/202612020315.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T15:46Z",
+      "title": "陸談金廈大橋、翔安機場 陸委會：無跨境建設規劃"
     }
   }
 }
