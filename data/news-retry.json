@@ -41,19 +41,6 @@
       "nextRetryUtc": "2026-11-07T02:51Z",
       "title": "油價調漲，國籍航空公司國際線燃油附加費11月8日起調漲"
     },
-    "c169a665df4ecd39d738ce15": {
-      "sourceUrls": [
-        "https://simpleflying.com/airlines-offering-lifetime-elite-status-without-flying-million-miles"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-02T08:22Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-02T10:22Z",
-      "title": "6 Airlines Offering Lifetime Elite Status Without Flying A Million Miles"
-    },
     "b451d5c573c5f8765d102505": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/learjet-60-crash-thunderstorm-risks-cruising-altitude"
@@ -8128,12 +8115,12 @@
         "https://www.reuters.com/legal/litigation/airline-norse-atlantic-declares-bankruptcy-after-failing-secure-financing-2026-11-30"
       ],
       "contentFailures": 0,
-      "serviceFailures": 5,
+      "serviceFailures": 6,
       "history": [],
-      "updatedUtc": "2026-12-02T02:46Z",
+      "updatedUtc": "2026-12-02T08:47Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T08:46Z",
+      "nextRetryUtc": "2026-12-02T14:47Z",
       "title": "Airline group Norse Atlantic files for bankruptcy",
       "items": [
         {
@@ -8556,29 +8543,6 @@
           "publishedUtc": "2026-12-01T13:27Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "aba18441fe918206d90835f5": {
-      "sourceUrls": [
-        "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 3,
-      "history": [],
-      "updatedUtc": "2026-12-02T03:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T09:46Z",
-      "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
-      "items": [
-        {
-          "url": "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html",
-          "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
-          "summary": "",
-          "publishedUtc": "2026-12-01T12:03Z",
-          "source": "長榮航空 EVA Air",
-          "sourceKey": "evaair"
         }
       ]
     },
@@ -9688,12 +9652,12 @@
         "https://www.cna.com.tw/news/ahel/202612020166.aspx"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-02T06:46Z",
+      "updatedUtc": "2026-12-02T08:47Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T08:46Z",
+      "nextRetryUtc": "2026-12-02T14:47Z",
       "title": "長榮航重啟德里直航省下約5小時 台商也盼班加羅爾開航"
     },
     "c4c2d34b8e5c6e6aafd4ea9e": {
@@ -9777,6 +9741,86 @@
           "sourceKey": "embraer"
         }
       ]
+    },
+    "aba18441fe918206d90835f5": {
+      "sourceUrls": [
+        "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html",
+        "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-02-del-tpe-news.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-02T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T08:47Z",
+      "nextRetryUtc": "2026-12-02T14:47Z",
+      "failureClass": "source_insufficient",
+      "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
+      "items": [
+        {
+          "url": "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html",
+          "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
+          "summary": "",
+          "publishedUtc": "2026-12-01T12:03Z",
+          "source": "長榮航空 EVA Air",
+          "sourceKey": "evaair"
+        },
+        {
+          "url": "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-02-del-tpe-news.html",
+          "title": "長榮航空開航桃園-印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
+          "summary": "",
+          "publishedUtc": "2026-12-02T07:44Z",
+          "source": "長榮航空 EVA Air",
+          "sourceKey": "evaair"
+        }
+      ]
+    },
+    "e0c47b8399eb77339af7f00e": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T08:47Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T14:47Z",
+      "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB",
+          "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-01T22:00Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "d2815488aa85bf050fbe3e58": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12264",
+        "https://news.nicovideo.jp/watch/nw20059915?news_ref=top_newComments",
+        "https://news.tv-asahi.co.jp/news_international/articles/000551531.html",
+        "https://news.web.nhk/newsweb/na/nd-20261130de83400",
+        "https://www.asahi.com/articles/ASVCZ0JG4VCZUHBI00CM.html",
+        "https://www.fnn.jp/articles/-/1161809"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T08:47Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T10:47Z",
+      "title": "マレーシアの空港で日本人女性が転落し死亡"
     }
   }
 }
