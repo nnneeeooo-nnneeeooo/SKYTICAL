@@ -8875,12 +8875,12 @@
         "https://simpleflying.com/emirates-quietly-built-backup-plan-worlds-longest-airbus-a380-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-02T02:46Z",
+      "updatedUtc": "2026-12-02T12:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T08:46Z",
+      "nextRetryUtc": "2026-12-02T18:46Z",
       "title": "How Emirates Quietly Built A Backup Plan For The World's Longest Airbus A380 Route",
       "items": [
         {
@@ -8984,24 +8984,6 @@
           "sourceKey": "japansafety"
         }
       ]
-    },
-    "e6801b17fe8cc068afc6fd5c": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548e1fda&opt=0",
-        "https://avherald.com/h?article=548e23ad",
-        "https://avherald.com/h?article=548f8918&opt=0",
-        "https://avherald.com/h?article=548fa851",
-        "https://avherald.com/h?article=548fc6ec"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-01T22:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T00:46Z",
-      "title": "Incident: Finnair A321 at Helsinki on Dec 1st 2026, smell of smoke in cockpit"
     },
     "a6bf3ef5a6de847d13cc7467": {
       "sourceUrls": [
@@ -9770,7 +9752,7 @@
         "https://boeing.mediaroom.com/news-releases-statements?item=131739",
         "https://www.aerotime.aero/articles/boeing-mq-28-ghost-bat-first-air-to-ground-strike"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "status": "waiting",
       "history": [
@@ -9781,8 +9763,8 @@
           "updatedUtc": "2026-12-01T20:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T10:46Z",
-      "nextRetryUtc": "2026-12-02T12:46Z",
+      "updatedUtc": "2026-12-02T12:46Z",
+      "nextRetryUtc": "2026-12-02T18:46Z",
       "failureClass": "content_validation",
       "title": "Boeing MQ-28 Ghost Bat combat drone completes first air-to-ground weapon test"
     },
@@ -9901,6 +9883,66 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "e6801b17fe8cc068afc6fd5c": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548e1fda&opt=0",
+        "https://avherald.com/h?article=548e23ad",
+        "https://avherald.com/h?article=548f8918&opt=0",
+        "https://avherald.com/h?article=548fa851",
+        "https://avherald.com/h?article=548fc6ec",
+        "https://avherald.com/h?article=54908b51"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T22:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T12:46Z",
+      "nextRetryUtc": null
+    },
+    "9dcd671302a00f5acaae4aca": {
+      "sourceUrls": [
+        "https://simpleflying.com/singapore-airlines-launches-5-new-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T18:46Z",
+      "title": "Singapore Airlines Launches 5 New Routes: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/singapore-airlines-launches-5-new-routes/",
+          "title": "Singapore Airlines Launches 5 New Routes: See Full List Now",
+          "summary": "Four are long-haul and one is in Asia, with all taking off in 2026 or 2027. Find them here!",
+          "publishedUtc": "2026-12-02T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "26085746d738c42574d09177": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/polish-fighter-jets-intercept-russian-il-20-baltic-sea"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T12:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T14:46Z",
+      "title": "Polish fighter jets intercept Russian spy plane over Baltic Sea"
     }
   }
 }
