@@ -8115,12 +8115,12 @@
         "https://www.reuters.com/legal/litigation/airline-norse-atlantic-declares-bankruptcy-after-failing-secure-financing-2026-11-30"
       ],
       "contentFailures": 0,
-      "serviceFailures": 6,
+      "serviceFailures": 7,
       "history": [],
-      "updatedUtc": "2026-12-02T08:47Z",
+      "updatedUtc": "2026-12-02T15:40Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T14:47Z",
+      "nextRetryUtc": "2026-12-02T21:40Z",
       "title": "Airline group Norse Atlantic files for bankruptcy",
       "items": [
         {
@@ -9542,13 +9542,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612020166.aspx"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-02T08:47Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-02T15:40Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T14:47Z",
+      "nextRetryUtc": "2026-12-02T17:40Z",
       "title": "長榮航重啟德里直航省下約5小時 台商也盼班加羅爾開航"
     },
     "c4c2d34b8e5c6e6aafd4ea9e": {
@@ -10033,6 +10033,55 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T16:46Z",
       "title": "Skyjets International signs multi-services contract for two Airbus H160 helicopters"
+    },
+    "eeae14ea11751f0cb49d998d": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/united-airlines-a321xlr-debuts-internationally-with-flights-to-amsterdam-dublin"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T15:40Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T17:40Z",
+      "title": "United Airlines A321XLR debuts internationally with flights to Amsterdam, Dublin"
+    },
+    "a7f8859a7bcb7464e11fa093": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-force-one-stopgap-boeing-747-8-flew-7500-nautical-miles-father-5-billion-replacements-manage"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T15:40Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T21:40Z",
+      "title": "Air Force One's Stopgap Boeing 747-8 Flew 7,500 Nautical Miles Nonstop, Farther Than Its $5.3 Billion Replacements May Manage",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-force-one-stopgap-boeing-747-8-flew-7500-nautical-miles-father-5-billion-replacements-manage/",
+          "title": "Air Force One's Stopgap Boeing 747-8 Flew 7,500 Nautical Miles Nonstop, Farther Than Its $5.3 Billion Replacements May Manage",
+          "summary": "The Boeing 747-8 has an impressive range.",
+          "publishedUtc": "2026-12-02T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "acc07ff1572bcd9e6830554c": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/austrian-airlines-operates-special-flight-to-mark-b767-retirement"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T15:40Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T17:40Z",
+      "title": "Austrian Airlines operates special flight to mark B767 retirement"
     }
   }
 }
