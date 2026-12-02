@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-02T18:50Z",
       "untilUtc": "2026-12-03T00:50Z",
+      "checkedUtc": "2026-12-02T18:50Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T19:46Z",
-      "checkedUtc": "2026-12-02T13:46Z",
+      "untilUtc": "2026-12-03T01:46Z",
+      "checkedUtc": "2026-12-02T19:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T18:47Z",
-      "checkedUtc": "2026-12-02T18:46Z",
+      "untilUtc": "2026-12-02T19:47Z",
+      "checkedUtc": "2026-12-02T19:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T18:47Z",
-      "checkedUtc": "2026-12-02T18:46Z",
+      "checkedUtc": "2026-12-02T19:46Z",
+      "untilUtc": "2026-12-02T19:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
