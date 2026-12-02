@@ -38,13 +38,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.6-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-03T04:46Z",
-      "checkedUtc": "2026-12-02T04:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-02T18:50Z",
+      "untilUtc": "2026-12-03T00:50Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
@@ -66,8 +66,8 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-02T17:48Z",
       "untilUtc": "2026-12-02T23:48Z",
+      "checkedUtc": "2026-12-02T17:48Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T17:48Z",
-      "checkedUtc": "2026-12-02T17:47Z",
+      "untilUtc": "2026-12-02T18:47Z",
+      "checkedUtc": "2026-12-02T18:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T17:48Z",
-      "checkedUtc": "2026-12-02T17:47Z",
+      "untilUtc": "2026-12-02T18:47Z",
+      "checkedUtc": "2026-12-02T18:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-02T18:46Z",
-      "checkedUtc": "2026-12-02T12:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-03T00:46Z",
+      "checkedUtc": "2026-12-02T18:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish body does not meet full contract (zh=147 content characters, en=61 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },

@@ -9490,13 +9490,13 @@
         "https://www.reuters.com/business/aerospace-defense/l3harris-blames-router-incompatibility-us-ground-stop-2026-12-01",
         "https://www.reuters.com/world/faa-chief-urges-congress-approve-501-billion-air-traffic-control-airports-2026-12-01"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-02T10:46Z",
+      "updatedUtc": "2026-12-02T18:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T16:46Z",
+      "nextRetryUtc": "2026-12-03T18:46Z",
       "title": "L3Harris blames network router incompatibility for airline grounding in US"
     },
     "83a06c695fe35928cb65aeb3": {
@@ -9752,7 +9752,7 @@
         "https://boeing.mediaroom.com/news-releases-statements?item=131739",
         "https://www.aerotime.aero/articles/boeing-mq-28-ghost-bat-first-air-to-ground-strike"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 0,
       "status": "waiting",
       "history": [
@@ -9763,10 +9763,10 @@
           "updatedUtc": "2026-12-01T20:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T12:46Z",
-      "nextRetryUtc": "2026-12-02T18:46Z",
+      "updatedUtc": "2026-12-02T18:46Z",
+      "nextRetryUtc": "2026-12-03T18:46Z",
       "failureClass": "content_validation",
-      "title": "Boeing MQ-28 Ghost Bat combat drone completes first air-to-ground weapon test"
+      "title": "Boeing MQ-28 Ghost Bat successfully executes first air-to-ground strike"
     },
     "b3f932cfd324870e87c92577": {
       "sourceUrls": [
@@ -10254,6 +10254,75 @@
           "publishedUtc": "2026-12-02T09:55Z",
           "source": "QAB 琉球朝日放送",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "1d50fca9d12e104d2c2a7fba": {
+      "sourceUrls": [
+        "https://simpleflying.com/5-reasons-why-pilots-prefer-the-boeing-787"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T00:46Z",
+      "title": "5 Reasons Why Pilots Prefer The Boeing 787 Dreamliner",
+      "items": [
+        {
+          "url": "https://simpleflying.com/5-reasons-why-pilots-prefer-the-boeing-787/",
+          "title": "5 Reasons Why Pilots Prefer The Boeing 787 Dreamliner",
+          "summary": "The aircraft offers exceptional long-haul capabilities.",
+          "publishedUtc": "2026-12-02T18:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "875c0a69d07e750eb8405a11": {
+      "sourceUrls": [
+        "https://simpleflying.com/gearbox-damage-found-british-airways-boeing-787-10-needs-a-new-engine-after-boston-emergency"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T00:46Z",
+      "title": "Report: Gearbox Damage Found: British Airways Boeing 787-10 Needs A New Engine After Boston Emergency",
+      "items": [
+        {
+          "url": "https://simpleflying.com/gearbox-damage-found-british-airways-boeing-787-10-needs-a-new-engine-after-boston-emergency/",
+          "title": "Report: Gearbox Damage Found: British Airways Boeing 787-10 Needs A New Engine After Boston Emergency",
+          "summary": "A Canadian TSB update suggests gearbox damage caused a recent incident on a British Airways Dreamliner",
+          "publishedUtc": "2026-12-02T18:22Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "668cc714d20902d870656143": {
+      "sourceUrls": [
+        "https://simpleflying.com/airports-rather-planes-taxi-round-runways-getting-clearance-through"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T00:46Z",
+      "title": "EATs: Why Airports Would Rather Have Planes Taxi Around Runways Rather Than Getting Clearance Through It",
+      "items": [
+        {
+          "url": "https://simpleflying.com/airports-rather-planes-taxi-round-runways-getting-clearance-through/",
+          "title": "EATs: Why Airports Would Rather Have Planes Taxi Around Runways Rather Than Getting Clearance Through It",
+          "summary": "Giant visual screens and detours help pilots spot taxi arcs versus incursions and keep departure flows steadier.",
+          "publishedUtc": "2026-12-02T18:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
