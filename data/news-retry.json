@@ -9019,12 +9019,12 @@
         "https://finance.biggo.jp/news/f6860459-d026-42b2-8d96-fd2365de281d"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-02T03:46Z",
+      "updatedUtc": "2026-12-02T09:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T09:46Z",
+      "nextRetryUtc": "2026-12-02T15:46Z",
       "title": "米フェデックス、ボーイング貨物機16機を発注 2032年までにMD-11全機退役へ",
       "items": [
         {
@@ -9584,13 +9584,13 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2606&lang=1",
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-02T06:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-02T09:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T08:46Z",
+      "nextRetryUtc": "2026-12-02T15:46Z",
       "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
     },
     "9521100f2acf9a3d49ab33a5": {
@@ -9821,6 +9821,29 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T10:47Z",
       "title": "マレーシアの空港で日本人女性が転落し死亡"
+    },
+    "61cdd151743c88219d9a2e80": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/Docket/Document/docBLOB?ID=40273371&FileExtension=.PDF&FileName=Flight+Inspection+Report-Master.PDF"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T15:46Z",
+      "title": "Flight Inspection Report",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/Docket/Document/docBLOB?ID=40273371&FileExtension=.PDF&FileName=Flight%20Inspection%20Report-Master.PDF",
+          "title": "Flight Inspection Report",
+          "summary": "",
+          "publishedUtc": "2026-12-01T11:31Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     }
   }
 }
