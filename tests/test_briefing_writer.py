@@ -117,6 +117,9 @@ check("valid output is a single initial MAX-effort batch",
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true"}), patch("free_provider_probe.load_routes", return_value={}):
+    check("scheduled briefing resolves the provider order with no verified routes", writer._free_writers() == [])
+
 bad_free = SimpleNamespace(name="gemini", model="first-free", label="gemini:first-free",
                            max_attempt_seconds=60, draft=Mock(return_value={"items": []}))
 good_free = SimpleNamespace(name="nvidia", model="second-free", label="nvidia:second-free",

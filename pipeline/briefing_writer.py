@@ -183,7 +183,7 @@ def _free_writers():
     now = now_utc()
     routes = load_routes()
     cooled = active_platforms(now)
-    return [provider for provider in build_providers(",".join(FREE_DRAFT_MODEL_ORDER))
+    return [provider for provider in build_providers(default_order=",".join(FREE_DRAFT_MODEL_ORDER))
             if is_free_provider(provider) and provider.name not in cooled
             and (row := routes.get(provider.label))
             and row["status"] == "verified" and parse_iso(row["untilUtc"]) > now]
