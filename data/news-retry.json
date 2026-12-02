@@ -9791,39 +9791,6 @@
       "nextRetryUtc": "2026-12-02T16:46Z",
       "title": "Polish fighter jets intercept Russian spy plane over Baltic Sea"
     },
-    "e6801b17fe8cc068afc6fd5c": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548e1fda&opt=0",
-        "https://avherald.com/h?article=548e23ad",
-        "https://avherald.com/h?article=548e23ad&opt=0",
-        "https://avherald.com/h?article=548f8918&opt=0",
-        "https://avherald.com/h?article=548fa851",
-        "https://avherald.com/h?article=548fc6ec",
-        "https://avherald.com/h?article=54908b51"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-01T22:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T12:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-02T15:55Z",
-      "nextRetryUtc": "2026-12-02T17:55Z",
-      "failureClass": "content_validation",
-      "title": "Incident: Finnair A321 at Helsinki on Dec 1st 2026, smell of smoke in cockpit"
-    },
     "62953bc2fe342bbbbe6a247e": {
       "sourceUrls": [
         "https://simpleflying.com/video/why-did-emirates-order-the-boeing-777x-and-not-more-airbus-a350s"
@@ -9918,19 +9885,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T16:46Z",
       "title": "Skyjets International signs multi-services contract for two Airbus H160 helicopters"
-    },
-    "eeae14ea11751f0cb49d998d": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/united-airlines-a321xlr-debuts-internationally-with-flights-to-amsterdam-dublin"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-02T15:40Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T17:40Z",
-      "title": "United Airlines A321XLR debuts internationally with flights to Amsterdam, Dublin"
     },
     "a7f8859a7bcb7464e11fa093": {
       "sourceUrls": [
@@ -10037,13 +9991,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/boeing-archer-aviation-largest-shareholder-wisk-insitu-skygrid-evtol-air-taxi"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-02T17:22Z",
+      "updatedUtc": "2026-12-02T20:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T19:22Z",
+      "nextRetryUtc": "2026-12-03T02:46Z",
       "title": "Boeing becomes Archer’s largest shareholder as Wisk and Insitu deal closes"
     },
     "172b1f4733251e7559304b11": {
@@ -10278,8 +10232,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -10312,8 +10266,60 @@
           "updatedUtc": "2026-12-02T06:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T19:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-02T20:46Z",
+      "nextRetryUtc": "2026-12-03T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D7738%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-29T03:37Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fntsb%2FGenPDF%2Easp%3Fid%3DNYC07LA196%26rpt%3Dp",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-28T20:38Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D73235%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-30T10:29Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FAbt%5FNTSB%2Fhistory%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-30T03:43Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fnews%2Fevents%2FPages%2FAviation%5FSpecial%5FInvestigation%5FReport%5FEmergency%5FMedical%5FServices%2Easpx",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-11-30T02:25Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D86511%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-02T18:16Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "0d61d3ec2475389734870387": {
       "sourceUrls": [
@@ -10356,6 +10362,69 @@
           "title": "The Airlines Where Premium Economy Is The Smarter Buy Than Business Class In 2026",
           "summary": "Premium economy is getting much closer to what a business class product offers. Here are some of the airlines offering the most impressive options",
           "publishedUtc": "2026-12-02T17:51Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "e6801b17fe8cc068afc6fd5c": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548e1fda&opt=0",
+        "https://avherald.com/h?article=548e23ad",
+        "https://avherald.com/h?article=548e23ad&opt=0",
+        "https://avherald.com/h?article=548f8918&opt=0",
+        "https://avherald.com/h?article=548fa851",
+        "https://avherald.com/h?article=548fc6ec",
+        "https://avherald.com/h?article=54908b51",
+        "https://avherald.com/h?article=54916730&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T22:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T12:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T15:55Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T20:46Z",
+      "nextRetryUtc": "2026-12-02T22:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: Finnair A321 at Helsinki on Dec 1st 2026, smell of smoke in cockpit"
+    },
+    "47978379dc22038bb71ed3c3": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-boeing-737-max-actual-door-plugs-airbus-a321neo-doesnt-hold-more-passengers"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T02:46Z",
+      "title": "Why The Boeing 737 MAX Has Actual Door Plugs When The Airbus A321neo Doesn't To Hold More Passengers",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-boeing-737-max-actual-door-plugs-airbus-a321neo-doesnt-hold-more-passengers/",
+          "title": "Why The Boeing 737 MAX Has Actual Door Plugs When The Airbus A321neo Doesn't To Hold More Passengers",
+          "summary": "The differing design choices front and center on two of the world's most popular jetliners.",
+          "publishedUtc": "2026-12-02T20:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
