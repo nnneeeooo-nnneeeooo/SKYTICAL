@@ -8256,13 +8256,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612010117.aspx"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-01T15:46Z",
+      "updatedUtc": "2026-12-02T17:02Z",
       "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T15:46Z",
+      "status": "exhausted",
+      "nextRetryUtc": null,
       "title": "工會赴交通部陳情爭年終比照去年 華航：持續溝通"
     },
     "fb2334214243efa39af79ca2": {
@@ -9649,7 +9649,7 @@
         "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-02-del-tpe-news.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -9659,8 +9659,8 @@
           "updatedUtc": "2026-12-02T03:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T08:47Z",
-      "nextRetryUtc": "2026-12-02T14:47Z",
+      "updatedUtc": "2026-12-02T17:02Z",
+      "nextRetryUtc": "2026-12-02T23:02Z",
       "failureClass": "source_insufficient",
       "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
       "items": [
@@ -9907,27 +9907,6 @@
       "nextRetryUtc": "2026-12-02T16:46Z",
       "title": "Polish fighter jets intercept Russian spy plane over Baltic Sea"
     },
-    "2d0771b03c31d74d64a5e3e0": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/tahiti-nui-helicopters-orders-four-airbus-h135s-for-tourism-and-medevac-missions",
-        "https://www.airbus.com/en/newsroom/press-releases/2026-12-tahiti-nui-helicopters-signs-for-four-airbus-h135-helicopters"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T11:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-02T13:46Z",
-      "nextRetryUtc": "2026-12-02T15:46Z",
-      "failureClass": "content_validation",
-      "title": "Tahiti Nui Helicopters orders four Airbus H135s for tourism and medevac missions"
-    },
     "e6801b17fe8cc068afc6fd5c": {
       "sourceUrls": [
         "https://avherald.com/h?article=548de5a8",
@@ -10084,6 +10063,71 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T17:40Z",
       "title": "Austrian Airlines operates special flight to mark B767 retirement"
+    },
+    "2d0771b03c31d74d64a5e3e0": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/tahiti-nui-helicopters-orders-four-airbus-h135s-for-tourism-and-medevac-missions",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-hbg-signs-contract-for-four-airbus-h135-helicopters-to-strengthen-emergency-medical-services-in",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-slovakia-signs-framework-contract-for-airbus-h215-helicopters-for-disaster-relief-missions",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-tahiti-nui-helicopters-signs-for-four-airbus-h135-helicopters"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T11:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T13:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T17:02Z",
+      "nextRetryUtc": "2026-12-02T19:02Z",
+      "failureClass": "content_validation",
+      "title": "Tahiti Nui Helicopters orders four Airbus H135s for tourism and medevac missions"
+    },
+    "ce6b3ffd377a60229eadd286": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-cancels-all-flights-to-this-destination"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T17:02Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T23:02Z",
+      "title": "Air Canada Cancels All Flights To \"Utterly Terrible\" Destination: See Map Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-cancels-all-flights-to-this-destination/",
+          "title": "Air Canada Cancels All Flights To \"Utterly Terrible\" Destination: See Map Now",
+          "summary": "Air Canada is the latest airline to abandon Tulum as the Mexican airport suffers a dramatic collapse in international connectivity.",
+          "publishedUtc": "2026-12-02T16:50Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "c13c82b3826d87b40b74da26": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/france-expels-russians-drone-flight-paris-invalides"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T17:02Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T19:02Z",
+      "title": "France expels two Russians after drone flight over sensitive Paris site"
     }
   }
 }
