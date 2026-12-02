@@ -8915,12 +8915,12 @@
         "https://simpleflying.com/allegiant-air-adds-40-new-737-max-8-routes"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T19:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T04:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T01:46Z",
+      "nextRetryUtc": "2026-12-02T10:46Z",
       "title": "Allegiant Air Adds 40 New Boeing 737 MAX Routes: See Full List Now",
       "items": [
         {
@@ -9007,12 +9007,12 @@
         "https://simpleflying.com/united-airlines-first-a321xlr-transatlantic-flights-today"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-01T21:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T04:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T03:46Z",
+      "nextRetryUtc": "2026-12-02T10:46Z",
       "title": "9+ Hours: United’s 1st-Ever Transatlantic A321XLR Flights Take Off Today",
       "items": [
         {
@@ -9623,6 +9623,50 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T05:46Z",
       "title": "US Air Force’s Vengeance uncrewed fighter fires its first missile – and makes CCA history"
+    },
+    "c1e59037d69958e8ffc17921": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59432",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59434",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2606&lang=1",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-02T04:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T06:46Z",
+      "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
+    },
+    "9521100f2acf9a3d49ab33a5": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/l3harris-network-router-incompatibility-airline-grounding-usa",
+        "https://www.reuters.com/business/aerospace-defense/l3harris-blames-router-incompatibility-us-ground-stop-2026-12-01",
+        "https://www.reuters.com/world/faa-chief-urges-congress-approve-501-billion-air-traffic-control-airports-2026-12-01"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T04:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T06:46Z",
+      "title": "L3Harris blames network router incompatibility for airline grounding in US"
+    },
+    "83a06c695fe35928cb65aeb3": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/riyadh-air-a321neo-a321lr-cabins"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T04:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T06:46Z",
+      "title": "In Pictures: Riyadh Air reveals A321neo cabins and lie-flat A321LR suites"
     }
   }
 }
