@@ -8748,12 +8748,12 @@
         "https://simpleflying.com/air-transat-cancels-all-flights-to-3-european-destinations"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-02T01:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-02T07:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T07:46Z",
+      "nextRetryUtc": "2026-12-03T07:46Z",
       "title": "Air Transat Cancels All Flights To 3 European Destinations: See Full List Now",
       "items": [
         {
@@ -9116,21 +9116,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T01:46Z",
       "title": "Qantas Bluey Q400 flies Brisbane to Longreach as anthem gets animated makeover"
-    },
-    "61c13683975885541d636d74": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548c7f73",
-        "https://avherald.com/h?article=548deae2&opt=0",
-        "https://avherald.com/h?article=548f8ddc&opt=0"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-01T23:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T01:46Z",
-      "title": "Incident: Easyjet Europe A320 near Amsterdam on Nov 30th 2026, loss of cabin pressure"
     },
     "15c3bd4c0ad39b6d984045eb": {
       "sourceUrls": [
@@ -9650,13 +9635,13 @@
         "https://www.reuters.com/business/aerospace-defense/l3harris-blames-router-incompatibility-us-ground-stop-2026-12-01",
         "https://www.reuters.com/world/faa-chief-urges-congress-approve-501-billion-air-traffic-control-airports-2026-12-01"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-02T04:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-02T07:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T06:46Z",
+      "nextRetryUtc": "2026-12-02T09:46Z",
       "title": "L3Harris blames network router incompatibility for airline grounding in US"
     },
     "83a06c695fe35928cb65aeb3": {
@@ -9723,6 +9708,75 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-02T08:46Z",
       "title": "United Airlines Is The Only US Carrier Holding On To A Jet That Failed The Market 25 Years Ago"
+    },
+    "61c13683975885541d636d74": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548c7f73",
+        "https://avherald.com/h?article=548deae2&opt=0",
+        "https://avherald.com/h?article=548f8ddc&opt=0",
+        "https://avherald.com/h?article=54908b51&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T23:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-02T07:46Z",
+      "nextRetryUtc": "2026-12-02T09:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: Easyjet Europe A320 near Amsterdam on Nov 30th 2026, loss of cabin pressure"
+    },
+    "d384f6ad67c411afb059fe9c": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T07:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T13:46Z",
+      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2026-12-02T00:33Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "505753fe9c3317220d9e0d16": {
+      "sourceUrls": [
+        "https://embraer.com/umbraco/surface/articles/ShareOnPinterest/14178"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-02T07:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-02T13:46Z",
+      "title": "- Embraer",
+      "items": [
+        {
+          "url": "https://embraer.com/umbraco/surface/articles/ShareOnPinterest/14178",
+          "title": "- Embraer",
+          "summary": "",
+          "publishedUtc": "2026-12-01T22:30Z",
+          "source": "Embraer 官方新聞室",
+          "sourceKey": "embraer"
+        }
+      ]
     }
   }
 }
