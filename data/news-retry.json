@@ -10890,7 +10890,7 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -10900,24 +10900,10 @@
           "updatedUtc": "2026-12-03T11:46Z"
         }
       ],
-      "updatedUtc": "2026-12-03T14:46Z",
-      "nextRetryUtc": "2026-12-03T16:46Z",
+      "updatedUtc": "2026-12-03T16:47Z",
+      "nextRetryUtc": "2026-12-03T22:47Z",
       "failureClass": "provider_failure",
       "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
-    },
-    "4a965d1f4e05ee5a6915fb4a": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/finland-cessna-citation-ascend-order",
-        "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-03T14:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-03T16:46Z",
-      "title": "Finland selects Cessna Citation Ascend jets to replace aging military Learjets"
     },
     "4a56e8d36fe163fd3f433adc": {
       "sourceUrls": [
@@ -11051,6 +11037,42 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "07d96a9c5e4ce7410c14f56a": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-second-tech-outage-two-weeks"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T16:47Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T22:47Z",
+      "title": "Delta Air Lines Suffers Second Tech Outage In 2 Weeks After Glitch Delayed 1,000+ Flights",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-air-lines-second-tech-outage-two-weeks/",
+          "title": "Delta Air Lines Suffers Second Tech Outage In 2 Weeks After Glitch Delayed 1,000+ Flights",
+          "summary": "Although today's disruption is small, it has come so quickly after Delta's last technology failure.",
+          "publishedUtc": "2026-12-03T16:10Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "0453199bdb3a105a6869c373": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/airbus-paras-defence-drone-manufacturing-india"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-03T16:47Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T18:47Z",
+      "title": "Airbus teams up with Paras Defence to manufacture five drone types in India"
     }
   }
 }

@@ -16,166 +16,60 @@
         "kind": "event_photo",
         "matched": "source:aerotime"
       },
-      "sourceImageCandidates": [],
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/12/Cessna-Citation-Ascend-scaled.jpg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/finland-cessna-citation-ascend-order/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
       "zh": {
-        "title": "芬蘭選定 Cessna Citation Ascend，接替空軍 Learjet 機隊",
-        "summary": "芬蘭選定兩架 Cessna Citation Ascend，預定2028年交付。",
+        "title": "芬蘭選定Cessna Citation Ascend取代空軍Learjet機隊",
+        "summary": "芬蘭選定Cessna Citation Ascend，預計2028年交付芬蘭空軍",
         "body": [
-          "芬蘭已選定 Textron Aviation 的 Cessna Citation Ascend，取代芬蘭空軍老舊的 Learjet 35A/S 機隊，並訂購兩架商務噴射機。芬蘭空軍於2026年12月2日公佈採購訊息。",
-          "兩架飛機預定於2028年交付。採購案金額約為3,630萬歐元（3,960萬美元），包含全部8項選項，但不含加值稅。",
-          "這些選購項目涵蓋飛行組員與維修人員訓練、專用工具、備用零件、修理服務、技術支援、文件及軟體授權。芬蘭空軍司令部參謀長 Aki Puustinen 準將表示，採購旨在維持芬蘭快速、獨立運送軍事人員的能力。"
+          "芬蘭選定Textron Aviation的Cessna Citation Ascend，取代芬蘭空軍老舊的Learjet 35A/S機隊，訂購兩架商務噴射機。兩架飛機預計於2028年交付。",
+          "採購金額約3,630萬歐元，包含八項選配但不含加值稅。選配涵蓋飛行與維修人員訓練、專用工具、備用零件、維修服務、技術支援、文件及軟體授權。芬蘭空軍司令部參謀長Aki Puustinen表示，採購目的是在Learjet機隊退役之際，維持芬蘭快速且獨立運送軍事人員的能力。"
         ]
       },
       "en": {
         "title": "Finland selects two Cessna Citation Ascend jets to replace Air Force Learjets",
-        "summary": "Finland selects two Cessna Citation Ascend jets to replace Finnish Air Force Learjets, with delivery planned for 2028.",
+        "summary": "Finland orders two Cessna Citation Ascend jets for its Air Force, with delivery scheduled in 2028.",
         "body": [
-          "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet, ordering two business jets. The Finnish Air Force announced the purchase on December 2, 2026.",
-          "The two aircraft are scheduled for delivery in 2028. The procurement package is worth approximately €36.3 million ($39.6 million); the stated value includes all eight options but excludes value-added tax.",
-          "The options cover flight crew and maintenance personnel training, specialized tools, spare parts, repair services, technical support, documentation and software licenses. Brigadier General Aki Puustinen, Chief of Staff of the Finnish Air Force Command, said the acquisition was intended to preserve Finland’s independent capability to transport military personnel quickly."
+          "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet, ordering two business jets. The aircraft are scheduled for delivery in 2028.",
+          "The procurement is valued at approximately €36.3 million, including all eight options but excluding value-added tax. The options cover training for flight crew and maintenance personnel, specialized tools, spare parts, repair services, technical support, documentation and software licences. Brigadier General Aki Puustinen, Chief of Staff of the Finnish Air Force Command, said the acquisition was intended to preserve Finland’s independent capability to transport military personnel quickly as the Learjet fleet is retired."
         ]
       },
       "sources": [
         {
           "name": "AeroTime — Finland selects Cessna Citation Ascend jets to replace agin…",
           "url": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "name": "Aerospace Global News — Finland picks Cessna Citation Ascend to replace ageing Lear…",
+          "url": "https://aerospaceglobalnews.com/news/finland-cessna-citation-ascend-order/"
         }
       ],
       "articleFormat": "brief",
-      "sourcePublishedUtc": "2026-12-02T14:41Z",
-      "writer": "openai:gpt-6-luna",
-      "facts": [
-        {
-          "factId": "F1",
-          "claim": "Finland selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet and ordered two business jets.",
-          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet, ordering two business jets",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F2",
-          "claim": "The Finnish Air Force announced the purchase on December 2, 2026.",
-          "sourceQuote": "The Finnish Air Force announced the purchase on December 2, 2026",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F3",
-          "claim": "The two aircraft are scheduled for delivery in 2028.",
-          "sourceQuote": "The two aircraft are scheduled for delivery in 2028.",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F4",
-          "claim": "The procurement package is worth approximately €36.3 million ($39.6 million).",
-          "sourceQuote": "procurement package worth approximately €36.3 million ($39.6 million)",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F5",
-          "claim": "The procurement value includes all eight options but excludes value-added tax.",
-          "sourceQuote": "The €36.3 million ($39.6 million) procurement value includes all eight options but excludes value-added tax.",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F6",
-          "claim": "The options cover flight crew and maintenance personnel training, specialized tools, spare parts, repair services, technical support, documentation and software licenses.",
-          "sourceQuote": "the procurement includes eight options covering flight crew and maintenance personnel training, specialized tools, spare parts, repair services, technical support, documentation and software licenses",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        }
-      ],
-      "riskFlags": [
-        "financial_or_order_claim"
-      ],
-      "eventStatus": "confirmed",
-      "entities": {
-        "organizations": [
-          "Textron Aviation",
-          "Finnish Air Force",
-          "Finnish Air Force Command"
-        ],
-        "aircraft_models": [
-          "Cessna Citation Ascend",
-          "Learjet 35A/S"
-        ],
-        "locations": [
-          "Finland"
-        ],
-        "event_dates": [
-          "December 2, 2026",
-          "2028"
-        ]
-      },
-      "entityEvidence": [
-        {
-          "entityType": "organizations",
-          "value": "Textron Aviation",
-          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "organizations",
-          "value": "Finnish Air Force",
-          "sourceQuote": "to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "organizations",
-          "value": "Finnish Air Force Command",
-          "sourceQuote": "Brigadier General Aki Puustinen, Chief of Staff of the Finnish Air Force Command",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "aircraft_models",
-          "value": "Cessna Citation Ascend",
-          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "aircraft_models",
-          "value": "Learjet 35A/S",
-          "sourceQuote": "the Finnish Air Force’s aging Learjet 35A/S fleet",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "locations",
-          "value": "Finland",
-          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "December 2, 2026",
-          "sourceQuote": "The Finnish Air Force announced the purchase on December 2, 2026",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "2028",
-          "sourceQuote": "The two aircraft are scheduled for delivery in 2028.",
-          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
-        }
-      ],
-      "evidenceVersion": 2,
+      "updatedUtc": "2026-12-03T16:47Z",
+      "revision": 2,
       "images": [
         {
           "url": "https://www.aerotime.aero/images/2025/11/Cessna-Citation-Ascend.jpg",
+          "link": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "subject": "Cessna Citation Ascend",
+          "sourceCaption": "Cessna Citation Ascend. (Credit: Textron Aviation)",
+          "credit": "Textron Aviation",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "event_photo",
+          "matched": "source:aerotime"
+        },
+        {
+          "url": "https://www.aerotime.aero/images/2025/11/Cessna-Citation-Ascend.jpg.webp",
           "link": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
           "subject": "Cessna Citation Ascend",
           "sourceCaption": "Cessna Citation Ascend. (Credit: Textron Aviation)",
@@ -195,8 +89,134 @@
           "provider": "AeroTime",
           "kind": "event_photo",
           "matched": "source:aerotime"
+        },
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/12/Cessna-Citation-Ascend-scaled.jpg",
+          "link": "https://aerospaceglobalnews.com/news/finland-cessna-citation-ascend-order/",
+          "provider": "Aerospace Global News",
+          "subject": "Cessna Citation Ascend",
+          "sourceCaption": "Cessna Citation Ascend",
+          "kind": "file_photo",
+          "matched": "source:caption",
+          "captionSource": "source-image-metadata"
         }
-      ]
+      ],
+      "sourcePublishedUtc": "2026-12-03T00:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Finland selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet and ordered two business jets.",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet, ordering two business jets",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The two aircraft are scheduled for delivery in 2028.",
+          "sourceQuote": "The two aircraft are scheduled for delivery in 2028.",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The procurement is valued at €36.3 million, including all eight options but excluding value-added tax.",
+          "sourceQuote": "The €36.3 million ($39.6 million) procurement value includes all eight options but excludes value-added tax.",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The eight options cover crew and maintenance training, specialized tools, spare parts, repair services, technical support, documentation and software licenses.",
+          "sourceQuote": "the procurement includes eight options covering flight crew and maintenance personnel training, specialized tools, spare parts, repair services, technical support, documentation and software licenses",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "Puustinen said the acquisition was intended to preserve Finland’s independent capability to transport military personnel quickly as the Learjet fleet is retired.",
+          "sourceQuote": "Puustinen, Chief of Staff of the Finnish Air Force Command, said the acquisition was intended to preserve Finland’s independent capability to transport military personnel quickly as the Learjet fleet is retired.",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim",
+        "conflicting_information"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Textron Aviation",
+          "Finnish Air Force",
+          "Finnish Air Force Command"
+        ],
+        "aircraft_models": [
+          "Cessna Citation Ascend",
+          "Learjet 35A/S"
+        ],
+        "locations": [
+          "Finland"
+        ],
+        "event_dates": [
+          "2028"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Textron Aviation",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Finnish Air Force",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Finnish Air Force Command",
+          "sourceQuote": "Brigadier General Aki Puustinen, Chief of Staff of the Finnish Air Force Command, said the acquisition was intended to preserve Finland’s independent capability",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Cessna Citation Ascend",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Learjet 35A/S",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "locations",
+          "value": "Finland",
+          "sourceQuote": "Finland has selected Textron Aviation’s Cessna Citation Ascend to replace the Finnish Air Force’s aging Learjet 35A/S fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "2028",
+          "sourceQuote": "The two aircraft are scheduled for delivery in 2028.",
+          "sourceUrl": "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
+        }
+      ],
+      "evidenceVersion": 2
     },
     {
       "id": "a-20261202-1555-terminal-6-s-first-phase-opens-at-john-f",
