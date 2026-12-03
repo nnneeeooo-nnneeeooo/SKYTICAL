@@ -42,20 +42,6 @@
       "nextRetryUtc": "2026-11-05T23:48Z",
       "title": "French Navy clears Airbus Aliaca VTOL drone for shipboard service"
     },
-    "70b2dada8cda5f583deb3bff": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/nepal-everest-helicopter-collision-pheriche",
-        "https://www.aerotime.aero/articles/nepal-everest-helicopter-collision-pheriche"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-03T23:44Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-04T01:44Z",
-      "title": "Two helicopters collide near Mount Everest, killing passenger"
-    },
     "687f6a2cec52f6741957bcce": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/aipl/202611040038.aspx"
@@ -9563,9 +9549,9 @@
         "https://boeing.mediaroom.com/news-releases-statements?item=131739",
         "https://www.aerotime.aero/articles/boeing-mq-28-ghost-bat-first-air-to-ground-strike"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 1,
-      "status": "waiting",
+      "status": "exhausted",
       "history": [
         {
           "status": "waiting",
@@ -9574,9 +9560,9 @@
           "updatedUtc": "2026-12-01T20:46Z"
         }
       ],
-      "updatedUtc": "2026-12-03T21:46Z",
-      "nextRetryUtc": "2026-12-03T23:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-03T23:46Z",
+      "nextRetryUtc": null,
+      "failureClass": "content_validation",
       "title": "Boeing MQ-28 Ghost Bat successfully executes first air-to-ground strike"
     },
     "b3f932cfd324870e87c92577": {
@@ -10865,7 +10851,7 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2606&lang=1",
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 2,
       "status": "waiting",
       "history": [
@@ -10876,10 +10862,10 @@
           "updatedUtc": "2026-12-03T11:46Z"
         }
       ],
-      "updatedUtc": "2026-12-03T16:47Z",
-      "nextRetryUtc": "2026-12-03T22:47Z",
-      "failureClass": "provider_failure",
-      "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
+      "updatedUtc": "2026-12-03T23:46Z",
+      "nextRetryUtc": "2026-12-04T05:46Z",
+      "failureClass": "content_validation",
+      "title": "116年春節離島管制航線下週二(12/8)起陸續開放訂位"
     },
     "4a56e8d36fe163fd3f433adc": {
       "sourceUrls": [
@@ -11355,6 +11341,29 @@
           "publishedUtc": "2026-12-03T18:30Z",
           "source": "Bombardier 官方新聞室",
           "sourceKey": "bombardier"
+        }
+      ]
+    },
+    "7b060a0e15e3c2a05c6f548a": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/f59e34e8bb50a3f2bd2b744925edef9339bb8fc5"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T05:46Z",
+      "title": "【大雪の影響】新千歳空港で77便が欠航（東京方面を結ぶ便は21便）2本の滑走路を交互に除雪し対応…離陸遅れや機材繰りなど影響も…高速道路も一部通行止め、JRは大きな遅れなし〈北海道〉",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/f59e34e8bb50a3f2bd2b744925edef9339bb8fc5",
+          "title": "【大雪の影響】新千歳空港で77便が欠航（東京方面を結ぶ便は21便）2本の滑走路を交互に除雪し対応…離陸遅れや機材繰りなど影響も…高速道路も一部通行止め、JRは大きな遅れなし〈北海道〉",
+          "summary": "",
+          "publishedUtc": "2026-12-03T09:53Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
