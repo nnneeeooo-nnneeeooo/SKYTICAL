@@ -9924,29 +9924,6 @@
         }
       ]
     },
-    "ec5477cb95cbd8d743dbc5e7": {
-      "sourceUrls": [
-        "https://www.qab.co.jp/news/20261202314518.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-02T17:47Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T23:47Z",
-      "title": "在沖縄日米危機管理会議 米軍機事故の際の初動対応などを確認",
-      "items": [
-        {
-          "url": "https://www.qab.co.jp/news/20261202314518.html",
-          "title": "在沖縄日米危機管理会議 米軍機事故の際の初動対応などを確認",
-          "summary": "",
-          "publishedUtc": "2026-12-02T09:55Z",
-          "source": "QAB 琉球朝日放送",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "1d50fca9d12e104d2c2a7fba": {
       "sourceUrls": [
         "https://simpleflying.com/5-reasons-why-pilots-prefer-the-boeing-787"
@@ -10909,12 +10886,12 @@
         "https://simpleflying.com/british-airways-embraer-e190-fleet-long-term-support-deal"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-03T12:46Z",
+      "updatedUtc": "2026-12-03T22:01Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T18:46Z",
+      "nextRetryUtc": "2026-12-04T04:01Z",
       "title": "British Airways Signs A Long-Term Deal To Keep Its 15-Year-Old Embraer E190 Fleet Flying",
       "items": [
         {
@@ -10970,13 +10947,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/b-52-boeing-b-52j-engine-upgrade"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T14:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-03T22:01Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T16:46Z",
+      "nextRetryUtc": "2026-12-04T00:01Z",
       "title": "US Air Force sends first B-52 to Boeing for long-awaited engine upgrade"
     },
     "d09d5d35b40280e1cff91ec3": {
@@ -11269,6 +11246,84 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-03T23:46Z",
       "title": "Pan Am: Why America’s most iconic airline disappeared 35 years ago News"
+    },
+    "ec5477cb95cbd8d743dbc5e7": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/5f63d9f9394f0f7166f94c493793f6dc4f72e178",
+        "https://www.qab.co.jp/news/20261202314518.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-02T17:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-03T22:01Z",
+      "nextRetryUtc": null
+    },
+    "b92647bc1a87dbba91b450b8": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/37882/pdf"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T22:01Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T04:01Z",
+      "title": "MIA95WA242 Preliminary Report",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/37882/pdf",
+          "title": "MIA95WA242 Preliminary Report",
+          "summary": "",
+          "publishedUtc": "2026-12-03T14:59Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "820aa80cc4c33609fdb1bf2b": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/asia-pacific/myanmars-ruler-is-courted-abroad-his-air-force-is-leveling-hospitals-home-2026-12-03"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T22:01Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T04:01Z",
+      "title": "Myanmar's ruler is courted abroad. His air force is destroying hospitals at home.",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/asia-pacific/myanmars-ruler-is-courted-abroad-his-air-force-is-leveling-hospitals-home-2026-12-03/",
+          "title": "Myanmar's ruler is courted abroad. His air force is destroying hospitals at home.",
+          "summary": "",
+          "publishedUtc": "2026-12-03T07:44Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "50b2281441e259727b8552ac": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/passenger-aircraft-formation-birds-airbus-geese"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-03T22:01Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T00:01Z",
+      "title": "Could passenger aircraft save millions in fuel by flying like migratory birds? News"
     }
   }
 }

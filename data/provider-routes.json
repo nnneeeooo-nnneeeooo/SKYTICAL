@@ -11,11 +11,11 @@
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
-      "status": "verified",
-      "untilUtc": "2026-12-04T18:46Z",
-      "checkedUtc": "2026-12-03T18:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-03T22:09Z",
+      "untilUtc": "2026-12-04T04:09Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -102,10 +102,10 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T21:46Z",
-      "checkedUtc": "2026-12-03T15:46Z",
+      "untilUtc": "2026-12-04T04:01Z",
+      "checkedUtc": "2026-12-03T22:01Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=191 content characters, en=69 words, paragraphs=2/2)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=152 content characters, en=62 words, paragraphs=2/2)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -128,13 +128,13 @@
       "schemaMode": null
     },
     "gemini:gemma-4-26b-a4b-it": {
-      "status": "waiting",
-      "checkedUtc": "2026-12-03T21:58Z",
-      "untilUtc": "2026-12-03T21:59Z",
-      "failureClass": "rate_limit",
-      "diagnostic": "HTTP 429 (per-minute rate limit)",
+      "status": "verified",
+      "untilUtc": "2026-12-04T22:01Z",
+      "checkedUtc": "2026-12-03T22:01Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T20:47Z",
-      "checkedUtc": "2026-12-03T20:46Z",
+      "untilUtc": "2026-12-03T22:02Z",
+      "checkedUtc": "2026-12-03T22:01Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
