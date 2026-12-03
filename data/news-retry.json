@@ -10890,7 +10890,7 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -10900,9 +10900,9 @@
           "updatedUtc": "2026-12-03T11:46Z"
         }
       ],
-      "updatedUtc": "2026-12-03T12:46Z",
-      "nextRetryUtc": "2026-12-03T14:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T14:46Z",
+      "nextRetryUtc": "2026-12-03T16:46Z",
+      "failureClass": "provider_failure",
       "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
     },
     "9dcd671302a00f5acaae4aca": {
@@ -10939,12 +10939,12 @@
         "https://www.aerotime.aero/articles/finland-cessna-citation-ascend-learjet-replacement"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T12:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T14:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T14:46Z",
+      "nextRetryUtc": "2026-12-03T16:46Z",
       "title": "Finland selects Cessna Citation Ascend jets to replace aging military Learjets"
     },
     "4a56e8d36fe163fd3f433adc": {
@@ -10982,6 +10982,45 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-03T15:46Z",
       "title": "Helsinki Airport invites arriving passengers to drop off their emotional baggage"
+    },
+    "8882667f081c5f5d141f7b7a": {
+      "sourceUrls": [
+        "https://simpleflying.com/lufthansa-takes-off-1st-a350-1000-flight-today"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T16:46Z",
+      "title": "Lufthansa Takes Off With 1st-Ever A350-1000 Flight: See All 4 Routes Now"
+    },
+    "cd3cd84fd1b1dc9ca8146500": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-admit-flight-1282-jet-not-reasonably-safe-construction-still-fighting-punitive-damages"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T16:46Z",
+      "title": "Boeing Admitted The Flight 1282 Jet Was 'Not Reasonably Safe In Construction' & Is Still Fighting Punitive Damages"
+    },
+    "da856771b3e91671ac52ff77": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/b-52-boeing-b-52j-engine-upgrade"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T16:46Z",
+      "title": "US Air Force sends first B-52 to Boeing for long-awaited engine upgrade"
     }
   }
 }
