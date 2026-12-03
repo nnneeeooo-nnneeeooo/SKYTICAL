@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
+      "untilUtc": "2026-12-04T01:46Z",
+      "checkedUtc": "2026-12-03T19:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T19:46Z",
-      "checkedUtc": "2026-12-03T13:46Z",
+      "untilUtc": "2026-12-04T01:46Z",
+      "checkedUtc": "2026-12-03T19:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T19:46Z",
-      "checkedUtc": "2026-12-03T13:46Z",
+      "untilUtc": "2026-12-04T01:46Z",
+      "checkedUtc": "2026-12-03T19:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-03T18:46Z",
       "untilUtc": "2026-12-04T00:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T17:48Z",
-      "checkedUtc": "2026-12-03T17:47Z",
+      "checkedUtc": "2026-12-03T19:46Z",
+      "untilUtc": "2026-12-03T19:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-04T01:46Z",
+      "checkedUtc": "2026-12-03T19:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
