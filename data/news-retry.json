@@ -10548,12 +10548,12 @@
         "https://simpleflying.com/how-many-crew-members-take-fly-boeing-747-8"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-03T06:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-03T15:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T12:46Z",
+      "nextRetryUtc": "2026-12-03T21:46Z",
       "title": "How Many Crew Members Does It Take To Fly The Boeing 747-8?",
       "items": [
         {
@@ -10905,34 +10905,6 @@
       "failureClass": "provider_failure",
       "title": "油價下跌，國籍航空公司國際線燃油附加費12月7日起調降"
     },
-    "9dcd671302a00f5acaae4aca": {
-      "sourceUrls": [
-        "https://simpleflying.com/qatar-airways-cancels-21-airbus-a350-routes",
-        "https://simpleflying.com/singapore-airlines-launches-5-new-routes",
-        "https://simpleflying.com/southwest-airlines-cancels-34-routes-this-winter"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-02T12:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 3,
-          "updatedUtc": "2026-12-03T07:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-03T13:46Z",
-      "nextRetryUtc": "2026-12-03T15:46Z",
-      "failureClass": "content_validation",
-      "title": "Qatar Airways Cancels 21 Airbus A350 Routes: See Full List Now"
-    },
     "4a965d1f4e05ee5a6915fb4a": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/finland-cessna-citation-ascend-order",
@@ -10975,12 +10947,12 @@
         "https://www.aerotime.aero/articles/helsinki-airport-invites-arriving-passengers-to-drop-off-their-emotional-baggage"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T13:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T15:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T15:46Z",
+      "nextRetryUtc": "2026-12-03T17:46Z",
       "title": "Helsinki Airport invites arriving passengers to drop off their emotional baggage"
     },
     "8882667f081c5f5d141f7b7a": {
@@ -11021,6 +10993,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-03T16:46Z",
       "title": "US Air Force sends first B-52 to Boeing for long-awaited engine upgrade"
+    },
+    "9dcd671302a00f5acaae4aca": {
+      "sourceUrls": [
+        "https://simpleflying.com/easyjet-cancels-49-routes-across-europe-see-full-list-now",
+        "https://simpleflying.com/qatar-airways-cancels-21-airbus-a350-routes",
+        "https://simpleflying.com/singapore-airlines-launches-5-new-routes",
+        "https://simpleflying.com/southwest-airlines-cancels-34-routes-this-winter"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-02T12:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-03T07:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-03T13:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-03T15:46Z",
+      "nextRetryUtc": "2026-12-03T17:46Z",
+      "failureClass": "provider_failure",
+      "title": "Qatar Airways Cancels 21 Airbus A350 Routes: See Full List Now"
+    },
+    "d09d5d35b40280e1cff91ec3": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-777-9-impressive-wingspan-before-tips-fold-up-gate"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T21:46Z",
+      "title": "The Boeing 777-9's Impressive Wingspan Before The Tips Fold Up At The Gate",
+      "items": [
+        {
+          "url": "https://simpleflying.com/boeing-777-9-impressive-wingspan-before-tips-fold-up-gate/",
+          "title": "The Boeing 777-9's Impressive Wingspan Before The Tips Fold Up At The Gate",
+          "summary": "The size and design of the massive 777-9.",
+          "publishedUtc": "2026-12-03T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
