@@ -11,11 +11,11 @@
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F1 claim date is not supported by its sourceQuote",
+      "status": "verified",
+      "untilUtc": "2026-12-04T18:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -48,10 +48,10 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-04T00:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
+      "untilUtc": "2026-12-04T00:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=142 content characters, en=54 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=137 content characters, en=55 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
+      "untilUtc": "2026-12-04T00:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=143 content characters, en=64 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=148 content characters, en=63 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -273,17 +273,17 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
+      "untilUtc": "2026-12-04T00:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-03T18:46Z",
-      "checkedUtc": "2026-12-03T12:46Z",
+      "checkedUtc": "2026-12-03T18:46Z",
+      "untilUtc": "2026-12-04T00:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-03T17:47Z",
       "untilUtc": "2026-12-03T17:48Z",
+      "checkedUtc": "2026-12-03T17:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
