@@ -9894,12 +9894,12 @@
         "https://www.aerotime.aero/articles/austrian-airlines-operates-special-flight-to-mark-b767-retirement"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-02T17:47Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T00:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-02T23:47Z",
+      "nextRetryUtc": "2026-12-03T02:46Z",
       "title": "Austrian Airlines operates special flight to mark B767 retirement"
     },
     "2d0771b03c31d74d64a5e3e0": {
@@ -10354,7 +10354,7 @@
         "https://www.reuters.com/world/faa-chief-urges-congress-approve-501-billion-air-traffic-control-airports-2026-12-01"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -10364,8 +10364,8 @@
           "updatedUtc": "2026-12-02T18:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T22:07Z",
-      "nextRetryUtc": "2026-12-03T00:07Z",
+      "updatedUtc": "2026-12-03T00:46Z",
+      "nextRetryUtc": "2026-12-03T06:46Z",
       "failureClass": "provider_failure",
       "title": "Duffy seeks investigation of L3Harris after nationwide FAA ground stop"
     },
@@ -10605,6 +10605,45 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-03T01:46Z",
       "title": "China’s wingless flying car completes first flight with vertical take-off and landing"
+    },
+    "aba18441fe918206d90835f5": {
+      "sourceUrls": [
+        "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T00:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T02:46Z",
+      "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明"
+    },
+    "12bd2e21bd44181c69470071": {
+      "sourceUrls": [
+        "https://boeing.mediaroom.com/news-releases-statements?item=131741"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T00:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T02:46Z",
+      "title": "Archer Closes Acquisition of Boeing’s Wisk Aero, Insitu and SkyGrid Subsidiaries"
+    },
+    "5bcde37cd3e9e85b9c47f97a": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/Docket/Document/docBLOB?ID=12212069&FileExtension=pdf&FileName=Photo+Array-Rel.pdf"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T00:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T02:46Z",
+      "title": "Photo 1 – Accident airplane’s substantially damaged left wing."
     }
   }
 }
