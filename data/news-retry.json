@@ -9564,7 +9564,7 @@
         "https://www.aerotime.aero/articles/boeing-mq-28-ghost-bat-first-air-to-ground-strike"
       ],
       "contentFailures": 3,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -9574,9 +9574,9 @@
           "updatedUtc": "2026-12-01T20:46Z"
         }
       ],
-      "updatedUtc": "2026-12-02T18:46Z",
-      "nextRetryUtc": "2026-12-03T18:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T21:46Z",
+      "nextRetryUtc": "2026-12-03T23:46Z",
+      "failureClass": "provider_failure",
       "title": "Boeing MQ-28 Ghost Bat successfully executes first air-to-ground strike"
     },
     "b3f932cfd324870e87c92577": {
@@ -11030,67 +11030,13 @@
         "https://www.aerotime.aero/articles/airbus-paras-defence-drone-manufacturing-india"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-03T16:47Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-03T18:47Z",
-      "title": "Airbus teams up with Paras Defence to manufacture five drone types in India"
-    },
-    "e6801b17fe8cc068afc6fd5c": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548e1fda&opt=0",
-        "https://avherald.com/h?article=548e23ad",
-        "https://avherald.com/h?article=548e23ad&opt=0",
-        "https://avherald.com/h?article=548f8918&opt=0",
-        "https://avherald.com/h?article=548fa851",
-        "https://avherald.com/h?article=548fc6ec",
-        "https://avherald.com/h?article=54908b51",
-        "https://avherald.com/h?article=54916730&opt=0",
-        "https://avherald.com/h?article=5492b313&opt=0",
-        "https://avherald.com/h?article=5492b6a0&opt=0"
-      ],
-      "contentFailures": 0,
       "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-01T22:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T12:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T15:55Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T20:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-03T17:47Z"
-        }
-      ],
-      "updatedUtc": "2026-12-03T17:47Z",
-      "nextRetryUtc": "2026-12-03T19:47Z",
+      "history": [],
+      "updatedUtc": "2026-12-03T21:46Z",
       "failureClass": "provider_failure",
-      "title": "Incident: Atlas B744 at Wichita on Dec 2nd 2026, dropped wheel on departure"
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T23:46Z",
+      "title": "Airbus teams up with Paras Defence to manufacture five drone types in India"
     },
     "039b92d8486f4a69543c7161": {
       "sourceUrls": [
@@ -11255,6 +11201,74 @@
           "sourceKey": "ntsb"
         }
       ]
+    },
+    "e6801b17fe8cc068afc6fd5c": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548e1fda&opt=0",
+        "https://avherald.com/h?article=548e23ad",
+        "https://avherald.com/h?article=548e23ad&opt=0",
+        "https://avherald.com/h?article=548f8918&opt=0",
+        "https://avherald.com/h?article=548fa851",
+        "https://avherald.com/h?article=548fc6ec",
+        "https://avherald.com/h?article=54908b51",
+        "https://avherald.com/h?article=54916730&opt=0",
+        "https://avherald.com/h?article=5492b313&opt=0",
+        "https://avherald.com/h?article=5492b6a0&opt=0",
+        "https://avherald.com/h?article=5492e5a6&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T12:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T15:55Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T20:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-03T17:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-03T17:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-03T21:46Z",
+      "nextRetryUtc": "2026-12-03T23:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: Breeze BCS3 at New Orleans on Dec 2nd 2026, engine problem"
+    },
+    "1ab9e3b9df07dd92a0060cb9": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/why-pan-amisappeared-35-years-ago"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T21:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T23:46Z",
+      "title": "Pan Am: Why America’s most iconic airline disappeared 35 years ago News"
     }
   }
 }
