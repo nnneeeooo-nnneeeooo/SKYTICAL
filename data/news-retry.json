@@ -10075,46 +10075,6 @@
         }
       ]
     },
-    "e6801b17fe8cc068afc6fd5c": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=548de5a8",
-        "https://avherald.com/h?article=548e1fda&opt=0",
-        "https://avherald.com/h?article=548e23ad",
-        "https://avherald.com/h?article=548e23ad&opt=0",
-        "https://avherald.com/h?article=548f8918&opt=0",
-        "https://avherald.com/h?article=548fa851",
-        "https://avherald.com/h?article=548fc6ec",
-        "https://avherald.com/h?article=54908b51",
-        "https://avherald.com/h?article=54916730&opt=0"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-01T22:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T12:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-02T15:55Z"
-        }
-      ],
-      "updatedUtc": "2026-12-02T20:46Z",
-      "nextRetryUtc": "2026-12-02T22:46Z",
-      "failureClass": "content_validation",
-      "title": "Incident: Finnair A321 at Helsinki on Dec 1st 2026, smell of smoke in cockpit"
-    },
     "47978379dc22038bb71ed3c3": {
       "sourceUrls": [
         "https://simpleflying.com/why-boeing-737-max-actual-door-plugs-airbus-a321neo-doesnt-hold-more-passengers"
@@ -10716,12 +10676,12 @@
         "https://www.cna.com.tw/news/afe/202612030207.aspx"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T11:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-03T17:47Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T17:46Z",
+      "nextRetryUtc": "2026-12-03T19:47Z",
       "title": "AI挹注客貨運雙強 長榮航評估巴塞隆納、赫爾辛基航點"
     },
     "03f7eae47b98ada366bcc7a8": {
@@ -10980,41 +10940,6 @@
       "nextRetryUtc": "2026-12-03T16:46Z",
       "title": "US Air Force sends first B-52 to Boeing for long-awaited engine upgrade"
     },
-    "9dcd671302a00f5acaae4aca": {
-      "sourceUrls": [
-        "https://simpleflying.com/easyjet-cancels-49-routes-across-europe-see-full-list-now",
-        "https://simpleflying.com/qatar-airways-cancels-21-airbus-a350-routes",
-        "https://simpleflying.com/singapore-airlines-launches-5-new-routes",
-        "https://simpleflying.com/southwest-airlines-cancels-34-routes-this-winter"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-02T12:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 3,
-          "updatedUtc": "2026-12-03T07:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-03T13:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-03T15:46Z",
-      "nextRetryUtc": "2026-12-03T17:46Z",
-      "failureClass": "provider_failure",
-      "title": "Qatar Airways Cancels 21 Airbus A350 Routes: See Full List Now"
-    },
     "d09d5d35b40280e1cff91ec3": {
       "sourceUrls": [
         "https://simpleflying.com/boeing-777-9-impressive-wingspan-before-tips-fold-up-gate"
@@ -11073,6 +10998,99 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-03T18:47Z",
       "title": "Airbus teams up with Paras Defence to manufacture five drone types in India"
+    },
+    "e6801b17fe8cc068afc6fd5c": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=548de5a8",
+        "https://avherald.com/h?article=548e1fda&opt=0",
+        "https://avherald.com/h?article=548e23ad",
+        "https://avherald.com/h?article=548e23ad&opt=0",
+        "https://avherald.com/h?article=548f8918&opt=0",
+        "https://avherald.com/h?article=548fa851",
+        "https://avherald.com/h?article=548fc6ec",
+        "https://avherald.com/h?article=54908b51",
+        "https://avherald.com/h?article=54916730&opt=0",
+        "https://avherald.com/h?article=5492b313&opt=0",
+        "https://avherald.com/h?article=5492b6a0&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-01T22:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T12:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T15:55Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-02T20:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-03T17:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-03T17:47Z",
+      "nextRetryUtc": "2026-12-03T19:47Z",
+      "failureClass": "provider_failure",
+      "title": "Incident: Atlas B744 at Wichita on Dec 2nd 2026, dropped wheel on departure"
+    },
+    "b9b22efcf5a42eb5037e1da3": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-launches-10-new-nonstop-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T17:47Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T19:47Z",
+      "title": "American Airlines Launches 10 New Nonstop Routes: See Full List Now"
+    },
+    "039b92d8486f4a69543c7161": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/finlands-ends-probe-suspected-russian-airspace-violation-2026-12-03"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T17:47Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T19:47Z",
+      "title": "Finland's ends probe of suspected Russian airspace violation"
+    },
+    "30f3e64fd36b578b8e360d92": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000552543.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T17:47Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-03T19:47Z",
+      "title": "雪の影響 新千歳空港で76便が欠航 13センチの積雪を記録"
     }
   }
 }
