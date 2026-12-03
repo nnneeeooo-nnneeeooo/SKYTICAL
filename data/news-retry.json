@@ -10612,13 +10612,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/afe/202612030174.aspx"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-03T20:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T20:46Z",
+      "nextRetryUtc": "2026-12-04T20:46Z",
       "title": "長榮航闢印度德里直飛航線 助台灣搶攻航空樞紐"
     },
     "c33cc3338a8a369352c086d4": {
@@ -10662,13 +10662,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/afe/202612030207.aspx"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-03T17:47Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-03T20:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-03T19:47Z",
+      "nextRetryUtc": "2026-12-04T20:46Z",
       "title": "AI挹注客貨運雙強 長榮航評估巴塞隆納、赫爾辛基航點"
     },
     "03f7eae47b98ada366bcc7a8": {
@@ -11207,6 +11207,52 @@
           "publishedUtc": "2026-12-03T07:00Z",
           "source": "Safran 官方新聞室",
           "sourceKey": "safran"
+        }
+      ]
+    },
+    "4d7477043a65ee24c033c708": {
+      "sourceUrls": [
+        "https://simpleflying.com/real-reason-orlando-still-hasnt-become-hub-major-us-airline"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T02:46Z",
+      "title": "The Real Reason Why Orlando Still Hasn't Become A Hub For A Major US Airline",
+      "items": [
+        {
+          "url": "https://simpleflying.com/real-reason-orlando-still-hasnt-become-hub-major-us-airline/",
+          "title": "The Real Reason Why Orlando Still Hasn't Become A Hub For A Major US Airline",
+          "summary": "Unpacking how affordable air carriers divided and conquered the 'big three' at MCO.",
+          "publishedUtc": "2026-12-03T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "e002c4c47f86eb912eb50215": {
+      "sourceUrls": [
+        "https://www.ntsb.gov/news/press-releases/Pages/ma-20261203.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-03T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T02:46Z",
+      "title": "NTSB to Hold Philadelphia News Conference on SEPTA Fire Investigation",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/news/press-releases/Pages/ma-20261203.aspx",
+          "title": "NTSB to Hold Philadelphia News Conference on SEPTA Fire Investigation",
+          "summary": "",
+          "publishedUtc": "2026-12-03T19:46Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
