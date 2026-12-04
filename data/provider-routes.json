@@ -57,10 +57,10 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T03:46Z",
-      "checkedUtc": "2026-12-03T21:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-04T09:46Z",
+      "checkedUtc": "2026-12-04T03:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T03:46Z",
-      "checkedUtc": "2026-12-03T21:46Z",
+      "untilUtc": "2026-12-04T09:46Z",
+      "checkedUtc": "2026-12-04T03:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -228,19 +228,19 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T03:46Z",
-      "checkedUtc": "2026-12-03T21:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-04T09:46Z",
+      "checkedUtc": "2026-12-04T03:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T03:46Z",
-      "checkedUtc": "2026-12-03T21:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F4 claim adds high-risk atom 'H140' not present in its own sourceQuote",
+      "checkedUtc": "2026-12-04T03:46Z",
+      "untilUtc": "2026-12-04T09:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-04T02:47Z",
       "untilUtc": "2026-12-04T02:48Z",
+      "checkedUtc": "2026-12-04T02:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
