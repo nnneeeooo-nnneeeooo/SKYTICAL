@@ -11,11 +11,11 @@
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
-      "status": "verified",
-      "untilUtc": "2026-12-05T04:46Z",
-      "checkedUtc": "2026-12-04T04:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-04T05:55Z",
+      "untilUtc": "2026-12-04T11:55Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T05:46Z",
-      "checkedUtc": "2026-12-03T23:46Z",
+      "untilUtc": "2026-12-04T11:46Z",
+      "checkedUtc": "2026-12-04T05:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T05:46Z",
-      "checkedUtc": "2026-12-03T23:46Z",
+      "untilUtc": "2026-12-04T11:46Z",
+      "checkedUtc": "2026-12-04T05:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T05:46Z",
-      "checkedUtc": "2026-12-03T23:46Z",
+      "untilUtc": "2026-12-04T11:46Z",
+      "checkedUtc": "2026-12-04T05:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T04:47Z",
-      "checkedUtc": "2026-12-04T04:46Z",
+      "untilUtc": "2026-12-04T05:47Z",
+      "checkedUtc": "2026-12-04T05:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-04T04:46Z",
-      "untilUtc": "2026-12-04T04:47Z",
+      "untilUtc": "2026-12-04T05:47Z",
+      "checkedUtc": "2026-12-04T05:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
