@@ -47,13 +47,13 @@
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-05T06:46Z",
-      "checkedUtc": "2026-12-04T06:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-04T11:24Z",
+      "untilUtc": "2026-12-04T17:24Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-04T10:47Z",
-      "checkedUtc": "2026-12-04T10:46Z",
+      "untilUtc": "2026-12-04T11:20Z",
+      "checkedUtc": "2026-12-04T11:19Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-04T10:46Z",
-      "untilUtc": "2026-12-04T10:47Z",
+      "untilUtc": "2026-12-04T11:20Z",
+      "checkedUtc": "2026-12-04T11:19Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
