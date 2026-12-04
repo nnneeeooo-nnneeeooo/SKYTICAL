@@ -10807,30 +10807,6 @@
         }
       ]
     },
-    "c1e59037d69958e8ffc17921": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59432",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59434",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59436",
-        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2606&lang=1",
-        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 2,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 2,
-          "serviceFailures": 5,
-          "updatedUtc": "2026-12-03T11:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-03T23:46Z",
-      "nextRetryUtc": "2026-12-04T05:46Z",
-      "failureClass": "content_validation",
-      "title": "116年春節離島管制航線下週二(12/8)起陸續開放訂位"
-    },
     "4a56e8d36fe163fd3f433adc": {
       "sourceUrls": [
         "https://simpleflying.com/british-airways-embraer-e190-fleet-long-term-support-deal"
@@ -10938,19 +10914,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "0453199bdb3a105a6869c373": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/airbus-paras-defence-drone-manufacturing-india"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-03T21:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-03T23:46Z",
-      "title": "Airbus teams up with Paras Defence to manufacture five drone types in India"
     },
     "039b92d8486f4a69543c7161": {
       "sourceUrls": [
@@ -11235,12 +11198,12 @@
         "https://bombardier.com/en/media/news/bombardiers-global-8000-makes-history-two-guinness-world-recordsr-titles-fastest"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-03T22:46Z",
+      "updatedUtc": "2026-12-04T04:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-04T04:46Z",
+      "nextRetryUtc": "2026-12-04T10:46Z",
       "title": "Bombardier’s Global 8000 Makes History with Two GUINNESS WORLD RECORDS® Titles for Fastest Civilian Aircraft and Fastest Civilian Aircraft Test Flight",
       "items": [
         {
@@ -11606,6 +11569,60 @@
           "title": "沖縄知事「安全管理の徹底を」 米軍オスプレイ緊急着陸で",
           "summary": "",
           "publishedUtc": "2026-12-03T23:17Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c1e59037d69958e8ffc17921": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59432",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59434",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59436",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59441",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2606&lang=1",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2607&lang=1"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 2,
+          "serviceFailures": 5,
+          "updatedUtc": "2026-12-03T11:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 2,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-03T23:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-04T04:46Z",
+      "nextRetryUtc": "2026-12-04T06:46Z",
+      "failureClass": "content_validation",
+      "title": "116年春節離島管制航線下週二(12/8)起陸續開放訂位"
+    },
+    "aedcde1bce1816b652f79c56": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T04:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T10:46Z",
+      "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021",
+          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-03T21:33Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
         }
