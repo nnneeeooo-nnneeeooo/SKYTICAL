@@ -9378,13 +9378,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612020166.aspx"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-03T01:46Z",
+      "updatedUtc": "2026-12-04T01:46Z",
       "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T01:46Z",
+      "status": "exhausted",
+      "nextRetryUtc": null,
       "title": "長榮航重啟德里直航省下約5小時 台商也盼班加羅爾開航"
     },
     "c4c2d34b8e5c6e6aafd4ea9e": {
@@ -9476,29 +9476,6 @@
           "publishedUtc": "2026-12-01T22:30Z",
           "source": "Embraer 官方新聞室",
           "sourceKey": "embraer"
-        }
-      ]
-    },
-    "e0c47b8399eb77339af7f00e": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-02T08:47Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T14:47Z",
-      "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB",
-          "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
-          "summary": "",
-          "publishedUtc": "2026-12-01T22:00Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
         }
       ]
     },
@@ -10225,12 +10202,12 @@
         "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-03T19:46Z",
+      "updatedUtc": "2026-12-04T01:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-04T01:46Z",
+      "nextRetryUtc": "2026-12-04T07:46Z",
       "title": "長榮航空開航桃園－印度德里直飛航線 直達南亞之心 串連台印產業新機遇與千年文明",
       "items": [
         {
@@ -11425,6 +11402,91 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-04T02:46Z",
       "title": "The world’s busiest airports in 2026: Chicago surges to second as Dubai slides"
+    },
+    "e0c47b8399eb77339af7f00e": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1954206?kw=DEC700",
+        "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-02T08:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-04T01:46Z",
+      "nextRetryUtc": "2026-12-04T07:46Z",
+      "failureClass": "source_insufficient",
+      "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1954206?kw=DEC700",
+          "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-03T23:11Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/1954206?rct=global_syakai_c&kw=%E3%83%AB",
+          "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-01T22:00Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c8930de892b9225f0cd02599": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-united-airlines-bet-continental-micronesia-operation-rather-closing-down"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T01:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T07:46Z",
+      "title": "Why United Airlines Bet On Continental Micronesia's Operation Rather Than Closing It Down",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-united-airlines-bet-continental-micronesia-operation-rather-closing-down/",
+          "title": "Why United Airlines Bet On Continental Micronesia's Operation Rather Than Closing It Down",
+          "summary": "Micronesia sits a world away from United's operations in the US, but the airline never chose to give up on the Pacific.",
+          "publishedUtc": "2026-12-04T01:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "103e7114f00882ae3d4aeed9": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12284"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T01:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T07:46Z",
+      "title": "バンコク空港の燃料供給に黄信号 年末年始直撃も 製油所爆発で政府が全面停止命令",
+      "items": [
+        {
+          "url": "https://news.infoseek.co.jp/amp/article/globalnewsasia_12284/",
+          "title": "バンコク空港の燃料供給に黄信号 年末年始直撃も 製油所爆発で政府が全面停止命令",
+          "summary": "",
+          "publishedUtc": "2026-12-03T22:30Z",
+          "source": "Infoseek",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
