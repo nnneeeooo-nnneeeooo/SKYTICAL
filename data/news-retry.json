@@ -42,20 +42,6 @@
       "nextRetryUtc": "2026-11-05T23:48Z",
       "title": "French Navy clears Airbus Aliaca VTOL drone for shipboard service"
     },
-    "bc7d15f46515c7718b578f37": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/florida-learjet-crash-investigators-examine-impact-crater",
-        "https://aerospaceglobalnews.com/news/ntsb-investigating-possible-in-flight-breakup-florida-learjet-crash"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-04T11:37Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-04T13:37Z",
-      "title": "Florida Learjet crash investigators prepare to examine impact crater News"
-    },
     "561ba5af27d377c258a1f0c3": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202611040176.aspx"
@@ -11678,32 +11664,28 @@
         }
       ]
     },
-    "b095b786a615c3eb27623491": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/faa-airbus-a220-throttle-replacements",
-        "https://www.aerotime.aero/articles/faa-airbus-a220-throttle-replacements"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T09:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T11:46Z",
-      "title": "FAA orders Airbus A220 throttle replacements after thrust lever jams in flight"
-    },
     "eaed86577559cc37c7edbf7e": {
       "sourceUrls": [
         "https://simpleflying.com/seattle-tacoma-3rd-runway-bet-finally-paying-off-18-years-later"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-04T09:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-04T11:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-04T11:46Z",
-      "title": "Seattle-Tacoma's 3rd Runway Bet Is Finally Paying Off 18 Years Later"
+      "nextRetryUtc": "2026-12-04T17:46Z",
+      "title": "Seattle-Tacoma's 3rd Runway Bet Is Finally Paying Off 18 Years Later",
+      "items": [
+        {
+          "url": "https://simpleflying.com/seattle-tacoma-3rd-runway-bet-finally-paying-off-18-years-later/",
+          "title": "Seattle-Tacoma's 3rd Runway Bet Is Finally Paying Off 18 Years Later",
+          "summary": "Sea-Tac's third runway is arguably a major success for the airport, even if many in the region would prefer it not to be a success.",
+          "publishedUtc": "2026-12-04T09:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "1d9e459cac061e4a5e5fae6f": {
       "sourceUrls": [
@@ -11886,6 +11868,42 @@
           "publishedUtc": "2026-12-04T09:21Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "59479e6539aae9158a1a7213": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/aipl/202612040245.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-04T11:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T13:46Z",
+      "title": "15架次共機越中線配合共艦擾台 國軍嚴密掌握應處"
+    },
+    "e1ea41791b63b522b0bb92ae": {
+      "sourceUrls": [
+        "https://trafficnews.jp/post/733279"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T11:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-04T17:46Z",
+      "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される（1/2 ページ）",
+      "items": [
+        {
+          "url": "https://trafficnews.jp/post/733279",
+          "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される（1/2 ページ）",
+          "summary": "",
+          "publishedUtc": "2026-12-04T07:12Z",
+          "source": "乗りものニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
