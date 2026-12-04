@@ -11430,19 +11430,6 @@
         }
       ]
     },
-    "1d9e459cac061e4a5e5fae6f": {
-      "sourceUrls": [
-        "https://article.auone.jp/5dccd43f-ec7d-4f4d-9d37-44047039b61a"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T09:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T11:46Z",
-      "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される"
-    },
     "10f4841ad337b1bbaf5581f6": {
       "sourceUrls": [
         "https://simpleflying.com/boeing-777xs-unique-cabin-design-that-sets-it-apart-from-others"
@@ -12011,13 +11998,13 @@
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-airbus-a319-emergency-diverts-ac-pumps-104-degree-air-cabin"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-04T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-04T21:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-04T20:46Z",
+      "nextRetryUtc": "2026-12-04T23:46Z",
       "title": "American Airlines Airbus A319 Emergency Diverts After A/C Pumps 104-Degree Air Into Cabin"
     },
     "e671e20159440579cca53dec": {
@@ -12032,19 +12019,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-04T20:46Z",
       "title": "A Look At The Salaries Of Air Traffic Controllers In 2026"
-    },
-    "b62306fd2b1b9a2144766bc7": {
-      "sourceUrls": [
-        "https://simpleflying.com/breeze-airways-launches-11-new-routes-from-3-busiest-airports"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-04T19:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T21:46Z",
-      "title": "Breeze Airways Launches 11 New Routes From 3 Busiest Airports: See Full List Now"
     },
     "05dbc1bb662b29b46b3b64c6": {
       "sourceUrls": [
@@ -12143,6 +12117,91 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-04T22:46Z",
       "title": "All Sky, No Limit: Film Documents World’s First Hybrid Electric Flight"
+    },
+    "1d9e459cac061e4a5e5fae6f": {
+      "sourceUrls": [
+        "https://article.auone.jp/5dccd43f-ec7d-4f4d-9d37-44047039b61a",
+        "https://news.infoseek.co.jp/amp/article/trafficnews_733279"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-04T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-04T21:46Z",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される",
+      "items": [
+        {
+          "url": "https://news.infoseek.co.jp/amp/article/trafficnews_733279/",
+          "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される",
+          "summary": "",
+          "publishedUtc": "2026-12-04T07:12Z",
+          "source": "Infoseek",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://article.auone.jp/5dccd43f-ec7d-4f4d-9d37-44047039b61a",
+          "title": "「タイヤ1本欠損」の旅客機が着陸に挑む 見せた極限の着陸テク、その一部始終を捉えた映像が公開される",
+          "summary": "",
+          "publishedUtc": "2026-12-04T07:12Z",
+          "source": "au Webポータル",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "d0071dbe81f5e0c90a51249e": {
+      "sourceUrls": [
+        "https://simpleflying.com/pilot-numbers-follow-clock-cabin-crew-follow-aircraft-qantas-staffs-ulr-flights"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "title": "Pilot Numbers Follow The Clock, Cabin Crew Follow The Aircraft: How Qantas Staffs Its Ultra-Long-Haul Flights",
+      "items": [
+        {
+          "url": "https://simpleflying.com/pilot-numbers-follow-clock-cabin-crew-follow-aircraft-qantas-staffs-ulr-flights/",
+          "title": "Pilot Numbers Follow The Clock, Cabin Crew Follow The Aircraft: How Qantas Staffs Its Ultra-Long-Haul Flights",
+          "summary": "Various factors influence the number of pilots and cabin crew Qantas assigns to its long- and ultra-long-haul flights.",
+          "publishedUtc": "2026-12-04T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "0865aa68d5a84217409dadfe": {
+      "sourceUrls": [
+        "https://simpleflying.com/what-pilots-notice-when-switching-between-airbus-a350-boeing-787-cockpits"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "title": "Here's What Pilots Notice First When Switching Between The Airbus A350 & Boeing 787 Cockpits",
+      "items": [
+        {
+          "url": "https://simpleflying.com/what-pilots-notice-when-switching-between-airbus-a350-boeing-787-cockpits/",
+          "title": "Here's What Pilots Notice First When Switching Between The Airbus A350 & Boeing 787 Cockpits",
+          "summary": "Comparing the flight decks of two of the world's most advanced widebody airliners.",
+          "publishedUtc": "2026-12-04T20:57Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
