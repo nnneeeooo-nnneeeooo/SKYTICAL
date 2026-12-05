@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T21:54Z",
-      "checkedUtc": "2026-12-05T15:54Z",
+      "checkedUtc": "2026-12-05T22:56Z",
+      "untilUtc": "2026-12-06T04:56Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T21:56Z",
-      "checkedUtc": "2026-12-05T15:56Z",
+      "untilUtc": "2026-12-06T04:46Z",
+      "checkedUtc": "2026-12-05T22:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -92,13 +92,13 @@
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.8-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-05T21:56Z",
-      "checkedUtc": "2026-12-05T15:56Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-06T22:46Z",
+      "checkedUtc": "2026-12-05T22:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T21:47Z",
-      "checkedUtc": "2026-12-05T21:46Z",
+      "untilUtc": "2026-12-05T22:47Z",
+      "checkedUtc": "2026-12-05T22:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-05T21:46Z",
-      "untilUtc": "2026-12-05T21:47Z",
+      "untilUtc": "2026-12-05T22:47Z",
+      "checkedUtc": "2026-12-05T22:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
