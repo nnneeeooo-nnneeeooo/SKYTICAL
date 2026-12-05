@@ -12074,19 +12074,6 @@
         }
       ]
     },
-    "164a4a7fe318a914f1e6ce59": {
-      "sourceUrls": [
-        "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-05T01:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-05T03:46Z",
-      "title": "US F-16 fighter jet goes down near Iran, Trump says pilot 'in great shape'"
-    },
     "026b8b1e4dda5ef3a2b5b98e": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/1998232?kw=5+5"
@@ -12463,13 +12450,23 @@
         "https://simpleflying.com/why-boeing-737-900er-max-9-extremely-long-takeoff-rolls-places-denver-mexico-city"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-05T08:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-05T10:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T10:46Z",
-      "title": "Why The Boeing 737-900ER & MAX 9 Have Extremely Long Takeoff Rolls In Places Like Denver & Mexico City"
+      "nextRetryUtc": "2026-12-05T16:46Z",
+      "title": "Why The Boeing 737-900ER & MAX 9 Have Extremely Long Takeoff Rolls In Places Like Denver & Mexico City",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-boeing-737-900er-max-9-extremely-long-takeoff-rolls-places-denver-mexico-city/",
+          "title": "Why The Boeing 737-900ER & MAX 9 Have Extremely Long Takeoff Rolls In Places Like Denver & Mexico City",
+          "summary": "A closer look at the performance limitations of the largest 737 variants.",
+          "publishedUtc": "2026-12-05T06:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "92f68e450272cc424d632a76": {
       "sourceUrls": [
@@ -12568,13 +12565,23 @@
         "https://simpleflying.com/delta-crew-under-fire-threatening-kick-off-passenger-filmed-man-punching-seat"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-05T08:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-05T10:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T10:46Z",
-      "title": "Delta Crew Under Fire For Threatening To Kick Off Flyer Who Filmed Man Punching His Seat"
+      "nextRetryUtc": "2026-12-05T16:46Z",
+      "title": "Delta Crew Under Fire For Threatening To Kick Off Flyer Who Filmed Man Punching His Seat",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-crew-under-fire-threatening-kick-off-passenger-filmed-man-punching-seat/",
+          "title": "Delta Crew Under Fire For Threatening To Kick Off Flyer Who Filmed Man Punching His Seat",
+          "summary": "A 14-hour Delta flight turned into a dispute after a passenger reclined his seat to sleep.",
+          "publishedUtc": "2026-12-05T08:12Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "570cf04937687afd39c08dde": {
       "sourceUrls": [
@@ -12809,6 +12816,68 @@
           "publishedUtc": "2026-12-04T22:27Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "164a4a7fe318a914f1e6ce59": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/irans-military-blames-friendly-fire-us-f-16-crash-mehr-retracts-claim-iran-2026-12-05",
+        "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T01:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-05T10:46Z",
+      "nextRetryUtc": "2026-12-05T16:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/irans-military-blames-friendly-fire-us-f-16-crash-mehr-retracts-claim-iran-2026-12-05/",
+          "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+          "summary": "",
+          "publishedUtc": "2026-12-05T09:10Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        },
+        {
+          "url": "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04/",
+          "title": "US F-16 pilot in good condition after fighter downed near Iran, US military says",
+          "summary": "",
+          "publishedUtc": "2026-12-05T07:49Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "5e122c046d0ea656f2893d3e": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-delta-air-lines-own-ceo-doesnt-fly-in-premium-cabins"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T10:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T16:46Z",
+      "title": "Delta Air Lines’ Own CEO Often Doesn’t Fly In Premium Cabins: Here’s Why",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-delta-air-lines-own-ceo-doesnt-fly-in-premium-cabins/",
+          "title": "Delta Air Lines’ Own CEO Often Doesn’t Fly In Premium Cabins: Here’s Why",
+          "summary": "The carrier's CEO has a unique personality.",
+          "publishedUtc": "2026-12-05T10:15Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
