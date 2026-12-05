@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "waiting",
-      "untilUtc": "2026-12-05T13:46Z",
-      "checkedUtc": "2026-12-05T07:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "status": "verified",
+      "untilUtc": "2026-12-06T13:47Z",
+      "checkedUtc": "2026-12-05T13:47Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -38,22 +38,22 @@
       "schemaMode": null
     },
     "gemini:gemini-3.6-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-05T13:46Z",
-      "checkedUtc": "2026-12-05T07:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-06T13:47Z",
+      "checkedUtc": "2026-12-05T13:47Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-05T13:46Z",
-      "checkedUtc": "2026-12-05T07:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-06T13:47Z",
+      "checkedUtc": "2026-12-05T13:47Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T13:46Z",
-      "checkedUtc": "2026-12-05T07:46Z",
+      "untilUtc": "2026-12-05T19:47Z",
+      "checkedUtc": "2026-12-05T13:47Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-05T12:46Z",
       "untilUtc": "2026-12-05T18:46Z",
+      "checkedUtc": "2026-12-05T12:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T11:47Z",
-      "checkedUtc": "2026-12-05T11:46Z",
+      "untilUtc": "2026-12-05T13:48Z",
+      "checkedUtc": "2026-12-05T13:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T11:47Z",
-      "checkedUtc": "2026-12-05T11:46Z",
+      "checkedUtc": "2026-12-05T13:47Z",
+      "untilUtc": "2026-12-05T13:48Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T13:46Z",
-      "checkedUtc": "2026-12-05T07:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-05T19:47Z",
+      "checkedUtc": "2026-12-05T13:47Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
