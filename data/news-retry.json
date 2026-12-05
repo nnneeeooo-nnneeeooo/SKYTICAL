@@ -9271,29 +9271,6 @@
       "failureClass": "content_validation",
       "title": "Incident: Easyjet Europe A320 near Amsterdam on Nov 30th 2026, loss of cabin pressure"
     },
-    "d384f6ad67c411afb059fe9c": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-02T07:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T13:46Z",
-      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
-          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
-          "summary": "",
-          "publishedUtc": "2026-12-02T00:33Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "505753fe9c3317220d9e0d16": {
       "sourceUrls": [
         "https://embraer.com/umbraco/surface/articles/ShareOnPinterest/14178"
@@ -11107,29 +11084,6 @@
       "failureClass": "provider_failure",
       "title": "116年春節離島管制航線下週二(12/8)起陸續開放訂位"
     },
-    "aedcde1bce1816b652f79c56": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T04:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T10:46Z",
-      "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021",
-          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-03T21:33Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "25f847e438c7cf705166acd0": {
       "sourceUrls": [
         "https://japanese.joins.com/JArticle/358507",
@@ -11781,7 +11735,7 @@
         "https://aerospaceglobalnews.com/news/bombardier-global-8000-breaks-two-guinness-world-records",
         "https://bombardier.com/en/media/news/bombardiers-global-8000-makes-history-two-guinness-world-recordsr-titles-fastest"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 1,
       "status": "waiting",
       "history": [
@@ -11792,9 +11746,9 @@
           "updatedUtc": "2026-12-04T10:46Z"
         }
       ],
-      "updatedUtc": "2026-12-05T01:46Z",
-      "nextRetryUtc": "2026-12-05T03:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-05T03:46Z",
+      "nextRetryUtc": "2026-12-06T03:46Z",
+      "failureClass": "content_validation",
       "title": "Record breaker: Bombardier’s Global 8000 breaks two Guinness World Records News"
     },
     "e1ea41791b63b522b0bb92ae": {
@@ -12309,13 +12263,23 @@
         "https://simpleflying.com/lease-termination-notice-norse-atlantic-12-boeing-787-9s-repossessed"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-05T01:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-05T03:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T03:46Z",
-      "title": "Does A Lease Termination Notice Mean Norse Atlantic's 12 Boeing 787-9s Have Been Repossessed?"
+      "nextRetryUtc": "2026-12-05T09:46Z",
+      "title": "Does A Lease Termination Notice Mean Norse Atlantic's 12 Boeing 787-9s Have Been Repossessed?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/lease-termination-notice-norse-atlantic-12-boeing-787-9s-repossessed/",
+          "title": "Does A Lease Termination Notice Mean Norse Atlantic's 12 Boeing 787-9s Have Been Repossessed?",
+          "summary": "Norse Atlantic has filed for bankruptcy, but what is going on with its fleet?",
+          "publishedUtc": "2026-12-05T01:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "164a4a7fe318a914f1e6ce59": {
       "sourceUrls": [
@@ -12460,6 +12424,84 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-05T04:55Z",
       "title": "Austrian bids farewell to Boeing 767 but keeps it flying after 787 damage"
+    },
+    "aedcde1bce1816b652f79c56": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E6%97%A5%E5%8D%88",
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-04T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-05T03:46Z",
+      "nextRetryUtc": "2026-12-05T09:46Z",
+      "failureClass": "source_insufficient",
+      "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E6%97%A5%E5%8D%88",
+          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-04T23:38Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021",
+          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-03T21:33Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "d384f6ad67c411afb059fe9c": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
+        "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-02T07:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-05T03:46Z",
+      "nextRetryUtc": "2026-12-05T09:46Z",
+      "failureClass": "source_insufficient",
+      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2026-12-04T22:52Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2026-12-02T00:33Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
