@@ -33,7 +33,7 @@ def main():
         row("1", "缺少英文。", "", notice=major),
     ]
     station = {"enabled": True, "contactEmail": "editor@example.com",
-               "messages": {"zh": "先行來信", "en": "email me."}}
+               "messages": {"zh": "請來信", "en": "email me."}}
     data = build_notices({"entries": rows}, station, today=date(2026, 11, 16))
     assert [item["date"] for item in data["zh"]["items"]] == ["2026-11-16", "2026-11-16", "2026-11-15"]
     assert [item["date"] for item in data["en"]["items"]] == ["2026-11-16", "2026-11-16", "2026-11-15"]
