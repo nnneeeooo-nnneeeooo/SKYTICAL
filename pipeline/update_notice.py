@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TPE = timezone(timedelta(hours=8))
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 UI = {
-    "zh": {"title": "SKYTICAL近期更新", "subtitle": "一起看看新變化", "close": "關閉更新通知", "replay": "重播翼標動畫", "stationTitle": "站長留言", "photoAlt": "neo的生活自拍", "photoCaption": "neo生活碎片", "emailLabel": "先行來信", "history": "完整更新紀錄", "continue": "繼續閱讀"},
+    "zh": {"title": "SKYTICAL近期更新", "subtitle": "一起看看新變化", "close": "關閉更新通知", "replay": "重播翼標動畫", "stationTitle": "站長留言", "photoAlt": "neo的生活自拍", "photoCaption": "neo生活碎片", "emailLabel": "請來信", "history": "完整更新紀錄", "continue": "繼續閱讀"},
     "en": {"title": "SKYTICAL updates", "subtitle": "Let’s see what’s new", "close": "Close site updates", "replay": "Replay wing animation", "stationTitle": "A note from neo", "photoAlt": "A selfie of neo", "photoCaption": "neo’s life lately", "emailLabel": "email me", "history": "Full changelog", "continue": "Keep reading"},
 }
 

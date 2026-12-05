@@ -2,8 +2,96 @@
   "schemaVersion": 1,
   "repository": "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL",
   "historyStart": "2026-07-26",
-  "updatedThrough": "2026-11-30",
+  "updatedThrough": "2026-12-02",
   "entries": [
+    {
+      "date": "2026-12-02",
+      "kind": "fix",
+      "commit": "d0a46ec196662d8830f3754b83cd1c9b2580cf1d",
+      "zh": "航班雷達與新聞可分開更新\n雷達資料維持每10分鐘更新，已修正雷達排程可能打斷新聞發布的問題。",
+      "en": "Flight radar and news now update independently\nRadar data still refreshes every 10 minutes. We fixed an issue where radar updates could interrupt news publishing.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "航班雷達與新聞可分開更新",
+          "en": "Flight radar and news now update independently"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "fix",
+      "commit": "599671bb7b6122bbf67f8b1dcdc25a60d157aae9",
+      "zh": "航空快報恢復出刊\n已修正快報產製中途停止的問題，讀者可在快報頁查看各時段的內容。",
+      "en": "Aviation briefings are publishing again\nWe fixed an issue that could stop briefing generation. Readers can browse editions by time of day on the Briefings page.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "航空快報恢復出刊",
+          "en": "Aviation briefings are publishing again"
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "feature",
+      "commit": null,
+      "zh": "看完文章，可以接著探索\n部分文章會在文末列出最多三則相關報導，並提供適用的航空主題連結。也可以從網站頁尾訂閱RSS。",
+      "en": "Keep exploring from the article page\nSome articles show up to three related stories and link to relevant aviation topics. You can also subscribe via RSS from the site footer.",
+      "notice": {
+        "importance": "major",
+        "title": {
+          "zh": "看完文章，可以接著探索",
+          "en": "Keep exploring from the article page"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "commit": "ca4b9b7818cdae5778c72cd5dc1c79c392dc1dfd",
+      "zh": "切換語言會保留搜尋與篩選條件\n在新聞搜尋頁切換中英文時，會保留搜尋詞。事故資料庫也會保留目前的篩選條件。",
+      "en": "Switch languages and keep your search or filter\nThe news search page keeps your search terms when you switch between Chinese and English. The incident database also keeps your current filter.",
+      "notice": {
+        "importance": "major",
+        "title": {
+          "zh": "切換語言會保留搜尋與篩選條件",
+          "en": "Switch languages and keep your search or filter"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "commit": "8673be6361f4461735c2be058891e8561d9d6967",
+      "zh": "航空短訊每期最多三則\n重要消息即使篇幅短，也可獨立刊出，方便讀者在新聞列表找到。",
+      "en": "Aviation brief roundups carry up to three items per edition\nImportant updates can appear as standalone stories even when they’re short, making them easier to find in the news list.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "航空短訊每期最多三則",
+          "en": "Aviation brief roundups carry up to three items per edition"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "commit": "f7b7ded47cf07fd665ce69196fe8c8bd32f09f9b",
+      "zh": "修正部分航空新聞未出現在列表和搜尋的問題\n部分涉及空中預警機等題材的航空報導先前被篩選規則誤擋，現在可在新聞列表與站內搜尋找到。",
+      "en": "Fixed an issue that hid some aviation stories\nSome aviation reports, including stories about airborne early warning aircraft, were incorrectly filtered out. They now appear in the news list and site search.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "修正部分航空新聞未出現在列表和搜尋的問題",
+          "en": "Fixed an issue that hid some aviation stories"
+        }
+      }
+    },
     {
       "date": "2026-11-30",
       "kind": "fix",
@@ -112,21 +200,14 @@
       "kind": "fix",
       "commit": "4344e3c0f7922392cf724594fd1057d77af20601",
       "zh": "修正頁首標誌跑位。接獲讀者回報，SKYTICAL 標誌偶爾會偏移並蓋住導覽文字。現已修正，謝謝回報。",
-      "en": "Fixed the header logo layout. A reader reported that the SKYTICAL logo sometimes shifted and overlapped the navigation. The issue has been fixed. Thanks for letting us know.",
-      "notice": {
-        "importance": "minor",
-        "standalone": true
-      }
+      "en": "Fixed the header logo layout. A reader reported that the SKYTICAL logo sometimes shifted and overlapped the navigation. The issue has been fixed. Thanks for letting us know."
     },
     {
       "date": "2026-11-22",
       "kind": "system",
       "commit": "01a1b9bf8f6b24a5025af141482b6765edb28d61",
       "zh": "新聞撰稿與查證流程更新。一般新聞優先由通過試寫的模型撰寫，重大消息優先交由 GPT 6.1 Terra。刊登前仍核對原始來源，現在也能辨識等義的時間與尺寸寫法。",
-      "en": "News drafting and source checks have been updated. Routine stories start with models that have passed drafting checks, and GPT 6.1 Terra takes the lead on major stories. Drafts still undergo source checks before publication, which now recognize equivalent ways to write times and dimensions.",
-      "notice": {
-        "importance": "major"
-      }
+      "en": "News drafting and source checks have been updated. Routine stories start with models that have passed drafting checks, and GPT 6.1 Terra takes the lead on major stories. Drafts still undergo source checks before publication, which now recognize equivalent ways to write times and dimensions."
     },
     {
       "date": "2026-11-21",
