@@ -10295,13 +10295,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/afe/202612030174.aspx"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-04T20:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-05T02:46Z",
+      "updatedUtc": "2026-12-05T02:55Z",
+      "failureClass": "content_validation",
+      "status": "exhausted",
+      "nextRetryUtc": null,
       "title": "長榮航闢印度德里直飛航線 助台灣搶攻航空樞紐"
     },
     "c33cc3338a8a369352c086d4": {
@@ -10346,12 +10346,12 @@
         "https://www.cna.com.tw/news/afe/202612030207.aspx"
       ],
       "contentFailures": 3,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-04T20:46Z",
+      "updatedUtc": "2026-12-05T02:55Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T02:46Z",
+      "nextRetryUtc": "2026-12-06T02:55Z",
       "title": "AI挹注客貨運雙強 長榮航評估巴塞隆納、赫爾辛基航點"
     },
     "03f7eae47b98ada366bcc7a8": {
@@ -12401,6 +12401,65 @@
           "sourceKey": "americannews"
         }
       ]
+    },
+    "c233e3d5c420e6a22b7467d7": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/innovationnews/88196"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T02:55Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T08:55Z",
+      "title": "「科技新知」貝宜推「Sea Tridon」防空系統 提升反無人機火力",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/innovationnews/88196",
+          "title": "「科技新知」貝宜推「Sea Tridon」防空系統 提升反無人機火力",
+          "summary": "",
+          "publishedUtc": "2026-12-04T22:31Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "bf296ad5fa978033a8b6c4e7": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/News/Tag/MND%20press%20release%20to%20clarify%20the%20rumor%20%E2%80%9CA%20record%20of%20air%20communication%20spread%20on%20the%20internet%20was%20the%20dialogue%20between%20Chinese%20pilots%20and%20Taiwan%E2%80%99s%20pers/Search/__KEYWORD__/Date/__DATE__"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T02:55Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T08:55Z",
+      "title": "全球資訊網- 標籤 - MND press release to clarify the rumor “A record of air communication spread on the internet was the dialogue between Chinese pilots and Taiwan’s pers",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/en/News/Tag/MND%20press%20release%20to%20clarify%20the%20rumor%20%E2%80%9CA%20record%20of%20air%20communication%20spread%20on%20the%20internet%20was%20the%20dialogue%20between%20Chinese%20pilots%20and%20Taiwan%E2%80%99s%20pers/Search/__KEYWORD__/Date/__DATE__",
+          "title": "全球資訊網- 標籤 - MND press release to clarify the rumor “A record of air communication spread on the internet was the dialogue between Chinese pilots and Taiwan’s pers",
+          "summary": "",
+          "publishedUtc": "2026-12-04T15:06Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "72c9e12e723d4fc97ff379ec": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/austrian-airlines-boeing-767-farewell-787-damage"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-05T02:55Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T04:55Z",
+      "title": "Austrian bids farewell to Boeing 767 but keeps it flying after 787 damage"
     }
   }
 }
