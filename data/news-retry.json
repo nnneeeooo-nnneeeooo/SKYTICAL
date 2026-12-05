@@ -11994,31 +11994,28 @@
       "failureClass": "provider_failure",
       "title": "Incident: American A319 at New York on Dec 4th 2026, generator failure"
     },
-    "c41a1e3534191d5542c3851f": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-airbus-a319-emergency-diverts-ac-pumps-104-degree-air-cabin"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T21:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T23:46Z",
-      "title": "American Airlines Airbus A319 Emergency Diverts After A/C Pumps 104-Degree Air Into Cabin"
-    },
     "e671e20159440579cca53dec": {
       "sourceUrls": [
         "https://simpleflying.com/salaries-of-air-traffic-controllers-in-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-04T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-04T23:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-04T20:46Z",
-      "title": "A Look At The Salaries Of Air Traffic Controllers In 2026"
+      "nextRetryUtc": "2026-12-05T05:46Z",
+      "title": "A Look At The Salaries Of Air Traffic Controllers In 2026",
+      "items": [
+        {
+          "url": "https://simpleflying.com/salaries-of-air-traffic-controllers-in-2026/",
+          "title": "A Look At The Salaries Of Air Traffic Controllers In 2026",
+          "summary": "ATC has been in the news a lot of late due to crippling staff shortages in the US.",
+          "publishedUtc": "2026-12-04T18:08Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "05dbc1bb662b29b46b3b64c6": {
       "sourceUrls": [
@@ -12251,6 +12248,29 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-05T00:47Z",
       "title": "Cuba slams airspace violation after plane flies over Havana, pamphlets scattered"
+    },
+    "2f85459fd22080869555ab87": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-british-airways-getting-rid-first-class-london-los-angeles-flights"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-04T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T05:46Z",
+      "title": "Why British Airways Is Getting Rid Of First Class On London-Los Angeles Flights",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-british-airways-getting-rid-first-class-london-los-angeles-flights/",
+          "title": "Why British Airways Is Getting Rid Of First Class On London-Los Angeles Flights",
+          "summary": "Is first class being removed entirely for London to Los Angeles flights, or is there more to the story?",
+          "publishedUtc": "2026-12-04T23:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
