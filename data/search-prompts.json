@@ -1,13 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-04T17:14Z",
-  "targetDateTpe": "2026-12-05",
+  "generatedUtc": "2026-12-05T17:10Z",
+  "targetDateTpe": "2026-12-06",
   "sourceWindow": "month_to_date",
-  "generationMode": "deterministic",
-  "provider": null,
-  "sourceArticleIds": [],
+  "generationMode": "llm",
+  "provider": "gemini:gemini-3.6-flash",
+  "sourceArticleIds": [
+    "a-20261205-1646-us-f-16-crashes-near-iran-drone-boat-hel",
+    "a-bombardier-global-8000-guinness-speed-records-20261203",
+    "a-cathay-pacific-hong-kong-harbin-nonstop-20261204",
+    "a-eva-air-taoyuan-delhi-nonstop-inaugural-20261202",
+    "a-20261205-1347-hollywood-burbank-airport-tower-unmanned",
+    "a-20261205-industry-roundup-18"
+  ],
   "prompts": {
-    "zh": [],
-    "en": []
+    "zh": [
+      "美軍F-16在12月4日墜毀伊朗海岸後，飛行員由什麼協助救援？",
+      "龐巴迪Global 8000試飛時錄得多少馬赫並創下金氏紀錄？",
+      "國泰航空於2027年1月開航的香港－哈爾濱線每週營運幾班？",
+      "長榮航空於12月1日首航桃園－德里直飛，每週提供幾班？",
+      "好萊塢伯班克機場塔臺於11月18日無人值勤時機師如何起降？",
+      "荷蘭皇家航空因飛機不足，預計於12月下半月取消多少長程航班？"
+    ],
+    "en": [
+      "What helped rescue the US F-16 pilot after ejecting near Iran on Dec 4?",
+      "What Mach speed did the Bombardier Global 8000 reach during testing?",
+      "How many weekly flights will Cathay Pacific fly to Harbin from Jan 8?",
+      "How many weekly Taoyuan–Delhi flights did EVA Air launch on Dec 1?",
+      "How were flights handled at Burbank Airport when the tower was unmanned?",
+      "How many long-haul flights is KLM cancelling in late December?"
+    ]
   }
 }
