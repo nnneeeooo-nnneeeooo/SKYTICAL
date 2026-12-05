@@ -45,5 +45,52 @@
       "combo180": 0,
       "reg365": 0
     }
+  },
+  {
+    "eventId": "fw-18e15092847751a2",
+    "queuedUtc": "2026-12-05T05:55:14Z",
+    "notBeforeUtc": "2026-12-05T06:25:14Z",
+    "bootstrap": false,
+    "primaryProvider": "ADSB.lol",
+    "crossCheck": "confirmed_by_primary_only",
+    "airport": {
+      "icao": "RCKH",
+      "iata": "KHH",
+      "name_zh": "高雄國際機場",
+      "name_en": "Kaohsiung International Airport"
+    },
+    "aircraft": {
+      "hex": "71c099",
+      "registration": "HL8099",
+      "type": "A321",
+      "type_name": "Airbus A321",
+      "callsign": "ABL585"
+    },
+    "operator": {
+      "icao": "ABL",
+      "iata": "BX",
+      "name": "Air Busan",
+      "name_zh": "釜山航空",
+      "country_or_region": "KR"
+    },
+    "arrival": {
+      "status": "confirmed_arrival",
+      "firstSeenUtc": "2026-12-05T05:40:10Z",
+      "confirmedUtc": "2026-12-05T05:55:14Z",
+      "basis": "位於機場地理圍欄內且 alt_baro 為 ground",
+      "observations": 3
+    },
+    "rarity": {
+      "score": 60,
+      "reasons": [
+        "營運者 ABL 非 RCKH 常態業者 (+35)",
+        "過去 180 天無相同營運者+機型+機場紀錄 (+25)",
+        "過去 365 天此註冊號未曾抵達 RCKH (+15)",
+        "常見機型 (-15)"
+      ],
+      "watchlisted": false,
+      "combo180": 0,
+      "reg365": 0
+    }
   }
 ]
