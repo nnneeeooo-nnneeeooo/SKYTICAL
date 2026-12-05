@@ -7,7 +7,7 @@
     {
       "date": "2026-12-02",
       "kind": "fix",
-      "commit": "d0a46ec196662d8830f3754b83cd1c9b2580cf1d",
+      "commit": null,
       "zh": "航班雷達與新聞可分開更新\n雷達資料維持每10分鐘更新，已修正雷達排程可能打斷新聞發布的問題。",
       "en": "Flight radar and news now update independently\nRadar data still refreshes every 10 minutes. We fixed an issue where radar updates could interrupt news publishing.",
       "notice": {
@@ -22,7 +22,7 @@
     {
       "date": "2026-12-02",
       "kind": "fix",
-      "commit": "599671bb7b6122bbf67f8b1dcdc25a60d157aae9",
+      "commit": null,
       "zh": "航空快報恢復出刊\n已修正快報產製中途停止的問題，讀者可在快報頁查看各時段的內容。",
       "en": "Aviation briefings are publishing again\nWe fixed an issue that could stop briefing generation. Readers can browse editions by time of day on the Briefings page.",
       "notice": {
@@ -51,7 +51,7 @@
     {
       "date": "2026-11-30",
       "kind": "fix",
-      "commit": "ca4b9b7818cdae5778c72cd5dc1c79c392dc1dfd",
+      "commit": null,
       "zh": "切換語言會保留搜尋與篩選條件\n在新聞搜尋頁切換中英文時，會保留搜尋詞。事故資料庫也會保留目前的篩選條件。",
       "en": "Switch languages and keep your search or filter\nThe news search page keeps your search terms when you switch between Chinese and English. The incident database also keeps your current filter.",
       "notice": {
@@ -65,7 +65,7 @@
     {
       "date": "2026-11-30",
       "kind": "fix",
-      "commit": "8673be6361f4461735c2be058891e8561d9d6967",
+      "commit": null,
       "zh": "航空短訊每期最多三則\n重要消息即使篇幅短，也可獨立刊出，方便讀者在新聞列表找到。",
       "en": "Aviation brief roundups carry up to three items per edition\nImportant updates can appear as standalone stories even when they’re short, making them easier to find in the news list.",
       "notice": {
@@ -80,7 +80,7 @@
     {
       "date": "2026-11-30",
       "kind": "fix",
-      "commit": "f7b7ded47cf07fd665ce69196fe8c8bd32f09f9b",
+      "commit": null,
       "zh": "修正部分航空新聞未出現在列表和搜尋的問題\n部分涉及空中預警機等題材的航空報導先前被篩選規則誤擋，現在可在新聞列表與站內搜尋找到。",
       "en": "Fixed an issue that hid some aviation stories\nSome aviation reports, including stories about airborne early warning aircraft, were incorrectly filtered out. They now appear in the news list and site search.",
       "notice": {
