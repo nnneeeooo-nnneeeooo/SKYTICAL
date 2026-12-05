@@ -11934,12 +11934,12 @@
         "https://simpleflying.com/project-arrow-blueprint-maps-f-35a-future-without-gripen"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-05T07:46Z",
+      "updatedUtc": "2026-12-05T15:33Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T13:46Z",
+      "nextRetryUtc": "2026-12-05T21:33Z",
       "title": "After Pentagon Warnings, Leaked “Project Arrow” Blueprint Maps An F-35A Future Without The Gripen",
       "items": [
         {
@@ -12403,29 +12403,6 @@
         }
       ]
     },
-    "92f68e450272cc424d632a76": {
-      "sourceUrls": [
-        "https://news.tv-asahi.co.jp/news_society/articles/000553000.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-05T06:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-05T12:46Z",
-      "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
-      "items": [
-        {
-          "url": "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
-          "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
-          "summary": "",
-          "publishedUtc": "2026-12-05T06:31Z",
-          "source": "テレ朝NEWS",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "a6393375a650d4bc84c4ea0b": {
       "sourceUrls": [
         "https://www.mnd.gov.tw/en/informationservices/publication/88123"
@@ -12536,12 +12513,12 @@
         "https://simpleflying.com/why-american-united-airlines-holding-on-ancient-boeing-777s-long-possible"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-05T09:02Z",
+      "updatedUtc": "2026-12-05T15:33Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T15:02Z",
+      "nextRetryUtc": "2026-12-05T21:33Z",
       "title": "Why American & United Airlines Are Holding On To Their Ancient Boeing 777s For As Long As Possible",
       "items": [
         {
@@ -12962,6 +12939,45 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-05T16:46Z",
       "title": "easyJet Cancels 11 Routes From Europe's 4th-Busiest Airport: See Full List Now"
+    },
+    "92f68e450272cc424d632a76": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
+        "https://www.asahi.co.jp/webnews/pages/ann_000553000.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T06:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-05T15:33Z",
+      "nextRetryUtc": "2026-12-05T21:33Z",
+      "failureClass": "source_insufficient",
+      "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
+      "items": [
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
+          "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
+          "summary": "",
+          "publishedUtc": "2026-12-05T06:31Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.asahi.co.jp/webnews/pages/ann_000553000.html",
+          "title": "成田空港で除雪車の走行訓練冬の到来を前に",
+          "summary": "",
+          "publishedUtc": "2026-12-04T21:16Z",
+          "source": "朝日放送",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
