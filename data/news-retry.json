@@ -12154,19 +12154,6 @@
         }
       ]
     },
-    "5a995d393d69a6b9ef17f3b1": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/pan-am-revival-airbus-a320-charter-flights"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-05T01:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-05T03:46Z",
-      "title": "New bid to revive iconic Pan Am would start with a single Airbus A320"
-    },
     "0e10d29674ddfcc8f17d16bc": {
       "sourceUrls": [
         "https://www.reuters.com/world/americas/low-flying-jet-seen-speeding-over-cuban-capital-2026-12-04"
@@ -12312,13 +12299,23 @@
         "https://simpleflying.com/island-airport-famously-giving-widebody-pilots-zero-room-floating"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-05T02:42Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-05T04:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T04:42Z",
-      "title": "The Island Airport Famously Giving Widebody Pilots Zero Room For Floating"
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "The Island Airport Famously Giving Widebody Pilots Zero Room For Floating",
+      "items": [
+        {
+          "url": "https://simpleflying.com/island-airport-famously-giving-widebody-pilots-zero-room-floating/",
+          "title": "The Island Airport Famously Giving Widebody Pilots Zero Room For Floating",
+          "summary": "Flying on the razor's edge every day to safely deliver vacationers to the sunny shores of Maho Beach.",
+          "publishedUtc": "2026-12-05T02:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "0d02522f7de5eba433468ea8": {
       "sourceUrls": [
@@ -12500,6 +12497,75 @@
           "publishedUtc": "2026-12-02T00:33Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c075a60dd7cd572946e969dc": {
+      "sourceUrls": [
+        "https://newsdig.tbs.co.jp/articles/gallery/3073995?ex_position=photo&ex_id=3073995&image=2"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T04:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "旅客機の火災を想定 三沢空港で訓練 関係機関が有事の際の対応を確認 航空自衛隊三沢基地や十和田市立中央病院など16の機関から約100人が参加 青森県三沢市",
+      "items": [
+        {
+          "url": "https://newsdig.tbs.co.jp/articles/gallery/3073995?utm_source=news.yahoo.co.jp&utm_medium=referral&utm_campaign=partnerLink&ex_position=photo&ex_id=3073995&image=2",
+          "title": "旅客機の火災を想定 三沢空港で訓練 関係機関が有事の際の対応を確認 航空自衛隊三沢基地や十和田市立中央病院など16の機関から約100人が参加 青森県三沢市",
+          "summary": "",
+          "publishedUtc": "2026-12-05T01:25Z",
+          "source": "TBS NEWS DIG",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "0b679b530d91859fb3c8b78b": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1948986?rct=global_syakai_c&kw=91"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T04:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "日航機、関空に緊急着陸 オイル漏れ、滑走路閉鎖",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1948986?rct=global_syakai_c&kw=91",
+          "title": "日航機、関空に緊急着陸 オイル漏れ、滑走路閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-03T23:04Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "9efcb27154a7f156e3d51191": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/americas/brazil-unveils-airline-aid-package-with-up-540-million-financing-2026-12-03"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T04:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "Brazil unveils airline aid package with up to $540 million in financing",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/americas/brazil-unveils-airline-aid-package-with-up-540-million-financing-2026-12-03/",
+          "title": "Brazil unveils airline aid package with up to $540 million in financing",
+          "summary": "",
+          "publishedUtc": "2026-12-03T22:54Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
