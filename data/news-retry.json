@@ -12016,12 +12016,12 @@
         "https://simpleflying.com/pilot-numbers-follow-clock-cabin-crew-follow-aircraft-qantas-staffs-ulr-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-04T21:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-05T08:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T03:46Z",
+      "nextRetryUtc": "2026-12-05T14:46Z",
       "title": "Pilot Numbers Follow The Clock, Cabin Crew Follow The Aircraft: How Qantas Staffs Its Ultra-Long-Haul Flights",
       "items": [
         {
@@ -12158,8 +12158,8 @@
         "https://news.nicovideo.jp/watch/nw20082835"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -12168,8 +12168,10 @@
           "updatedUtc": "2026-12-04T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-05T01:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-05T08:46Z",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "failureClass": "provider_failure",
+      "title": "バンコク空港の燃料供給に黄信号 年末年始直撃も 製油所爆発で政府が全面停止命令"
     },
     "b96df596f7c84bf415f1a1d7": {
       "sourceUrls": [
@@ -12622,12 +12624,12 @@
         "https://simpleflying.com/why-boeing-737-900er-max-9-extremely-long-takeoff-rolls-places-denver-mexico-city"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-05T06:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-05T08:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T08:46Z",
+      "nextRetryUtc": "2026-12-05T10:46Z",
       "title": "Why The Boeing 737-900ER & MAX 9 Have Extremely Long Takeoff Rolls In Places Like Denver & Mexico City"
     },
     "92f68e450272cc424d632a76": {
@@ -12721,6 +12723,32 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "d476c37c9251491bdf1b7737": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-crew-under-fire-threatening-kick-off-passenger-filmed-man-punching-seat"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T08:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "Delta Crew Under Fire For Threatening To Kick Off Flyer Who Filmed Man Punching His Seat"
+    },
+    "570cf04937687afd39c08dde": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1995002"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T08:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T10:46Z",
+      "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし"
     }
   }
 }
