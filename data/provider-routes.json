@@ -38,22 +38,22 @@
       "schemaMode": null
     },
     "gemini:gemini-3.6-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-06T13:47Z",
-      "checkedUtc": "2026-12-05T13:47Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-05T21:54Z",
+      "checkedUtc": "2026-12-05T15:54Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-06T13:47Z",
-      "checkedUtc": "2026-12-05T13:47Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-05T15:56Z",
+      "untilUtc": "2026-12-05T21:56Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -92,13 +92,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-06T06:46Z",
-      "checkedUtc": "2026-12-05T06:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-05T21:56Z",
+      "checkedUtc": "2026-12-05T15:56Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
@@ -237,8 +237,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-05T15:33Z",
       "untilUtc": "2026-12-05T21:33Z",
+      "checkedUtc": "2026-12-05T15:33Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T14:47Z",
-      "checkedUtc": "2026-12-05T14:46Z",
+      "untilUtc": "2026-12-05T15:54Z",
+      "checkedUtc": "2026-12-05T15:53Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-05T14:47Z",
-      "checkedUtc": "2026-12-05T14:46Z",
+      "untilUtc": "2026-12-05T15:54Z",
+      "checkedUtc": "2026-12-05T15:53Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
