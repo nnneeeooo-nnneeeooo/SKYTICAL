@@ -1183,14 +1183,16 @@ def iso_timestamp(dt) -> str:
 
 # Article-footer model credit: writer id -> short public model name.
 PUBLIC_DEEPSEEK_MODEL = "DeepSeek V4.1 Flash"
+PUBLIC_CODEX_CHATGPT_MODEL = "GPT 6.2 Sol"
+_CODEX_CHATGPT_CREDIT = re.compile(r"(?:codex(?:\s*•\s*gpt-6)?|chatgpt)", re.I)
 
 
 def _public_writer_model_name(value):
     clean = re.sub(r"[\x00-\x1f\x7f<>]+", " ", str(value))
     clean = re.sub(r"\s+", " ", clean).strip()
     normalized = re.sub(r"[^a-z0-9]+", "", clean.casefold())
-    if normalized == "codex":
-        return "GPT 6.1 Sol"
+    if _CODEX_CHATGPT_CREDIT.fullmatch(clean) or normalized in {"gpt62sol", "openaigpt62sol"}:
+        return PUBLIC_CODEX_CHATGPT_MODEL
     if normalized in {"gpt6", "openaigpt6"}:
         return "GPT 6"
     if normalized in {"gpt6luna", "openaigpt6luna"}:
@@ -1204,6 +1206,7 @@ def _public_writer_model_name(value):
 
 _WRITER_MODELS = (
     ("gpt-6-luna", "GPT 6 Luna"),
+    ("gpt-6.2-sol", PUBLIC_CODEX_CHATGPT_MODEL),
     ("gpt-6.1-terra", "GPT 6.1 Terra"),
     ("gpt-6.1-sol", "GPT 6.1 Sol"),
     ("gpt-6-sol", "GPT 6 Sol"),
@@ -1237,16 +1240,18 @@ def writer_model(writer, writer_models=None):
                 labels.append(clean)
         if labels:
             return "、".join(labels)
-    if isinstance(writer, str) and writer.strip().casefold() == "codex":
-        return "GPT 6.1 Sol"
-    if not isinstance(writer, str) or ":" not in writer:
+    if not isinstance(writer, str):
+        return None
+    if _CODEX_CHATGPT_CREDIT.fullmatch(writer.strip()):
+        return PUBLIC_CODEX_CHATGPT_MODEL
+    if ":" not in writer:
         return None
     provider, model_value = writer.split(":", 1)
     if provider == "manual":
         return _public_writer_model_name(model_value) or None
     model_id = model_value.lower()
-    if model_id.strip() == "codex":
-        return "GPT 6.1 Sol"
+    if _CODEX_CHATGPT_CREDIT.fullmatch(model_value.strip()):
+        return PUBLIC_CODEX_CHATGPT_MODEL
     for needle, model in _WRITER_MODELS:
         if needle in model_id:
             return model
