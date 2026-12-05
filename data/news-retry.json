@@ -10984,29 +10984,6 @@
         }
       ]
     },
-    "103e7114f00882ae3d4aeed9": {
-      "sourceUrls": [
-        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12284"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T01:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T07:46Z",
-      "title": "バンコク空港の燃料供給に黄信号 年末年始直撃も 製油所爆発で政府が全面停止命令",
-      "items": [
-        {
-          "url": "https://news.infoseek.co.jp/amp/article/globalnewsasia_12284/",
-          "title": "バンコク空港の燃料供給に黄信号 年末年始直撃も 製油所爆発で政府が全面停止命令",
-          "summary": "",
-          "publishedUtc": "2026-12-03T22:30Z",
-          "source": "Infoseek",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "bf379425fef5f34bb577ea84": {
       "sourceUrls": [
         "https://simpleflying.com/active-fighter-jets-that-can-exceed-mach-2"
@@ -11805,7 +11782,7 @@
         "https://bombardier.com/en/media/news/bombardiers-global-8000-makes-history-two-guinness-world-recordsr-titles-fastest"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -11815,9 +11792,9 @@
           "updatedUtc": "2026-12-04T10:46Z"
         }
       ],
-      "updatedUtc": "2026-12-04T19:46Z",
-      "nextRetryUtc": "2026-12-05T01:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-05T01:46Z",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "failureClass": "provider_failure",
       "title": "Record breaker: Bombardier’s Global 8000 breaks two Guinness World Records News"
     },
     "e1ea41791b63b522b0bb92ae": {
@@ -12228,12 +12205,12 @@
         "https://www.aerotime.aero/articles/pan-am-revival-airbus-a320-charter-flights"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-04T22:47Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-05T01:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-05T00:47Z",
+      "nextRetryUtc": "2026-12-05T03:46Z",
       "title": "New bid to revive iconic Pan Am would start with a single Airbus A320"
     },
     "0e10d29674ddfcc8f17d16bc": {
@@ -12307,6 +12284,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-05T02:46Z",
       "title": "Ostnes signs record Airbus order as Nordic demand for helicopters holds firm"
+    },
+    "103e7114f00882ae3d4aeed9": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12284",
+        "https://news.nicovideo.jp/watch/nw20082835"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-04T01:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-05T01:46Z",
+      "nextRetryUtc": null
+    },
+    "b96df596f7c84bf415f1a1d7": {
+      "sourceUrls": [
+        "https://simpleflying.com/lease-termination-notice-norse-atlantic-12-boeing-787-9s-repossessed"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T01:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "title": "Does A Lease Termination Notice Mean Norse Atlantic's 12 Boeing 787-9s Have Been Repossessed?"
+    },
+    "164a4a7fe318a914f1e6ce59": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T01:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "title": "US F-16 fighter jet goes down near Iran, Trump says pilot 'in great shape'"
+    },
+    "026b8b1e4dda5ef3a2b5b98e": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1998232?kw=5+5"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-05T01:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-05T03:46Z",
+      "title": "副操縦士「ユダヤ人殺害」言及か イスラエル便緊急着陸問題"
     }
   }
 }
