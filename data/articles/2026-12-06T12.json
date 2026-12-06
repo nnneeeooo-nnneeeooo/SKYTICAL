@@ -27,25 +27,33 @@
         }
       ],
       "zh": {
-        "title": "FAA一週內二度發布空中巴士A220安全指令 飛航中油門卡死揭裝配缺陷",
-        "summary": "空中巴士A220機組遭遇推力桿卡死；FAA一週內二度發布安全指令；揭露隱藏裝配缺陷",
+        "title": "FAA 要求更換特定 A220 推力控制組件 已確認 8 組須處理",
+        "summary": "美國聯邦航空總署在飛行中推力桿卡住的事件後發布適航指令，要求更換指定組件，期限為生效後 1,100 飛行小時。",
         "body": [
-          "在機組員於飛航中遭遇推力桿卡死問題後，美國聯邦航空局（FAA）於一週之內二度針對空中巴士A220客機發布安全指令。事件源於機組人員在飛行過程中奮力應對卡住的推力桿，進而揭露了該型客機隱藏的組裝結構缺陷。",
-          "隱藏裝配缺陷的發現與機組員應對油門卡死的情況，已促使航空業界迅速採取全行業範圍的安全行動。這項最新行動代表主管機關在一週內針對空中巴士A220發布的第二次安全指令。"
+          "美國聯邦航空總署（FAA）要求空中巴士 A220-100 與 A220-300 的營運商依料號及序號辨識受影響的推力控制組件。AeroTime 報導，機組在飛行中無法將左側推力桿從高推力位置拉回，調查將異常指向組件內固定不當的零件。",
+          "指令適用範圍在美國約有 226 架 A220，但目前辨識出需要更換的組件共 8 組。營運商須自生效日起 1,100 飛行小時內完成更換，已依相關維修通報檢查、修復及標記的組件依指令規定處理。"
         ]
       },
       "en": {
-        "title": "FAA Issues Second Airbus A220 Safety Order In A Week Following Mid-Flight Throttle Jam",
-        "summary": "FAA issues second Airbus A220 safety order in a week after jammed thrust lever reveals assembly fault.",
+        "title": "FAA orders replacement of eight identified A220 throttle assemblies",
+        "summary": "An FAA airworthiness directive requires operators to replace specified A220 throttle assemblies within 1,100 flight hours of its effective date.",
         "body": [
-          "The Federal Aviation Administration (FAA) has issued its second safety order within a week regarding the Airbus A220, following a mid-flight throttle jam incident. The action comes after a flight crew struggled with a jammed thrust lever during flight, an occurrence that revealed a hidden assembly fault.",
-          "The struggle with the jammed throttle and the uncovered assembly defect have prompted rapid safety actions industrywide. This marks the second FAA safety order for the Airbus A220 issued within a single week as authorities move to address the assembly fault."
+          "The FAA instructed Airbus A220-100 and A220-300 operators to identify affected throttle assemblies by part and serial number. AeroTime reported that an aircraft’s left thrust lever could not be moved back from high thrust in flight, and the investigation traced the jam to an improperly secured component.",
+          "About 226 U.S.-registered aircraft fall within the directive’s applicability, with eight assemblies identified for replacement. Operators have 1,100 flight hours from the effective date to replace affected units. The directive accounts for parts already inspected, repaired and marked under a related service bulletin."
         ]
       },
       "sources": [
         {
           "name": "Simple Flying — Mid-Flight Throttle Jam Triggers FAA's Second Airbus A220 S…",
           "url": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order/"
+        },
+        {
+          "name": "AeroTime",
+          "url": "https://www.aerotime.aero/articles/faa-airbus-a220-throttle-replacements"
+        },
+        {
+          "name": "AirPro News",
+          "url": "https://airpronews.com/2026/12/06/faa-orders-replacement-of-eight-airbus-a220-throttle-quadrants/"
         }
       ],
       "articleFormat": "brief",
@@ -54,21 +62,12 @@
       "facts": [
         {
           "factId": "F1",
-          "claim": "A mid-flight throttle jam triggered the FAA's second Airbus A220 safety order within a week.",
-          "sourceQuote": "Mid-Flight Throttle Jam Triggers FAA's Second Airbus A220 Safety Order In A Week",
-          "sourceUrl": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order/",
+          "claim": "The FAA identified eight A220 throttle assemblies for replacement.",
+          "sourceQuote": "only eight throttle assemblies have been identified for replacement",
+          "sourceUrl": "https://www.aerotime.aero/articles/faa-airbus-a220-throttle-replacements",
           "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F2",
-          "claim": "A flight crew struggling with a jammed thrust lever revealed a hidden assembly fault, prompting rapid industrywide safety actions.",
-          "sourceQuote": "Crew struggle with a jammed thrust lever reveals a hidden assembly fault and prompts rapid safety actions industrywide.",
-          "sourceUrl": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order/",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
+          "archiveContext": false,
+          "archiveEventId": null
         }
       ],
       "riskFlags": [
@@ -157,7 +156,8 @@
           "description": "JetBlue Airbus A220-300 N3125J departing Boston December 2024",
           "photoYear": 2024
         }
-      ]
+      ],
+      "updatedUtc": "2026-12-06T16:09:38Z"
     }
   ]
 }
