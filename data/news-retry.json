@@ -1,20 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "d916a3c30f2f1c74e84634b6": {
-      "sourceUrls": [
-        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2594&lang=1",
-        "https://www.cna.com.tw/news/ahel/202611020062.aspx"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 5,
-      "history": [],
-      "updatedUtc": "2026-11-06T02:51Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-07T02:51Z",
-      "title": "油價調漲，國籍航空公司國際線燃油附加費11月8日起調漲"
-    },
     "561ba5af27d377c258a1f0c3": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202611040176.aspx"
@@ -66,19 +52,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-11-07T12:53Z",
       "title": "Greece acquires up to six Embraer KC-390 Millennium Multi-Mission Aircraft"
-    },
-    "1a9305ba38eb7344edd8c8ed": {
-      "sourceUrls": [
-        "https://simpleflying.com/boeing-losing-lockheed-c-5-galaxy-gave-world-747"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-06T02:51Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-06T04:51Z",
-      "title": "How Boeing Losing To Lockheed's C-5 Galaxy Gave The World The 747"
     },
     "92ab34a5a5927d3dcb169d00": {
       "sourceUrls": [
@@ -10005,19 +9978,6 @@
       "nextRetryUtc": "2026-12-03T16:46Z",
       "title": "US Army delays restart of helicopter training flights near Reagan National"
     },
-    "0d411ef80af1a211c7f7a8b2": {
-      "sourceUrls": [
-        "https://www.cna.com.tw/news/afe/202612030207.aspx"
-      ],
-      "contentFailures": 3,
-      "serviceFailures": 3,
-      "history": [],
-      "updatedUtc": "2026-12-05T02:55Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-06T02:55Z",
-      "title": "AI挹注客貨運雙強 長榮航評估巴塞隆納、赫爾辛基航點"
-    },
     "03f7eae47b98ada366bcc7a8": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612030208.aspx"
@@ -11300,9 +11260,9 @@
         "https://aerospaceglobalnews.com/news/bombardier-global-8000-breaks-two-guinness-world-records",
         "https://bombardier.com/en/media/news/bombardiers-global-8000-makes-history-two-guinness-world-recordsr-titles-fastest"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 1,
-      "status": "waiting",
+      "status": "exhausted",
       "history": [
         {
           "status": "waiting",
@@ -11311,10 +11271,10 @@
           "updatedUtc": "2026-12-04T10:46Z"
         }
       ],
-      "updatedUtc": "2026-12-05T03:46Z",
-      "nextRetryUtc": "2026-12-06T03:46Z",
+      "updatedUtc": "2026-12-06T03:46Z",
+      "nextRetryUtc": null,
       "failureClass": "content_validation",
-      "title": "Record breaker: Bombardier’s Global 8000 breaks two Guinness World Records News"
+      "title": "Record breaker: Bombardier’s Global 8000 breaks two Guinness World Records"
     },
     "e1ea41791b63b522b0bb92ae": {
       "sourceUrls": [
@@ -13081,6 +13041,61 @@
           "publishedUtc": "2026-12-06T02:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "275d7144bae5ac9464b17a68": {
+      "sourceUrls": [
+        "https://www.47news.jp/15337693.html",
+        "https://www.okinawatimes.co.jp/articles/-/1982209"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-06T03:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-06T09:46Z",
+      "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+      "items": [
+        {
+          "url": "https://www.okinawatimes.co.jp/articles/-/1982209",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "沖縄タイムス社",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15337693.html",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "08a8d1ead339bb374c594310": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/b6c61296388e4c4016af45cf228fb1f64ce12b25"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-06T03:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-06T09:46Z",
+      "title": "【重要路線が】5分おき運行の神戸ポートライナーが1時間に1本に 三宮～空港18分が代替バスは30分 人為的ミスで分岐器破損 復旧見通し不明（読売テレビ）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/b6c61296388e4c4016af45cf228fb1f64ce12b25",
+          "title": "【重要路線が】5分おき運行の神戸ポートライナーが1時間に1本に 三宮～空港18分が代替バスは30分 人為的ミスで分岐器破損 復旧見通し不明（読売テレビ）",
+          "summary": "",
+          "publishedUtc": "2026-12-06T01:34Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
