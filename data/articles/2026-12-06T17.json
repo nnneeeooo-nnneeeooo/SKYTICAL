@@ -1,0 +1,121 @@
+{
+  "articles": [
+    {
+      "id": "a-20261206-1746-roundup-2-independent-incidentsamerican",
+      "publishedUtc": "2026-12-06T17:46Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "兩起獨立事件彙整：American航機發電機故障、Malaysia航機液壓問題",
+        "summary": "American航機發生發電機故障；Malaysia航機出現液壓問題",
+        "body": [
+          "兩起航空事件彼此獨立，且沒有明示的相互關聯。",
+          "1. The Aviation Herald報導，American的空中巴士A319（ICAO機型代碼A319）於2026年12月4日在紐約發生發電機故障事件。",
+          "2. The Aviation Herald另報，Malaysia的空中巴士A330-900（ICAO機型代碼A339）於2026年12月4日航途中出現液壓問題。"
+        ]
+      },
+      "en": {
+        "title": "Roundup: 2 independent incidents—American generator failure; Malaysia hydraulic problems",
+        "summary": "American's Airbus A319 had a generator failure in New York; Malaysia's Airbus A330-900 had hydraulic problems en route.",
+        "body": [
+          "This roundup covers two independent aviation incidents, with no stated relationship between the two events.",
+          "1. The Aviation Herald reported an incident involving American's Airbus A319 aircraft (ICAO type code A319) at New York on December 4, 2026. The event was a generator failure.",
+          "2. Separately, The Aviation Herald reported an incident involving Malaysia's Airbus A330-900 aircraft (ICAO type code A339) en route on December 4, 2026. The event involved hydraulic problems."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: American A319 at New York on Dec 4th 2026, genera…",
+          "url": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic…",
+          "url": "https://avherald.com/h?article=5496b8cd"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-04T16:59Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "An American A319 incident at New York on Dec 4th 2026 involved a generator failure.",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "A Malaysia A339 incident en route on Dec 4th 2026 involved hydraulic problems.",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "American",
+          "Malaysia"
+        ],
+        "aircraft_models": [
+          "A319",
+          "A339"
+        ],
+        "locations": [
+          "New York"
+        ],
+        "event_dates": [
+          "Dec 4th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "American",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Malaysia",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A319",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A339",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd"
+        },
+        {
+          "entityType": "locations",
+          "value": "New York",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 4th 2026",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
