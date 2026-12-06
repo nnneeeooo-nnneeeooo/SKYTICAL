@@ -1,0 +1,164 @@
+{
+  "articles": [
+    {
+      "id": "a-20261206-1819-three-independent-aviation-incidents-rou",
+      "publishedUtc": "2026-12-06T18:19Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "三起獨立航空事件彙整：客艙失壓、發電機故障與液壓問題",
+        "summary": "BAW發生客艙失壓；American發生發電機故障；Malaysia遇液壓問題",
+        "body": [
+          "三起航空事件彼此獨立，資料未指出它們之間有任何關聯。",
+          "1. BAW空中巴士A320（ICAO機型代碼A320）於2026年12月6日在慕尼黑附近發生客艙失壓事件。",
+          "2. American空中巴士A319（ICAO機型代碼A319）於2026年12月4日在紐約發生發電機故障事件。",
+          "3. Malaysia空中巴士A330-900（ICAO機型代碼A339）於2026年12月4日航途中出現液壓問題。"
+        ]
+      },
+      "en": {
+        "title": "Three Independent Aviation Incidents: Roundup of Cabin-Pressure, Generator and Hydraulic Problems",
+        "summary": "BAW had cabin-pressure loss; American had generator failure; Malaysia had hydraulic problems.",
+        "body": [
+          "The three aviation incidents are independent, and no relationship among any of them is stated.",
+          "1. The first incident involved a BAW Airbus A320 (ICAO type code A320) with a loss of cabin pressure near Munich on Dec. 6, 2026.",
+          "2. The second involved an American Airbus A319 (ICAO type code A319) and a generator failure at New York on Dec. 4, 2026.",
+          "3. The third involved a Malaysia Airbus A330-900 (ICAO type code A339), with hydraulic problems en route on Dec. 4, 2026."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: BAW A320 near Munich on Dec 6th 2026, loss of cab…",
+          "url": "https://avherald.com/h?article=5496da31&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: American A319 at New York on Dec 4th 2026, genera…",
+          "url": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic…",
+          "url": "https://avherald.com/h?article=5496b8cd"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-06T18:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A BAW A320 incident involving loss of cabin pressure occurred near Munich on Dec 6th 2026.",
+          "sourceQuote": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=5496da31&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "An American A319 incident involving generator failure occurred at New York on Dec 4th 2026.",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "A Malaysia A339 incident involving hydraulic problems occurred en route on Dec 4th 2026.",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "BAW",
+          "American",
+          "Malaysia"
+        ],
+        "aircraft_models": [
+          "A320",
+          "A319",
+          "A339"
+        ],
+        "locations": [
+          "Munich",
+          "New York"
+        ],
+        "event_dates": [
+          "Dec 6th 2026",
+          "Dec 4th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "BAW",
+          "sourceQuote": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=5496da31&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "American",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Malaysia",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A320",
+          "sourceQuote": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=5496da31&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A319",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A339",
+          "sourceQuote": "Incident: Malaysia A339 enroute on Dec 4th 2026, hydraulic problems",
+          "sourceUrl": "https://avherald.com/h?article=5496b8cd"
+        },
+        {
+          "entityType": "locations",
+          "value": "Munich",
+          "sourceQuote": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=5496da31&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "New York",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 6th 2026",
+          "sourceQuote": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=5496da31&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 4th 2026",
+          "sourceQuote": "Incident: American A319 at New York on Dec 4th 2026, generator failure",
+          "sourceUrl": "https://avherald.com/h?article=5493f121&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
