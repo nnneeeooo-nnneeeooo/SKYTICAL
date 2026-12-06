@@ -12392,45 +12392,6 @@
         }
       ]
     },
-    "92f68e450272cc424d632a76": {
-      "sourceUrls": [
-        "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
-        "https://www.asahi.co.jp/webnews/pages/ann_000553000.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T06:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-05T15:33Z",
-      "nextRetryUtc": "2026-12-05T21:33Z",
-      "failureClass": "source_insufficient",
-      "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
-      "items": [
-        {
-          "url": "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
-          "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
-          "summary": "",
-          "publishedUtc": "2026-12-05T06:31Z",
-          "source": "テレ朝NEWS",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.asahi.co.jp/webnews/pages/ann_000553000.html",
-          "title": "成田空港で除雪車の走行訓練冬の到来を前に",
-          "summary": "",
-          "publishedUtc": "2026-12-04T21:16Z",
-          "source": "朝日放送",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "2db690e20e69ba754df26589": {
       "sourceUrls": [
         "https://simpleflying.com/hubs-airlines-flying-us-rarest-widebody-2026"
@@ -13295,12 +13256,12 @@
         "https://simpleflying.com/why-airline-pilots-deliberately-shut-down-an-airbus-a320-engine-while-taxiing"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-06T14:46Z",
+      "updatedUtc": "2026-12-06T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-06T20:46Z",
+      "nextRetryUtc": "2026-12-07T02:46Z",
       "title": "Why Airline Pilots Deliberately Shut Down An Airbus A320 Engine While Taxiing",
       "items": [
         {
@@ -13318,12 +13279,12 @@
         "https://simpleflying.com/why-alaska-airlines-boeing-787-10-next-5-long-haul-jets"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-06T14:46Z",
+      "updatedUtc": "2026-12-06T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-06T20:46Z",
+      "nextRetryUtc": "2026-12-07T02:46Z",
       "title": "Why Alaska Airlines Is Betting On The Boeing 787-10 For Its Next 5 Long-Haul Jets",
       "items": [
         {
@@ -13705,6 +13666,83 @@
           "publishedUtc": "2026-12-03T08:00Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "92f68e450272cc424d632a76": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
+        "https://www.asahi.co.jp/webnews/pages/ann_000553000.html",
+        "https://www.kfb.co.jp/news/article/17109153"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T06:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T15:33Z"
+        }
+      ],
+      "updatedUtc": "2026-12-06T20:46Z",
+      "nextRetryUtc": "2026-12-07T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
+      "items": [
+        {
+          "url": "https://www.kfb.co.jp/news/article/17109153",
+          "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
+          "summary": "",
+          "publishedUtc": "2026-12-05T06:31Z",
+          "source": "KFB福島放送",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000553000.html",
+          "title": "成田空港で除雪車の走行訓練 冬の到来を前に",
+          "summary": "",
+          "publishedUtc": "2026-12-05T06:31Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.asahi.co.jp/webnews/pages/ann_000553000.html",
+          "title": "成田空港で除雪車の走行訓練冬の到来を前に",
+          "summary": "",
+          "publishedUtc": "2026-12-04T21:16Z",
+          "source": "朝日放送",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "08a255c65ec25da8d3f61157": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1998232?kw=561"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-06T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T02:46Z",
+      "title": "副操縦士「ユダヤ人殺害」言及か イスラエル便緊急着陸問題",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1998232?kw=561",
+          "title": "副操縦士「ユダヤ人殺害」言及か イスラエル便緊急着陸問題",
+          "summary": "",
+          "publishedUtc": "2026-12-05T01:41Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
         }
       ]
     }
