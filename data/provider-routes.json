@@ -120,10 +120,10 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T01:51Z",
-      "checkedUtc": "2026-12-05T19:51Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-06T08:46Z",
+      "checkedUtc": "2026-12-06T02:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T01:47Z",
-      "checkedUtc": "2026-12-06T01:46Z",
+      "untilUtc": "2026-12-06T02:47Z",
+      "checkedUtc": "2026-12-06T02:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-06T01:46Z",
-      "untilUtc": "2026-12-06T01:47Z",
+      "checkedUtc": "2026-12-06T02:46Z",
+      "untilUtc": "2026-12-06T02:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T01:51Z",
-      "checkedUtc": "2026-12-05T19:51Z",
+      "untilUtc": "2026-12-06T08:46Z",
+      "checkedUtc": "2026-12-06T02:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
