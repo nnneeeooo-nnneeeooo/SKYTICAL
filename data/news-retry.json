@@ -11048,13 +11048,13 @@
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/airbus-a350f-freighter-flight-test-progamme-update"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-05T23:46Z",
+      "updatedUtc": "2026-12-06T05:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-06T05:46Z",
+      "nextRetryUtc": "2026-12-07T05:46Z",
       "title": "Airbus A350F: Inside the flight-test programme of the next-generation freighter News"
     },
     "59479e6539aae9158a1a7213": {
@@ -12338,7 +12338,7 @@
         "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "status": "waiting",
       "history": [
         {
@@ -12348,8 +12348,8 @@
           "updatedUtc": "2026-12-05T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-05T23:46Z",
-      "nextRetryUtc": "2026-12-06T05:46Z",
+      "updatedUtc": "2026-12-06T05:46Z",
+      "nextRetryUtc": "2026-12-06T11:46Z",
       "failureClass": "source_insufficient",
       "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
       "items": [
@@ -12365,7 +12365,7 @@
           "url": "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04/",
           "title": "US F-16 pilot in good condition after fighter downed near Iran, US military says",
           "summary": "",
-          "publishedUtc": "2026-12-05T15:23Z",
+          "publishedUtc": "2026-12-04T23:11Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
@@ -13021,49 +13021,6 @@
         }
       ]
     },
-    "08a8d1ead339bb374c594310": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/b6c61296388e4c4016af45cf228fb1f64ce12b25"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-06T03:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-06T09:46Z",
-      "title": "【重要路線が】5分おき運行の神戸ポートライナーが1時間に1本に 三宮～空港18分が代替バスは30分 人為的ミスで分岐器破損 復旧見通し不明（読売テレビ）",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/b6c61296388e4c4016af45cf228fb1f64ce12b25",
-          "title": "【重要路線が】5分おき運行の神戸ポートライナーが1時間に1本に 三宮～空港18分が代替バスは30分 人為的ミスで分岐器破損 復旧見通し不明（読売テレビ）",
-          "summary": "",
-          "publishedUtc": "2026-12-06T01:34Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "275d7144bae5ac9464b17a68": {
-      "sourceUrls": [
-        "https://topics.smt.docomo.ne.jp/amp/article/okinawa/region/okinawa-20261206115600",
-        "https://www.47news.jp/15337693.html",
-        "https://www.okinawatimes.co.jp/articles/-/1982209"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-06T03:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-06T04:46Z",
-      "nextRetryUtc": null
-    },
     "927e6ab1a5036fe98b583b02": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/1993399?rct=global_syakai_c&kw=11",
@@ -13149,6 +13106,143 @@
           "publishedUtc": "2026-12-06T03:18Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "275d7144bae5ac9464b17a68": {
+      "sourceUrls": [
+        "https://portal.uqmobile.jp/detail/1/2/5/10419_5_r_20261206_1796526617265553",
+        "https://topics.smt.docomo.ne.jp/amp/article/okinawa/region/okinawa-20261206115600",
+        "https://www.47news.jp/15337693.html",
+        "https://www.okinawatimes.co.jp/articles/-/1982209"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-06T03:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-06T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-06T05:46Z",
+      "nextRetryUtc": "2026-12-06T11:46Z",
+      "failureClass": "source_insufficient",
+      "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+      "items": [
+        {
+          "url": "https://www.okinawatimes.co.jp/articles/-/1982209",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "沖縄タイムス社",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15337693.html",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://topics.smt.docomo.ne.jp/amp/article/okinawa/region/okinawa-20261206115600",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "ｄメニューニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://portal.uqmobile.jp/detail/1/2/5/10419_5_r_20261206_1796526617265553",
+          "title": "那覇空港の誘導路でRAC機オイル漏れ 一時閉鎖で発着便の一部に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T02:56Z",
+          "source": "UQライフ",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "08a8d1ead339bb374c594310": {
+      "sourceUrls": [
+        "https://news.ntv.co.jp/n/ytv/category/society/yt3a0f1283c2fe499fa3ad90bc9084b759",
+        "https://news.yahoo.co.jp/articles/b6c61296388e4c4016af45cf228fb1f64ce12b25"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-06T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-06T05:46Z",
+      "nextRetryUtc": null
+    },
+    "4b559782fc536fe9bbc4effb": {
+      "sourceUrls": [
+        "https://simpleflying.com/getting-harder-tell-difference-business-class-first-airlines-ever-want-it-this-way"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-06T05:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-06T11:46Z",
+      "title": "It's Getting Harder To Tell The Difference Between Business Class & First: Did Airlines Ever Want It This Way?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/getting-harder-tell-difference-business-class-first-airlines-ever-want-it-this-way/",
+          "title": "It's Getting Harder To Tell The Difference Between Business Class & First: Did Airlines Ever Want It This Way?",
+          "summary": "Why first class is no longer as popular today as in the past, and where it still shines.",
+          "publishedUtc": "2026-12-06T05:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "04529c30eb80a015dc9b64a8": {
+      "sourceUrls": [
+        "https://ryukyushimpo.jp/news/entry-5628980.html",
+        "https://www.47news.jp/15337997.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-06T05:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-06T11:46Z",
+      "title": "那覇空港の誘導路、一時閉鎖 RAC機でオイル漏れ 到着2便に遅れ",
+      "items": [
+        {
+          "url": "https://ryukyushimpo.jp/news/entry-5628980.html",
+          "title": "那覇空港の誘導路、一時閉鎖 RAC機でオイル漏れ 到着2便に遅れ",
+          "summary": "",
+          "publishedUtc": "2026-12-06T05:02Z",
+          "source": "琉球新報デジタル",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15337997.html",
+          "title": "那覇空港の誘導路の一部、一時閉鎖 RAC機でオイル漏れ 到着2便に遅れ 沖縄",
+          "summary": "",
+          "publishedUtc": "2026-12-06T05:02Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
         }
       ]
     }
