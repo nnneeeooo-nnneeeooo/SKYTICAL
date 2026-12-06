@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-06T15:54Z",
       "untilUtc": "2026-12-06T21:54Z",
+      "checkedUtc": "2026-12-06T15:54Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "untilUtc": "2026-12-06T15:33Z",
-      "checkedUtc": "2026-12-05T15:33Z",
+      "untilUtc": "2026-12-07T16:46Z",
+      "checkedUtc": "2026-12-06T16:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -219,19 +219,19 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T16:46Z",
-      "checkedUtc": "2026-12-06T10:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2026-12-06T22:46Z",
+      "checkedUtc": "2026-12-06T16:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T16:46Z",
-      "checkedUtc": "2026-12-06T10:46Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "checkedUtc": "2026-12-06T16:46Z",
+      "untilUtc": "2026-12-06T22:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
