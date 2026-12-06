@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=121 content characters, en=62 words, paragraphs=2/2)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=137 content characters, en=54 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=136 content characters, en=62 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=196 content characters, en=69 words, paragraphs=4/4)",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -273,17 +273,17 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T12:46Z",
-      "checkedUtc": "2026-12-06T06:46Z",
+      "untilUtc": "2026-12-06T18:46Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-06T11:47Z",
-      "checkedUtc": "2026-12-06T11:46Z",
+      "untilUtc": "2026-12-06T12:47Z",
+      "checkedUtc": "2026-12-06T12:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-06T11:46Z",
-      "untilUtc": "2026-12-06T11:47Z",
+      "checkedUtc": "2026-12-06T12:46Z",
+      "untilUtc": "2026-12-06T12:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
