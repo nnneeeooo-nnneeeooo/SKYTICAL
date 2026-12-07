@@ -10365,12 +10365,12 @@
         "https://www.reuters.com/world/middle-east/flydubai-resumes-flights-israel-halted-after-september-pilot-crash-attempt-2026-12-03"
       ],
       "contentFailures": 0,
-      "serviceFailures": 13,
+      "serviceFailures": 14,
       "history": [],
-      "updatedUtc": "2026-12-07T00:50Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-07T07:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T06:50Z",
+      "nextRetryUtc": "2026-12-08T07:46Z",
       "title": "Flydubai resumes flights to Israel halted after September pilot crash attempt",
       "items": [
         {
@@ -13242,12 +13242,12 @@
         "https://simpleflying.com/airline-flies-longest-embraer-e175-route-us-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-07T00:43Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-07T07:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T06:43Z",
+      "nextRetryUtc": "2026-12-07T13:46Z",
       "title": "Which Airline Flies The Longest Embraer E175 Route In The US In 2026?",
       "items": [
         {
@@ -13400,51 +13400,6 @@
           "publishedUtc": "2026-12-04T22:52Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "0d02522f7de5eba433468ea8": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/plaact/85120",
-        "https://www.mnd.gov.tw/news/plaact/85152",
-        "https://www.mnd.gov.tw/news/plaact/88399",
-        "https://www.mnd.gov.tw/news/plaact/88401"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T02:42Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T05:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T09:31Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T04:06Z",
-      "nextRetryUtc": "2026-12-07T10:06Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/88401",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-12-06T04:05Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
         }
       ]
     },
@@ -13778,6 +13733,75 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-07T08:46Z",
       "title": "Why American Airlines Returned To Airbus After 14 Years Of Boeing Loyalty"
+    },
+    "0d02522f7de5eba433468ea8": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/85120",
+        "https://www.mnd.gov.tw/news/plaact/85152",
+        "https://www.mnd.gov.tw/news/plaact/88399",
+        "https://www.mnd.gov.tw/news/plaact/88401",
+        "https://www.mnd.gov.tw/news/plaact/88403"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T02:42Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T05:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T09:31Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T04:06Z"
+        }
+      ],
+      "updatedUtc": "2026-12-07T07:46Z",
+      "nextRetryUtc": "2026-12-07T09:46Z",
+      "failureClass": "provider_failure",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
+    },
+    "61ab4d9ea2a6fdd5e1c3d0c9": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/us-f16-crash-near-iran-drone-boat-pilot-rescue",
+        "https://www.aerotime.aero/articles/usaf-f16-loss-oman-friendly-fire-iran"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T07:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T09:46Z",
+      "title": "USAF F-16 lost off Oman due to targeting error by another US aircraft"
+    },
+    "382c4a14ae05760ed702ab7c": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612070152.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T07:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T09:46Z",
+      "title": "外籍機師年資爭議 長榮航：已有7成達協議"
     }
   }
 }
