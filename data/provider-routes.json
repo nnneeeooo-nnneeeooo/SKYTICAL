@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T14:46Z",
-      "checkedUtc": "2026-12-07T08:46Z",
+      "untilUtc": "2026-12-07T20:46Z",
+      "checkedUtc": "2026-12-07T14:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T14:46Z",
-      "checkedUtc": "2026-12-07T08:46Z",
+      "untilUtc": "2026-12-07T20:46Z",
+      "checkedUtc": "2026-12-07T14:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T13:47Z",
-      "checkedUtc": "2026-12-07T13:46Z",
+      "untilUtc": "2026-12-07T14:47Z",
+      "checkedUtc": "2026-12-07T14:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-07T13:46Z",
-      "untilUtc": "2026-12-07T13:47Z",
+      "checkedUtc": "2026-12-07T14:46Z",
+      "untilUtc": "2026-12-07T14:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T14:46Z",
-      "checkedUtc": "2026-12-07T08:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-07T20:46Z",
+      "checkedUtc": "2026-12-07T14:46Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
