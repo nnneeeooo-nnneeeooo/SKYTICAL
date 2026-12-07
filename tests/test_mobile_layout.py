@@ -21,12 +21,12 @@ def main() -> None:
         encoding="utf-8")
     css = (ROOT / "static" / "site.css").read_text(encoding="utf-8")
     script = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
-    articles = list((ROOT / "site" / "news").glob("*/index.html"))
-    assert articles
-    article = articles[0].read_text(encoding="utf-8")
+    # The news tree also contains pagination and legacy redirect pages.
+    # Use a canonical article rather than the filesystem's first entry.
     airadvisor = (ROOT / "site" / "news" /
                   "a-20260809-0948-london-heathrow-tops-airadvisor-2026-glo" /
                   "index.html").read_text(encoding="utf-8")
+    article = airadvisor
     jetstar = (ROOT / "site" / "news" /
                "a-20260809-0948-jetstar-to-introduce-overhead-locker-fee" /
                "index.html").read_text(encoding="utf-8")
