@@ -468,6 +468,92 @@
       "writer": "rules:published-news-roundup",
       "generationMode": "published-news-compilation",
       "sourcePublishedUtc": "2026-12-06T20:26:00Z"
+    },
+    {
+      "id": "a-20261207-0446-delta-air-lines-to-debut-its-largest-boe",
+      "publishedUtc": "2026-12-07T04:46Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "達美航空將首度投入最大型波音787夢想客機",
+        "summary": "達美航空計畫首度營運最大波音787夢想客機；將服務全球長程航線。",
+        "body": [
+          "Simple Flying於2026年12月6日的報導指出，達美航空計畫在未來首度投入最大型波音787夢想客機，且這些夢想客機將服務全球長程航線。",
+          "報導強調，此機型的加入將擴大達美的寬體機隊，提升跨洲航班的載客量，並加強其全球航線網絡。",
+          "文章亦說明，雖未列出具體航點，但確認新787將用於全球長程服務，顯示達美持續致力於加強長程航線的競爭力。"
+        ]
+      },
+      "en": {
+        "title": "Delta Air Lines to Debut Its Largest Boeing 787 Dreamliner",
+        "summary": "Delta plans to debut its largest Boeing 787 Dreamliner; will serve global long‑haul routes.",
+        "body": [
+          "Simple Flying reported on December 6 2026 that Delta Air Lines plans to debut the largest Boeing 787 Dreamliner in its fleet, and that the Dreamliners will serve long‑haul routes across the globe.",
+          "The source emphasizes that this addition will expand Delta’s wide‑body aircraft lineup, providing greater capacity for intercontinental flights and reinforcing its global network.",
+          "According to the article, the deployment of the largest 787 variant reflects Delta’s ongoing strategy to strengthen long‑haul service and remain competitive on worldwide routes, and the report confirms the aircraft will be used on global long‑haul services."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Here’s When Delta Air Lines Plans To Debut The Largest Boei…",
+          "url": "https://simpleflying.com/when-will-delta-air-lines-debut-the-largest-boeing-787-dreamliner/"
+        },
+        {
+          "name": "Simple Flying — 5 Reasons Why Pilots Prefer The Boeing 787 Dreamliner",
+          "url": "https://simpleflying.com/5-reasons-why-pilots-prefer-the-boeing-787/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-06T16:13Z",
+      "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Delta Air Lines plans to debut the largest Boeing 787 Dreamliner.",
+          "sourceQuote": "Here’s When Delta Air Lines Plans To Debut The Largest Boeing 787 Dreamliner",
+          "sourceUrl": "https://simpleflying.com/when-will-delta-air-lines-debut-the-largest-boeing-787-dreamliner/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Delta's Dreamliners will serve long-haul routes across the globe.",
+          "sourceQuote": "Delta's Dreamliners will serve long-haul routes across the globe.",
+          "sourceUrl": "https://simpleflying.com/when-will-delta-air-lines-debut-the-largest-boeing-787-dreamliner/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "planned",
+      "entities": {
+        "airlines": [
+          "Delta Air Lines"
+        ],
+        "aircraft_models": [
+          "Boeing 787 Dreamliner"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Delta Air Lines",
+          "sourceQuote": "Here’s When Delta Air Lines Plans To Debut The Largest Boeing 787 Dreamliner",
+          "sourceUrl": "https://simpleflying.com/when-will-delta-air-lines-debut-the-largest-boeing-787-dreamliner/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 787 Dreamliner",
+          "sourceQuote": "Here’s When Delta Air Lines Plans To Debut The Largest Boeing 787 Dreamliner",
+          "sourceUrl": "https://simpleflying.com/when-will-delta-air-lines-debut-the-largest-boeing-787-dreamliner/"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
