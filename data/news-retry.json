@@ -13410,19 +13410,6 @@
       "failureClass": "provider_failure",
       "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
     },
-    "1d7bb867e216ad8e7a6c4fb3": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/helicopter-crash-in-brazil-caught-on-camera"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-07T10:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-07T16:46Z",
-      "title": "Helicopter crash in Brazil caught on camera"
-    },
     "5a9ca5af8e1d897c974d79ba": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/83d92e26d8604a5f7a5c8c61505b3b2d2372a9d0",
@@ -13591,20 +13578,6 @@
       "nextRetryUtc": "2026-12-07T11:52Z",
       "failureClass": "provider_failure",
       "title": "- NTSB (.gov)"
-    },
-    "dad048980af8ea082e700a17": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=5493f121&opt=0",
-        "https://avherald.com/h?article=5496da31"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-07T09:52Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-07T11:52Z",
-      "title": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure"
     },
     "293486029b4499f5f6668ddd": {
       "sourceUrls": [
@@ -13879,12 +13852,12 @@
         "https://www.aerotime.aero/articles/ukraine-f16-russia-jet-powered-shahed-drones"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-07T14:46Z",
+      "updatedUtc": "2026-12-07T16:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T16:46Z",
+      "nextRetryUtc": "2026-12-07T22:46Z",
       "title": "Ukrainian F-16s are shooting down 40% of Russia’s jet-powered Shahed drones"
     },
     "716833a8aae7330011046bf4": {
@@ -13951,6 +13924,52 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-07T17:46Z",
       "title": "Royal Navy to launch Talon jet-powered combat drone from carrier in 2027"
+    },
+    "dad048980af8ea082e700a17": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=5493f121&opt=0",
+        "https://avherald.com/h?article=5496da31",
+        "https://avherald.com/h?article=5497fbfd&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T09:52Z"
+        }
+      ],
+      "updatedUtc": "2026-12-07T16:46Z",
+      "nextRetryUtc": null
+    },
+    "ee269c65787b3e9024025604": {
+      "sourceUrls": [
+        "https://simpleflying.com/singapore-changi-airport-rooftop-wedding-venue"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T16:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T18:46Z",
+      "title": "Coming Soon: This Iconic Airport Is Opening A Rooftop Wedding Venue In 2 Years"
+    },
+    "de75f0ab4a63d85b473755a4": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-new-mega-airport-will-change-entire-continent"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T16:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T18:46Z",
+      "title": "How This New Mega Airport Will Change An Entire Continent"
     }
   }
 }
