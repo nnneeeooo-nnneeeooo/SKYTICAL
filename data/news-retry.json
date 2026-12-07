@@ -12876,12 +12876,12 @@
         "https://simpleflying.com/how-many-crew-members-does-it-take-to-fly-air-force-one"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-06T22:08Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-07T10:11Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T04:08Z",
+      "nextRetryUtc": "2026-12-08T10:11Z",
       "title": "How Many Crew Members Does It Take To Fly Air Force One?",
       "items": [
         {
@@ -13086,29 +13086,6 @@
         }
       ]
     },
-    "7483b35f032ed5a38dc6bbfe": {
-      "sourceUrls": [
-        "https://simpleflying.com/southwest-airlines-flight-delayed-3-hours-jet-bridge-caught-door-arrival-dca"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-07T04:06Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-07T10:06Z",
-      "title": "Southwest Airlines Flight Delayed 3 Hours After Forward-Door Maintenance Issue At DCA",
-      "items": [
-        {
-          "url": "https://simpleflying.com/southwest-airlines-flight-delayed-3-hours-jet-bridge-caught-door-arrival-dca/",
-          "title": "Southwest Airlines Flight Delayed 3 Hours After Forward-Door Maintenance Issue At DCA",
-          "summary": "A Southwest Boeing 737 was delayed at Washington Reagan after a jet bridge became caught in its door, disrupting its next flight to Nashville.",
-          "publishedUtc": "2026-12-06T20:56Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "4331565c463e6118f92591b0": {
       "sourceUrls": [
         "https://mna.mnd.gov.tw/news/detail?UserKey=fec29633-335b-40d3-bb6a-f93fd23846d8"
@@ -13308,51 +13285,6 @@
           "summary": "",
           "publishedUtc": "2026-12-07T00:47Z",
           "source": "Infoseek",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "d384f6ad67c411afb059fe9c": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
-        "https://www.sanyonews.jp/article/1999701?kw=5+5",
-        "https://www.sanyonews.jp/article/1999701?kw=6%E5%8C%97",
-        "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-02T07:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T03:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-07T02:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T04:46Z",
-      "nextRetryUtc": "2026-12-07T10:46Z",
-      "failureClass": "source_insufficient",
-      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3",
-          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
-          "summary": "",
-          "publishedUtc": "2026-12-04T22:52Z",
-          "source": "山陽新聞",
           "sourceKey": "japansafety"
         }
       ]
@@ -13810,6 +13742,89 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-07T11:52Z",
       "title": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure"
+    },
+    "d384f6ad67c411afb059fe9c": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1999701?kw=%E3%81%82%E3%81%A82",
+        "https://www.sanyonews.jp/article/1999701?kw=5+5",
+        "https://www.sanyonews.jp/article/1999701?kw=6%E5%8C%97",
+        "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3",
+        "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=2024"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-02T07:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T02:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-07T10:11Z",
+      "nextRetryUtc": "2026-12-07T16:11Z",
+      "failureClass": "source_insufficient",
+      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=2024",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2026-12-07T00:23Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=%E3%82%B3",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2026-12-04T22:52Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "293486029b4499f5f6668ddd": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/chinese-planemaker-comac-receives-orders-210-c919-jets-air-show-2026-12-07"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T10:11Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T16:11Z",
+      "title": "Chinese planemaker COMAC strikes domestic deals for 210 C919 jets at air show",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/chinese-planemaker-comac-receives-orders-210-c919-jets-air-show-2026-12-07/",
+          "title": "Chinese planemaker COMAC strikes domestic deals for 210 C919 jets at air show",
+          "summary": "",
+          "publishedUtc": "2026-12-07T06:36Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
