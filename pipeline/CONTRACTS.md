@@ -363,8 +363,16 @@ data/briefings/
 
 Each morning, afternoon and evening edition is an independently readable
 24-hour snapshot, so an event may remain visible across editions while it is
-still in-window. Briefings select only from data/articles/ (already
-verified/published) plus source-grounded search results;
+still in-window. Briefings select from published article records after
+applying data/editorial-overrides/, plus search results linked to those
+records. Each linked row stores article_copy_digest of the bilingual copy,
+facts, risk flags and citations (not images). The site uses the canonical
+article title, summary and sources if the digest is absent or mismatched,
+if writing used the extractive fallback, or if the article has an editorial
+override. Edited articles also bypass the briefing writer; they cannot recover
+old wording from saved keywords or generated intros. When identity anchors
+are absent, separate article IDs cannot collapse solely by same day/category.
+As before,
 failed runs never modify briefing files and never downgrade a
 published/partial index row. build.py renders /briefings/ and
 /briefings/<id>/ for published|partial only.

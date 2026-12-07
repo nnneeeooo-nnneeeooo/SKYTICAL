@@ -443,7 +443,11 @@ EVIDENCE RULES:
   may / preliminary / under investigation remain hedged in both languages.
   Never upgrade plans, consideration, LOIs, MOUs or applications into orders,
   deliveries, launches or approvals. An order is not a delivery; a draft is
-  not a final rule; an approval is not a launch.
+  not a final rule; an approval is not a launch. A new article about an old
+  order is not a new order: keep the original announcement date explicit.
+  Variant intentions, firm orders and fleet counts at a specified date are
+  different measures. Read the whole primary announcement before saying it
+  did not specify a variant; do not infer absence from a headline or summary.
 - Use only dates stated in an evidence block. Distinguish publication and
   event dates. Do not use relative dates unless the evidence establishes them.
 - No superlatives or strong conclusions (first-ever, largest, historic,

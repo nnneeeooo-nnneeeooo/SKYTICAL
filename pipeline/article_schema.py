@@ -9,6 +9,8 @@ lack those essentials.
 from __future__ import annotations
 
 from copy import deepcopy
+import hashlib
+import json
 
 ARTICLE_SCHEMA_VERSION = 1
 
@@ -80,3 +82,17 @@ def normalize_article_record(raw) -> dict | None:
         else "full"
     )
     return article
+
+
+def briefing_article_digest(article: dict) -> str:
+    """Version of the normalized facts/copy; photo and clock edits do not count."""
+    evidence = {
+        lang: {key: article[lang][key] for key in ("title", "summary", "body")}
+        for lang in ("zh", "en")
+    }
+    evidence["sources"] = article.get("sources", [])
+    evidence["facts"] = article.get("facts", [])
+    evidence["riskFlags"] = article.get("riskFlags", [])
+    encoded = json.dumps(evidence, sort_keys=True, ensure_ascii=False,
+                         separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()

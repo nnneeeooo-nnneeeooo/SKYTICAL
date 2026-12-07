@@ -100,6 +100,16 @@ check("briefing writer sends Luna with MAX reasoning and generic callers also us
       and configured._effort(repair=False) == configured._effort(repair=True) == "max"
       and OpenAIProvider("gpt-6-luna").model == "gpt-6-luna")
 
+# A corrected original never reaches a provider, even when the writer is enabled.
+corrected, corrected_articles = make_input()
+corrected_articles[0]["_editorial_override"] = True
+unused_provider = FakeProvider([])
+override_ok, override_brief = run_with(unused_provider, corrected, corrected_articles)
+check("editorial override bypasses briefing paraphrasing and retains the exact summary",
+      not override_ok and not unused_provider.calls
+      and override_brief["sections"]["international_aviation"][0]["summary"]
+      == corrected_articles[0]["zh"]["summary"])
+
 # A valid batch writes every article after one MAX-effort provider call.
 provider = FakeProvider([encoded([valid_row()])])
 brief, articles = make_input()
@@ -160,6 +170,17 @@ cached_ok = run_with(provider2, cached_brief, image_changed, old)[0]
 check("image-only change reuses writer cache and saved keyword without a call",
       cached_ok and not provider2.calls
       and cached_brief["sections"]["international_aviation"][0]["keyword_zh"] == "已保存關鍵字")
+
+before_source_change, _ = make_input()
+before_source_change["sections"]["international_aviation"][0]["article_copy_digest"] = "v1"
+versioned_provider = FakeProvider([encoded([valid_row()])])
+versioned_ok, versioned = run_with(versioned_provider, before_source_change)
+after_source_change, _ = make_input()
+after_source_change["sections"]["international_aviation"][0]["article_copy_digest"] = "v2"
+reverify = FakeProvider([encoded([valid_row()])])
+check("a cited-source change invalidates the saved copy even if evidence text is identical",
+      versioned_ok and run_with(reverify, after_source_change, old=versioned)[0]
+      and len(reverify.calls) == 1)
 
 terra_cache = copy.deepcopy(old)
 terra_cache["generation_model"]["model"] = "gpt-6.1-terra"
@@ -232,7 +253,7 @@ fallback_ok = run_with(provider4, brief4, articles4)[0]
 fallback_item = brief4["sections"]["international_aviation"][0]
 check("two invalid responses fall back to a complete source paragraph and partial status",
       not fallback_ok and len(provider4.calls) == 2 and brief4["status"] == "partial"
-      and fallback_item["summary"] == articles4[0]["zh"]["body"][0])
+      and fallback_item["summary"] == articles4[0]["zh"]["summary"])
 
 # The structural validator rejects claims that are not supported by input text.
 from providers import extract_json  # noqa: E402

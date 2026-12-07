@@ -34,6 +34,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from admin_page import editorial_article  # noqa: E402
+from article_schema import briefing_article_digest, normalize_article_record  # noqa: E402
 from common import (  # noqa: E402
     ARTICLES_DIR,
     DATA_DIR,
@@ -369,6 +371,10 @@ def event_fingerprint(article: dict, section: str) -> str:
                        if src_time else None),
         "event_type": article.get("cat"),
     }
+    # Without an operator/flight identity, date and category alone can
+    # conflate unrelated stories. Exact-source matches still dedupe reprints.
+    if not core["organizations"] and not idents:
+        core["article_identity"] = article.get("id") or _canonical_urls(article)
     return hashlib.sha256(
         json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")
     ).hexdigest()
@@ -415,10 +421,10 @@ def _retain_until(section: str, cat, now: datetime) -> str:
 # ── selection & assembly ─────────────────────────────────────────────────────
 
 def load_published_articles() -> tuple[list[dict], list[str]]:
-    """All published articles + warnings for unreadable batch files."""
-    articles, warnings = [], []
+    """Read the same effective published revisions as the site build."""
+    articles, warnings = {}, []
     if not ARTICLES_DIR.is_dir():
-        return articles, warnings
+        return [], warnings
     for path in sorted(ARTICLES_DIR.glob("*.json")):
         try:
             with open(path, encoding="utf-8") as fh:
@@ -426,10 +432,31 @@ def load_published_articles() -> tuple[list[dict], list[str]]:
         except (OSError, json.JSONDecodeError):
             warnings.append(f"article batch unreadable: {path.name}")
             continue
-        for article in batch.get("articles") or []:
-            if isinstance(article, dict):
-                articles.append(article)
-    return articles, warnings
+        rows = batch.get("articles") if isinstance(batch, dict) else None
+        if not isinstance(rows, list):
+            warnings.append(f"article batch malformed: {path.name}")
+            continue
+        for raw in rows:
+            resolved = editorial_article(raw, DATA_DIR)
+            article = normalize_article_record(resolved)
+            if not article or article["archived"]:
+                continue
+            article_id = article.get("id")
+            if not isinstance(article_id, str) or not article_id.strip():
+                continue
+            try:
+                published = parse_iso(str(article.get("publishedUtc")))
+            except (TypeError, ValueError):
+                continue
+            try:
+                modified = max(published, parse_iso(str(article.get("updatedUtc"))))
+            except (TypeError, ValueError):
+                modified = published
+            order = (modified, published)
+            if article_id not in articles or order > articles[article_id][0]:
+                article["_editorial_override"] = resolved is not raw
+                articles[article_id] = (order, article)
+    return [article for _, article in articles.values()], warnings
 
 
 def _eligible(article: dict) -> bool:
@@ -472,6 +499,7 @@ def _build_item(article: dict, section: str, event_id: str,
                     if url],
         "risk_flags": list(article.get("riskFlags") or []),
         "article_id": article.get("id"),
+        "article_copy_digest": briefing_article_digest(normalize_article_record(article)),
     }
     if item_type == "update":
         item["new_information"] = list(new_information or [])
@@ -542,10 +570,12 @@ def select_items(articles: list[dict], window: BriefingWindow,
 
         prior_updates = event.get("updates") or {}
         if briefing_id in prior_updates:
-            # Re-run: the update was already accepted for this edition.
+            # An editor may have withdrawn an old claim since the first run.
+            prior_claims = prior_updates[briefing_id].get("new_information") or []
+            retained = [claim for claim in prior_claims if squash_text(claim) in facts]
             picked.append((section, _build_item(
-                article, section, event_id, "update", event_id,
-                prior_updates[briefing_id].get("new_information"))))
+                article, section, event_id, "update" if retained else "ongoing",
+                event_id, retained)))
             emitted.add(event_id)
             continue
 

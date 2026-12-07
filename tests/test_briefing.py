@@ -293,6 +293,38 @@ check("article without source URL is skipped with a warning",
       bm["item_count"] == 1
       and any("a-bad" in w for w in bm["warnings"]))
 
+# Production must not read an overridden batch payload or merge two otherwise
+# unrelated airline stories solely because they share a local day and category.
+from admin_page import override_path
+from common import save_json
+
+reset()
+src_time = tpe(2026, 10, 5, 10)
+stale_alaska = make_article("alaska-test", "阿拉斯加航空採購新機", src_time,
+                            cat="biz", urls=("https://example.com/alaska",))
+corrected_alaska = {**stale_alaska, "zh": {
+    "title": "阿拉斯加航空公布機隊計畫",
+    "summary": "舊訂單，並非本月新增。", "body": ["舊訂單，並非本月新增。"],
+}, "entities": {"airlines": ["Alaska Airlines"]}}
+spice = make_article("spicejet-test", "印度香料航空公布財報", src_time,
+                     cat="biz", urls=("https://example.com/spicejet",))
+spice["entities"] = {"airlines": ["SpiceJet"]}
+archived = make_article("archived-test", "已撤下的航空報導", src_time)
+save_json(TMP / "articles" / "fixture.json", {"articles": [stale_alaska, spice, archived]})
+save_json(TMP / override_path(stale_alaska["id"]), corrected_alaska)
+save_json(TMP / override_path(archived["id"]), {**archived, "archived": True})
+published, _ = briefing.load_published_articles()
+check("briefing loads editorial title and omits archived override",
+      len(published) == 2 and published[0]["_editorial_override"]
+      and published[0]["zh"]["title"] == corrected_alaska["zh"]["title"])
+selected = briefing.select_items(published, get_briefing_window("afternoon", src_time.date()),
+                                 {"events": {}}, src_time, [])
+check("sparse airline stories remain separate with different sources and IDs",
+      len(selected) == 2 and len({it["event_id"] for _, it in selected}) == 2)
+check("briefing snapshots bind to current bilingual article evidence",
+      all(it.get("article_copy_digest") for _, it in selected))
+shutil.rmtree(TMP / "editorial-overrides")
+
 # ── 15-18: complete later snapshots, updates, id stability ──────────────────
 
 reset()
