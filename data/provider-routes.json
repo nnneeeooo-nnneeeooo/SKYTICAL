@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "waiting",
-      "untilUtc": "2026-12-07T09:51Z",
-      "checkedUtc": "2026-12-07T03:51Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-08T09:52Z",
+      "checkedUtc": "2026-12-07T09:52Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.8-flash": {
       "status": "verified",
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T09:47Z",
-      "checkedUtc": "2026-12-07T09:46Z",
+      "untilUtc": "2026-12-07T09:53Z",
+      "checkedUtc": "2026-12-07T09:52Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-07T09:46Z",
-      "untilUtc": "2026-12-07T09:47Z",
+      "checkedUtc": "2026-12-07T09:52Z",
+      "untilUtc": "2026-12-07T09:53Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
