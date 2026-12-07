@@ -13608,12 +13608,12 @@
         "https://www.aerotime.aero/articles/archer-lays-off-20-of-its-staff-as-it-integrates-recent-acquisitions"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-07T12:46Z",
+      "updatedUtc": "2026-12-07T18:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T18:46Z",
+      "nextRetryUtc": "2026-12-08T18:46Z",
       "title": "Archer lays off 20% of its staff as it integrates recent acquisitions"
     },
     "339fdfe6dcab1c24f9ac5d84": {
@@ -13925,37 +13925,17 @@
       "nextRetryUtc": "2026-12-07T23:47Z",
       "title": "Royal Navy to launch Talon jet-powered combat drone from carrier in 2027"
     },
-    "dad048980af8ea082e700a17": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=5493f121&opt=0",
-        "https://avherald.com/h?article=5496da31",
-        "https://avherald.com/h?article=5497fbfd&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-07T09:52Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T16:46Z",
-      "nextRetryUtc": null
-    },
     "ee269c65787b3e9024025604": {
       "sourceUrls": [
         "https://simpleflying.com/singapore-changi-airport-rooftop-wedding-venue"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-07T16:46Z",
+      "updatedUtc": "2026-12-07T18:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T18:46Z",
+      "nextRetryUtc": "2026-12-08T00:46Z",
       "title": "Coming Soon: This Iconic Airport Is Opening A Rooftop Wedding Venue In 2 Years"
     },
     "de75f0ab4a63d85b473755a4": {
@@ -13996,6 +13976,61 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-07T19:47Z",
       "title": "China Southern picks CFM engine to power 63 new Airbus A320neo family aircraft"
+    },
+    "dad048980af8ea082e700a17": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=5493f121&opt=0",
+        "https://avherald.com/h?article=5496da31",
+        "https://avherald.com/h?article=5497fbfd",
+        "https://avherald.com/h?article=5497fbfd&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T09:52Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-07T16:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-07T18:46Z",
+      "nextRetryUtc": "2026-12-07T20:46Z",
+      "failureClass": "provider_failure",
+      "title": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure"
+    },
+    "713f4915332ff348d7985f48": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-aircraft-set-replacing-delta-air-lines-boeing-717-fleet"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T18:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T20:46Z",
+      "title": "The Aircraft Set To Replace Delta Air Lines' Boeing 717s"
+    },
+    "9618ad603b80ae4d4a12549b": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-slashes-flights-on-16-hour-nonstop-route"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-07T18:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-07T20:46Z",
+      "title": "Air Canada Slashes Flights On 16-Hour Nonstop Route: See Map Now"
     }
   }
 }
