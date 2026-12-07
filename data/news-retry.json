@@ -11193,19 +11193,6 @@
       "nextRetryUtc": "2026-12-05T02:03Z",
       "title": "Flair Airlines signs cooperation agreement with Avia Solutions Group and Phoenix"
     },
-    "491589e46a0bc750d3b7690b": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/mh370-victims-family-new-search-missing-maylaysia-airlines-aircraft"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-04T15:47Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-04T17:47Z",
-      "title": "MH370 victims’ families say new search for missing aircraft begins this weekend"
-    },
     "afc13def1a6cefbfaf81386d": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/bombardier-global-8000-breaks-two-guinness-world-records",
@@ -12879,12 +12866,12 @@
         "https://simpleflying.com/porter-airlines-pilots-vote-strike-christmas-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-06T14:46Z",
+      "updatedUtc": "2026-12-07T01:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-06T20:46Z",
+      "nextRetryUtc": "2026-12-07T07:46Z",
       "title": "Porter Airlines Pilots Vote 93% In Favor Of Strike, Putting Christmas Flights At Risk",
       "items": [
         {
@@ -13197,12 +13184,12 @@
         "https://simpleflying.com/video/boeing-lands-very-first-777x-order-from-a-us-operator"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-06T19:46Z",
+      "updatedUtc": "2026-12-07T01:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-07T01:46Z",
+      "nextRetryUtc": "2026-12-07T07:46Z",
       "title": "Boeing Lands Very First 777X Order From A US Operator",
       "items": [
         {
@@ -13861,6 +13848,27 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "491589e46a0bc750d3b7690b": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/mh370-victims-family-new-search-missing-maylaysia-airlines-aircraft",
+        "https://www.reuters.com/world/china/search-missing-mh370-plane-resumes-families-say-2026-12-06"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-04T15:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-07T01:46Z",
+      "nextRetryUtc": "2026-12-07T03:46Z",
+      "failureClass": "content_validation",
+      "title": "MH370 victims’ families say new search for missing aircraft begins this weekend"
     }
   }
 }
