@@ -138,6 +138,46 @@ def test_item_keyword_language_photo_refresh_and_dangling_article() -> None:
     assert dangling["url"] is None
 
 
+def test_stale_briefing_reuses_current_article_in_both_languages() -> None:
+    from article_schema import briefing_article_digest, normalize_article_record
+
+    article_id = "alaska-test"
+    raw = {"id": article_id, "publishedUtc": "2026-10-05T01:00:00Z",
+           "zh": {"title": "阿拉斯加航空機隊規劃", "summary": "舊訂單並非本月新增。",
+                  "body": ["首段單獨描述另一個數字。"]},
+           "en": {"title": "Alaska Air Group fleet outlook", "summary": "No new order.",
+                  "body": ["The first paragraph covers a different number."]},
+           "sources": [{"name": "Official", "url": "https://example.com/official"}]}
+    current = build.prep_article(raw)
+    stale = {"article_id": article_id, "headline": "舊標題", "headline_en": "Old title",
+             "summary": "舊摘要", "summary_en": "Old summary",
+             "keyword_zh": "舊關鍵字", "keyword_en": "Old keyword",
+             "writer_evidence": [0], "article_copy_digest": "superseded",
+             "sources": [{"name": "Old", "url": "https://example.com/old"}]}
+    lookup = {article_id: current}
+    for version in ("superseded", None, current["briefing_copy_digest"]):
+        snapshot = {**stale, "article_copy_digest": version}
+        for lang in ("zh", "en"):
+            rendered = build.brief_item_view(snapshot, lang, {article_id}, lookup)
+            if version == current["briefing_copy_digest"]:
+                assert rendered["headline"] == snapshot["headline" if lang == "zh" else "headline_en"]
+            else:
+                assert rendered["headline"] == raw[lang]["title"]
+                assert rendered["summary"] == raw[lang]["summary"]
+                assert rendered["sources"] == raw["sources"]
+                assert rendered["keyword"] != snapshot[f"keyword_{lang}"]
+    matching = {**stale, "article_copy_digest": current["briefing_copy_digest"]}
+    no_model = {**matching, "writer_evidence": None}
+    assert build.brief_item_view(no_model, "en", {article_id}, lookup)["summary"] == "No new order."
+    current["briefing_editorial_override"] = True
+    assert build.brief_item_view(matching, "en", {article_id}, lookup)["summary"] == "No new order."
+    changed_image = {**raw, "image": {"url": "https://example.com/image.jpg"},
+                     "updatedUtc": "2026-10-05T02:00:00Z"}
+    assert briefing_article_digest(normalize_article_record(changed_image)) == current["briefing_copy_digest"]
+    changed_source = {**raw, "sources": [{"name": "New", "url": "https://example.com/new"}]}
+    assert briefing_article_digest(normalize_article_record(changed_source)) != current["briefing_copy_digest"]
+
+
 def test_brief_view_keeps_only_aviation_and_merges_taiwan_subsections() -> None:
     brief = {
         "briefing_id": "2026-10-05-afternoon",
@@ -251,6 +291,7 @@ def main() -> int:
         test_unpublished_evening_and_future_data_are_not_links,
         test_neighbor_day_falls_back_to_its_latest_available_edition,
         test_item_keyword_language_photo_refresh_and_dangling_article,
+        test_stale_briefing_reuses_current_article_in_both_languages,
         test_brief_view_keeps_only_aviation_and_merges_taiwan_subsections,
         test_jinja_index_and_detail_show_one_report_with_photo_citation,
     ]

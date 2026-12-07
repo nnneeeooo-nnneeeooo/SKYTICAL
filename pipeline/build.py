@@ -59,7 +59,7 @@ from model_config import (
 )
 from image_captions import clean_description
 from search_prompts import is_search_question
-from article_schema import normalize_article_record
+from article_schema import briefing_article_digest, normalize_article_record
 from article_embeddings import related_articles
 from admin_page import render_admin_page, editorial_article
 from text_spacing import compact_html, compact_text
@@ -1429,6 +1429,8 @@ def prep_article(raw):
         "writer_model": writer_model(
             raw.get("writer"), raw.get("writerModels")) or roundup_writer_credit(raw),
         "available_languages": available_languages,
+        "briefing_copy_digest": briefing_article_digest(raw),
+        "briefing_editorial_override": raw.get("_editorial_override") is True,
         "article_format": (
             raw.get("articleFormat")
             if raw.get("articleFormat") in ("brief", "roundup", "announcement")
@@ -1449,8 +1451,10 @@ def collect_articles():
                 print(f"build: {path.name}: no articles[] — skipped")
                 continue
             for raw in rows:
-                raw = editorial_article(raw, DATA_DIR)
-                normalized = normalize_article_record(raw)
+                resolved = editorial_article(raw, DATA_DIR)
+                normalized = normalize_article_record(resolved)
+                if normalized is not None:
+                    normalized["_editorial_override"] = resolved is not raw
                 art = prep_article(normalized)
                 if art is None:
                     reason = ("archived article skipped"
@@ -2805,9 +2809,21 @@ def brief_item_view(item, lang: str, published_ids, article_lookup=None):
     # Image metadata is resolved from the current prepared article on every
     # build; historical digest JSON never freezes a missing or stale image.
     fallback_image = f"{BASE_PATH}/assets/skytical-social.png?v={ASSET_VERSION}"
-    if article and not item.get("keyword_zh"):
-        summary = fallback_summary(article, lang, summary)
-    keyword = clean_copy(item.get("keyword_zh" if lang == "zh" else "keyword_en"))
+    digest = article.get("briefing_copy_digest")
+    # Reject unversioned or stale model copy even when its saved keyword exists.
+    # Editorial overrides always own the visible copy, including cached editions.
+    use_article = bool(digest and (
+        article.get("briefing_editorial_override")
+        or item.get("article_copy_digest") != digest
+        or not item.get("writer_evidence")))
+    keyword = ""
+    if use_article:
+        head = str((article.get(lang) or {}).get("title") or "")
+        summary = fallback_summary(article, lang)
+    else:
+        keyword = clean_copy(item.get("keyword_zh" if lang == "zh" else "keyword_en"))
+        if article and not item.get("keyword_zh"):
+            summary = fallback_summary(article, lang, summary)
     if not keyword or len(keyword) > 36:
         keyword = fallback_keyword(head, lang)
     severity = str(item.get("severity") or "routine")
@@ -2823,6 +2839,7 @@ def brief_item_view(item, lang: str, published_ids, article_lookup=None):
     return {
         "marks": marks,
         "grounded": item.get("origin") == "grounded",
+        "copy_refreshed": use_article,
         "headline": clean_copy(head), "summary": clean_copy(summary),
         "keyword": keyword,
         "image_url": image.get("url") or fallback_image,
@@ -2840,7 +2857,7 @@ def brief_item_view(item, lang: str, published_ids, article_lookup=None):
         "sources": [
             {"name": str(s.get("name") or ""),
              "url": str(s.get("url") or "").strip()}
-            for s in item.get("sources") or []
+            for s in (article.get("sources") if use_article else item.get("sources")) or []
             if isinstance(s, dict) and _public_direct_url(s.get("url"))
         ],
     }
@@ -2915,7 +2932,7 @@ def brief_view(b, lang: str, t, published_ids, article_lookup=None):
     # an intro written over the merged item set is stale once items are cut
     intro = str(b.get("intro_zh" if lang == "zh" else "intro_en")
                 or "").strip()
-    if dropped:
+    if dropped or any(item["copy_refreshed"] for section in sections for item in section["items"]):
         intro = ""
     return {
         "id": b.get("briefing_id"),
