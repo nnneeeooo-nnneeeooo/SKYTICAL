@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,6 +23,10 @@ RELAYED = ("hourly.yml", "briefing.yml", "radar-snapshot.yml",
 PASS_SCHEDULE = frozenset({"briefing.yml"})
 WINDOW = timedelta(minutes=5)
 CATCH_UP = timedelta(minutes=10)
+# A relay normally waits four minutes before its runner is allocated. Once
+# admitted it has a separate 20-minute job timeout in schedule-relay.yml.
+QUEUE_LEASE = 2 * WINDOW
+RUN_LEASE = QUEUE_LEASE + timedelta(minutes=20)
 CRON_LINE = re.compile(r"""^\s*-\s*cron:\s*["']([^"']+)["']""", re.M)
 FIELD_RANGES = ((0, 59), (0, 23), (1, 31), (1, 12), (0, 7))
 
@@ -108,19 +114,37 @@ class GitHub:
             data=json.dumps(body).encode() if body is not None else None,
             headers={"Authorization": f"Bearer {self.token}",
                      "Accept": "application/vnd.github+json",
+                     "Accept-Encoding": "gzip",
                      "X-GitHub-Api-Version": "2022-11-28"})
         with urllib.request.urlopen(request, timeout=30) as response:
             payload = response.read()
+            if response.headers.get("Content-Encoding") == "gzip":
+                payload = gzip.decompress(payload)
         return json.loads(payload) if payload else None
 
     def dispatch(self, workflow: str, inputs: dict[str, str]) -> None:
         self._call("POST", f"/workflows/{workflow}/dispatches",
                    {"ref": self.ref, "inputs": inputs})
 
-    def active_relay_runs(self) -> dict[int, bool]:
-        runs = self._call("GET", f"/workflows/{RELAY_WORKFLOW}/runs?per_page=30")
-        return {run["id"]: run["display_title"] == "schedule-relay handoff"
-                for run in runs["workflow_runs"] if run["status"] != "completed"}
+    def active_relay_runs(self, now: datetime) -> dict[int, bool]:
+        # Filter on the server as well: completed history cannot own a slot.
+        cutoff = (now - RUN_LEASE).strftime("%Y-%m-%dT%H:%M:%SZ")
+        query = urllib.parse.urlencode({"branch": self.ref, "created": f">={cutoff}",
+                                        "exclude_pull_requests": "true", "per_page": 100})
+        peers = {}
+        page = 1
+        while True:
+            data = self._call("GET", f"/workflows/{RELAY_WORKFLOW}/runs?{query}&page={page}")
+            for entry in data["workflow_runs"]:
+                if entry["status"] == "completed":
+                    continue
+                created = datetime.fromisoformat(entry["created_at"].replace("Z", "+00:00"))
+                lease = RUN_LEASE if entry["status"] == "in_progress" else QUEUE_LEASE
+                if now - created < lease:
+                    peers[entry["id"]] = entry["display_title"] == "schedule-relay handoff"
+            if page * 100 >= data["total_count"]:
+                return peers
+            page += 1
 
 
 def _try(action, label: str, attempts: int = 3, pause=time.sleep):
@@ -139,9 +163,23 @@ def run(api, schedules: dict[str, list[str]], run_id: int, *,
         now=lambda: datetime.now(timezone.utc), sleep=time.sleep) -> str:
     """Dispatch the next UTC window and queue the successor."""
     started = now()
-    active = _try(api.active_relay_runs, "relay peer check", pause=sleep)
+    active = _try(lambda: api.active_relay_runs(now()), "relay peer check", pause=sleep)
     if active is None:
         raise RuntimeError("cannot establish which relay owns the schedule")
+    # An unlisted runner is outside the ownership window (or is not yet
+    # visible to its peers). Never dispatch downstream work from that runner.
+    if run_id not in active:
+        if active:
+            return "standby"
+        if _try(lambda: api.dispatch(RELAY_WORKFLOW, {}) or True,
+                "start a fresh watchdog", pause=sleep):
+            return "handed_off"
+        return "handoff_failed"
+    # A late successor may already have been replaced by a generic queued run.
+    expired = since is not None and started - since >= QUEUE_LEASE
+    if expired and any(peer not in (run_id, handoff_from) for peer in active):
+        print("expired handoff yielded to a live relay")
+        return "standby"
     # A delayed watchdog can be older than the current handoff.
     owners = [peer for peer, chain in active.items()
               if peer not in (run_id, handoff_from) and
@@ -176,7 +214,7 @@ def run(api, schedules: dict[str, list[str]], run_id: int, *,
                 "relay handoff", attempts=1):
             return "handed_off"
         sleep(10)
-        active = _try(api.active_relay_runs, "relay handoff check", attempts=1)
+        active = _try(lambda: api.active_relay_runs(now()), "relay handoff check", attempts=1)
         if any(chain and peer > run_id for peer, chain in (active or {}).items()):
             return "handed_off"
     print("::error::relay handoff failed; the fallback cron must restart it")
