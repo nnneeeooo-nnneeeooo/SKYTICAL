@@ -14063,12 +14063,12 @@
         "https://www.aerotime.aero/articles/flydubai-order-airbus-a321neo-confirm"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-08T18:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-08T20:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T20:46Z",
+      "nextRetryUtc": "2026-12-08T22:46Z",
       "title": "flydubai formalizes Dubai Airshow MoU with 150 Airbus A321neo order"
     },
     "4be22bc31916a4143da05879": {
@@ -14076,12 +14076,12 @@
         "https://www.aerotime.aero/articles/pentagon-australian-hypersonic-aircraft-dart-ae"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-08T18:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-08T20:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T20:46Z",
+      "nextRetryUtc": "2026-12-08T22:46Z",
       "title": "Pentagon orders second Australian hypersonic aircraft after Mach 5 test"
     },
     "0c357a24c9650984a51c3752": {
@@ -14183,6 +14183,45 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "365b5153e4387dded7a31800": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/boeing-november-2026-orders-deliveries"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:46Z",
+      "title": "Boeing deliveries slip as new orders outpace handovers"
+    },
+    "a0b6d92a1feb40b1d8157a03": {
+      "sourceUrls": [
+        "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:46Z",
+      "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now"
+    },
+    "888ff606d1666cd784f2a774": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-pilots-sometimes-taxi-1-engine-before-takeoff"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:46Z",
+      "title": "Why Pilots Sometimes Taxi Aircraft With Only 1 Engine On Before Takeoff"
     }
   }
 }
