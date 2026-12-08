@@ -13503,13 +13503,13 @@
         "https://aerospaceglobalnews.com/news/archer-aviation-workforce-cuts-boeing-deal",
         "https://www.aerotime.aero/articles/archer-lays-off-20-of-its-staff-as-it-integrates-recent-acquisitions"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-07T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-08T18:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T18:46Z",
+      "nextRetryUtc": "2026-12-08T20:46Z",
       "title": "Archer lays off 20% of its staff as it integrates recent acquisitions"
     },
     "339fdfe6dcab1c24f9ac5d84": {
@@ -13965,7 +13965,7 @@
         "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59449",
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "status": "waiting",
       "history": [
@@ -13982,9 +13982,9 @@
           "updatedUtc": "2026-12-07T05:46Z"
         }
       ],
-      "updatedUtc": "2026-12-08T08:38Z",
-      "nextRetryUtc": "2026-12-08T10:38Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-08T18:46Z",
+      "nextRetryUtc": "2026-12-08T20:46Z",
+      "failureClass": "content_validation",
       "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
     },
     "b1a6391dca6bea1982b0af0b": {
@@ -13993,9 +13993,9 @@
         "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target",
         "https://www.reuters.com/business/aerospace-defense/airbus-delivers-88-aircraft-november-facing-record-year-end-sprint-2026-12-07"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 0,
-      "status": "ready",
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -14004,8 +14004,10 @@
           "updatedUtc": "2026-12-07T23:21Z"
         }
       ],
-      "updatedUtc": "2026-12-08T08:38Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-08T18:46Z",
+      "nextRetryUtc": "2026-12-08T20:46Z",
+      "failureClass": "content_validation",
+      "title": "Airbus needs a record 161 deliveries in December to hit year-end target"
     },
     "b02321339563ec942f4c7b61": {
       "sourceUrls": [
@@ -14092,6 +14094,34 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "c89fed6d5491261acfebdb46": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/flydubai-confirms-24-billion-order-150-airbus-a321neo-aircraft",
+        "https://simpleflying.com/flydubai-confirms-airbus-a321neo-order",
+        "https://www.aerotime.aero/articles/flydubai-order-airbus-a321neo-confirm"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-08T18:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T20:46Z",
+      "title": "flydubai formalizes Dubai Airshow MoU with 150 Airbus A321neo order"
+    },
+    "4be22bc31916a4143da05879": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/pentagon-australian-hypersonic-aircraft-dart-ae"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-08T18:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T20:46Z",
+      "title": "Pentagon orders second Australian hypersonic aircraft after Mach 5 test"
     }
   }
 }
