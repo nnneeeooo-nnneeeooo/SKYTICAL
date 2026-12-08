@@ -13901,12 +13901,12 @@
         "https://simpleflying.com/why-increasingly-difficult-new-pilots-land-jobs-airlines-staffing-shortage"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-07T22:05Z",
+      "updatedUtc": "2026-12-08T19:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T04:05Z",
+      "nextRetryUtc": "2026-12-09T01:46Z",
       "title": "Why It's Increasingly Difficult For New Pilots To Land Jobs At Airlines Even Though There's Been A Staffing Shortage",
       "items": [
         {
@@ -13923,13 +13923,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/havana-leaflet-pilot-florida-everglades-landing"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-07T22:05Z",
+      "updatedUtc": "2026-12-08T19:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T00:05Z",
+      "nextRetryUtc": "2026-12-09T01:46Z",
       "title": "Pilot who dropped leaflets over Cuba safe after Everglades belly landing"
     },
     "c14b96ac704f88f7e8b5b99b": {
@@ -14056,45 +14056,6 @@
       "updatedUtc": "2026-12-08T15:46Z",
       "nextRetryUtc": null
     },
-    "0c357a24c9650984a51c3752": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
-        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T15:47Z"
-        }
-      ],
-      "updatedUtc": "2026-12-08T16:46Z",
-      "nextRetryUtc": "2026-12-08T22:46Z",
-      "failureClass": "source_insufficient",
-      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
-          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
-          "publishedUtc": "2026-12-08T16:42Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
-          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
-          "summary": "The airline pulled out of these markets this year.",
-          "publishedUtc": "2026-12-08T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "c89fed6d5491261acfebdb46": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/flydubai-confirms-24-billion-order-150-airbus-a321neo-aircraft",
@@ -14122,6 +14083,106 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-08T20:46Z",
       "title": "Pentagon orders second Australian hypersonic aircraft after Mach 5 test"
+    },
+    "0c357a24c9650984a51c3752": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
+        "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week",
+        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T15:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T16:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-08T19:46Z",
+      "nextRetryUtc": "2026-12-09T01:46Z",
+      "failureClass": "source_insufficient",
+      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
+          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
+          "publishedUtc": "2026-12-08T16:42Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week/",
+          "title": "American Airlines Starts 5 New Nonstop Routes Next Week: See Full List Now",
+          "summary": "They're from three hubs across the US. Find out more here!",
+          "publishedUtc": "2026-12-08T19:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
+          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
+          "summary": "The airline pulled out of these markets this year.",
+          "publishedUtc": "2026-12-08T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "e0476e728b88c82a059c0110": {
+      "sourceUrls": [
+        "https://simpleflying.com/japan-airlines-787-phoenix-tokyo-3rd-asian-airline-2-years"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T19:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T01:46Z",
+      "title": "5,785 Miles: Japan Airlines 787 To Link Phoenix & Tokyo As PHX Welcomes 3rd Asian Airline In 2 Years",
+      "items": [
+        {
+          "url": "https://simpleflying.com/japan-airlines-787-phoenix-tokyo-3rd-asian-airline-2-years/",
+          "title": "5,785 Miles: Japan Airlines 787 To Link Phoenix & Tokyo As PHX Welcomes 3rd Asian Airline In 2 Years",
+          "summary": "Japan Airlines will launch daily Boeing 787 flights between Tokyo and Phoenix in 2027, making PHX the latest US airport to expand its Asian network.",
+          "publishedUtc": "2026-12-08T19:38Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "c47b5044eac516494edc7566": {
+      "sourceUrls": [
+        "https://simpleflying.com/airbus-selling-366-million-a350-1000-nearly-half-off-2026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T19:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T01:46Z",
+      "title": "Why Airbus Is Quietly Selling Its $366 Million A350-1000 For Nearly Half Off In 2026",
+      "items": [
+        {
+          "url": "https://simpleflying.com/airbus-selling-366-million-a350-1000-nearly-half-off-2026/",
+          "title": "Why Airbus Is Quietly Selling Its $366 Million A350-1000 For Nearly Half Off In 2026",
+          "summary": "A350s are half price? It's no flash sale; rather a common practice in aircraft purchasing where airlines negotiate well below the list price.",
+          "publishedUtc": "2026-12-08T19:11Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
