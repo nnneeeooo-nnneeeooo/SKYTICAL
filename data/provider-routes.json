@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-08T06:46Z",
-      "checkedUtc": "2026-12-07T06:46Z",
+      "untilUtc": "2026-12-09T08:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -47,29 +47,29 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-07T23:47Z",
-      "checkedUtc": "2026-12-07T17:47Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "untilUtc": "2026-12-09T08:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-09T08:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=136 content characters, en=62 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=141 content characters, en=61 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -92,45 +92,45 @@
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.8-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-08T01:46Z",
-      "checkedUtc": "2026-12-07T01:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T23:47Z",
-      "checkedUtc": "2026-12-07T17:47Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=187 content characters, en=68 words, paragraphs=2/2)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim adds high-risk atom '2026' not present in its own sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "untilUtc": "2026-12-08T14:38Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-07T23:47Z",
-      "checkedUtc": "2026-12-07T17:47Z",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -272,11 +272,11 @@
       "schemaMode": null
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
-      "status": "verified",
-      "untilUtc": "2026-12-08T07:46Z",
-      "checkedUtc": "2026-12-07T07:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-08T14:38Z",
+      "checkedUtc": "2026-12-08T08:38Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-07T23:21Z",
       "untilUtc": "2026-12-07T23:22Z",
+      "checkedUtc": "2026-12-07T23:21Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
