@@ -26,7 +26,7 @@ class Clock:
 
 
 class FakeApi:
-    def __init__(self, clock, active=(), fail_dispatches=0):
+    def __init__(self, clock, active=(100,), fail_dispatches=0):
         self.clock = clock
         self.active = list(active)
         self.fail_dispatches = fail_dispatches
@@ -38,7 +38,7 @@ class FakeApi:
             raise OSError("network down")
         self.dispatched.append((self.clock.now, workflow, dict(inputs)))
 
-    def active_relay_runs(self):
+    def active_relay_runs(self, now):
         return {peer: True for peer in self.active}
 
 
@@ -95,7 +95,7 @@ def test_run_dispatches_on_time_and_hands_off_without_a_gap():
 
     # The successor starts after a minute boundary and still fires that slot.
     clock = Clock(utc(8, 45, 20))
-    api = FakeApi(clock, active=[100])
+    api = FakeApi(clock, active=[100, 105])
     relay.run(api, {"hourly.yml": ["45 * * * *"]}, 105, since=utc(8, 44),
               handoff_from=100, now=clock, sleep=clock.sleep)
     assert api.dispatched[0][1:] == ("hourly.yml", {})
@@ -113,6 +113,58 @@ def test_fallback_start_stands_by_and_duplicate_chain_yields():
     assert relay.run(api, {"hourly.yml": ["45 * * * *"]}, 100, handoff_from=90,
                      now=clock, sleep=clock.sleep) == "standby"
     assert clock.now < utc(3, 52)
+
+
+def test_watchdog_recovers_with_expired_peers_and_preserves_live_owners(monkeypatch):
+    clock = Clock(utc(23, 15))
+    api = relay.GitHub("test/repo", "", "main")
+    dispatched = []
+    monkeypatch.setattr(api, "dispatch", lambda workflow, inputs: dispatched.append(workflow))
+    entries = [
+        (1, "queued", utc(3, 15)),           # the 20-hour incident
+        (2, "waiting", utc(23, 5)),          # exact queue expiry
+        (3, "in_progress", utc(22, 45)),     # even a stale running record expires
+        (4, "completed", utc(23, 14)),
+        (5, "in_progress", utc(23, 11)),     # this watchdog
+    ]
+
+    def list_runs(method, path):
+        assert method == "GET"
+        assert "created=%3E%3D2026-11-23T22%3A45%3A00Z" in path
+        assert "branch=main" in path
+        return {"total_count": len(entries), "workflow_runs": [
+            {"id": ident, "status": status, "display_title": "schedule-relay",
+             "created_at": created.isoformat()} for ident, status, created in entries]}
+
+    monkeypatch.setattr(api, "_call", list_runs)
+    for status, created in [("queued", utc(23, 5, 1)), ("waiting", utc(23, 11)),
+                            ("in_progress", utc(22, 45, 1))]:
+        entries.append((0, status, created))
+        assert relay.run(api, {}, 5, now=clock, sleep=clock.sleep) == "standby"
+        entries.pop()
+    assert dispatched == []
+    assert relay.run(api, {"radar-snapshot.yml": ["*/10 * * * *"]}, 5,
+                     now=clock, sleep=clock.sleep) == "handed_off"
+    assert dispatched == ["radar-snapshot.yml", relay.RELAY_WORKFLOW]
+
+
+def test_expired_handoff_yields_when_replacement_is_queued_with_generic_title():
+    clock = Clock(utc(23, 15))
+    api = FakeApi(clock)
+    api.active_relay_runs = lambda now: {10: True, 12: False}
+    assert relay.run(api, {}, 10, since=utc(3, 15), handoff_from=9,
+                     now=clock, sleep=clock.sleep) == "standby"
+    assert not api.dispatched
+
+
+def test_runner_outside_ownership_window_only_restarts_if_no_live_peer():
+    clock = Clock(utc(23, 15))
+    api = FakeApi(clock, active=[])
+    assert relay.run(api, {}, 1, now=clock, sleep=clock.sleep) == "handed_off"
+    assert [(name, inputs) for _, name, inputs in api.dispatched] == [(relay.RELAY_WORKFLOW, {})]
+    api = FakeApi(clock, active=[2])
+    assert relay.run(api, {}, 1, now=clock, sleep=clock.sleep) == "standby"
+    assert not api.dispatched
 
 
 def test_failed_dispatch_is_retried_and_handoff_failure_is_reported():
