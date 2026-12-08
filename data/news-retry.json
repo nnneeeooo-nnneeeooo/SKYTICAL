@@ -14069,16 +14069,42 @@
     },
     "0c357a24c9650984a51c3752": {
       "sourceUrls": [
+        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
         "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-08T15:47Z",
-      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T17:47Z",
-      "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now"
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T15:47Z"
+        }
+      ],
+      "updatedUtc": "2026-12-08T16:46Z",
+      "nextRetryUtc": "2026-12-08T22:46Z",
+      "failureClass": "source_insufficient",
+      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
+          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
+          "publishedUtc": "2026-12-08T16:42Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
+          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
+          "summary": "The airline pulled out of these markets this year.",
+          "publishedUtc": "2026-12-08T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }

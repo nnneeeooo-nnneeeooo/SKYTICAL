@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
+      "checkedUtc": "2026-12-08T16:46Z",
+      "untilUtc": "2026-12-08T22:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-08T15:47Z",
       "untilUtc": "2026-12-08T21:47Z",
+      "checkedUtc": "2026-12-08T15:47Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -228,19 +228,19 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "untilUtc": "2026-12-08T22:46Z",
+      "checkedUtc": "2026-12-08T16:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "untilUtc": "2026-12-08T22:46Z",
+      "checkedUtc": "2026-12-08T16:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim adds high-risk atom 'H140' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-08T04:05Z",
-      "checkedUtc": "2026-12-07T22:05Z",
+      "untilUtc": "2026-12-08T22:46Z",
+      "checkedUtc": "2026-12-08T16:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,

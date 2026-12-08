@@ -1,0 +1,144 @@
+{
+  "articles": [
+    {
+      "id": "a-20261208-1646-china-airlines-plans-initial-boeing-787",
+      "publishedUtc": "2026-12-08T16:46Z",
+      "cat": "ops",
+      "primarySource": "中央社 CNA 產經證券",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "華航波音787新機將先用於首爾航線更換機型",
+        "summary": "華航波音787新機初期投入首爾航線更換機型；日本二線城市航班可能加密",
+        "body": [
+          "中華航空訂購24架波音787，近期有望開始交付。陳雅妮表示，明年營收預期仍有成長力道、展望樂觀，波音787客機加入是成長動力，也有助於挹注票價成長。華航表示，波音787客機初期將投入需求較旺的短程航線，如首爾等。",
+          "787新機一開始會用於首爾航線更換機型。其他方向則優先增加航班、提高班次密度；日本二線城市航班可能也會更密集。"
+        ]
+      },
+      "en": {
+        "title": "China Airlines Plans Initial Boeing 787 Deployment on Seoul Route",
+        "summary": "China Airlines plans initial Boeing 787 use on Seoul route; Japanese secondary-city flights may become more frequent.",
+        "body": [
+          "China Airlines has ordered 24 Boeing 787s, with deliveries expected to begin soon. The airline expects revenue to continue growing next year, with the 787s' arrival identified as a growth driver that may also support fare growth. China Airlines says the 787s are initially planned for higher-demand short-haul routes, including Seoul.",
+          "The new 787s are to be used first to change the aircraft type on the Seoul route. On other routes, the priority is to add flights and increase frequency; flights to secondary cities in Japan may also become more frequent."
+        ]
+      },
+      "sources": [
+        {
+          "name": "中央社 CNA 產經證券 — 華航迎787新機 明年短程航線更密集、營收續拚成長",
+          "url": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-08T10:54Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "中華航空訂購24架波音787，近期有望開始交付。",
+          "sourceQuote": "中華航空訂購24架波音787，近期有望開始交付。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "陳雅妮表示，明年營收預期仍有成長力道、展望樂觀，波音787客機加入是成長動力，也有助於挹注票價成長。",
+          "sourceQuote": "陳雅妮表示，今年油價處於高檔，整體營收表現亮眼，明年預期仍有成長力道、展望樂觀，成長動力來自波音787客機加入，初期投入短程、中程的區域航線，需求較旺，也有助於挹注票價成長。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "華航表示，波音787客機初期將投入需求較旺的短程航線，如首爾等。",
+          "sourceQuote": "華航表示，今年油價處於高檔，營收表現亮眼，明年成長動力來自波音787客機加入，初期投入需求較旺的短程航線如首爾等",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "787新機一開始會用於首爾航線更換機型。",
+          "sourceQuote": "787新機一開始會用於首爾航線更換機型",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "其他方向優先增加航班、提高班次密度。",
+          "sourceQuote": "其他方向是優先增加航班、提高班次密度",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "日本二線城市航班可能也會更密集。",
+          "sourceQuote": "日本二線城市航班可能也會更密集",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "planned",
+      "entities": {
+        "airlines": [
+          "中華航空",
+          "華航"
+        ],
+        "aircraft_models": [
+          "波音787"
+        ],
+        "locations": [
+          "首爾",
+          "日本"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "中華航空",
+          "sourceQuote": "中華航空訂購24架波音787，近期有望開始交付。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        },
+        {
+          "entityType": "airlines",
+          "value": "華航",
+          "sourceQuote": "華航表示，今年油價處於高檔，營收表現亮眼，明年成長動力來自波音787客機加入，初期投入需求較旺的短程航線如首爾等",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "波音787",
+          "sourceQuote": "中華航空訂購24架波音787，近期有望開始交付。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        },
+        {
+          "entityType": "locations",
+          "value": "首爾",
+          "sourceQuote": "787新機一開始會用於首爾航線更換機型",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        },
+        {
+          "entityType": "locations",
+          "value": "日本",
+          "sourceQuote": "日本二線城市航班可能也會更密集",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202612080272.aspx"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
