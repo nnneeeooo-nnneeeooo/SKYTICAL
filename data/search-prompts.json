@@ -1,13 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-07T17:27Z",
-  "targetDateTpe": "2026-12-08",
+  "generatedUtc": "2026-12-08T16:16Z",
+  "targetDateTpe": "2026-12-09",
   "sourceWindow": "month_to_date",
-  "generationMode": "deterministic",
-  "provider": null,
-  "sourceArticleIds": [],
+  "generationMode": "llm",
+  "provider": "gemini:gemini-3.6-flash",
+  "sourceArticleIds": [
+    "a-canadian-pilot-havana-leaflets-everglades-crash-20261207",
+    "a-taiwan-smart-atc-new-system-taoyuan-second-tower-20261208",
+    "a-british-airways-genx-dreamliner-deliveries-20261207",
+    "a-airbus-december-deliveries-record-161-target-20261207",
+    "a-turkish-airlines-bomb-threat-zagreb-airport-closure-20261207",
+    "a-chiayi-drone-industry-forum-global-market-20261207"
+  ],
   "prompts": {
-    "zh": [],
-    "en": []
+    "zh": [
+      "加拿大機師在哈瓦那撒傳單後迫降，第二次墜落於何處？",
+      "行政院核定的桃機第二塔台建設計畫總經費是多少？",
+      "英航首批搭載GEnx發動機的波音787-10客機抵達何處？",
+      "空中巴士在11月交付了多少架商用飛機？",
+      "土耳其航空飛往薩格勒布的航班接獲何種威脅後安全降落？",
+      "台灣前9月無人機整機出口額在嘉義論壇公布為多少？"
+    ],
+    "en": [
+      "Where did a Canadian pilot crash after dropping leaflets over Havana?",
+      "What is the budget for Taoyuan Airport's second tower project?",
+      "Where did British Airways' first GEnx-powered Boeing 787-10s arrive?",
+      "How many commercial aircraft did Airbus deliver in November?",
+      "What threat was made against the Turkish Airlines flight to Zagreb?",
+      "What was Taiwan's 9-month drone export total announced in Chiayi?"
+    ]
   }
 }

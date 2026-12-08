@@ -11790,7 +11790,7 @@
         "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
       ],
       "contentFailures": 0,
-      "serviceFailures": 11,
+      "serviceFailures": 12,
       "status": "waiting",
       "history": [
         {
@@ -11800,8 +11800,8 @@
           "updatedUtc": "2026-12-05T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-08T08:38Z",
-      "nextRetryUtc": "2026-12-08T14:38Z",
+      "updatedUtc": "2026-12-08T15:47Z",
+      "nextRetryUtc": "2026-12-08T21:47Z",
       "failureClass": "source_insufficient",
       "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
       "items": [
@@ -13860,35 +13860,6 @@
       "nextRetryUtc": "2026-12-07T19:47Z",
       "title": "China Southern picks CFM engine to power 63 new Airbus A320neo family aircraft"
     },
-    "dad048980af8ea082e700a17": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=5493f121&opt=0",
-        "https://avherald.com/h?article=5496da31",
-        "https://avherald.com/h?article=5497fbfd",
-        "https://avherald.com/h?article=5497fbfd&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-07T09:52Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-07T16:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T18:46Z",
-      "nextRetryUtc": "2026-12-07T20:46Z",
-      "failureClass": "provider_failure",
-      "title": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure"
-    },
     "713f4915332ff348d7985f48": {
       "sourceUrls": [
         "https://simpleflying.com/the-aircraft-set-replacing-delta-air-lines-boeing-717-fleet"
@@ -13920,12 +13891,12 @@
         "https://www.reuters.com/business/aerospace-defense/pilot-who-dropped-leaflets-havana-apparently-florida-everglades-after-crash-2026-12-07"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-08T08:38Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-08T15:47Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T14:38Z",
+      "nextRetryUtc": "2026-12-09T15:47Z",
       "title": "Pilot who dropped leaflets on Havana apparently in Florida Everglades after crash landing",
       "items": [
         {
@@ -14061,6 +14032,53 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-08T10:38Z",
       "title": "2031 Deadline: US Congress Passes Sweeping ADS-B In Mandate 2 Years After DC Crash"
+    },
+    "dad048980af8ea082e700a17": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=5493f121&opt=0",
+        "https://avherald.com/h?article=5496da31",
+        "https://avherald.com/h?article=5496da31&opt=0",
+        "https://avherald.com/h?article=5497fbfd",
+        "https://avherald.com/h?article=5497fbfd&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T09:52Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-07T16:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T18:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-08T15:46Z",
+      "nextRetryUtc": null
+    },
+    "0c357a24c9650984a51c3752": {
+      "sourceUrls": [
+        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T15:47Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T17:47Z",
+      "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now"
     }
   }
 }
