@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,6 +16,37 @@ import providers
 
 def response(code, body):
     return SimpleNamespace(status_code=code, json=lambda: body, headers={})
+
+
+def paired_fixture(provider, source, *, record_run=None, **kwargs):
+    assert source["id"] == "free-provider-probe-h140-v1"
+    folder = Path(provider.barrier_dir)
+    (folder / provider.name).touch()
+    peer = folder / ("groq" if provider.name == "gemini" else "gemini")
+    until = time.monotonic() + 12
+    while not peer.exists():
+        assert time.monotonic() < until, "independent probes did not overlap"
+        time.sleep(0.02)
+    provider.http_calls += 1
+    if record_run:
+        record_run({"label": provider.label})
+    return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+
+def test_independent_accounts_overlap_without_losing_checks_or_accounting(tmp_path):
+    import usage
+    models = [providers.GeminiProvider("gemini-3.6-flash"), providers.GroqProvider("openai/gpt-oss-120b")]
+    for model in models:
+        model.barrier_dir = str(tmp_path)
+    with patch.object(probe, "catalog", side_effect=lambda model: {model.model}), \
+            patch.object(probe, "HEALTH_PATH", tmp_path / "routes.json"), \
+            patch.object(usage, "record_run") as record_run:
+        result = probe.prepare_routes(models, datetime.now(timezone.utc), paired_fixture,
+                                      time_budget=480, parallel=True)
+        assert result == models
+        assert [p.http_calls for p in models] == [1, 1]
+        assert all(row["status"] == "verified" for row in probe.load_routes().values())
+        record_run.assert_called_once_with({"label": models[1].label})
 
 
 def main():

@@ -15,6 +15,7 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib import robotparser
@@ -782,40 +783,62 @@ def _write_sources(last_success: dict[str, str | None]) -> None:
     print(f"[fetch] sources.json written: {ok_count}/{len(output)} sources ok")
 
 
+def _fetch_host(sources, cache):
+    """Keep one session and a serial request stream per upstream host."""
+    last_success: dict[str, str | None] = {}
+    with requests.Session() as session:
+        session.headers["User-Agent"] = USER_AGENT
+        for key, spec in sources:
+            last_success[key] = _fetch_snapshot(session, key, spec, cache)
+    return last_success, cache
+
+
+def _fetch_snapshot(session, key, spec, cache):
+    fetched_iso = iso_minute(now_utc())
+    raw_path = RAW_DIR / f"{key}.json"
+    try:
+        success = _fetch_source(session, key, spec, cache, raw_path, fetched_iso)
+    except Exception as exc:  # noqa: BLE001 — one source must never kill the run
+        error = _collapse(str(exc))[:300] or type(exc).__name__
+        # Carry the previous snapshot's items (and stats) forward so a
+        # flapping source cannot destroy the only copy of stories that
+        # write.py has not published yet (see CONTRACTS.md retry path).
+        previous = load_json(raw_path, None)
+        payload = {"source": key, "fetchedUtc": fetched_iso,
+                   "ok": False, "error": error, "items": []}
+        if isinstance(previous, dict):
+            prev_items = previous.get("items")
+            if isinstance(prev_items, list) and prev_items:
+                payload["items"] = prev_items
+            if isinstance(previous.get("stats"), dict):
+                payload["stats"] = previous["stats"]
+        save_json(raw_path, payload)
+        cache.pop(key, None)  # do not 304 our way past a failure next run
+        print(f"[fetch] {key}: FAILED - {error}")
+        success = False
+    return fetched_iso if success else None
+
+
 def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     cache = load_json(CACHE_PATH, {})
     if not isinstance(cache, dict):
         cache = {}
-    session = requests.Session()
-    session.headers["User-Agent"] = USER_AGENT
-
-    last_success: dict[str, str | None] = {}
+    by_host = {}
     for key, spec in SOURCES.items():
-        fetched_iso = iso_minute(now_utc())
-        raw_path = RAW_DIR / f"{key}.json"
-        try:
-            success = _fetch_source(session, key, spec, cache, raw_path, fetched_iso)
-        except Exception as exc:  # noqa: BLE001 — one source must never kill the run
-            error = _collapse(str(exc))[:300] or type(exc).__name__
-            # Carry the previous snapshot's items (and stats) forward so a
-            # flapping source cannot destroy the only copy of stories that
-            # write.py has not published yet (see CONTRACTS.md retry path).
-            previous = load_json(raw_path, None)
-            payload = {"source": key, "fetchedUtc": fetched_iso,
-                       "ok": False, "error": error, "items": []}
-            if isinstance(previous, dict):
-                prev_items = previous.get("items")
-                if isinstance(prev_items, list) and prev_items:
-                    payload["items"] = prev_items
-                if isinstance(previous.get("stats"), dict):
-                    payload["stats"] = previous["stats"]
-            save_json(raw_path, payload)
-            cache.pop(key, None)  # do not 304 our way past a failure next run
-            print(f"[fetch] {key}: FAILED - {error}")
-            success = False
-        last_success[key] = fetched_iso if success else None
+        host = urlsplit(spec.get("endpoint", "")).hostname
+        by_host.setdefault(host, []).append((key, spec))
 
+    last_success = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        jobs = [pool.submit(_fetch_host, entries, {key: cache[key] for key, _ in entries if key in cache})
+                for entries in by_host.values()]
+        for job in jobs:
+            fetched, validators = job.result()
+            for key in fetched:
+                cache.pop(key, None)
+            cache.update(validators)
+            last_success.update(fetched)
     save_json(CACHE_PATH, cache)
     _write_sources(last_success)
 
