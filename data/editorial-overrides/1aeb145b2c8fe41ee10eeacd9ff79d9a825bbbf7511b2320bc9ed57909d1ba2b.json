@@ -68,122 +68,28 @@
   "eventStatus": "confirmed",
   "entities": {
     "organizations": [
-      "NTSB",
-      "FAA",
-      "Pentagon",
-      "US Army"
-    ],
-    "airlines": [
-      "American Eagle",
-      "PSA Airlines"
-    ],
-    "aircraft_models": [
-      "CRJ700",
-      "Black Hawk"
-    ],
-    "airports": [
-      "Ronald Reagan Washington National Airport"
-    ],
-    "locations": [
-      "Potomac River"
-    ],
-    "flight_numbers": [
-      "Flight 5342"
+      "Federal Aviation Administration"
     ],
     "event_dates": [
-      "January 2025",
-      "31 December 2031"
+      "December 31, 2031"
     ]
   },
   "entityEvidence": [
     {
       "entityType": "organizations",
-      "value": "NTSB",
-      "sourceQuote": "NTSB simulations found that ADS-B-based traffic alerts could have warned the passenger jet’s crew 59 seconds before the collision and the helicopter crew 48 seconds before impact",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "organizations",
-      "value": "FAA",
-      "sourceQuote": "The bill will require the FAA to review helicopter routes around the country and establish a new FAA-Pentagon office for better coordination in the skies.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "organizations",
-      "value": "Pentagon",
-      "sourceQuote": "The bill will require the FAA to review helicopter routes around the country and establish a new FAA-Pentagon office for better coordination in the skies.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "organizations",
-      "value": "US Army",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "airlines",
-      "value": "American Eagle",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "airlines",
-      "value": "PSA Airlines",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "aircraft_models",
-      "value": "CRJ700",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "aircraft_models",
-      "value": "Black Hawk",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "airports",
-      "value": "Ronald Reagan Washington National Airport",
-      "sourceQuote": "US lawmakers have reached a bipartisan deal on aviation safety legislation following the January 2025 mid-air collision near Ronald Reagan Washington National Airport (DCA) .",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "locations",
-      "value": "Potomac River",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "flight_numbers",
-      "value": "Flight 5342",
-      "sourceQuote": "American Eagle Flight 5342, a CRJ700 operated by PSA Airlines, collided with a US Army Black Hawk helicopter over the Potomac River, killing all 67 people aboard the two aircraft.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
+      "value": "Federal Aviation Administration",
+      "sourceUrl": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/",
+      "sourceQuote": "Federal Aviation Administration"
     },
     {
       "entityType": "event_dates",
-      "value": "January 2025",
-      "sourceQuote": "US lawmakers have reached a bipartisan deal on aviation safety legislation following the January 2025 mid-air collision near Ronald Reagan Washington National Airport (DCA) .",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    },
-    {
-      "entityType": "event_dates",
-      "value": "31 December 2031",
-      "sourceQuote": "Under the proposed ROTOR Act , aircraft already required to broadcast their position using ADS-B Out would also have to receive signals from nearby aircraft using ADS-B In by 31 December 2031.",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
+      "value": "December 31, 2031",
+      "sourceUrl": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/",
+      "sourceQuote": "December 31, 2031"
     }
   ],
   "evidenceVersion": 2,
-  "airportCodeEvidence": [
-    {
-      "name": "Ronald Reagan Washington National Airport",
-      "code": "DCA",
-      "sourceQuote": "Ronald Reagan Washington National Airport (DCA)",
-      "sourceUrl": "https://aerospaceglobalnews.com/news/rotor-act-ads-b-in-mandate/"
-    }
-  ],
+  "airportCodeEvidence": [],
   "updatedUtc": "2026-12-08T22:06:40Z",
   "sourceDateOnly": true,
   "images": [
