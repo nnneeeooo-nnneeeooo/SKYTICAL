@@ -31,35 +31,49 @@
       "primarySource": "AeroTime",
       "publishedUtc": "2026-12-08T02:38:00Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-08T02:38:00Z",
+        "checkedUtc": "2026-12-08T04:05:01Z",
         "eventKey": "airbus-december-deliveries-record-161-target-20261207",
         "facts": [
           {
-            "claim": "Airbus delivered 88 commercial aircraft in November 2026 and 709 through the first 11 months of the year, against a 2026 target of \"around 870\" deliveries.",
+            "claim": "Airbus delivered 88 commercial aircraft in November 2026",
             "sourceUrl": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
           },
           {
-            "claim": "Reaching the target requires 161 handovers in December, above the monthly record of 138 set in December 2019; Airbus delivered 136 aircraft in December 2025 to finish that year with 793 deliveries.",
+            "claim": "well above the company’s monthly record of 138, set in December 2019",
             "sourceUrl": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
           },
           {
-            "claim": "November was Airbus's second-busiest month of 2026; the A321neo accounted for 39 deliveries, followed by 30 A320neos, 10 A220-300s and nine widebodies, including an A350-1000 for Lufthansa, with 54 customers taking delivery.",
+            "claim": "Airbus had recorded 1,399 gross orders",
             "sourceUrl": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
           },
           {
-            "claim": "Airbus booked 23 aircraft in November: Cathay Pacific ordered 11 A330-900s and three A321neos, and Philippine Airlines ordered nine A350-1000s, taking gross orders to 1,399 for the year, or 1,326 after cancellations.",
-            "sourceUrl": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
+            "claim": "Around 870",
+            "sourceUrl": "https://mediaassets.airbus.com/pm_38_942_942561-n4sw4lnnhr.pdf#page=15"
           },
           {
-            "claim": "Boeing has said it will miss its goal of delivering about 500 737s this year but still expects to reach the low end of its target of 90 to 100 Dreamliners; consultancy IBA counted seven 787 deliveries in November.",
-            "sourceUrl": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
+            "claim": "reaching 709 deliveries so far this year",
+            "sourceUrl": "https://live.euronext.com/en/financial-news/airbus-delivers-88-aircraft-in-november-facing-record-year-end-sprint"
+          },
+          {
+            "claim": "The company sold 23 planes in November",
+            "sourceUrl": "https://live.euronext.com/en/financial-news/airbus-delivers-88-aircraft-in-november-facing-record-year-end-sprint"
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "editorial_revision",
           "verifiedRuntimeModel": false
         },
-        "version": 1
+        "version": 1,
+        "originalWriter": {
+          "writer": "scheduled:Meta Muse",
+          "writerModels": [
+            "Meta Muse"
+          ],
+          "modelAttribution": {
+            "kind": "user_requested_label",
+            "verifiedRuntimeModel": false
+          }
+        }
       },
       "sortDateOnly": false,
       "sortUtc": "2026-12-07T21:52Z",
@@ -69,30 +83,66 @@
         {
           "name": "AeroTime",
           "url": "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target"
+        },
+        {
+          "name": "Airbus",
+          "url": "https://mediaassets.airbus.com/pm_38_942_942561-n4sw4lnnhr.pdf#page=15"
+        },
+        {
+          "name": "Reuters／Euronext",
+          "url": "https://live.euronext.com/en/financial-news/airbus-delivers-88-aircraft-in-november-facing-record-year-end-sprint"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
-        "title": "空中巴士12月須交付161架飛機 創單月紀錄才能達全年目標",
-        "summary": "空中巴士2026年11月交付88架商用飛機，前11個月共交付709架；要達到全年約870架的目標，12月須交付161架，超過2019年12月創下的138架單月紀錄。",
+        "title": "空中巴士前11月交付709架，12月交付161架才會達到870架",
+        "summary": "空中巴士11月交付88架商用飛機，今年截至11月底累計709架。公司全年指引為「約870架」；若要達到870架整，12月須交付161架，高於歷史單月紀錄138架。",
         "body": [
-          "空中巴士12月7日表示，2026年11月交付88架商用飛機，前11個月累計交付709架。公司已向投資人表示全年交付量目標為約870架，要達到這一目標，12月須交付161架，遠高於2019年12月創下的138架單月紀錄。空中巴士去年12月交付136架，全年共交付793架，今年12月的起步比去年同期領先52架。",
-          "11月是空中巴士2026年第二繁忙的交付月份，僅比6月的89架少1架，較10月的74架回升，也比2025年11月的72架增加22%。機型方面，A321neo佔39架、A320neo佔30架、A220-300佔10架，其餘9架為廣體機，其中包括1架交付給漢莎航空的A350-1000；當月共有54家客戶接收新機。",
-          "訂單方面，空中巴士11月共接獲23架飛機訂單，全數來自兩家亞洲航空公司：國泰航空訂購11架A330-900與3架A321neo，菲律賓航空訂購9架A350-1000。截至11月，空中巴士今年毛訂單共1,399架，扣除取消後淨訂單為1,326架。波音方面已表示今年將無法達成約500架737的交付目標，但仍預期可達到90至100架夢幻客機目標區間的下限。"
+          "空中巴士12月7日公布11月交付數據。依公司第三季財報簡報，2026年全年指引是交付約870架商用飛機。以11月底的709架計算，距870架整還差161架；這是依公布數字推算的差額，不是公司另訂的12月交付目標。",
+          "空中巴士2019年12月交付138架，為歷史單月最高。2025年12月交付136架、全年交付793架。2026年11月，空中巴士另錄得23架新訂單，前11個月毛訂單共1,399架。"
         ]
       },
       "en": {
-        "title": "Airbus needs a record 161 deliveries in December to hit year-end target",
-        "summary": "Airbus delivered 88 commercial aircraft in November 2026, taking its total for the first 11 months to 709. Reaching its target of around 870 deliveries for the year would require 161 handovers in December, above its monthly record of 138.",
+        "title": "Airbus reaches 709 deliveries through November, 161 short of 870",
+        "summary": "Airbus handed over 88 commercial aircraft in November, lifting its 2026 total to 709. Full-year guidance remains around 870; reaching exactly 870 would take 161 December handovers, above its monthly record of 138.",
         "body": [
-          "Airbus said on December 7 that it had handed over 709 aircraft through the first 11 months of 2026, after delivering 88 commercial aircraft in November. The European planemaker has told investors to expect \"around 870\" deliveries in 2026. Reaching that number would require 161 handovers in December, well above the company's monthly record of 138, set in December 2019. Airbus delivered 136 aircraft in December last year to finish 2025 with 793 deliveries, and entered this December 52 aircraft ahead of last year's pace.",
-          "November was Airbus's second-busiest month of 2026, one aircraft shy of the 89 it delivered in June. Deliveries rose from 74 in October and were up 22% from the 72 aircraft Airbus handed over in November 2025. The A321neo accounted for 39 of the jets delivered in November, followed by 30 A320neos and 10 A220-300s. The remaining nine were widebodies, among them an A350-1000 for Lufthansa. In all, 54 customers took delivery of Airbus aircraft during the month.",
-          "Two Asian carriers accounted for all 23 aircraft Airbus booked in November. Cathay Pacific ordered 11 A330-900s and three A321neos, while Philippine Airlines ordered nine A350-1000s. Through November, Airbus had recorded 1,399 gross orders for the year, or 1,326 after cancellations. Boeing has already said it will miss its goal of delivering about 500 737s this year, but it still expects to reach the low end of its target of 90 to 100 Dreamliners."
+          "Airbus released its November delivery figures on December 7. Its third-quarter results presentation puts full-year commercial aircraft deliveries at around 870. Subtracting the 709 recorded by the end of November leaves a gap of 161 to that exact figure; Airbus did not announce a separate December target of 161.",
+          "The previous monthly high was 138 in December 2019. Airbus handed over 136 aircraft in December 2025 and finished that year with 793 deliveries. It also booked 23 orders in November 2026, taking gross orders for the first 11 months to 1,399."
         ]
-      }
+      },
+      "updatedUtc": "2026-12-08T04:05:01Z",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+        "subject": "資料照：法國土魯斯空中巴士廠內的 A350-900 組裝線，非本次交付飛機。",
+        "subjectEn": "File photo: An Airbus A350-900 on the assembly line in Toulouse, not a November handover.",
+        "credit": "Bernd K",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file",
+        "description": "資料照：法國土魯斯空中巴士廠內的 A350-900 組裝線，非本次交付飛機。",
+        "curated": true
+      },
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+          "subject": "資料照：法國土魯斯空中巴士廠內的 A350-900 組裝線，非本次交付飛機。",
+          "subjectEn": "File photo: An Airbus A350-900 on the assembly line in Toulouse, not a November handover.",
+          "credit": "Bernd K",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file",
+          "description": "資料照：法國土魯斯空中巴士廠內的 A350-900 組裝線，非本次交付飛機。",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true
     }
   ]
 }

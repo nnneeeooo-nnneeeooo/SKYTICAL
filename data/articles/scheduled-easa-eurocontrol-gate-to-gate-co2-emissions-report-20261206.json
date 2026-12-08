@@ -20,62 +20,106 @@
       "primarySource": "EASA",
       "publishedUtc": "2026-12-08T02:38:00Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-08T02:38:00Z",
+        "checkedUtc": "2026-12-08T04:05:01Z",
         "eventKey": "easa-eurocontrol-gate-to-gate-co2-emissions-report-20261206",
         "facts": [
           {
-            "claim": "EASA and EUROCONTROL published an updated joint report assessing gate-to-gate CO2 emissions, using actual flight data to validate, refine and calibrate the fuel-burn estimation capability based on actual fuel burn.",
-            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+            "claim": "07 Dec 2026",
+            "sourceUrl": "https://www.easa.europa.eu/en/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
           },
           {
-            "claim": "Across the full sample, the estimated gate-to-gate fuel burn is only 0.4% below the actual fuel burn; climb-out, climb and cruise, which together represent 82.6% of the fuel burned in the sample, show a particularly close agreement.",
-            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+            "claim": "the estimated gate-to-gate fuel burn is only 0.4% below the actual fuel burn",
+            "sourceUrl": "https://www.easa.europa.eu/en/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
           },
           {
-            "claim": "The validation covers 14,224 matched flights from Vueling and TUI fly Belgium, spanning eight aircraft types and 10 airport pairs, using Flight Data Monitoring data shared through EASA's Data4Safety Digital Platform.",
-            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+            "claim": "covering 14,224 matched flights from Vueling and TUI fly Belgium",
+            "sourceUrl": "https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+          },
+          {
+            "claim": "spanning eight aircraft types and 10 airport pairs",
+            "sourceUrl": "https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "editorial_revision",
           "verifiedRuntimeModel": false
         },
-        "version": 1
+        "version": 1,
+        "originalWriter": {
+          "writer": "scheduled:Meta Muse",
+          "writerModels": [
+            "Meta Muse"
+          ],
+          "modelAttribution": {
+            "kind": "user_requested_label",
+            "verifiedRuntimeModel": false
+          }
+        }
       },
       "sortDateOnly": false,
       "sortUtc": "2026-12-06T22:00Z",
-      "sourceDateOnly": false,
-      "sourcePublishedUtc": "2026-12-06T22:00Z",
+      "sourceDateOnly": true,
+      "sourcePublishedUtc": "2026-12-07T00:00:00Z",
       "sources": [
         {
           "name": "EASA",
-          "url": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+          "url": "https://www.easa.europa.eu/en/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
         },
         {
           "name": "EUROCONTROL",
           "url": "https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
-        "title": "EASA與EUROCONTROL聯合發布航空全程二氧化碳排放評估報告",
-        "summary": "EASA與EUROCONTROL聯合發布最新報告，以實際飛行數據驗證起降全程燃油消耗估算方法；樣本整體估算值僅比實際油耗低0.4%，驗證涵蓋14,224架次配對航班。",
+        "title": "歐洲航空排放研究比對1.4萬架次　樣本整體油耗估算低0.4%",
+        "summary": "歐洲航空安全局與歐洲空中航行安全組織比對14,224架次航班的監測資料與模型。整批樣本的全程油耗估算比飛航資料推得的用量低0.4%，這個差距不適用於每一架次。",
         "body": [
-          "EASA與EUROCONTROL聯合發布最新報告，運用實際飛行數據驗證、精進並校準起降全程二氧化碳排放估算方法。報告比較EUROCONTROL的燃油消耗估算值與透過EASA的Data4Safety數位平台取得的飛航數據監測資料所推算的實際油耗，樣本整體估算值僅比實際油耗低0.4%。",
-          "爬升離場、爬升與巡航階段合計佔樣本油耗的82.6%，各階段估算值與實際值的一致性尤其高。本次驗證大幅擴大分析規模與範圍，涵蓋伏林航空與TUI fly Belgium提供的14,224架次配對航班，橫跨8種機型與10組機場組合。兩家航空公司透過分享機隊營運的飛航數據監測樣本資料支持這項工作，研究結果也為方法的持續精進提供具體依據。"
+          "歐洲航空安全局（EASA）與歐洲空中航行安全組織（EUROCONTROL）12月7日公布聯合報告，以飛航數據驗證從出發登機門到抵達登機門的燃油消耗估算。研究人員將模型結果與Data4Safety平台提供的飛航監測資料比較，整批樣本的模型估算低0.4%；該數字描述的是樣本總體表現。",
+          "兩家航空公司伏林航空與TUI fly Belgium提供監測資料，共完成14,224架次配對，範圍包括8種機型和10組機場配對。起飛後離場爬升、繼續爬升與巡航合計佔樣本油耗82.6%，這三個階段的模型與監測結果尤其接近。"
         ]
       },
       "en": {
-        "title": "EASA and EUROCONTROL publish updated gate-to-gate CO2 emissions assessment",
-        "summary": "EASA and EUROCONTROL have published an updated joint report assessing gate-to-gate CO2 emissions, validating fuel-burn estimates against actual flight data. Across the full sample, estimated fuel burn was only 0.4% below actual fuel burn.",
+        "title": "European aviation study tests fuel model on 14,224 matched flights",
+        "summary": "EASA and EUROCONTROL compared model estimates with operational data for 14,224 flights. Estimated gate-to-gate fuel burn was 0.4% below the observed figure across the sample, not necessarily on each individual flight.",
         "body": [
-          "EASA and EUROCONTROL have published an updated assessment of gate-to-gate CO2 emissions in a joint report. EUROCONTROL teamed up with EASA to leverage actual flight data to validate, refine and calibrate the gate-to-gate CO2 emissions estimation capability based on actual fuel burn. The report compares EUROCONTROL's fuel burn estimates with actual fuel burn information derived from Flight Data Monitoring (FDM) data made available through EASA's Data4Safety Digital Platform. Across the full sample, the estimated gate-to-gate fuel burn is only 0.4% below the actual fuel burn.",
-          "Climb-out, climb and cruise, which together represent 82.6% of the fuel burned in the sample, show a particularly close agreement. The latest validation substantially increases the scale and scope of the analysis, covering 14,224 matched flights from Vueling and TUI fly Belgium. Both airlines supported the activity by sharing sample sets of FDM data from their fleet operations, spanning eight aircraft types and 10 airport pairs."
+          "The European Union Aviation Safety Agency (EASA) and EUROCONTROL released a joint report on December 7 testing how closely a model estimates fuel burn from departure gate to arrival gate. The researchers compared model outputs with aircraft monitoring data available through Data4Safety. Across the sample, the model’s estimate was 0.4% lower than the amount inferred from flight data.",
+          "Vueling and TUI fly Belgium supplied the data used to match 14,224 flights across eight aircraft types and ten airport pairs. Estimates and observed figures agreed particularly closely during climb-out, climb and cruise, which together accounted for 82.6% of fuel use in the sample."
         ]
-      }
+      },
+      "updatedUtc": "2026-12-08T04:05:01Z",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/EC-MVD_A320_Vueling_SCQ_02.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:EC-MVD_A320_Vueling_SCQ_02.jpg",
+        "subject": "資料照：伏林航空空中巴士 A320（EC-MVD）；未確認該機是否在研究樣本內。",
+        "subjectEn": "File photo: Vueling Airbus A320 EC-MVD; the report does not establish whether this aircraft was in the sample.",
+        "credit": "Bene Riobó",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file",
+        "description": "資料照：伏林航空空中巴士 A320（EC-MVD）；未確認該機是否在研究樣本內。",
+        "curated": true
+      },
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/EC-MVD_A320_Vueling_SCQ_02.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:EC-MVD_A320_Vueling_SCQ_02.jpg",
+          "subject": "資料照：伏林航空空中巴士 A320（EC-MVD）；未確認該機是否在研究樣本內。",
+          "subjectEn": "File photo: Vueling Airbus A320 EC-MVD; the report does not establish whether this aircraft was in the sample.",
+          "credit": "Bene Riobó",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file",
+          "description": "資料照：伏林航空空中巴士 A320（EC-MVD）；未確認該機是否在研究樣本內。",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true
     }
   ]
 }

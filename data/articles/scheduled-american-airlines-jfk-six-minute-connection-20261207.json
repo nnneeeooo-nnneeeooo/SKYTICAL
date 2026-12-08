@@ -24,42 +24,44 @@
         ]
       },
       "id": "a-american-airlines-jfk-six-minute-connection-20261207",
-      "primarySource": "Simple Flying",
+      "primarySource": "View from the Wing",
       "publishedUtc": "2026-12-08T01:48:49Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-08T01:48:49Z",
+        "checkedUtc": "2026-12-08T04:05:01Z",
         "eventKey": "american-airlines-jfk-six-minute-connection-20261207",
         "facts": [
           {
-            "claim": "Flight AA4 from Los Angeles to New York JFK pushed back at 2:36 PM on December 1, 52 minutes behind its scheduled 1:44 PM departure, and took off at 3:02 PM after 26 minutes of taxiing.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
+            "claim": "the crew flying in from Los Angeles asked for word to go to American’s hub control center at JFK",
+            "sourceUrl": "https://viewfromthewing.com/american-airlines-pilots-work-to-hold-rio-flight-for-man-trying-to-reach-his-dying-mom/"
           },
           {
-            "claim": "At 8:58 PM local time the AA4 pilots messaged via ACARS that a passenger in seat 17L was connecting to Rio de Janeiro to see his mother before she died, describing him as pretty distraught and asking whether the connecting flight could be held.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
+            "claim": "reached gate 47 just 8 minutes later",
+            "sourceUrl": "https://viewfromthewing.com/american-airlines-pilots-work-to-hold-rio-flight-for-man-trying-to-reach-his-dying-mom/"
           },
           {
-            "claim": "AA4 landed on JFK's Runway 4R at 10:16 PM and reached Gate 47 at 10:24 PM; connecting flight AA973 was scheduled to depart from Gate 12 at 10:45 PM, and with boarding closing 15 minutes before departure the passenger had just six minutes.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
+            "claim": "N794AN",
+            "sourceUrl": "https://planefinder.net/data/flight/AA4/history/5-91008643"
           },
           {
-            "claim": "AA973, operated by a Boeing 787-8, pushed back on schedule at 10:44 PM, and it has not been confirmed whether the passenger made the flight; Simple Flying has contacted American Airlines for comment.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
-          },
-          {
-            "claim": "Gate 47 is in Terminal 8's midfield Concourse C and Gate 12 is in Concourse B, requiring a walk through an underground tunnel of about five minutes according to JFK's published walk times, not counting time to deplane.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
-          },
-          {
-            "claim": "American's Connect Assist AI tool can identify at-risk connecting passengers and approve short holds averaging around ten minutes; it operates at Dallas/Fort Worth, Charlotte, Chicago O'Hare, Phoenix, Miami, Philadelphia and Los Angeles, but JFK was not among the airports named in a December 2025 expansion.",
-            "sourceUrl": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
+            "claim": "Boarding ends 15 minutes before departure.",
+            "sourceUrl": "https://www.aa.com/web/i18n/customer-service/support/conditions-of-carriage.html"
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "editorial_revision",
           "verifiedRuntimeModel": false
         },
-        "version": 1
+        "version": 1,
+        "originalWriter": {
+          "writer": "scheduled:Meta Muse",
+          "writerModels": [
+            "Meta Muse"
+          ],
+          "modelAttribution": {
+            "kind": "user_requested_label",
+            "verifiedRuntimeModel": false
+          }
+        }
       },
       "sortDateOnly": false,
       "sortUtc": "2026-12-07T09:33Z",
@@ -67,32 +69,68 @@
       "sourcePublishedUtc": "2026-12-07T09:33Z",
       "sources": [
         {
-          "name": "Simple Flying",
-          "url": "https://simpleflying.com/american-airlines-pilots-son-6-minute-jfk-connection-dying-mother/"
+          "name": "View from the Wing",
+          "url": "https://viewfromthewing.com/american-airlines-pilots-work-to-hold-rio-flight-for-man-trying-to-reach-his-dying-mom/"
+        },
+        {
+          "name": "Plane Finder",
+          "url": "https://planefinder.net/data/flight/AA4/history/5-91008643"
+        },
+        {
+          "name": "American Airlines",
+          "url": "https://www.aa.com/web/i18n/customer-service/support/conditions-of-carriage.html"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
-        "title": "美國航空機師協助乘客趕6分鐘轉機航班，盼見臨終母親",
-        "summary": "美國航空AA4班機12月1日延誤抵達紐約甘迺迪機場，機師在飛行途中透過ACARS請地勤保留飛往里約的AA973班機，讓座位17L的乘客趕上僅剩6分鐘的轉機去見臨終母親；截至報導時尚不清楚他是否趕上。",
+        "title": "美國航空機組協助延誤旅客轉機，是否趕上未獲證實",
+        "summary": "美國航空從洛杉磯飛往紐約的AA4班機延誤後，據報機組曾請地面人員協助一名轉飛里約熱內盧的旅客。依一般登機截止規則推算，抵達登機門後約有6分鐘，旅客是否登機並無公開確認。",
         "body": [
-          "2026年12月1日星期二，美國航空AA4班機由洛杉磯飛往紐約甘迺迪機場，原定下午1時44分出發，實際下午2時36分才推出，延誤52分鐘，加上在洛杉磯滑行26分鐘，下午3時02分才起飛。飛行途中，機師得知一名乘客要轉機前往里約熱內盧見臨終的母親，於當地時間晚上8時58分透過ACARS訊息聯繫甘迺迪機場地勤，詢問是否能保留他的轉機航班。",
-          "AA4晚上10時16分降落甘迺迪機場4R跑道，晚上10時24分抵達47號登機門；轉機航班AA973預定晚上10時45分由12號登機門出發前往里約熱內盧加利昂國際機場，登機於起飛前15分鐘關閉，乘客只剩6分鐘。兩個登機門雖同屬第8航廈，47號登機門位於中場C候機廊，12號登機門位於主樓B候機廊，須穿越地下通道，依機場公布步行時間約需5分鐘，且未計入下機時間。AA973由波音787-8執飛，晚上10時44分準時推出；截至報導時，尚不清楚這名乘客是否趕上航班，Simple Flying已聯繫美國航空徵求回應。",
-          "美國航空不會自動為延誤轉機的乘客保留出發航班，但已在部分機場導入名為Connect Assist的人工智慧工具，評估是否能短暫保留航班，保留時間平均約10分鐘。這套系統已在達拉斯—沃斯堡、夏洛特、芝加哥歐海爾、鳳凰城、邁阿密、費城與洛杉磯等地實施，但甘迺迪機場並未列入2025年12月擴大實施的名單；登機門地勤人員也無法自行決定為個別乘客保留航班。"
+          "美國航空12月1日的AA4班機由洛杉磯國際機場（LAX）飛抵紐約甘迺迪國際機場（JFK）。View from the Wing報導，機組透過飛機通訊定址與回報系統（ACARS）詢問地面人員，能否讓轉往里約熱內盧加利昂國際機場（GIG）的AA973班機短暫等候。這是媒體依飛機通訊內容所作的報導，並非航空公司的確認。",
+          "航班追蹤資料顯示，AA4於紐約時間晚間10時24分抵達登機門。AA973原訂10時45分出發，若依美國航空一般於起飛前15分鐘結束登機的條款推算，兩者相隔約6分鐘，尚未扣除下機和步行。這個估算不等同當晚實際關門時間，也無法判定旅客是否趕上。"
         ]
       },
       "en": {
-        "title": "American Airlines pilots try to help passenger make six-minute JFK connection to see dying mother",
-        "summary": "American Airlines pilots on flight AA4 messaged JFK ground staff mid-flight on December 1, asking them to hold the Rio de Janeiro flight for a passenger in seat 17L who had only six minutes to connect and was travelling to see his dying mother. It is not yet known whether he made the flight.",
+        "title": "American Airlines crew sought help for a tight JFK connection; outcome unconfirmed",
+        "summary": "While American Airlines flight AA4 was running late on its way to New York, its crew reportedly asked ground staff to help a passenger connecting to Rio de Janeiro. The airline’s standard cutoff left about six minutes on paper; it is not known whether the passenger boarded.",
         "body": [
-          "On Tuesday, December 1, American Airlines flight AA4 from Los Angeles to New York JFK pushed back at 2:36 PM, 52 minutes behind its scheduled 1:44 PM departure, and took off at 3:02 PM after 26 minutes of taxiing. During the flight, the pilots learned a passenger was connecting to Rio de Janeiro to see his mother before she died and messaged JFK ground staff through the Aircraft Communications Addressing and Reporting System (ACARS) at 8:58 PM local time, asking whether his connecting flight could be held. The message read: \"CAN YOU LET JFK HCC KNOW THAT OUR PAX AT 17L IS CONNECTING TO GIG TO SEE HIS MOM BEFORE SHE DIES. HE IS PRETTY DISTRAUGHT, ANY CHANCE THEY ARE HOLDING FOR HIM.\"",
-          "AA4 touched down on JFK's Runway 4R at 10:16 PM and reached Gate 47 at 10:24 PM. The connecting flight, AA973, was scheduled to depart from Gate 12 at 10:45 PM for Rio de Janeiro-Galeão International Airport, but with boarding due to close 15 minutes before departure, the passenger had just six minutes to reach his gate. Both gates are in Terminal 8, but Gate 47 is in the midfield Concourse C, so he would have had to cross an underground tunnel to reach Gate 12 in Concourse B — about a five-minute walk according to JFK's published walk times, not counting the time needed to get off the aircraft. AA973, operated by a Boeing 787-8, pushed back on schedule at 10:44 PM. It has not been confirmed whether the passenger made the flight; Simple Flying has contacted American Airlines for comment.",
-          "American does not automatically hold departing aircraft for passengers arriving on delayed connecting flights, but it has introduced an AI tool called Connect Assist at select airports that can identify passengers at risk of missing onward flights and calculate whether a short hold is possible. Holds have averaged around ten minutes. The rollout has included Dallas/Fort Worth, Charlotte, Chicago O'Hare, Phoenix, Miami, Philadelphia and Los Angeles, but JFK was not among the airports named in a December 2025 expansion, and gate agents cannot independently decide to hold a departing flight for an individual passenger."
+          "American Airlines flight AA4 flew from Los Angeles International Airport (LAX) to New York’s John F. Kennedy International Airport (JFK) on December 1. View from the Wing reported that the crew used the Aircraft Communications Addressing and Reporting System (ACARS) to ask ground staff whether flight AA973 to Rio de Janeiro–Galeão International Airport (GIG) could wait briefly. The request was reported from aircraft messages and was not confirmed by the airline.",
+          "Flight-tracking data show that AA4 reached its JFK gate at 10:24 p.m. New York time. AA973 was due to depart at 10:45 p.m. Using American’s standard cutoff of 15 minutes before departure leaves about six minutes before allowing for time to exit the inbound aircraft or walk to the next gate. That calculation does not establish when boarding actually closed or whether the passenger made it."
         ]
-      }
+      },
+      "updatedUtc": "2026-12-08T04:05:01Z",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/American_Airlines%2C_Boeing_777-200ER_N794AN_NRT_%2836765566580%29.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:American_Airlines%2C_Boeing_777-200ER_N794AN_NRT_%2836765566580%29.jpg",
+        "subject": "資料照：美國航空波音 777-200ER（N794AN），為執飛 AA4 的同一架飛機；非當日拍攝。",
+        "subjectEn": "File photo: American Airlines Boeing 777-200ER N794AN, the aircraft that operated AA4, photographed on a different date.",
+        "credit": "Masakatsu Ukon",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file",
+        "description": "資料照：美國航空波音 777-200ER（N794AN），為執飛 AA4 的同一架飛機；非當日拍攝。",
+        "curated": true
+      },
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/American_Airlines%2C_Boeing_777-200ER_N794AN_NRT_%2836765566580%29.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:American_Airlines%2C_Boeing_777-200ER_N794AN_NRT_%2836765566580%29.jpg",
+          "subject": "資料照：美國航空波音 777-200ER（N794AN），為執飛 AA4 的同一架飛機；非當日拍攝。",
+          "subjectEn": "File photo: American Airlines Boeing 777-200ER N794AN, the aircraft that operated AA4, photographed on a different date.",
+          "credit": "Masakatsu Ukon",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file",
+          "description": "資料照：美國航空波音 777-200ER（N794AN），為執飛 AA4 的同一架飛機；非當日拍攝。",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true
     }
   ]
 }
