@@ -13966,7 +13966,7 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -13982,9 +13982,9 @@
           "updatedUtc": "2026-12-07T05:46Z"
         }
       ],
-      "updatedUtc": "2026-12-08T18:46Z",
-      "nextRetryUtc": "2026-12-08T20:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-08T20:55Z",
+      "nextRetryUtc": "2026-12-09T02:55Z",
+      "failureClass": "provider_failure",
       "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
     },
     "b1a6391dca6bea1982b0af0b": {
@@ -13994,7 +13994,7 @@
         "https://www.reuters.com/business/aerospace-defense/airbus-delivers-88-aircraft-november-facing-record-year-end-sprint-2026-12-07"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -14004,9 +14004,9 @@
           "updatedUtc": "2026-12-07T23:21Z"
         }
       ],
-      "updatedUtc": "2026-12-08T18:46Z",
-      "nextRetryUtc": "2026-12-08T20:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-08T20:55Z",
+      "nextRetryUtc": "2026-12-08T22:55Z",
+      "failureClass": "provider_failure",
       "title": "Airbus needs a record 161 deliveries in December to hit year-end target"
     },
     "b02321339563ec942f4c7b61": {
@@ -14222,6 +14222,45 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-08T22:46Z",
       "title": "Why Pilots Sometimes Taxi Aircraft With Only 1 Engine On Before Takeoff"
+    },
+    "2a0de869855b80677dc38193": {
+      "sourceUrls": [
+        "https://simpleflying.com/airbus-december-sprint-870-deliveries-161-aircraft-31-days"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:55Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:55Z",
+      "title": "161 Aircraft In 31 Days: Airbus Faces Record December Sprint To Hit 870 Deliveries"
+    },
+    "9308a9f45996c8421836da8f": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-airlines-decide-jet-fly-each-route"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:55Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:55Z",
+      "title": "Widebody Vs. Narrowbody: How Airlines Decide Which Jet Flies Each Route"
+    },
+    "ccd9f7a8f54f49ac1995a045": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/amac-aerospace-first-mro-acj319-gogo-galileo-fdx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-08T20:55Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T22:55Z",
+      "title": "AMAC Aerospace becomes ‘first MRO’ to fit ACJ319 with Gogo Galileo FDX"
     }
   }
 }
