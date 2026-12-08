@@ -13504,12 +13504,12 @@
         "https://www.aerotime.aero/articles/archer-lays-off-20-of-its-staff-as-it-integrates-recent-acquisitions"
       ],
       "contentFailures": 1,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-08T18:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-08T21:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T20:46Z",
+      "nextRetryUtc": "2026-12-09T21:46Z",
       "title": "Archer lays off 20% of its staff as it integrates recent acquisitions"
     },
     "339fdfe6dcab1c24f9ac5d84": {
@@ -13834,19 +13834,6 @@
       "nextRetryUtc": "2026-12-07T19:47Z",
       "title": "It Happened Again: Why The Boeing 767 Is Susceptible To Fuselage Wrinkling On Hard Landings"
     },
-    "12fdf64ab657687cc85e0c59": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/china-southern-airlines-cfm-engine-airbus-neo-aircraft"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-07T17:47Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-07T19:47Z",
-      "title": "China Southern picks CFM engine to power 63 new Airbus A320neo family aircraft"
-    },
     "713f4915332ff348d7985f48": {
       "sourceUrls": [
         "https://simpleflying.com/the-aircraft-set-replacing-delta-air-lines-boeing-717-fleet"
@@ -14084,60 +14071,6 @@
       "nextRetryUtc": "2026-12-08T22:46Z",
       "title": "Pentagon orders second Australian hypersonic aircraft after Mach 5 test"
     },
-    "0c357a24c9650984a51c3752": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
-        "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week",
-        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T15:47Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T16:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-08T19:46Z",
-      "nextRetryUtc": "2026-12-09T01:46Z",
-      "failureClass": "source_insufficient",
-      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
-          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
-          "publishedUtc": "2026-12-08T16:42Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week/",
-          "title": "American Airlines Starts 5 New Nonstop Routes Next Week: See Full List Now",
-          "summary": "They're from three hubs across the US. Find out more here!",
-          "publishedUtc": "2026-12-08T19:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
-          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
-          "summary": "The airline pulled out of these markets this year.",
-          "publishedUtc": "2026-12-08T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "e0476e728b88c82a059c0110": {
       "sourceUrls": [
         "https://simpleflying.com/japan-airlines-787-phoenix-tokyo-3rd-asian-airline-2-years"
@@ -14261,6 +14194,88 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-08T22:55Z",
       "title": "AMAC Aerospace becomes ‘first MRO’ to fit ACJ319 with Gogo Galileo FDX"
+    },
+    "0c357a24c9650984a51c3752": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
+        "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week",
+        "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes",
+        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T15:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T16:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T19:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-08T21:46Z",
+      "nextRetryUtc": "2026-12-09T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
+          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
+          "publishedUtc": "2026-12-08T16:42Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes/",
+          "title": "Delta Air Lines Cancels 19 Nonstop Routes: See Full List Now",
+          "summary": "Compared to last winter, 11 domestic and eight international links have gone. Find them here!",
+          "publishedUtc": "2026-12-08T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week/",
+          "title": "American Airlines Starts 5 New Nonstop Routes Next Week: See Full List Now",
+          "summary": "They're from three hubs across the US. Find out more here!",
+          "publishedUtc": "2026-12-08T19:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
+          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
+          "summary": "The airline pulled out of these markets this year.",
+          "publishedUtc": "2026-12-08T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "314aa4f000ff8dacd810d31f": {
+      "sourceUrls": [
+        "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-08T21:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-08T23:46Z",
+      "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
     }
   }
 }
