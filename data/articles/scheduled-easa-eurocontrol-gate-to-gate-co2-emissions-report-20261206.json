@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "articleFormat": "full",
+      "availableLanguages": [
+        "zh",
+        "en"
+      ],
+      "cat": "reg",
+      "entities": {
+        "aircraft": [],
+        "airports": [],
+        "manufacturers": [],
+        "operators": [
+          "Vueling",
+          "TUI fly Belgium"
+        ]
+      },
+      "id": "a-easa-eurocontrol-gate-to-gate-co2-emissions-report-20261206",
+      "primarySource": "EASA",
+      "publishedUtc": "2026-12-08T02:38:00Z",
+      "scheduledNews": {
+        "checkedUtc": "2026-12-08T02:38:00Z",
+        "eventKey": "easa-eurocontrol-gate-to-gate-co2-emissions-report-20261206",
+        "facts": [
+          {
+            "claim": "EASA and EUROCONTROL published an updated joint report assessing gate-to-gate CO2 emissions, using actual flight data to validate, refine and calibrate the fuel-burn estimation capability based on actual fuel burn.",
+            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+          },
+          {
+            "claim": "Across the full sample, the estimated gate-to-gate fuel burn is only 0.4% below the actual fuel burn; climb-out, climb and cruise, which together represent 82.6% of the fuel burned in the sample, show a particularly close agreement.",
+            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+          },
+          {
+            "claim": "The validation covers 14,224 matched flights from Vueling and TUI fly Belgium, spanning eight aircraft types and 10 airport pairs, using Flight Data Monitoring data shared through EASA's Data4Safety Digital Platform.",
+            "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+          }
+        ],
+        "modelAttribution": {
+          "kind": "user_requested_label",
+          "verifiedRuntimeModel": false
+        },
+        "version": 1
+      },
+      "sortDateOnly": false,
+      "sortUtc": "2026-12-06T22:00Z",
+      "sourceDateOnly": false,
+      "sourcePublishedUtc": "2026-12-06T22:00Z",
+      "sources": [
+        {
+          "name": "EASA",
+          "url": "https://www.easa.europa.eu/newsroom-and-events/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+        },
+        {
+          "name": "EUROCONTROL",
+          "url": "https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report"
+        }
+      ],
+      "writer": "scheduled:Meta Muse",
+      "writerModels": [
+        "Meta Muse"
+      ],
+      "zh": {
+        "title": "EASA與EUROCONTROL聯合發布航空全程二氧化碳排放評估報告",
+        "summary": "EASA與EUROCONTROL聯合發布最新報告，以實際飛行數據驗證起降全程燃油消耗估算方法；樣本整體估算值僅比實際油耗低0.4%，驗證涵蓋14,224架次配對航班。",
+        "body": [
+          "EASA與EUROCONTROL聯合發布最新報告，運用實際飛行數據驗證、精進並校準起降全程二氧化碳排放估算方法。報告比較EUROCONTROL的燃油消耗估算值與透過EASA的Data4Safety數位平台取得的飛航數據監測資料所推算的實際油耗，樣本整體估算值僅比實際油耗低0.4%。",
+          "爬升離場、爬升與巡航階段合計佔樣本油耗的82.6%，各階段估算值與實際值的一致性尤其高。本次驗證大幅擴大分析規模與範圍，涵蓋伏林航空與TUI fly Belgium提供的14,224架次配對航班，橫跨8種機型與10組機場組合。兩家航空公司透過分享機隊營運的飛航數據監測樣本資料支持這項工作，研究結果也為方法的持續精進提供具體依據。"
+        ]
+      },
+      "en": {
+        "title": "EASA and EUROCONTROL publish updated gate-to-gate CO2 emissions assessment",
+        "summary": "EASA and EUROCONTROL have published an updated joint report assessing gate-to-gate CO2 emissions, validating fuel-burn estimates against actual flight data. Across the full sample, estimated fuel burn was only 0.4% below actual fuel burn.",
+        "body": [
+          "EASA and EUROCONTROL have published an updated assessment of gate-to-gate CO2 emissions in a joint report. EUROCONTROL teamed up with EASA to leverage actual flight data to validate, refine and calibrate the gate-to-gate CO2 emissions estimation capability based on actual fuel burn. The report compares EUROCONTROL's fuel burn estimates with actual fuel burn information derived from Flight Data Monitoring (FDM) data made available through EASA's Data4Safety Digital Platform. Across the full sample, the estimated gate-to-gate fuel burn is only 0.4% below the actual fuel burn.",
+          "Climb-out, climb and cruise, which together represent 82.6% of the fuel burned in the sample, show a particularly close agreement. The latest validation substantially increases the scale and scope of the analysis, covering 14,224 matched flights from Vueling and TUI fly Belgium. Both airlines supported the activity by sharing sample sets of FDM data from their fleet operations, spanning eight aircraft types and 10 airport pairs."
+        ]
+      }
+    }
+  ]
+}
