@@ -1,174 +1,126 @@
 {
   "articles": [
     {
-      "articleFormat": "full",
+      "articleFormat": "brief",
       "availableLanguages": [
         "zh",
         "en"
       ],
       "cat": "reg",
       "en": {
+        "title": "US lawmakers agree on bill that would require ADS-B In",
+        "summary": "US lawmakers reached a deal to require ADS-B In on covered aircraft by the end of 2031.",
         "body": [
-          "A bipartisan group of lawmakers from the US House of Representatives and the Senate said on December 7 that they had agreed on an aviation safety bill requiring aircraft to carry technology that can detect other aircraft flying nearby. The measure responds to the worst US aviation accident in more than 20 years, in 2025, and follows months of negotiations. It addresses dozens of recommendations issued by the National Transportation Safety Board (NTSB) after the accident.",
-          "In January 2025, an American Airlines passenger aircraft collided in midair with a US Army Black Hawk helicopter, killing 67 people. The bill requires operators of large aircraft to equip their fleets with the Automatic Dependent Surveillance-Broadcast (ADS-B) safety system by the end of 2031. It also requires every aircraft fitted with ADS-B Out, which broadcasts its position, to carry ADS-B In as well, so it can receive those signals. The requirements apply to both civilian and military aircraft.",
-          "Ted Cruz, the Republican chairman of the Senate Commerce Committee from Texas, said the bill would make American skies dramatically safer. Families of the 67 victims have pressed Congress to pass legislation closing the safety gaps. The NTSB concluded in January that a series of systemic failures at the Federal Aviation Administration (FAA) led to the collision near an airport, and NTSB Chair Homendy said ADS-B could have prevented the collision, noting the board has sought the mandate for more than 20 years."
-        ],
-        "summary": "A bipartisan group of US lawmakers agreed on December 7 on an aviation safety bill requiring aircraft to carry technology that detects nearby traffic, responding to the January 2025 midair collision that killed 67 people; large-aircraft operators must equip their fleets with ADS-B by the end of 2031.",
-        "title": "US lawmakers agree to mandate aircraft collision-avoidance technology"
-      },
-      "entities": {
-        "aircraft": [
-          "Black Hawk"
-        ],
-        "airports": [],
-        "manufacturers": [],
-        "operators": [
-          "American Airlines"
+          "Bipartisan leaders in the US House and Senate announced an aviation safety agreement on December 7. The compromise combines provisions from the ROTOR Act and the ALERT Act. It still has to pass both chambers before it can become law.",
+          "A Senate committee summary says covered aircraft required to carry ADS-B Out would also have to use ADS-B In by December 31, 2031. Certain aircraft would need integrated equipment. ADS-B Out broadcasts an aircraft’s position; ADS-B In receives signals and helps alert crews to nearby traffic.",
+          "The bill follows the January 29, 2025, midair collision near Ronald Reagan Washington National Airport (DCA). The National Transportation Safety Board identified failures in airspace design, safety oversight and risk management involving the Federal Aviation Administration and the US Army."
         ]
       },
+      "entities": {
+        "aircraft": [],
+        "airports": [
+          "Ronald Reagan Washington National Airport"
+        ],
+        "manufacturers": [],
+        "operators": []
+      },
       "id": "a-us-lawmakers-ads-b-mandate-aviation-safety-bill-20261207",
-      "primarySource": "Reuters",
+      "primarySource": "US Senate Commerce Committee",
       "publishedUtc": "2026-12-08T05:27:00Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-08T05:27:00Z",
+        "checkedUtc": "2026-12-08T10:00:43Z",
         "eventKey": "us-lawmakers-ads-b-mandate-aviation-safety-bill-20261207",
         "facts": [
           {
-            "claim": "Bipartisan US House and Senate lawmakers agreed on December 7 on an aviation safety bill mandating aircraft carry technology to detect nearby aircraft",
-            "sourceUrl": "https://www.reuters.com/jp/world/us/C5LR3HGKTFNDRHD4EXUCZ7QRVA-2026-12-07/"
+            "claim": "Bipartisan House and Senate leaders announced the December 7 agreement incorporating provisions from the ROTOR Act and the ALERT Act.",
+            "sourceUrl": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/"
           },
           {
-            "claim": "The measure follows the worst US aviation accident in more than 20 years, in 2025",
-            "sourceUrl": "https://www.reuters.com/jp/world/us/C5LR3HGKTFNDRHD4EXUCZ7QRVA-2026-12-07/"
+            "claim": "Consideration by both chambers and presidential signature were still pending when the committees announced the agreement.",
+            "sourceUrl": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/"
           },
           {
-            "claim": "In January 2025 an American Airlines passenger aircraft collided in midair with a US Army Black Hawk helicopter, killing 67 people",
-            "sourceUrl": "https://news.yahoo.co.jp/articles/dceacea66ac50fa0494d3097a485643b3149c323"
+            "claim": "Covered aircraft required to use ADS-B Out would also have to operate ADS-B In by December 31, 2031; certain aircraft require integrated equipment.",
+            "sourceUrl": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Aviation-Safety-Bill-Section-by-Section.pdf"
           },
           {
-            "claim": "Operators of large aircraft must equip their fleets with ADS-B by the end of 2031",
-            "sourceUrl": "https://www.reuters.com/jp/world/us/C5LR3HGKTFNDRHD4EXUCZ7QRVA-2026-12-07/"
+            "claim": "ADS-B Out broadcasts position and ADS-B In receives those signals.",
+            "sourceUrl": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/"
           },
           {
-            "claim": "Every aircraft with ADS-B Out must also carry ADS-B In, and the requirements cover both civilian and military aircraft",
-            "sourceUrl": "https://www.reuters.com/jp/world/us/C5LR3HGKTFNDRHD4EXUCZ7QRVA-2026-12-07/"
-          },
-          {
-            "claim": "The NTSB concluded in January that systemic failures at the FAA led to the collision near an airport",
-            "sourceUrl": "https://news.yahoo.co.jp/articles/dceacea66ac50fa0494d3097a485643b3149c323"
-          },
-          {
-            "claim": "NTSB Chair Homendy said ADS-B could have prevented the collision and the board has sought the mandate for more than 20 years",
-            "sourceUrl": "https://news.yahoo.co.jp/articles/dceacea66ac50fa0494d3097a485643b3149c323"
+            "claim": "The January 29, 2025 collision near Ronald Reagan Washington National Airport prompted NTSB findings concerning the FAA and the US Army.",
+            "sourceUrl": "https://www.ntsb.gov/news/press-releases/Pages/NR20260127.aspx"
           }
         ],
-        "modelAttribution": {
-          "kind": "user_requested_label",
-          "verifiedRuntimeModel": false
-        },
         "version": 1
       },
       "sortDateOnly": false,
       "sortUtc": "2026-12-07T21:12Z",
-      "sourceDateOnly": false,
-      "sourcePublishedUtc": "2026-12-07T21:12Z",
+      "sourceDateOnly": true,
+      "sourcePublishedUtc": "2026-12-07T00:00:00Z",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/jp/world/us/C5LR3HGKTFNDRHD4EXUCZ7QRVA-2026-12-07/"
+          "name": "US Senate Commerce Committee",
+          "url": "https://www.commerce.senate.gov/press/rep/release/key-congressional-leaders-announce-deal-on-rotor-act/"
         },
         {
-          "name": "Yahoo!ニュース",
-          "url": "https://news.yahoo.co.jp/articles/dceacea66ac50fa0494d3097a485643b3149c323"
+          "name": "US Senate Commerce Committee – section-by-section summary",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Aviation-Safety-Bill-Section-by-Section.pdf"
+        },
+        {
+          "name": "US Senate Commerce Committee – minority summary",
+          "url": "https://www.commerce.senate.gov/press/dem/release/deal-reached-on-bipartisan-rotor-act/"
+        },
+        {
+          "name": "US National Transportation Safety Board",
+          "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20260127.aspx"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:Copilot（ChatGPT）",
       "writerModels": [
-        "Meta Muse"
+        "Copilot（ChatGPT）"
       ],
       "zh": {
+        "title": "美國兩院議員達成航空安全法案協議 擬要求搭載ADS-B In",
+        "summary": "美國兩院議員達成協議，擬要求適用航空器於2031年底前配備ADS-B In。",
         "body": [
-          "美國參眾兩院跨黨派議員小組7日表示，已就一項航空安全法案達成協議，要求航空器搭載能夠掌握附近飛行機體的技術。這項措施是回應美國2025年發生的20多年來最嚴重航空事故，法案經過數月談判後達成協議，將落實美國國家運輸安全委員會（NTSB）針對該事故提出的數十項建議。",
-          "2025年1月，美國航空一架小型旅客機與美國陸軍黑鷹直升機在空中相撞，造成67人死亡。法案要求營運大型飛機的業者在2031年底前，為所屬飛機配備名為「廣播式自動相關監視」（ADS-B）的安全系統；所有已配備對外發送位置資訊「ADS-B輸出」功能的飛機，也必須同時具備接收訊號的「ADS-B輸入」功能，適用對象涵蓋民用與軍用飛機。",
-          "參議院商業委員會主席、德州共和黨籍參議員泰德·克魯茲表示，法案將讓美國的天空大幅更安全。67名罹難者的家屬長期向國會陳情，要求立法堵住安全漏洞。NTSB今年1月認定，聯邦航空總署（FAA）一連串制度缺失導致機場附近發生相撞；NTSB主席荷曼迪指出，若當時有ADS-B系統，這起相撞原本可以避免，委員會20多年來一直要求強制搭載。"
-        ],
-        "summary": "美國兩院跨黨派議員7日就航空安全法案達成協議，要求飛機搭載可掌握附近機體的防撞技術，回應2025年1月造成67人死亡的空中相撞事故；法案要求大型飛機業者在2031年底前為飛機配備ADS-B系統。",
-        "title": "美國國會就飛機防撞技術強制搭載達成協議"
+          "美國參眾兩院跨黨派議員12月7日公布航空安全法案協議，整合先前的ROTOR Act與ALERT Act。公布的是協商結果，仍待兩院審議，尚未成為法律。",
+          "依參院商務委員會條文摘要，依規定須搭載ADS-B Out的適用航空器，原則上須在2031年12月31日前增設並使用ADS-B In，部分航空器須使用整合式設備。ADS-B Out用於廣播本機位置；ADS-B In用於接收訊號，向機組提示周邊航機。",
+          "法案回應2025年1月29日華盛頓雷根國家機場（DCA）附近的空中相撞事故。美國國家運輸安全委員會（NTSB）指出，聯邦航空總署（FAA）與陸軍在空域設計、安全監督及風險管理上有制度性缺失。"
+        ]
       },
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Black_Hawk_Crew_checks_Aircraft_%288853650%29.jpg/1280px-Black_Hawk_Crew_checks_Aircraft_%288853650%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/159101853",
-        "credit": "U.S. Marine Corps photo by Sgt. Mitchell Johnson",
-        "license": "Public domain",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/United_States_Capitol_west_front_edit2.jpg/1280px-United_States_Capitol_west_front_edit2.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+        "credit": "Architect of the Capitol; Wikimedia Commons edit by O.J.",
+        "license": "Public domain (U.S.)",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-AOC",
         "provider": "Wikimedia Commons",
         "kind": "file_photo",
-        "matched": "Black Hawk aircraft",
-        "subject": "Black Hawk",
-        "description": "Black Hawk Crew checks Aircraft (8853650)",
-        "photoYear": 2025
+        "subject": "華盛頓美國國會大廈西側（資料照）",
+        "subjectEn": "West front of the US Capitol in Washington (file photo)",
+        "description": "West front of the United States Capitol in Washington, D.C.; Wikimedia Commons derivative crop/edit of the Architect of the Capitol photograph.",
+        "curated": true,
+        "photoYear": 1997
       },
       "images": [
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Black_Hawk_Crew_checks_Aircraft_%288853650%29.jpg/1280px-Black_Hawk_Crew_checks_Aircraft_%288853650%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/159101853",
-          "credit": "U.S. Marine Corps photo by Sgt. Mitchell Johnson",
-          "license": "Public domain",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/United_States_Capitol_west_front_edit2.jpg/1280px-United_States_Capitol_west_front_edit2.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+          "credit": "Architect of the Capitol; Wikimedia Commons edit by O.J.",
+          "license": "Public domain (U.S.)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-AOC",
           "provider": "Wikimedia Commons",
           "kind": "file_photo",
-          "matched": "Black Hawk aircraft",
-          "subject": "Black Hawk",
-          "description": "Black Hawk Crew checks Aircraft (8853650)",
-          "photoYear": 2025
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sikorsky_UH-60_Black_Hawk.jpg/1280px-Sikorsky_UH-60_Black_Hawk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203109455",
-          "credit": "DiverAndy1",
-          "license": "CC0",
-          "provider": "Wikimedia Commons",
-          "kind": "file_photo",
-          "matched": "Black Hawk aircraft",
-          "subject": "Black Hawk",
-          "description": "Sikorsky UH-60 Black Hawk",
-          "photoYear": 2006
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sikorsky_S-70i_Black_Hawk_SP-YVC_ILA_2012_02.jpg/1280px-Sikorsky_S-70i_Black_Hawk_SP-YVC_ILA_2012_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/21565359",
-          "credit": "Julian Herzog ( Website )",
-          "license": "CC BY 4.0",
-          "provider": "Wikimedia Commons",
-          "kind": "file_photo",
-          "matched": "Black Hawk aircraft",
-          "subject": "Black Hawk",
-          "description": "Sikorsky S-70i Black Hawk SP-YVC ILA 2012 02",
-          "photoYear": 2012
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Sikorsky_S-70i_Black_Hawk_SP-YVC_ILA_2012_03.jpg/1280px-Sikorsky_S-70i_Black_Hawk_SP-YVC_ILA_2012_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/21565401",
-          "credit": "Julian Herzog ( Website )",
-          "license": "CC BY 4.0",
-          "provider": "Wikimedia Commons",
-          "kind": "file_photo",
-          "matched": "Black Hawk aircraft",
-          "subject": "Black Hawk",
-          "description": "Sikorsky S-70i Black Hawk SP-YVC ILA 2012 03",
-          "photoYear": 2012
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Jordanian_Air_Force_UH-60_Black_Hawk_helicopter_%28cropped%29.jpg/1280px-Jordanian_Air_Force_UH-60_Black_Hawk_helicopter_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41338089",
-          "credit": "Wolfram M. Stumpf, U.S. Air Force",
-          "license": "Public domain",
-          "provider": "Wikimedia Commons",
-          "kind": "file_photo",
-          "matched": "Black Hawk aircraft",
-          "subject": "Black Hawk",
-          "description": "Jordanian Air Force UH-60 Black Hawk helicopter (cropped)",
-          "photoYear": 2010
+          "subject": "華盛頓美國國會大廈西側（資料照）",
+          "subjectEn": "West front of the US Capitol in Washington (file photo)",
+          "description": "West front of the United States Capitol in Washington, D.C.; Wikimedia Commons derivative crop/edit of the Architect of the Capitol photograph.",
+          "curated": true,
+          "photoYear": 1997
         }
-      ]
+      ],
+      "updatedUtc": "2026-12-08T10:00:43Z",
+      "editorialImageLocked": true
     }
   ]
 }
