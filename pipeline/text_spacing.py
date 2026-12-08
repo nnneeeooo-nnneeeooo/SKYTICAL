@@ -21,6 +21,8 @@ ATTR = re.compile(r'''([\w:-]+)(\s*=\s*)(["'])(.*?)\3''', re.DOTALL)
 def _spacing_changes(text: str):
     removed = {i for match in SPACES.finditer(text)
                for i in range(match.start(), match.end())}
+    if not removed:
+        return removed, {match.end() for match in SENTENCE_END.finditer(text)}
     positions = [i for i in range(len(text)) if i not in removed]
     compacted = "".join(text[i] for i in positions)
     inserted = {positions[match.end()] for match in SENTENCE_END.finditer(compacted)}
@@ -28,9 +30,7 @@ def _spacing_changes(text: str):
 
 
 def compact_text(text: str) -> str:
-    removed, inserted = _spacing_changes(text)
-    return "".join((" " if i in inserted else "") + char
-                   for i, char in enumerate(text) if i not in removed)
+    return SENTENCE_END.sub(r"\g<0> ", SPACES.sub("", text))
 
 
 class _DisplaySpacing(HTMLParser):
@@ -47,6 +47,15 @@ class _DisplaySpacing(HTMLParser):
         return self.lines[line - 1] + col
 
     def flush(self):
+        if not self.run:
+            return
+        if len(self.run) == 1:
+            start, raw, value = self.run.pop()
+            cleaned = compact_text(value)
+            if cleaned != value:
+                self.edits.append((start, start + len(raw),
+                                   html.escape(cleaned, quote=False) if raw != value else cleaned))
+            return
         text = "".join(value for _, _, value in self.run)
         removed, inserted = _spacing_changes(text)
         cursor = 0
@@ -70,6 +79,10 @@ class _DisplaySpacing(HTMLParser):
             if tag in SKIP:
                 self.skipped.append(tag)
             return
+        if tag in SKIP:
+            self.skipped.append(tag)
+        if tag != "meta" and not any(name in TEXT_ATTRS for name, _ in attrs):
+            return
         raw = self.get_starttag_text()
         values = dict(attrs)
         meta_text = tag == "meta" and (
@@ -90,8 +103,6 @@ class _DisplaySpacing(HTMLParser):
         if cleaned != raw:
             start = self.source_offset()
             self.edits.append((start, start + len(raw), cleaned))
-        if tag in SKIP:
-            self.skipped.append(tag)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
