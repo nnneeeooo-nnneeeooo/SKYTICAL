@@ -14006,12 +14006,12 @@
         "https://www.aerotime.aero/articles/boeing-november-2026-orders-deliveries"
       ],
       "contentFailures": 2,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T03:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-09T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T09:46Z",
+      "nextRetryUtc": "2026-12-09T15:46Z",
       "title": "Boeing deliveries slip as new orders outpace handovers"
     },
     "a0b6d92a1feb40b1d8157a03": {
@@ -14820,7 +14820,7 @@
         "https://www.reuters.com/world/middle-east/iran-war-airspace-curbs-forced-airlines-fly-extra-733-million-kilometers-iata-2026-12-09"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -14830,9 +14830,9 @@
           "updatedUtc": "2026-12-09T02:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T07:46Z",
-      "nextRetryUtc": "2026-12-09T09:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-09T09:46Z",
+      "nextRetryUtc": "2026-12-09T11:46Z",
+      "failureClass": "provider_failure",
       "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
     },
     "dd5235dd9bdf612d3875b397": {
@@ -14954,45 +14954,6 @@
         }
       ]
     },
-    "b7355e8e457fd72d44fa0a53": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/pressrelease/88430",
-        "https://www.mnd.gov.tw/news/pressrelease/88430/653"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-09T06:12Z"
-        }
-      ],
-      "updatedUtc": "2026-12-09T08:46Z",
-      "nextRetryUtc": "2026-12-09T14:46Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- 新聞與公告- 新聞稿- 空軍 - 空軍司令部發布新聞稿，針對「MQ-9B型無人機接裝典禮」乙情說明",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/pressrelease/88430/653",
-          "title": "全球資訊網- 新聞與公告- 新聞稿- 空軍 - 空軍司令部發布新聞稿，針對「MQ-9B型無人機接裝典禮」乙情說明",
-          "summary": "",
-          "publishedUtc": "2026-12-09T03:56Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/news/pressrelease/88430",
-          "title": "全球資訊網- 新聞與公告- 新聞稿- 空軍 - 空軍司令部發布新聞稿，針對「MQ-9B型無人機接裝典禮」乙情說明",
-          "summary": "",
-          "publishedUtc": "2026-12-09T02:59Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "b50b1fcbe9ca31dbcd48821f": {
       "sourceUrls": [
         "https://simpleflying.com/united-airlines-boeing-777-tokyo-diverts-emergency-landing-alaska"
@@ -15028,6 +14989,83 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T10:46Z",
       "title": "India requires 3,480 new aircraft and 160,000 aviation professionals"
+    },
+    "b7355e8e457fd72d44fa0a53": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/mnd/88445",
+        "https://www.mnd.gov.tw/news/pressrelease/88430",
+        "https://www.mnd.gov.tw/news/pressrelease/88430/653"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-09T06:12Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-09T08:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-09T09:46Z",
+      "nextRetryUtc": "2026-12-09T15:46Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網 - 新聞與公告 - 本部新聞 - 首批MQ-9B無人機接裝 空軍無人機戰力迎新里程碑",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/mnd/88445",
+          "title": "全球資訊網 - 新聞與公告 - 本部新聞 - 首批MQ-9B無人機接裝 空軍無人機戰力迎新里程碑",
+          "summary": "",
+          "publishedUtc": "2026-12-09T09:02Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/pressrelease/88430/653",
+          "title": "全球資訊網- 新聞與公告- 新聞稿- 空軍 - 空軍司令部發布新聞稿，針對「MQ-9B型無人機接裝典禮」乙情說明",
+          "summary": "",
+          "publishedUtc": "2026-12-09T03:56Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/pressrelease/88430",
+          "title": "全球資訊網- 新聞與公告- 新聞稿- 空軍 - 空軍司令部發布新聞稿，針對「MQ-9B型無人機接裝典禮」乙情說明",
+          "summary": "",
+          "publishedUtc": "2026-12-09T02:59Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "65ac37653f0e2089b53bde4c": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-long-take-first-class-make-captain-major-us-airline"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T15:46Z",
+      "title": "How Long Does It Take A First Officer To Make Captain At A Major US Airline?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-long-take-first-class-make-captain-major-us-airline/",
+          "title": "How Long Does It Take A First Officer To Make Captain At A Major US Airline?",
+          "summary": "This is how much experience a pilot needs before becoming a captain.",
+          "publishedUtc": "2026-12-09T09:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
