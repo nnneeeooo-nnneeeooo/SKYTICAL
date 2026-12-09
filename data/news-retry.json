@@ -11777,7 +11777,7 @@
         "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
       ],
       "contentFailures": 0,
-      "serviceFailures": 14,
+      "serviceFailures": 15,
       "status": "waiting",
       "history": [
         {
@@ -11787,8 +11787,8 @@
           "updatedUtc": "2026-12-05T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T04:46Z",
-      "nextRetryUtc": "2026-12-09T10:46Z",
+      "updatedUtc": "2026-12-09T10:46Z",
+      "nextRetryUtc": "2026-12-09T16:46Z",
       "failureClass": "source_insufficient",
       "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
       "items": [
@@ -14982,12 +14982,12 @@
         "https://www.airbus.com/en/newsroom/press-releases/2026-12-india-requires-3480-new-aircraft-and-160000-aviation-professionals"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-09T08:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-09T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T10:46Z",
+      "nextRetryUtc": "2026-12-09T12:46Z",
       "title": "India requires 3,480 new aircraft and 160,000 aviation professionals"
     },
     "b7355e8e457fd72d44fa0a53": {
@@ -15102,6 +15102,65 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T12:11Z",
       "title": "Tail rotor, fenestron, NOTAR – the three ways a helicopter can be ‘steered’ in the air News"
+    },
+    "f6df78e30b7335d330421a27": {
+      "sourceUrls": [
+        "https://simpleflying.com/us-oldest-airports-operational-today"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T10:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T16:46Z",
+      "title": "The United States' 10 Oldest Airports Still In Operation",
+      "items": [
+        {
+          "url": "https://simpleflying.com/us-oldest-airports-operational-today/",
+          "title": "The United States' 10 Oldest Airports Still In Operation",
+          "summary": "A closer look at America’s ten oldest continuously operating airports .",
+          "publishedUtc": "2026-12-09T10:16Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "4b48e14e433468a5a0e50f6d": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/africa/ethiopian-airlines-manage-mozambiques-national-carrier-2026-12-09"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T10:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T16:46Z",
+      "title": "Ethiopian Airlines to manage Mozambique's national carrier",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/africa/ethiopian-airlines-manage-mozambiques-national-carrier-2026-12-09/",
+          "title": "Ethiopian Airlines to manage Mozambique's national carrier",
+          "summary": "",
+          "publishedUtc": "2026-12-09T05:48Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "3e5f867d3234f7fc235d313b": {
+      "sourceUrls": [
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-forecasts-chinas-growing-services-market-to-more-than-double-by-2045"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T12:46Z",
+      "title": "Airbus forecasts China's growing services market to more than double by 2045"
     }
   }
 }
