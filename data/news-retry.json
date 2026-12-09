@@ -14782,12 +14782,12 @@
         "https://simpleflying.com/united-airlines-boeing-777-tokyo-diverts-emergency-landing-alaska"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-09T14:47Z",
+      "updatedUtc": "2026-12-09T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T20:47Z",
+      "nextRetryUtc": "2026-12-10T03:46Z",
       "title": "Tokyo-Bound United Boeing 777 Diverts 3 Times Before Emergency Landing In Alaska",
       "items": [
         {
@@ -15212,7 +15212,7 @@
         "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -15246,8 +15246,8 @@
           "updatedUtc": "2026-12-09T13:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T15:46Z",
-      "nextRetryUtc": "2026-12-09T21:46Z",
+      "updatedUtc": "2026-12-09T21:46Z",
+      "nextRetryUtc": "2026-12-10T03:46Z",
       "failureClass": "source_insufficient",
       "title": "Qantas Launches 3 New Long-Haul Boeing 787 Routes: See Full List Now",
       "items": [
@@ -15604,13 +15604,23 @@
         "https://www.reuters.com/business/aerospace-defense/us-plans-space-weapon-test-2027-air-force-chief-says-2026-12-09"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T19:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T21:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T21:46Z",
-      "title": "US plans space weapon test in 2027, Air Force chief says"
+      "nextRetryUtc": "2026-12-10T03:46Z",
+      "title": "US plans space weapon test in 2027, Air Force chief says",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/us-plans-space-weapon-test-2027-air-force-chief-says-2026-12-09/",
+          "title": "US plans space weapon test in 2027, Air Force chief says",
+          "summary": "",
+          "publishedUtc": "2026-12-09T19:07Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     },
     "8a17b34ec254be27742d7a9e": {
       "sourceUrls": [
@@ -15650,6 +15660,52 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T22:46Z",
       "title": "Boeing jetliner deliveries dip in November"
+    },
+    "94a04fd1416789989f0e6f44": {
+      "sourceUrls": [
+        "https://www.47news.jp/15355886.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T03:46Z",
+      "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動",
+      "items": [
+        {
+          "url": "https://www.47news.jp/15355886.html",
+          "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動",
+          "summary": "",
+          "publishedUtc": "2026-12-09T19:00Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "821cb4a9bb36ce7b5113437e": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/more-drones-fewer-tanks-denmark-adapts-changed-warfare-technology-2026-12-08"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T03:46Z",
+      "title": "More drones, fewer tanks as Denmark adapts to changed warfare technology",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/more-drones-fewer-tanks-denmark-adapts-changed-warfare-technology-2026-12-08/",
+          "title": "More drones, fewer tanks as Denmark adapts to changed warfare technology",
+          "summary": "",
+          "publishedUtc": "2026-12-08T15:06Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
