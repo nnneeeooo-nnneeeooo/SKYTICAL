@@ -1,19 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "d921b7754389203145532f71": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/delta-air-lines-wheels-up-order-embraer-phenom-300es"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-11-09T03:00Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-09T09:00Z",
-      "title": "Delta Air Lines partner Wheels Up orders six new Embraer Phenom 300Es"
-    },
     "7f64e4b0c76a707613612a86": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/airbus-a320-eurofighter-nose-radar-test-flights",
@@ -13932,7 +13919,7 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
       ],
       "contentFailures": 1,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "status": "waiting",
       "history": [
         {
@@ -13948,8 +13935,8 @@
           "updatedUtc": "2026-12-07T05:46Z"
         }
       ],
-      "updatedUtc": "2026-12-08T20:55Z",
-      "nextRetryUtc": "2026-12-09T02:55Z",
+      "updatedUtc": "2026-12-09T03:46Z",
+      "nextRetryUtc": "2026-12-10T03:46Z",
       "failureClass": "provider_failure",
       "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
     },
@@ -14089,13 +14076,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/boeing-november-2026-orders-deliveries"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-09T00:46Z",
+      "updatedUtc": "2026-12-09T03:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T02:46Z",
+      "nextRetryUtc": "2026-12-09T09:46Z",
       "title": "Boeing deliveries slip as new orders outpace handovers"
     },
     "a0b6d92a1feb40b1d8157a03": {
@@ -14588,6 +14575,65 @@
           "publishedUtc": "2026-12-09T02:40Z",
           "source": "Vietnam.vn",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "071e362a7ad328154609fdfa": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612090081.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-09T03:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T05:46Z",
+      "title": "長榮航空工會陳情大量聘外籍空服員排擠本國勞工 勞動部將邀協商"
+    },
+    "0a51bd589d2b5fa25790f59a": {
+      "sourceUrls": [
+        "https://www.aviationwire.jp/archives/356092"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T03:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T09:46Z",
+      "title": "米議会、ADS-B In義務化で最終合意 ワシントンD.C.空中衝突受け31年末までに装備",
+      "items": [
+        {
+          "url": "https://www.aviationwire.jp/archives/356092",
+          "title": "米議会、ADS-B In義務化で最終合意 ワシントンD.C.空中衝突受け31年末までに装備",
+          "summary": "",
+          "publishedUtc": "2026-12-08T23:09Z",
+          "source": "Aviation Wire",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "318cab6dbc6ca5716e25a265": {
+      "sourceUrls": [
+        "https://www.ntsb.gov/news/press-releases/Pages/nr-20261208b.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T03:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T09:46Z",
+      "title": "NTSB Names Lorenda Ward Deputy Director of the Office of Aviation Safety",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/news/press-releases/Pages/nr-20261208b.aspx",
+          "title": "NTSB Names Lorenda Ward Deputy Director of the Office of Aviation Safety",
+          "summary": "",
+          "publishedUtc": "2026-12-08T22:17Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
