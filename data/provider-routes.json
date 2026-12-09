@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-09T04:46Z",
-      "checkedUtc": "2026-12-08T22:46Z",
+      "untilUtc": "2026-12-09T10:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-09T04:10Z",
-      "checkedUtc": "2026-12-08T22:10Z",
+      "untilUtc": "2026-12-09T10:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "no machine-verifiable sourceQuote",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "waiting",
-      "untilUtc": "2026-12-09T04:10Z",
-      "checkedUtc": "2026-12-08T22:10Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "untilUtc": "2026-12-10T04:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.8-flash": {
       "status": "verified",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-09T04:10Z",
-      "checkedUtc": "2026-12-08T22:10Z",
+      "untilUtc": "2026-12-09T10:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-09T04:10Z",
-      "checkedUtc": "2026-12-08T22:10Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-09T10:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 413 request too large token_limit=8000 requested_tokens=8591",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-09T04:08Z",
-      "checkedUtc": "2026-12-09T04:07Z",
+      "untilUtc": "2026-12-09T04:47Z",
+      "checkedUtc": "2026-12-09T04:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-09T04:07Z",
-      "untilUtc": "2026-12-09T04:08Z",
+      "checkedUtc": "2026-12-09T04:46Z",
+      "untilUtc": "2026-12-09T04:47Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-09T04:10Z",
-      "checkedUtc": "2026-12-08T22:10Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F1 claim adds high-risk atom 'H140' not present in its own sourceQuote",
+      "status": "verified",
+      "untilUtc": "2026-12-10T04:46Z",
+      "checkedUtc": "2026-12-09T04:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 4,
       "schemaMode": null
     }
