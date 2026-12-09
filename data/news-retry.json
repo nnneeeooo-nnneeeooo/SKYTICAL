@@ -13251,48 +13251,6 @@
       "nextRetryUtc": "2026-12-07T14:46Z",
       "title": "Why American Airlines Returned To Airbus After 14 Years Of Boeing Loyalty"
     },
-    "0d02522f7de5eba433468ea8": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/plaact/85120",
-        "https://www.mnd.gov.tw/news/plaact/85152",
-        "https://www.mnd.gov.tw/news/plaact/88399",
-        "https://www.mnd.gov.tw/news/plaact/88401",
-        "https://www.mnd.gov.tw/news/plaact/88403"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T02:42Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T05:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T09:31Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-07T04:06Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T07:46Z",
-      "nextRetryUtc": "2026-12-07T09:46Z",
-      "failureClass": "provider_failure",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
-    },
     "5a9ca5af8e1d897c974d79ba": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/83d92e26d8604a5f7a5c8c61505b3b2d2372a9d0",
@@ -14157,19 +14115,6 @@
       "nextRetryUtc": "2026-12-08T22:55Z",
       "title": "Widebody Vs. Narrowbody: How Airlines Decide Which Jet Flies Each Route"
     },
-    "ccd9f7a8f54f49ac1995a045": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/amac-aerospace-first-mro-acj319-gogo-galileo-fdx"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-09T01:05Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-09T03:05Z",
-      "title": "AMAC Aerospace becomes ‘first MRO’ to fit ACJ319 with Gogo Galileo FDX"
-    },
     "314aa4f000ff8dacd810d31f": {
       "sourceUrls": [
         "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption"
@@ -14187,13 +14132,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/raf-typhoon-drone-shootdown-uk-aircraft-carrier"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-08T22:10Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T04:07Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T00:10Z",
+      "nextRetryUtc": "2026-12-09T06:07Z",
       "title": "UK reveals RAF Typhoon shot down drone heading toward aircraft carrier in 2025"
     },
     "316922850d707e6ee1173fa1": {
@@ -14634,6 +14579,119 @@
           "publishedUtc": "2026-12-08T22:17Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "0d02522f7de5eba433468ea8": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/85120",
+        "https://www.mnd.gov.tw/news/plaact/85152",
+        "https://www.mnd.gov.tw/news/plaact/88399",
+        "https://www.mnd.gov.tw/news/plaact/88401",
+        "https://www.mnd.gov.tw/news/plaact/88403",
+        "https://www.mnd.gov.tw/news/plaact/88434"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T02:42Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T05:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T09:31Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T04:06Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T07:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-09T04:07Z",
+      "nextRetryUtc": "2026-12-09T10:07Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/88403",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-12-07T06:13Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/88434",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-12-09T02:52Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "aec897bb8187e500a4c94c1e": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1997383?kw=16"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T04:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T10:07Z",
+      "title": "イスラエル行き航空機が緊急着陸 首相「操縦士が墜落を企てた」",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1997383?kw=16",
+          "title": "イスラエル行き航空機が緊急着陸 首相「操縦士が墜落を企てた」",
+          "summary": "",
+          "publishedUtc": "2026-12-08T18:38Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "d4fc26c57155ba94e0bc47d3": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/energy/aviation-sector-faces-race-rebuild-jet-fuel-stocks-rethink-hedging-2026-12-08"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T04:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T10:07Z",
+      "title": "Aviation sector faces race to rebuild jet fuel stocks, rethink hedging",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/energy/aviation-sector-faces-race-rebuild-jet-fuel-stocks-rethink-hedging-2026-12-08/",
+          "title": "Aviation sector faces race to rebuild jet fuel stocks, rethink hedging",
+          "summary": "",
+          "publishedUtc": "2026-12-08T13:49Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
