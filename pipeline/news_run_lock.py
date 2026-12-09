@@ -541,6 +541,15 @@ class GitRefRunLock:
             raise LockError("stored artifact digest is invalid")
         return digest
 
+    def retryable_publication(self, slot: str, owner: str) -> bool:
+        """The owner can resume an audited artifact after its publisher stops."""
+        active = self._read().get("active")
+        if not active or active["slot"] != slot or active["owner"] != owner:
+            return False
+        return (active["phase"] == "artifact_ready"
+                or (active["phase"] == "publishing"
+                    and _parse_iso(active["leaseExpiresUtc"]) <= _utc()))
+
     def status(self) -> dict:
         state = self._read()
         active = state.get("active")

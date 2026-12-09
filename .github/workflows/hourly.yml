@@ -174,9 +174,20 @@ jobs:
       - name: Admit one hourly writer before provider access
         id: admission
         env:
-          GUARDED: ${{ vars.SKYTICAL_FALLBACK_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+          GUARDED: ${{ github.ref == 'refs/heads/main' }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "$GUARDED" == true ]]; then
+            if python pipeline/news_backup_runner.py --root "$GITHUB_WORKSPACE" --check-activation >/dev/null; then
+              :
+            else
+              rc=$?
+              case "$rc" in
+                2) GUARDED=false ;;
+                *) echo "Activation ref lookup failed; stopping before production work." >&2; exit "$rc" ;;
+              esac
+            fi
+          fi
           echo "guarded=$GUARDED" >> "$GITHUB_OUTPUT"
           if [[ "$GUARDED" == true ]]; then
             created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
