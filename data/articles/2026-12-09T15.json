@@ -1,0 +1,506 @@
+{
+  "articles": [
+    {
+      "id": "a-20261209-1546-amadeus-outage-forces-japan-airlines-to",
+      "publishedUtc": "2026-12-09T15:46Z",
+      "cat": "ops",
+      "primarySource": "AeroTime",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司",
+        "summary": "日本航空取消 116 班航班，全日空等多家航空公司受 Amadeus 故障影響",
+        "body": [
+          "日本航空（Japan Airlines）於 12 月 9 日因 Amadeus 系統故障取消 116 班國內航班，影響超過 14,000 名乘客。航班主要連接東京羽田機場（HND）與大阪伊丹、福岡及札幌新千歲等機場。",
+          "全日空（All Nippon Airways）及其他日本本土航空公司亦報告系統失靈，且香港國際機場（Hong Kong International Airport（HKG））的值機作業同樣受阻。",
+          "Amadeus 表示已偵測到與其基礎建設設定變更相關的故障，已恢復所有系統，並排除網路安全或資料外洩事件。",
+          "日本航空於 16:15 恢復系統，但截至 18:30 仍有延誤與取消持續；同時，香港機場管理局稱包括國泰航空在內的多家航空公司於中午左右的值機受影響，並暫時改以人工方式辦理。"
+        ]
+      },
+      "en": {
+        "title": "Amadeus outage forces Japan Airlines to cancel 116 flights, disrupts ANA and other carriers",
+        "summary": "Japan Airlines cancels 116 flights; ANA and others report system failures; Hong Kong check‑in disrupted",
+        "body": [
+          "Japan Airlines (JAL) cancelled 116 domestic flights on December 9, 2026 after an Amadeus outage, affecting more than 14,000 passengers. The cancellations covered major routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose.",
+          "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, and check‑in operations at Hong Kong International Airport (HKG) were disrupted.",
+          "Amadeus told Aviation Wire it had detected a fault linked to a change in its infrastructure configuration, restored all systems and ruled out a cybersecurity incident or security breach.",
+          "JAL restored its systems at 16:15, but delays and cancellations continued across Japan as of 18:30; the Airport Authority Hong Kong said check‑in at several airlines, including Cathay Pacific, was affected from around noon, with staff resorting to manual procedures."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — Amadeus outage disrupts air travel across Japan, grounding…",
+          "url": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-09T13:40Z",
+      "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Japan Airlines cancelled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers.",
+          "sourceQuote": "Japan Airlines (JAL) canceled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "All Nippon Airways and several smaller Japanese carriers reported system failures, and check‑in operations were disrupted at Hong Kong International Airport.",
+          "sourceQuote": "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, while check-in operations were disrupted at Hong Kong International Airport.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Amadeus detected a fault linked to a change in its infrastructure configuration, restored all systems and ruled out a cybersecurity incident.",
+          "sourceQuote": "Amadeus told Japanese aviation trade publication Aviation Wire that it had detected a fault linked to a change in its infrastructure configuration, affecting some of its customers. The company said all systems had been restored and ruled out a cybersecurity incident or security breach.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Japan Airlines restored its systems at 16:15, but delays and cancellations continued across Japan as of 18:30.",
+          "sourceQuote": "JAL restored its systems at 16:15, but delays and cancellations continued at airports across Japan as of 18:30.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "Airport Authority Hong Kong said check‑in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceQuote": "Airport Authority Hong Kong said check-in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Airport Authority Hong Kong",
+          "Amadeus"
+        ],
+        "airlines": [
+          "Japan Airlines",
+          "All Nippon Airways",
+          "Solaseed Air",
+          "AIRDO",
+          "StarFlyer",
+          "Cathay Pacific"
+        ],
+        "airports": [
+          "Tokyo Haneda Airport (HND)",
+          "Osaka Itami",
+          "Fukuoka",
+          "Sapporo New Chitose",
+          "Hong Kong International Airport"
+        ],
+        "locations": [
+          "Japan",
+          "Hong Kong"
+        ],
+        "event_dates": [
+          "December 9, 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Japan Airlines",
+          "sourceQuote": "Japan Airlines (JAL) canceled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airlines",
+          "value": "All Nippon Airways",
+          "sourceQuote": "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Solaseed Air",
+          "sourceQuote": "Solaseed Air, AIRDO and StarFlyer experienced similar system failures",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airlines",
+          "value": "AIRDO",
+          "sourceQuote": "Solaseed Air, AIRDO and StarFlyer experienced similar system failures",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airlines",
+          "value": "StarFlyer",
+          "sourceQuote": "Solaseed Air, AIRDO and StarFlyer experienced similar system failures",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Cathay Pacific",
+          "sourceQuote": "Airport Authority Hong Kong said check-in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Airport Authority Hong Kong",
+          "sourceQuote": "Airport Authority Hong Kong said check-in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Amadeus",
+          "sourceQuote": "Amadeus told Japanese aviation trade publication Aviation Wire that it had detected a fault linked to a change in its infrastructure configuration",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airports",
+          "value": "Tokyo Haneda Airport (HND)",
+          "sourceQuote": "Cancellations affected major domestic routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airports",
+          "value": "Osaka Itami",
+          "sourceQuote": "Cancellations affected major domestic routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airports",
+          "value": "Fukuoka",
+          "sourceQuote": "Cancellations affected major domestic routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airports",
+          "value": "Sapporo New Chitose",
+          "sourceQuote": "Cancellations affected major domestic routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "airports",
+          "value": "Hong Kong International Airport",
+          "sourceQuote": "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, while check-in operations were disrupted at Hong Kong International Airport.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "locations",
+          "value": "Japan",
+          "sourceQuote": "Japan Airlines (JAL) canceled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers, after an outage in systems supplied by Spanish travel technology company Amadeus disrupted check-in, security screening and boarding at airports across Japan.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "locations",
+          "value": "Hong Kong",
+          "sourceQuote": "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, while check-in operations were disrupted at Hong Kong International Airport.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "December 9, 2026",
+          "sourceQuote": "Japan Airlines (JAL) canceled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261209-industry-roundup-18",
+      "publishedUtc": "2026-12-09T15:46Z",
+      "cat": "biz",
+      "articleFormat": "roundup",
+      "roundupKind": "industry",
+      "roundupItems": [
+        {
+          "articleId": "a-20261208-2210-china-flies-j-35a-stealth-fighter-at-zhu",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Zhuhai_Airport_exterior.jpg",
+            "link": "https://commons.wikimedia.org/wiki/File:Zhuhai_Airport_exterior.jpg",
+            "subject": "珠海機場舊航廈外觀（2011年資料照，非本屆航展或展示機）",
+            "subjectEn": "Zhuhai airport terminal exterior in 2011 (file photo; not the airshow or the aircraft)",
+            "credit": "Joshua Lim / 林孝勇 (Sky Harbor)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "provider": "Wikimedia Commons",
+            "kind": "file_photo",
+            "description": "Zhuhai airport terminal exterior in 2011 (file photo; not the airshow or the aircraft)",
+            "photoYear": 2011,
+            "curated": true
+          },
+          "imageContext": {
+            "cat": "mil",
+            "zh": {
+              "title": "珠海航展展出J-35A實機　飛行與靜態展示分由兩架執行",
+              "summary": "中國國際航空航天博覽會12月7日開幕，J-35A參與飛行展示，另一架同型實機在展館內靜態展出。",
+              "body": [
+                "第16屆中國國際航空航天博覽會12月7日在珠海開幕。據珠海市政府網站刊載的報導，J-35A當天參與飛行展示，1號館則展出另一架同型實機。",
+                "珠海市政府網站稱，這是J-35A首次以實機在館內靜態展示；該機型已在2024年珠海航展公開飛行亮相。主辦方列出的國際航展中心展期至12月13日。"
+              ]
+            },
+            "en": {
+              "title": "Separate J-35A aircraft fly and stand on display at Airshow China",
+              "summary": "A J-35A flew on opening day in Zhuhai on December 7, while a second aircraft of the same type was displayed indoors.",
+              "body": [
+                "The 16th Airshow China opened in Zhuhai on December 7. A report published on the Zhuhai municipal government website said a J-35A flew at the airshow and a separate aircraft of the same type was on static display in Hall 1.",
+                "The municipal report described it as the first indoor static display of a full-size J-35A aircraft. The type made its public flying debut at the same show in 2024. The organiser lists December 13 as the final day at the airshow centre."
+              ]
+            },
+            "sources": [
+              {
+                "name": "珠海市政府／珠海特區報",
+                "url": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3965259.html"
+              },
+              {
+                "name": "Airshow China",
+                "url": "https://zhjt.airshow.com.cn/"
+              },
+              {
+                "name": "AeroTime — China flies J-35A stealth fighter at Zhuhai, then gives pub…",
+                "url": "https://www.aerotime.aero/articles/china-j-35a-stealth-fighter-zhuhai-airshow-2026"
+              }
+            ],
+            "entities": {
+              "aircraft_models": [
+                "J-35A"
+              ]
+            },
+            "sourceImageCandidates": [],
+            "sourcePublishedUtc": "2026-12-08T20:56Z"
+          },
+          "publishedExcerpt": true,
+          "eventKey": "",
+          "sourceUrls": [
+            "https://www.aerotime.aero/articles/china-j-35a-stealth-fighter-zhuhai-airshow-2026",
+            "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3965259.html",
+            "https://zhjt.airshow.com.cn"
+          ]
+        },
+        {
+          "articleId": "a-20261209-1546-amadeus-outage-forces-japan-airlines-to",
+          "image": null,
+          "imageContext": {
+            "cat": "ops",
+            "zh": {
+              "title": "Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司",
+              "summary": "日本航空取消 116 班航班，全日空等多家航空公司受 Amadeus 故障影響",
+              "body": [
+                "日本航空（Japan Airlines）於 12 月 9 日因 Amadeus 系統故障取消 116 班國內航班，影響超過 14,000 名乘客。航班主要連接東京羽田機場（HND）與大阪伊丹、福岡及札幌新千歲等機場。",
+                "全日空（All Nippon Airways）及其他日本本土航空公司亦報告系統失靈，且香港國際機場（Hong Kong International Airport（HKG））的值機作業同樣受阻。",
+                "Amadeus 表示已偵測到與其基礎建設設定變更相關的故障，已恢復所有系統，並排除網路安全或資料外洩事件。",
+                "日本航空於 16:15 恢復系統，但截至 18:30 仍有延誤與取消持續；同時，香港機場管理局稱包括國泰航空在內的多家航空公司於中午左右的值機受影響，並暫時改以人工方式辦理。"
+              ]
+            },
+            "en": {
+              "title": "Amadeus outage forces Japan Airlines to cancel 116 flights, disrupts ANA and other carriers",
+              "summary": "Japan Airlines cancels 116 flights; ANA and others report system failures; Hong Kong check‑in disrupted",
+              "body": [
+                "Japan Airlines (JAL) cancelled 116 domestic flights on December 9, 2026 after an Amadeus outage, affecting more than 14,000 passengers. The cancellations covered major routes linking Tokyo Haneda Airport (HND) with Osaka Itami, Fukuoka and Sapporo New Chitose.",
+                "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, and check‑in operations at Hong Kong International Airport (HKG) were disrupted.",
+                "Amadeus told Aviation Wire it had detected a fault linked to a change in its infrastructure configuration, restored all systems and ruled out a cybersecurity incident or security breach.",
+                "JAL restored its systems at 16:15, but delays and cancellations continued across Japan as of 18:30; the Airport Authority Hong Kong said check‑in at several airlines, including Cathay Pacific, was affected from around noon, with staff resorting to manual procedures."
+              ]
+            },
+            "sources": [
+              {
+                "name": "AeroTime — Amadeus outage disrupts air travel across Japan, grounding…",
+                "url": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+              }
+            ],
+            "entities": {
+              "organizations": [
+                "Airport Authority Hong Kong",
+                "Amadeus"
+              ],
+              "airlines": [
+                "Japan Airlines",
+                "All Nippon Airways",
+                "Solaseed Air",
+                "AIRDO",
+                "StarFlyer",
+                "Cathay Pacific"
+              ],
+              "airports": [
+                "Tokyo Haneda Airport (HND)",
+                "Osaka Itami",
+                "Fukuoka",
+                "Sapporo New Chitose",
+                "Hong Kong International Airport"
+              ],
+              "locations": [
+                "Japan",
+                "Hong Kong"
+              ],
+              "event_dates": [
+                "December 9, 2026"
+              ]
+            },
+            "sourceImageCandidates": [],
+            "sourcePublishedUtc": "2026-12-09T13:40Z"
+          },
+          "publishedExcerpt": true,
+          "eventKey": "",
+          "sourceUrls": [
+            "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+          ]
+        }
+      ],
+      "roundupWriters": [
+        {
+          "writer": "editorial:ChatGPT",
+          "writerModels": []
+        },
+        {
+          "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+          "writerModels": []
+        }
+      ],
+      "primarySource": "Multiple aviation sources",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Zhuhai_Airport_exterior.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Zhuhai_Airport_exterior.jpg",
+        "subject": "珠海機場舊航廈外觀（2011年資料照，非本屆航展或展示機）",
+        "subjectEn": "Zhuhai airport terminal exterior in 2011 (file photo; not the airshow or the aircraft)",
+        "credit": "Joshua Lim / 林孝勇 (Sky Harbor)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "description": "Zhuhai airport terminal exterior in 2011 (file photo; not the airshow or the aircraft)",
+        "photoYear": 2011,
+        "curated": true,
+        "roundupItemNumber": 1
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "航空短訊彙整：珠海航展展出J-35A實機　飛行與靜態展示分由兩架執行、Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司",
+        "summary": "本期收錄2則獨立消息：珠海航展展出J-35A實機　飛行與靜態展示分由兩架執行、Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司。",
+        "body": [
+          "本期彙整2則航空短訊，各則為獨立事件。部分內容摘自近期站內報導，原文與來源見文末。",
+          "1. 珠海航展展出J-35A實機　飛行與靜態展示分由兩架執行\n中國國際航空航天博覽會12月7日開幕，J-35A參與飛行展示，另一架同型實機在展館內靜態展出。",
+          "2. Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司\n日本航空取消 116 班航班，全日空等多家航空公司受 Amadeus 故障影響"
+        ]
+      },
+      "en": {
+        "title": "Aviation briefs: Separate J-35A aircraft fly and stand on display at Airshow China; Amadeus outage forces Japan Airlines to cancel 116 flights, disrupts ANA and other carriers",
+        "summary": "2 independent updates: Separate J-35A aircraft fly and stand on display at Airshow China; Amadeus outage forces Japan Airlines to cancel 116 flights, disrupts ANA and other carriers.",
+        "body": [
+          "2 independent aviation updates. Includes excerpts of recent reports, with original reports and sources linked below.",
+          "1. Separate J-35A aircraft fly and stand on display at Airshow China\nA J-35A flew on opening day in Zhuhai on December 7, while a second aircraft of the same type was displayed indoors.",
+          "2. Amadeus outage forces Japan Airlines to cancel 116 flights, disrupts ANA and other carriers\nJapan Airlines cancels 116 flights; ANA and others report system failures; Hong Kong check‑in disrupted"
+        ]
+      },
+      "sources": [
+        {
+          "name": "珠海市政府／珠海特區報",
+          "url": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3965259.html"
+        },
+        {
+          "name": "Airshow China",
+          "url": "https://zhjt.airshow.com.cn/"
+        },
+        {
+          "name": "AeroTime — China flies J-35A stealth fighter at Zhuhai, then gives pub…",
+          "url": "https://www.aerotime.aero/articles/china-j-35a-stealth-fighter-zhuhai-airshow-2026"
+        },
+        {
+          "name": "SKYTICAL — 珠海航展展出J-35A實機　飛行與靜態展示分由兩架執行",
+          "url": "https://skytical.tech/news/a-20261208-2210-china-flies-j-35a-stealth-fighter-at-zhu/"
+        },
+        {
+          "name": "AeroTime — Amadeus outage disrupts air travel across Japan, grounding…",
+          "url": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights"
+        },
+        {
+          "name": "SKYTICAL — Amadeus 系統故障致日本航空取消 116 班航班 影響全日空等多家航空公司",
+          "url": "https://skytical.tech/news/a-20261209-1546-amadeus-outage-forces-japan-airlines-to/"
+        }
+      ],
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A separate J-35A was on static display in Hall 1 following the flying display.",
+          "sourceQuote": "飞行表演结束，人群往1号馆涌。那里有另一架歼-35A。真机，静态展示。",
+          "sourceUrl": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3965259.html",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The type made its flying debut at the 15th Airshow China in 2024.",
+          "sourceQuote": "2024年第十五届中国航展，歼-35A在珠海完成飞行首秀",
+          "sourceUrl": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3965259.html",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The airshow ran from December 7 to 13.",
+          "sourceQuote": "2026.12.07-13 · 中国 · 珠海",
+          "sourceUrl": "https://zhjt.airshow.com.cn/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Japan Airlines cancelled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers.",
+          "sourceQuote": "Japan Airlines (JAL) canceled 116 domestic flights on December 9, 2026, affecting more than 14,000 passengers",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "All Nippon Airways and several smaller Japanese carriers reported system failures, and check‑in operations were disrupted at Hong Kong International Airport.",
+          "sourceQuote": "All Nippon Airways (ANA) and several smaller Japanese carriers also reported system failures, while check-in operations were disrupted at Hong Kong International Airport.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Amadeus detected a fault linked to a change in its infrastructure configuration, restored all systems and ruled out a cybersecurity incident.",
+          "sourceQuote": "Amadeus told Japanese aviation trade publication Aviation Wire that it had detected a fault linked to a change in its infrastructure configuration, affecting some of its customers. The company said all systems had been restored and ruled out a cybersecurity incident or security breach.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F7",
+          "claim": "Japan Airlines restored its systems at 16:15, but delays and cancellations continued across Japan as of 18:30.",
+          "sourceQuote": "JAL restored its systems at 16:15, but delays and cancellations continued at airports across Japan as of 18:30.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F8",
+          "claim": "Airport Authority Hong Kong said check‑in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceQuote": "Airport Authority Hong Kong said check-in operations at several airlines, including Cathay Pacific, were affected from around noon local time.",
+          "sourceUrl": "https://www.aerotime.aero/articles/amadeus-outage-disrupts-air-travel-across-japan-grounding-over-100-flights",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "writer": "rules:published-news-roundup",
+      "generationMode": "published-news-compilation",
+      "sourcePublishedUtc": "2026-12-09T13:40Z"
+    }
+  ]
+}
