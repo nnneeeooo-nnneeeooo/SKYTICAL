@@ -14087,13 +14087,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/boeing-november-2026-orders-deliveries"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-08T20:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T00:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T22:46Z",
+      "nextRetryUtc": "2026-12-09T02:46Z",
       "title": "Boeing deliveries slip as new orders outpace handovers"
     },
     "a0b6d92a1feb40b1d8157a03": {
@@ -14101,13 +14101,23 @@
         "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-08T20:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T00:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T22:46Z",
-      "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now"
+      "nextRetryUtc": "2026-12-09T06:46Z",
+      "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week/",
+          "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now",
+          "summary": "A 787-9 overnight service ties Alberta to São Paulo with three-class comfort and early morning arrivals for connections.",
+          "publishedUtc": "2026-12-08T20:15Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "888ff606d1666cd784f2a774": {
       "sourceUrls": [
@@ -14160,75 +14170,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-08T22:55Z",
       "title": "AMAC Aerospace becomes ‘first MRO’ to fit ACJ319 with Gogo Galileo FDX"
-    },
-    "0c357a24c9650984a51c3752": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
-        "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week",
-        "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes",
-        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T15:47Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T16:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-08T19:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-08T21:46Z",
-      "nextRetryUtc": "2026-12-09T03:46Z",
-      "failureClass": "source_insufficient",
-      "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
-          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
-          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
-          "publishedUtc": "2026-12-08T16:42Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes/",
-          "title": "Delta Air Lines Cancels 19 Nonstop Routes: See Full List Now",
-          "summary": "Compared to last winter, 11 domestic and eight international links have gone. Find them here!",
-          "publishedUtc": "2026-12-08T21:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week/",
-          "title": "American Airlines Starts 5 New Nonstop Routes Next Week: See Full List Now",
-          "summary": "They're from three hubs across the US. Find out more here!",
-          "publishedUtc": "2026-12-08T19:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
-          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
-          "summary": "The airline pulled out of these markets this year.",
-          "publishedUtc": "2026-12-08T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
     },
     "314aa4f000ff8dacd810d31f": {
       "sourceUrls": [
@@ -14376,6 +14317,126 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T01:46Z",
       "title": "空軍舉辦MQ-9B接裝典禮 展現空軍現代化無人機戰力"
+    },
+    "0c357a24c9650984a51c3752": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs",
+        "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week",
+        "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes",
+        "https://simpleflying.com/qantas-3-new-long-haul-boeing-787-routes",
+        "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T15:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T16:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T19:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-08T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-09T00:46Z",
+      "nextRetryUtc": "2026-12-09T06:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Qantas Launches 3 New Long-Haul Boeing 787 Routes: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/qantas-3-new-long-haul-boeing-787-routes/",
+          "title": "Qantas Launches 3 New Long-Haul Boeing 787 Routes: See Full List Now",
+          "summary": "Sydney to Cape Town opens a 14 hour 25 minute nonstop bridge on 787-9s adding 30,000 seasonal seats between nations.",
+          "publishedUtc": "2026-12-09T00:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/american-airlines-cancels-8-routes-from-3-busiest-hubs/",
+          "title": "American Airlines Cancels 8 Routes From 3 Busiest Hubs: See Full List Now",
+          "summary": "American Airlines is eliminating nine routes as it reshapes its network and prioritizes growth at its Chicago hub.",
+          "publishedUtc": "2026-12-08T16:42Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/delta-air-lines-cancels-19-nonstop-routes/",
+          "title": "Delta Air Lines Cancels 19 Nonstop Routes: See Full List Now",
+          "summary": "Compared to last winter, 11 domestic and eight international links have gone. Find them here!",
+          "publishedUtc": "2026-12-08T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/american-airlines-starts-5-new-nonstop-routes-next-week/",
+          "title": "American Airlines Starts 5 New Nonstop Routes Next Week: See Full List Now",
+          "summary": "They're from three hubs across the US. Find out more here!",
+          "publishedUtc": "2026-12-08T19:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries/",
+          "title": "Ryanair Cancels All Flights To 3 Countries: See Full List Now",
+          "summary": "The airline pulled out of these markets this year.",
+          "publishedUtc": "2026-12-08T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "0c6221c907ba412b3fc09943": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-american-airlines-carries-most-passengers-us-isnt-most-pofitable"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T06:46Z",
+      "title": "How American Airlines Carries The Most Passengers In The US But Isn’t The Most Profitable",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-american-airlines-carries-most-passengers-us-isnt-most-pofitable/",
+          "title": "How American Airlines Carries The Most Passengers In The US But Isn’t The Most Profitable",
+          "summary": "How is it possible to beat passenger number records, but not top the airline revenue leaderboards?",
+          "publishedUtc": "2026-12-09T00:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "71e142c22d1fac36ab38a076": {
+      "sourceUrls": [
+        "https://www.iata.org/en/pressroom/2026-releases/12-08-european-emissions-trading-system-expansion-airline-costs"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-09T00:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T02:46Z",
+      "title": "European Emissions Trading System Expansion Adds EUR 2.4 Billion to Airline Costs"
     }
   }
 }
