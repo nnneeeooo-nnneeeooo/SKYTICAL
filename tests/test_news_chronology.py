@@ -138,8 +138,44 @@ def test_flash_dates_and_marquee_accessibility():
             "12:15 AM", "10/24", "10/22"]
 
 
+def test_live_flash_uses_editorial_titles_without_rewriting_custom_copy():
+    now = datetime(2026, 10, 24, 16, 30, tzinfo=timezone.utc)
+    rows = [
+        {"timeUtc": "2026-10-24T16:15Z", "articleId": "edited",
+         "zh": "更正前的快訊", "en": "Old flash", "hot": True, "pinned": True},
+        {"timeUtc": "2026-10-24T16:14Z", "articleId": "custom",
+         "zh": "自訂快訊", "en": "Custom flash"},
+        {"timeUtc": "2026-10-24T16:13Z",
+         "zh": "未連結快訊", "en": "Unlinked flash"},
+        {"timeUtc": "2026-10-24T16:12Z", "articleId": "zh-only",
+         "zh": "舊標題", "en": "Not available", "availableLanguages": ["zh"]},
+        {"timeUtc": "2026-10-24T16:11Z", "articleId": "archived",
+         "zh": "已封存", "en": "Archived"},
+    ]
+    editorial = {
+        "edited": {"available_languages": ["zh", "en"],
+                   "zh": {"title": "更正後的標題"},
+                   "en": {"title": "Corrected title"}},
+        "zh-only": {"available_languages": ["zh"], "zh": {"title": "中文更正"}},
+    }
+    known = {"edited", "custom", "zh-only"}
+    with patch.object(build, "now_utc", return_value=now):
+        original = build.prep_flashes(rows, known)
+        corrected = build.prep_flashes(rows, known, editorial_articles=editorial)
+
+    fields = ("time", "dt", "hot", "pinned", "articleId", "available_languages")
+    assert [[f[k] for k in fields] for f in corrected] == [
+        [f[k] for k in fields] for f in original]
+    assert [f["text"] for f in build.flash_view(corrected, "zh")] == [
+        "更正後的標題", "自訂快訊", "未連結快訊", "中文更正"]
+    assert [f["text"] for f in build.flash_view(corrected, "en")] == [
+        "Corrected title", "Custom flash", "Unlinked flash"]
+    assert rows[0]["en"] == "Old flash"
+
+
 if __name__ == "__main__":
     test_news_chronology()
     test_wsi_opening_article_public_and_searchable()
     test_flash_dates_and_marquee_accessibility()
+    test_live_flash_uses_editorial_titles_without_rewriting_custom_copy()
     print("PASS news chronology, flash dates and marquee accessibility")

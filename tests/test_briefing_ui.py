@@ -169,7 +169,7 @@ def test_stale_briefing_reuses_current_article_in_both_languages() -> None:
     matching = {**stale, "article_copy_digest": current["briefing_copy_digest"]}
     no_model = {**matching, "writer_evidence": None}
     assert build.brief_item_view(no_model, "en", {article_id}, lookup)["summary"] == "No new order."
-    current["briefing_editorial_override"] = True
+    current["editorial_override"] = True
     assert build.brief_item_view(matching, "en", {article_id}, lookup)["summary"] == "No new order."
     changed_image = {**raw, "image": {"url": "https://example.com/image.jpg"},
                      "updatedUtc": "2026-10-05T02:00:00Z"}
