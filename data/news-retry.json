@@ -14086,19 +14086,6 @@
       "nextRetryUtc": "2026-12-08T22:55Z",
       "title": "Widebody Vs. Narrowbody: How Airlines Decide Which Jet Flies Each Route"
     },
-    "314aa4f000ff8dacd810d31f": {
-      "sourceUrls": [
-        "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-09T02:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-09T08:46Z",
-      "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
-    },
     "6ac63b6155ca703bbc4f0920": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/raf-typhoon-drone-shootdown-uk-aircraft-carrier"
@@ -14242,7 +14229,7 @@
         "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -14270,8 +14257,8 @@
           "updatedUtc": "2026-12-08T21:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T00:46Z",
-      "nextRetryUtc": "2026-12-09T06:46Z",
+      "updatedUtc": "2026-12-09T07:46Z",
+      "nextRetryUtc": "2026-12-09T13:46Z",
       "failureClass": "source_insufficient",
       "title": "Qantas Launches 3 New Long-Haul Boeing 787 Routes: See Full List Now",
       "items": [
@@ -14322,12 +14309,12 @@
         "https://simpleflying.com/how-american-airlines-carries-most-passengers-us-isnt-most-pofitable"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T00:46Z",
+      "updatedUtc": "2026-12-09T07:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T06:46Z",
+      "nextRetryUtc": "2026-12-09T13:46Z",
       "title": "How American Airlines Carries The Most Passengers In The US But Isn’t The Most Profitable",
       "items": [
         {
@@ -14835,6 +14822,50 @@
           "title": "Airline profits set for extended slide on record jet fuel costs, IATA says",
           "summary": "",
           "publishedUtc": "2026-12-08T12:43Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "314aa4f000ff8dacd810d31f": {
+      "sourceUrls": [
+        "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption",
+        "https://www.reuters.com/world/middle-east/iran-war-airspace-curbs-forced-airlines-fly-extra-733-million-kilometers-iata-2026-12-09"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 2,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-09T02:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-09T07:46Z",
+      "nextRetryUtc": "2026-12-09T09:46Z",
+      "failureClass": "content_validation",
+      "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
+    },
+    "dd5235dd9bdf612d3875b397": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/china-displays-swarm-strike-drones-air-show-rivals-assess-capabilities-2026-12-09"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T07:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T13:46Z",
+      "title": "China displays swarm and strike drones at air show as rivals assess capabilities",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/china-displays-swarm-strike-drones-air-show-rivals-assess-capabilities-2026-12-09/",
+          "title": "China displays swarm and strike drones at air show as rivals assess capabilities",
+          "summary": "",
+          "publishedUtc": "2026-12-09T06:39Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
