@@ -13996,9 +13996,9 @@
         "https://avherald.com/h?article=5497fbfd",
         "https://avherald.com/h?article=5497fbfd&opt=0"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 0,
-      "status": "ready",
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -14019,8 +14019,10 @@
           "updatedUtc": "2026-12-07T18:46Z"
         }
       ],
-      "updatedUtc": "2026-12-08T15:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-09T02:46Z",
+      "nextRetryUtc": "2026-12-09T04:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: BAW A320 near Munich on Dec 6th 2026, loss of cabin pressure"
     },
     "c89fed6d5491261acfebdb46": {
       "sourceUrls": [
@@ -14065,12 +14067,12 @@
         "https://simpleflying.com/airbus-selling-366-million-a350-1000-nearly-half-off-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-08T19:46Z",
+      "updatedUtc": "2026-12-09T02:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T01:46Z",
+      "nextRetryUtc": "2026-12-09T08:46Z",
       "title": "Why Airbus Is Quietly Selling Its $366 Million A350-1000 For Nearly Half Off In 2026",
       "items": [
         {
@@ -14185,13 +14187,13 @@
       "sourceUrls": [
         "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-08T21:46Z",
+      "updatedUtc": "2026-12-09T02:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T23:46Z",
+      "nextRetryUtc": "2026-12-09T08:46Z",
       "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
     },
     "6ac63b6155ca703bbc4f0920": {
@@ -14540,6 +14542,52 @@
           "publishedUtc": "2026-12-08T15:32Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "9eb07ceac425b302b635c0cd": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-united-airlines-outseating-business-class-competitor-on-own-flagship-sfo-route"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T08:46Z",
+      "title": "How United Airlines Is Out-Seating Its Business Class Competitor On Its Own Flagship SFO Route",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-united-airlines-outseating-business-class-competitor-on-own-flagship-sfo-route/",
+          "title": "How United Airlines Is Out-Seating Its Business Class Competitor On Its Own Flagship SFO Route",
+          "summary": "Two Star Alliance carriers go head-to-head on this route.",
+          "publishedUtc": "2026-12-09T02:45Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "d62059e276d3d62ac3589495": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/phi-cong-tiem-kich-j-10-trung-quoc-tranh-duoc-tai-nan-trong-gang-tac"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T08:46Z",
+      "title": "中国のJ-10戦闘機パイロットが間一髪で事故を回避。",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/phi-cong-tiem-kich-j-10-trung-quoc-tranh-duoc-tai-nan-trong-gang-tac",
+          "title": "中国のJ-10戦闘機パイロットが間一髪で事故を回避。",
+          "summary": "",
+          "publishedUtc": "2026-12-09T02:40Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
         }
       ]
     }
