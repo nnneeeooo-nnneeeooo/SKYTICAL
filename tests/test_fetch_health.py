@@ -4,6 +4,7 @@ import io
 import json
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,40 @@ def response(status=200, text="", location=None):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_hosts_overlap_and_failed_feed_keeps_its_own_snapshot(self):
+        barrier = threading.Barrier(2, timeout=5)
+        sources = {key: {**common.SOURCES["faa"], "endpoint": "https://" + host + "/" + key}
+                   for key, host in [("first", "a.test"), ("second", "a.test"), ("other", "b.test")]}
+        sessions = {}
+
+        def fetch_source(session, key, spec, cache, raw_path, stamp):
+            sessions[key] = session
+            if key in {"first", "other"}:
+                barrier.wait()
+            if key == "second":
+                raise fetch.FetchError("fixture failure")
+            cache[key] = {"etag": key}
+            common.save_json(raw_path, {"ok": True, "items": [{"title": key}]})
+            return True
+
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            raw = directory / "raw"
+            raw.mkdir()
+            cache = raw / "_http_cache.json"
+            common.save_json(cache, {"second": {"etag": "old"}})
+            common.save_json(raw / "second.json", {"items": [{"title": "keep"}]})
+            with patch.object(fetch, "RAW_DIR", raw), patch.object(fetch, "DATA_DIR", directory), \
+                    patch.object(fetch, "CACHE_PATH", cache), patch.object(fetch, "SOURCES", sources), \
+                    patch.object(fetch, "_fetch_source", side_effect=fetch_source):
+                fetch.main()
+            self.assertIs(sessions["first"], sessions["second"])
+            self.assertIsNot(sessions["first"], sessions["other"])
+            self.assertEqual(common.load_json(cache, {}), {"first": {"etag": "first"}, "other": {"etag": "other"}})
+            self.assertEqual(common.load_json(raw / "second.json", {})["items"], [{"title": "keep"}])
+            rows = common.load_json(directory / "sources.json", [])
+            self.assertEqual([(r["key"], r["ok"]) for r in rows], [("first", True), ("second", False), ("other", True)])
+
     def test_publisher_survives_snapshot_and_dedupe_loading(self):
         stamp = datetime(2026, 10, 23, tzinfo=timezone.utc)
         raw = fetch._finalize([{

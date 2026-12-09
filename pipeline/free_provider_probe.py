@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import argparse
 import time
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import ExitStack
+from multiprocessing import get_context
 from datetime import timedelta
 
 import requests
@@ -128,7 +131,22 @@ def catalog(provider):
     raise ProviderError("model catalog pagination incomplete")
 
 
-def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
+def _validate_route(provider, fixture, validate, deadline, tries, *, collect_trace=False):
+    traces = []
+    started = time.monotonic()
+    try:
+        draft, facts = validate(provider, fixture, tries=tries, deadline=deadline,
+                                max_attempt_seconds=PROBE_SECONDS,
+                                **({"record_run": traces.append} if collect_trace else {}))
+        passed = isinstance(draft, dict) and draft.get("status") in {"publish", "publish_brief"} and bool(facts)
+        failure = None if passed else "probe_rejected"
+        diagnostic = "" if passed else "fixed source did not produce a publishable article"
+    except Exception as exc:
+        failure, diagnostic = classify_failure(exc), safe_failure_message(str(exc))
+    return provider, failure, diagnostic, traces, time.monotonic() - started
+
+
+def prepare_routes(providers, now, validate, *, force=False, time_budget=None, parallel=False):
     candidates = [provider for provider in providers
                   if model_route_allowed(provider.name, provider.model)]
     # This hosted NIM fallback receives exactly the same catalog and publication
@@ -153,12 +171,10 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
     # candidates. Cached admissions still keep the configured drafting order.
     probe_order = (sorted(candidates, key=lambda p: previous.get(p.label, {}).get("checkedUtc") or "")
                    if time_budget is not None else candidates)
+    pending = []
     for provider in probe_order:
         if not is_free_provider(provider) or not getattr(provider, "requires_verification", False):
             admitted.append(provider)
-            continue
-        if provider.name in blocked:
-            record(provider.label, failure=blocked[provider.name], diagnostic="platform cooldown", now=now)
             continue
         row = previous.get(provider.label)
         if not force and row and parse_iso(row["untilUtc"]) > now:
@@ -169,11 +185,20 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
             else:
                 print(f"free-probe: {provider.label} waiting until {row['untilUtc']}")
             continue
-        # Leave unchecked candidates for the next run without marking them down.
-        if deadline - time.monotonic() < 30:
-            deferred += 1
-            continue
-        try:
+        pending.append(provider)
+
+    def next_check(other_than=None):
+        nonlocal deferred
+        while pending:
+            if pending[0].name == other_than:
+                return None
+            provider = pending.pop(0)
+            if provider.name in blocked:
+                record(provider.label, failure=blocked[provider.name], diagnostic="platform cooldown", now=now)
+                continue
+            if deadline - time.monotonic() < 30:
+                deferred += 1
+                continue
             # Cloudflare's query returns only the requested model.
             catalog_key = provider.label if provider.name == "cloudflare" else provider.name
             if catalog_key not in catalogs:
@@ -182,9 +207,11 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
                         catalogs[catalog_key] = catalog(provider)
                 except (ProviderError, ValueError, TypeError) as exc:
                     # Some services deny catalog access while allowing inference.
-                    # A publication probe remains authoritative in that case.
                     catalogs[catalog_key] = None
                     print(f"free-probe: {provider.name} catalog unavailable: {safe_failure_message(exc)}")
+                except Exception as exc:
+                    apply_result(provider, classify_failure(exc), safe_failure_message(str(exc)))
+                    continue
             ids = catalogs[catalog_key]
             if ids is not None and provider.model not in ids:
                 record(provider.label, failure="model_unavailable", diagnostic="model absent from account catalog", now=now)
@@ -194,29 +221,73 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None):
             if deadline - started < 30:
                 deferred += 1
                 continue
-            tries = getattr(provider, "validation_attempts", 1) if time_budget is not None else 2
-            draft, facts = validate(provider, fixture, tries=tries,
-                                    deadline=min(deadline, started + (
-                                        PROBE_SECONDS if time_budget is not None else tries * PROBE_SECONDS)),
-                                    max_attempt_seconds=PROBE_SECONDS)
-            passed = (isinstance(draft, dict) and draft.get("status") in {"publish", "publish_brief"} and bool(facts))
-            if not passed:
-                record(provider.label, failure="probe_rejected", diagnostic="fixed source did not produce a publishable article", now=now)
-                print(f"free-probe: {provider.label} rejected fixed source")
-                continue
+            return provider
+
+    def apply_result(provider, kind, diagnostic):
+        if kind is None:
             record(provider.label, passed=True, now=now,
                    schema_mode=getattr(provider, "json_schema_mode", None))
             admitted.append(provider)
             print(f"free-probe: {provider.label} publication checks passed")
-        except Exception as exc:
-            kind = classify_failure(exc)
+        else:
             if kind == "auth" or (kind == "quota" and provider.name not in MODEL_QUOTA_PROVIDERS):
                 import provider_health
                 provider_health.mark_failure(provider.name, kind, now)
                 blocked[provider.name] = kind
-                admitted = [candidate for candidate in admitted if candidate.name != provider.name]
-            record(provider.label, failure=kind, diagnostic=str(exc), now=now)
-            print(f"free-probe: {provider.label} failed: {safe_failure_message(exc)}")
+                admitted[:] = [candidate for candidate in admitted if candidate.name != provider.name]
+            record(provider.label, failure=kind, diagnostic=diagnostic, now=now)
+            print(f"free-probe: {provider.label} failed: {diagnostic}")
+
+    def arguments(provider):
+        tries = getattr(provider, "validation_attempts", 1) if time_budget is not None else 2
+        allowance = PROBE_SECONDS if time_budget is not None else tries * PROBE_SECONDS
+        return provider, fixture, validate, min(deadline, time.monotonic() + allowance), tries
+
+    with ExitStack() as stack:
+        pool = None
+        while (first := next_check()) is not None:
+            other = None
+            future = None
+            # Only overlap independent accounts when two full validation slots
+            # fit. A single host still observes auth and quota failures in order.
+            if (parallel and time_budget is not None and pending and pending[0].name != first.name
+                    and deadline - time.monotonic() >= 2 * PROBE_SECONDS):
+                other = next_check(other_than=first.name)
+                if other is not None:
+                    if deadline - time.monotonic() < 2 * PROBE_SECONDS:
+                        pending.insert(0, other)
+                    else:
+                        try:
+                            if pool is None:
+                                pool = stack.enter_context(ProcessPoolExecutor(1, mp_context=get_context("spawn")))
+                            pair_started = time.monotonic()
+                            future = pool.submit(_validate_route, *arguments(other), collect_trace=True)
+                        except (RuntimeError, OSError) as exc:
+                            parallel = False
+                            pending.insert(0, other)
+                            print(f"free-probe: using serial checks ({type(exc).__name__})")
+            _, failure, diagnostic, _, first_seconds = _validate_route(*arguments(first))
+            apply_result(first, failure, diagnostic)
+            if future is not None:
+                # Workers run signal-based request deadlines on their main
+                # thread. Only the parent persists route state and usage.
+                try:
+                    finished, failure, diagnostic, traces, other_seconds = future.result()
+                except Exception as exc:
+                    # An interrupted or unserializable probe cannot admit the
+                    # route. Leave it eligible for a fresh check next round.
+                    parallel = False
+                    deadline -= PROBE_SECONDS
+                    print(f"free-probe: worker failed for {other.label} ({type(exc).__name__})")
+                    continue
+                other.__dict__.update(vars(finished))
+                import usage
+                for trace in traces:
+                    usage.record_run(trace)
+                apply_result(other, failure, diagnostic)
+                # Charge both calls against the original aggregate time budget.
+                overlap = first_seconds + other_seconds - (time.monotonic() - pair_started)
+                deadline -= max(0, overlap)
     if deferred:
         print(f"free-probe: deferred {deferred} unchecked routes to the next hourly run")
     admitted_labels = {provider.label for provider in admitted}

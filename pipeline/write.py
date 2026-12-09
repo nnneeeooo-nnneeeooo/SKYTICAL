@@ -1556,7 +1556,7 @@ class _RunTrace:
             self.data["attempts"][-1]["disabledForRun"] = True
 
     def finish(self, result: str, final_status: str, final_model=None,
-               article_id=None) -> None:
+               article_id=None, *, record_run=None) -> None:
         attempts = self.data["attempts"]
         labels = {row["label"] for row in attempts}
         self.data.update({
@@ -1575,7 +1575,7 @@ class _RunTrace:
         try:
             import usage as usage_ledger
 
-            usage_ledger.record_run(self.data)
+            (record_run or usage_ledger.record_run)(self.data)
         except Exception as exc:
             print(f"write: recent run ledger update failed "
                   f"({type(exc).__name__})")
@@ -1767,17 +1767,17 @@ def _editorial_audit(group, draft, writer, alive, deadline, free_first):
         return luna_editorial.audit(paid, draft, group), paid
 
 
-def _probe_draft(provider, group, **kwargs):
+def _probe_draft(provider, group, *, record_run=None, **kwargs):
     trace = _RunTrace("provider_probe", "article_probe", group)
     try:
         candidate, facts = _validated_draft(provider, group, run_trace=trace, **kwargs)
         passed = (candidate and candidate.get("status") in {"publish", "publish_brief"}
                   and build_article(candidate, group, now_utc(), set(), provider.label, facts))
         trace.finish("probe_verified" if passed else "probe_rejected",
-                     "publish" if passed else "reject", provider.label)
+                     "publish" if passed else "reject", provider.label, record_run=record_run)
         return (candidate, facts) if passed else (None, None)
     except Exception:
-        trace.finish("probe_failed", "retry_pending", provider.label)
+        trace.finish("probe_failed", "retry_pending", provider.label, record_run=record_run)
         raise
 
 
@@ -3414,7 +3414,7 @@ def main() -> None:
                   f"({type(exc).__name__}: {exc})")
         # Verified historical context is local and deterministic: load the
         # archive once, then retrieve at most three events per current group.
-        archive_articles = archive_context.load_archive_articles()
+        prepared_archive = archive_context.prepare_archive(archive_context.load_archive_articles())
         safe_groups = []
         run_traces = {}
         for group in groups:
@@ -3433,7 +3433,7 @@ def main() -> None:
                 continue
             archive_started = time.perf_counter()
             retrieval = archive_context.retrieve_archive_context(
-                group, articles=archive_articles)
+                group, prepared=prepared_archive)
             run_trace.add_duration("archiveRetrieval", archive_started)
             group["archiveContext"] = {
                 "archive_context_version":
@@ -3517,7 +3517,8 @@ def main() -> None:
             from free_provider_probe import prepare_routes
             providers = prepare_routes(
                 accounted_providers, now, _probe_draft,
-                time_budget=FREE_ROUTE_PROBE_SECONDS_PER_RUN if free_first else None)
+                time_budget=FREE_ROUTE_PROBE_SECONDS_PER_RUN if free_first else None,
+                parallel=free_first)
             prepared_routes = True
         draft_deadline = time.monotonic() + MAX_DRAFT_SECONDS_PER_RUN
         alive = list(providers)  # priority order; shrinks on auth/quota death
@@ -3843,7 +3844,7 @@ def main() -> None:
                  for p in providers):
             from free_provider_probe import prepare_routes
             providers = prepare_routes(accounted_providers, now, _probe_draft,
-                                       time_budget=FREE_ROUTE_PROBE_SECONDS_PER_RUN)
+                                       time_budget=FREE_ROUTE_PROBE_SECONDS_PER_RUN, parallel=True)
     if flight_queue and providers:
         remaining_flight = _process_flight_events(
             flight_queue, providers, dead_platforms, dead_auth, ai_calls,

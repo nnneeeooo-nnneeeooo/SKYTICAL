@@ -735,8 +735,13 @@ def load_archive_articles(articles_dir: Path = ARTICLES_DIR) -> list[dict]:
     return articles
 
 
+def prepare_archive(articles):
+    """Qualify this run's immutable archive snapshot once for all source groups."""
+    return [(_plain(row.get("id")) or None, *_candidate(row)) for row in articles]
+
+
 def retrieve_archive_context(group: dict, articles_dir: Path = ARTICLES_DIR,
-                             articles: list[dict] | None = None) -> dict:
+                             articles: list[dict] | None = None, *, prepared=None) -> dict:
     """Return qualified, ranked historical evidence for one source group."""
     result = {
         "archive_context_version": ARCHIVE_CONTEXT_VERSION,
@@ -763,10 +768,9 @@ def retrieve_archive_context(group: dict, articles_dir: Path = ARTICLES_DIR,
     }
     ranked = []
     conflicts = False
-    for raw in articles if articles is not None else load_archive_articles(
-            articles_dir):
-        event_id = _plain(raw.get("id")) or None
-        candidate, reason = _candidate(raw)
+    if prepared is None:
+        prepared = prepare_archive(articles if articles is not None else load_archive_articles(articles_dir))
+    for event_id, candidate, reason in prepared:
         if reason:
             result["excluded_candidates"].append({
                 "event_id": event_id, "reason": reason})

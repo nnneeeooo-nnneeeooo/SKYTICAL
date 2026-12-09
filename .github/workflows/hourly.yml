@@ -222,22 +222,26 @@ jobs:
           # same gate at render time, so hourly rebuilds need the var too
           BRIEFING_INCLUDE_ARTICLES: ${{ vars.BRIEFING_INCLUDE_ARTICLES }}
         run: |
-          python pipeline/fetch.py
-          python pipeline/news_search.py
-          python pipeline/dedupe.py
-          python pipeline/write.py
-          python pipeline/summary_guard.py
-          python pipeline/airport_codes.py
-          python pipeline/image_captions.py
-          python pipeline/images.py
+          timed() {
+            local TIMEFORMAT="hourly-stage $2 elapsed=%3R s"
+            time "$@"
+          }
+          timed python pipeline/fetch.py
+          timed python pipeline/news_search.py
+          timed python pipeline/dedupe.py
+          timed python pipeline/write.py
+          timed python pipeline/summary_guard.py
+          timed python pipeline/airport_codes.py
+          timed python pipeline/image_captions.py
+          timed python pipeline/images.py
           # Terra-assisted image selection is temporarily paused at Kass's request.
           # Existing images and the other automatic image stages remain enabled.
-          python pipeline/image_fallbacks.py
+          timed python pipeline/image_fallbacks.py
           python tests/test_image_captions.py
           python pipeline/image_qa.py
           # The saved Taipei date makes this one LLM-assisted refresh per day.
           # Missing/invalid model output falls back to published article titles.
-          python pipeline/search_prompts.py --daily-if-due
+          timed python pipeline/search_prompts.py --daily-if-due
           # Manual edits, briefings and code may have landed on the branch
           # while this run was drafting; deploys race (last wins). Replay this
           # run's data on the tip before building so the deploy keeps them.
@@ -272,7 +276,7 @@ jobs:
           fi
           # Locked photos and articles on the tip outrank this run's copy.
           python pipeline/data_merge.py guard "origin/${GITHUB_REF_NAME}"
-          python pipeline/build.py
+          timed python pipeline/build.py
           python pipeline/radar_snapshot.py --optional
 
       - name: Save published article embeddings
