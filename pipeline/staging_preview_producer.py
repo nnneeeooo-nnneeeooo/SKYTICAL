@@ -40,6 +40,7 @@ PRIVATE_PATH_COMPONENTS = frozenset({
     "data", "debug", ".git", ".github", ".aws", ".codex", ".agents",
     ".venv", "backup",
 })
+PRIVATE_ASSET_PREFIXES = ("admin", "manual", "copilot", "traffic-dashboard", "usage")
 PRIVATE_ASSET_NAMES = frozenset({
     "admin.css", "admin.js", "admin-core.js", "admin-entry.js",
     "manual.css", "manual.js", "manual-image-relation.js",
@@ -223,7 +224,9 @@ def _private_output_path(relative: PurePosixPath) -> bool:
         return True
     if GOOGLE_VERIFY_FILE.fullmatch(name):
         return True
-    if parts and parts[0] == "assets" and name in PRIVATE_ASSET_NAMES:
+    if parts and parts[0] == "assets" and (
+        name in PRIVATE_ASSET_NAMES or name.startswith(PRIVATE_ASSET_PREFIXES)
+    ):
         return True
     return False
 

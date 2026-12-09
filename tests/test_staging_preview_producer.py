@@ -54,6 +54,7 @@ def _fixture_repo(root: Path, *, missing_english: bool = False,
         "write('u/secret/index.html', 'private dashboard')",
         "write('assets/site.css', 'body { color: navy; }')",
         "write('assets/admin.js', 'private admin code')",
+        "write('assets/admin-activate.js', 'private admin code')",
         "write('assets/manual.js', 'private manual code')",
         "write('assets/copilot.js', 'private copilot code')",
         "write('assets/traffic-dashboard-app.html', 'private dashboard')",
@@ -117,7 +118,8 @@ def test_preview_zip_is_bilingual_root_relative_and_private_filtered(tmp_path):
         assert not any(
             name.startswith(("admin/", "m/", "u/"))
             or name in {
-                "assets/admin.js", "assets/manual.js", "assets/copilot.js",
+                "assets/admin.js", "assets/admin-activate.js",
+                "assets/manual.js", "assets/copilot.js",
                 "assets/traffic-dashboard-app.html",
             }
             for name in names
