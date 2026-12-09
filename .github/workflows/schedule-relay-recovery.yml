@@ -1,0 +1,64 @@
+name: schedule-relay-recovery
+
+# Restart only the scheduler after an abnormal relay exit. A recovery watchdog
+# failure is left to the native schedule so this event cannot loop on itself.
+
+on:
+  workflow_run:
+    workflows: ["schedule-relay"]
+    types: [completed]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: schedule-relay-recovery-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  restart-watchdog:
+    if: >-
+      contains(fromJSON('["failure","cancelled","timed_out"]'), github.event.workflow_run.conclusion) &&
+      contains(fromJSON('["schedule","workflow_dispatch","push"]'), github.event.workflow_run.event) &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.repository.full_name == github.repository &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      !startsWith(github.event.workflow_run.display_title, 'schedule-relay recovery ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch one recovery watchdog
+        uses: actions/github-script@v9
+        env:
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const failedRunId = Number(process.env.FAILED_RUN_ID);
+            if (!Number.isSafeInteger(failedRunId)) {
+              throw new Error("workflow_run payload is missing a valid run id");
+            }
+            const { owner, repo } = context.repo;
+            const title = `schedule-relay recovery ${failedRunId}`;
+            const prior = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "schedule-relay.yml",
+              branch: "main",
+              event: "workflow_dispatch",
+              per_page: 100
+            });
+            if (prior.data.workflow_runs.some(run => run.display_title === title)) {
+              core.info(`Recovery watchdog already exists for relay run ${failedRunId}`);
+              return;
+            }
+            // Start at recovery time. Replaying the failed run's window could
+            // repeat a child dispatch whose API response was lost.
+            await github.rest.actions.createWorkflowDispatch({
+              owner,
+              repo,
+              workflow_id: "schedule-relay.yml",
+              ref: "main",
+              inputs: {
+                recovery_from: String(failedRunId)
+              }
+            });
