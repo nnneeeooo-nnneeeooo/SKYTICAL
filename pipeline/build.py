@@ -1430,7 +1430,7 @@ def prep_article(raw):
             raw.get("writer"), raw.get("writerModels")) or roundup_writer_credit(raw),
         "available_languages": available_languages,
         "briefing_copy_digest": briefing_article_digest(raw),
-        "briefing_editorial_override": raw.get("_editorial_override") is True,
+        "editorial_override": raw.get("_editorial_override") is True,
         "article_format": (
             raw.get("articleFormat")
             if raw.get("articleFormat") in ("brief", "roundup", "announcement")
@@ -2511,9 +2511,10 @@ def agg_flashes(views):
     return out
 
 
-def prep_flashes(raw, known_ids, article_times=None):
+def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None):
     out = []
     article_times = article_times or {}
+    editorial_articles = editorial_articles or {}
     if not isinstance(raw, list):
         if raw is not None:
             print("build: flashes.json malformed — ignored")
@@ -2535,6 +2536,15 @@ def prep_flashes(raw, known_ids, article_times=None):
         if isinstance(aid, str) and aid not in known_ids:
             # A hidden/archived article must not leave an orphan ticker item.
             continue
+        # Explicit editorial corrections own the LIVE copy for linked articles.
+        # Leave hand-written flashes and missing translations alone.
+        article = editorial_articles.get(aid) if isinstance(aid, str) else None
+        if article:
+            languages = article["available_languages"]
+            if "zh" in languages:
+                zh = article["zh"]["title"] or zh
+            if "en" in languages:
+                en = article["en"]["title"] or en
         dt, date_only = article_times.get(aid, (dt, False)) if isinstance(aid, str) else (dt, False)
         out.append({
             "time": (dt.astimezone(TPE).strftime("%m/%d") if date_only
@@ -2813,7 +2823,7 @@ def brief_item_view(item, lang: str, published_ids, article_lookup=None):
     # Reject unversioned or stale model copy even when its saved keyword exists.
     # Editorial overrides always own the visible copy, including cached editions.
     use_article = bool(digest and (
-        article.get("briefing_editorial_override")
+        article.get("editorial_override")
         or item.get("article_copy_digest") != digest
         or not item.get("writer_evidence")))
     keyword = ""
@@ -4305,11 +4315,15 @@ def main() -> int:
     related_ids = related_articles(
         articles, refresh=os.environ.get("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS") == "true")
     published_ids = {a["id"] for a in articles}
-    flashes = prep_flashes(load_json(DATA_DIR / "flashes.json", None),
-                           published_ids, {
-                               a["id"]: (a["news_dt"], a["news_date_only"])
-                               for a in articles if a["news_dt"] != a["published_dt"]
-                           })
+    flashes = prep_flashes(
+        load_json(DATA_DIR / "flashes.json", None),
+        published_ids,
+        {
+            a["id"]: (a["news_dt"], a["news_date_only"])
+            for a in articles if a["news_dt"] != a["published_dt"]
+        },
+        editorial_articles={a["id"]: a for a in articles if a.get("editorial_override")},
+    )
     flashes = major_operational_flashes(flashes, articles, now)
     incidents = prep_incidents(load_json(DATA_DIR / "incidents.json", None))
     sources = merged_sources(load_json(DATA_DIR / "sources.json", []))
