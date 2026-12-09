@@ -14496,12 +14496,12 @@
         "https://www.cna.com.tw/news/ahel/202612090081.aspx"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-09T05:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-09T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T11:46Z",
+      "nextRetryUtc": "2026-12-09T13:46Z",
       "title": "長榮航空工會陳情大量聘外籍空服員排擠本國勞工 勞動部將邀協商"
     },
     "0a51bd589d2b5fa25790f59a": {
@@ -14820,7 +14820,7 @@
         "https://www.reuters.com/world/middle-east/iran-war-airspace-curbs-forced-airlines-fly-extra-733-million-kilometers-iata-2026-12-09"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -14830,8 +14830,8 @@
           "updatedUtc": "2026-12-09T02:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T09:46Z",
-      "nextRetryUtc": "2026-12-09T11:46Z",
+      "updatedUtc": "2026-12-09T11:46Z",
+      "nextRetryUtc": "2026-12-09T17:46Z",
       "failureClass": "provider_failure",
       "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
     },
@@ -15161,6 +15161,55 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T12:46Z",
       "title": "Airbus forecasts China's growing services market to more than double by 2045"
+    },
+    "9d7ddf3da3975e46e04bec7c": {
+      "sourceUrls": [
+        "https://simpleflying.com/qantas-surprising-12-hour-nonstop-flights"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T11:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T17:46Z",
+      "title": "Qantas' Surprising 12-Hour Nonstop Australia Flights: Why This Route Exists",
+      "items": [
+        {
+          "url": "https://simpleflying.com/qantas-surprising-12-hour-nonstop-flights/",
+          "title": "Qantas' Surprising 12-Hour Nonstop Australia Flights: Why This Route Exists",
+          "summary": "The carrier has flown it for four years, with 42% more capacity coming in 2027...",
+          "publishedUtc": "2026-12-09T11:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "d35d8a95caae23e3416f4c79": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/air-india-first-airbus-a350-1000-delivery"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T13:46Z",
+      "title": "Air India’s first Airbus A350-1000 arrives – but it’s not the one originally planned News"
+    },
+    "7b4e850b576ffef3d59dd406": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/sabre-survey-ai-flight-rebooking-holiday-delays"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-09T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T13:46Z",
+      "title": "Would you let AI rebook your holiday flight? Many US passengers would News"
     }
   }
 }
