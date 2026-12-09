@@ -14124,13 +14124,23 @@
         "https://simpleflying.com/why-pilots-sometimes-taxi-1-engine-before-takeoff"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-08T20:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T01:05Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T22:46Z",
-      "title": "Why Pilots Sometimes Taxi Aircraft With Only 1 Engine On Before Takeoff"
+      "nextRetryUtc": "2026-12-09T07:05Z",
+      "title": "Why Pilots Sometimes Taxi Aircraft With Only 1 Engine On Before Takeoff",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-pilots-sometimes-taxi-1-engine-before-takeoff/",
+          "title": "Why Pilots Sometimes Taxi Aircraft With Only 1 Engine On Before Takeoff",
+          "summary": "Some conditions allow pilots to taxi with a single engine to reduce fuel burn, although they commonly need to use both.",
+          "publishedUtc": "2026-12-08T19:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "2a0de869855b80677dc38193": {
       "sourceUrls": [
@@ -14162,13 +14172,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/amac-aerospace-first-mro-acj319-gogo-galileo-fdx"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-08T20:55Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-09T01:05Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-08T22:55Z",
+      "nextRetryUtc": "2026-12-09T03:05Z",
       "title": "AMAC Aerospace becomes ‘first MRO’ to fit ACJ319 with Gogo Galileo FDX"
     },
     "314aa4f000ff8dacd810d31f": {
@@ -14437,6 +14447,32 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-09T02:46Z",
       "title": "European Emissions Trading System Expansion Adds EUR 2.4 Billion to Airline Costs"
+    },
+    "a156a6485da427ccfd939ec3": {
+      "sourceUrls": [
+        "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-09T01:05Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T03:05Z",
+      "title": "Airline Margins Will Be Squeezed in 2027"
+    },
+    "5630c4a9254e7344b5ba2dc8": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/allegiant-international-flights-sun-country-2028"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-09T01:05Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-09T03:05Z",
+      "title": "Allegiant plans international flights from US bases by end of 2028"
     }
   }
 }
