@@ -15621,29 +15621,6 @@
       "nextRetryUtc": "2026-12-09T22:46Z",
       "title": "Boeing jetliner deliveries dip in November"
     },
-    "94a04fd1416789989f0e6f44": {
-      "sourceUrls": [
-        "https://www.47news.jp/15355886.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-09T21:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T03:46Z",
-      "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動",
-      "items": [
-        {
-          "url": "https://www.47news.jp/15355886.html",
-          "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動",
-          "summary": "",
-          "publishedUtc": "2026-12-09T19:00Z",
-          "source": "47NEWS",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "821cb4a9bb36ce7b5113437e": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/more-drones-fewer-tanks-denmark-adapts-changed-warfare-technology-2026-12-08"
@@ -15713,13 +15690,23 @@
         "https://simpleflying.com/northwest-airlines-flight-nearly-left-fighter-jets-scrambling-pilots-overshot-minneapolis-150-miles"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T22:06Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-10T01:20Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T00:06Z",
-      "title": "When A Northwest Airlines Flight Nearly Left Fighter Jets Scrambling Because Pilots Overshot Minneapolis By 150 Miles"
+      "nextRetryUtc": "2026-12-10T07:20Z",
+      "title": "When A Northwest Airlines Flight Nearly Left Fighter Jets Scrambling Because Pilots Overshot Minneapolis By 150 Miles",
+      "items": [
+        {
+          "url": "https://simpleflying.com/northwest-airlines-flight-nearly-left-fighter-jets-scrambling-pilots-overshot-minneapolis-150-miles/",
+          "title": "When A Northwest Airlines Flight Nearly Left Fighter Jets Scrambling Because Pilots Overshot Minneapolis By 150 Miles",
+          "summary": "What should have been a simple cruise almost ended in disaster.",
+          "publishedUtc": "2026-12-09T22:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "6c8dc1389f4772c37dbc9697": {
       "sourceUrls": [
@@ -15775,13 +15762,23 @@
         "https://simpleflying.com/breeze-airways-scrapping-7-year-old-airbus-a220-300-never-actually-flew"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-09T22:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-10T01:20Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T00:46Z",
-      "title": "Breeze Airways Scrapping 7-Year-Old Airbus A220-300 That It Never Actually Flew"
+      "nextRetryUtc": "2026-12-10T07:20Z",
+      "title": "Breeze Airways Scrapping 7-Year-Old Airbus A220-300 That It Never Actually Flew",
+      "items": [
+        {
+          "url": "https://simpleflying.com/breeze-airways-scrapping-7-year-old-airbus-a220-300-never-actually-flew/",
+          "title": "Breeze Airways Scrapping 7-Year-Old Airbus A220-300 That It Never Actually Flew",
+          "summary": "A former EgyptAir A220 transferred to Breeze for spare engines is now being dismantled for parts.",
+          "publishedUtc": "2026-12-09T22:23Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "ca30026a9a53cb00e863a1f0": {
       "sourceUrls": [
@@ -15890,6 +15887,71 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "94a04fd1416789989f0e6f44": {
+      "sourceUrls": [
+        "https://www.47news.jp/15355886.html",
+        "https://www.shikoku-np.co.jp/dg/article.aspx?id=K2026121000000000900"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-09T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T01:20Z",
+      "nextRetryUtc": "2026-12-10T07:20Z",
+      "failureClass": "source_insufficient",
+      "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動｜四国新聞WEB朝刊",
+      "items": [
+        {
+          "url": "https://www.shikoku-np.co.jp/dg/article.aspx?id=K2026121000000000900",
+          "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動｜四国新聞WEB朝刊",
+          "summary": "",
+          "publishedUtc": "2026-12-09T22:02Z",
+          "source": "四国新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15355886.html",
+          "title": "高松南署など 交通事故や詐欺、注意を呼びかけ 高松空港で啓発活動",
+          "summary": "",
+          "publishedUtc": "2026-12-09T19:00Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "646546384f49a83477022b9a": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/airbus-a220-scrapped-spare-parts-2027"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T01:20Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T03:20Z",
+      "title": "Up to 10 more Airbus A220s could be scrapped for parts in 2027 – here’s why News"
+    },
+    "9a9d752e118434e20ef729b0": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/india-bharat-forge-consortium-amca-stealth-fighter"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T01:20Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T03:20Z",
+      "title": "Bharat Forge-led consortium wins race to build India’s AMCA stealth fighter News"
     }
   }
 }
