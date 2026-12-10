@@ -1,32 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "0aa78454b054987ff634c01d": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-unique-airbus-a321neo-subfleet-unavoidably-breaks-consistency"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-10T04:23Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-10T06:23Z",
-      "title": "American Airlines Has A Unique Airbus A321neo Subfleet That Unavoidably Breaks Daily Consistency"
-    },
-    "76fa4e701f2c2e9d294c1e8e": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-1st-a350-1000-spotted-debut-june-2027"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-10T04:23Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-10T06:23Z",
-      "title": "Delta’s 1st A350-1000 Spotted In Full Livery Ahead Of June 2027 Debut"
-    },
     "c8f3af8d0f5ef4991e638e2e": {
       "sourceUrls": [
         "https://simpleflying.com/airbus-a350-stacks-up-against-boeing-777x-next-decade-long-haul-flying"
@@ -11750,7 +11724,7 @@
         "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04"
       ],
       "contentFailures": 0,
-      "serviceFailures": 17,
+      "serviceFailures": 18,
       "status": "waiting",
       "history": [
         {
@@ -11760,8 +11734,8 @@
           "updatedUtc": "2026-12-05T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-09T22:46Z",
-      "nextRetryUtc": "2026-12-10T04:46Z",
+      "updatedUtc": "2026-12-10T04:46Z",
+      "nextRetryUtc": "2026-12-10T10:46Z",
       "failureClass": "source_insufficient",
       "title": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
       "items": [
@@ -15979,37 +15953,14 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612100042.aspx"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-10T02:46Z",
+      "updatedUtc": "2026-12-10T04:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T04:46Z",
+      "nextRetryUtc": "2026-12-10T10:46Z",
       "title": "星宇航空日本熊本航線載客率達8成 攜手當地甜點推觀光"
-    },
-    "719ae74c576801b9910b9ee8": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-10T02:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T08:46Z",
-      "title": "女満別-羽田便が仙台空港に緊急着陸 乗客は全員避難（tbc東北放送）",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
-          "title": "女満別-羽田便が仙台空港に緊急着陸 乗客は全員避難（tbc東北放送）",
-          "summary": "",
-          "publishedUtc": "2026-12-10T02:36Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "b36bb46c0340a8518425b49b": {
       "sourceUrls": [
@@ -16139,6 +16090,71 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "719ae74c576801b9910b9ee8": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
+        "https://newsdig.tbs.co.jp/articles/-/3147155"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T02:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T04:46Z",
+      "nextRetryUtc": "2026-12-10T10:46Z",
+      "failureClass": "source_insufficient",
+      "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難",
+      "items": [
+        {
+          "url": "https://newsdig.tbs.co.jp/articles/-/3147155",
+          "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難",
+          "summary": "",
+          "publishedUtc": "2026-12-10T02:35Z",
+          "source": "TBS NEWS DIG",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
+          "title": "女満別-羽田便が仙台空港に緊急着陸 乗客は全員避難（tbc東北放送）",
+          "summary": "",
+          "publishedUtc": "2026-12-10T02:36Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "f8f40ecde934116bcbf0ef9d": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/afe/202612100107.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T04:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "軍工股起飛台船漢翔走強 華航領漲航空族群"
+    },
+    "9da5ec3a874ef71f55c0956f": {
+      "sourceUrls": [
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-30-nov-to-4-dec-2026"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T04:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "Airbus reports share buyback transactions 30 Nov. to 4 Dec. 2026"
     }
   }
 }

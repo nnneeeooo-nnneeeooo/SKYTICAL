@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-10T04:09Z",
       "untilUtc": "2026-12-10T04:10Z",
+      "checkedUtc": "2026-12-10T04:09Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "verified",
-      "untilUtc": "2026-12-10T04:46Z",
-      "checkedUtc": "2026-12-09T04:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-10T04:46Z",
+      "untilUtc": "2026-12-10T10:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "entity evidence quote not found in current source: locations='Mount Pennsylvania'",
       "probeVersion": 4,
       "schemaMode": null
     }
