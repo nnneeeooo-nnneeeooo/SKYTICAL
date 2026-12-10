@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-10T20:46Z",
       "untilUtc": "2026-12-10T21:36Z",
+      "checkedUtc": "2026-12-10T20:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -219,10 +219,10 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T19:46Z",
-      "checkedUtc": "2026-12-10T13:46Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "checkedUtc": "2026-12-10T21:46Z",
+      "untilUtc": "2026-12-10T22:36Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },

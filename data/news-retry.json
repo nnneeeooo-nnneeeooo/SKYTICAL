@@ -16291,13 +16291,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/switch-on-13000-airbus-jets-could-cause-accidental-engine-shutdown-says-taic"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T13:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-10T21:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T19:46Z",
+      "nextRetryUtc": "2026-12-10T23:46Z",
       "title": "Switch on 13,000+ Airbus jets could cause accidental engine shutdown, says TAIC"
     },
     "375c65e58ea495195e05cf62": {
@@ -16535,12 +16535,12 @@
         "https://simpleflying.com/why-composite-fuselages-struggle-mroe-aircraft-paint-adhesion-durability-aluminum"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T14:46Z",
+      "updatedUtc": "2026-12-10T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T20:46Z",
+      "nextRetryUtc": "2026-12-11T03:46Z",
       "title": "Why Composite Fuselages Struggle More With Aircraft Paint Adhesion & Durability Compared To Aluminum",
       "items": [
         {
@@ -17052,6 +17052,52 @@
           "publishedUtc": "2026-12-10T20:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "ba2e1196b93b98a4f2a0562f": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-767-flown-44-years-still-rolls-off-line-tanker"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T03:46Z",
+      "title": "The Boeing 767 Has Flown For 44 Years & Still Rolls Off The Line As A Tanker",
+      "items": [
+        {
+          "url": "https://simpleflying.com/boeing-767-flown-44-years-still-rolls-off-line-tanker/",
+          "title": "The Boeing 767 Has Flown For 44 Years & Still Rolls Off The Line As A Tanker",
+          "summary": "The enduring mission of Boeing's first two-pilot widebody jet keeping a historic line open.",
+          "publishedUtc": "2026-12-10T21:01Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "ea73d439ef978338264fdf3a": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/24424/pdf"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T03:46Z",
+      "title": "LAX84RA248 Preliminary Report",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/24424/pdf",
+          "title": "LAX84RA248 Preliminary Report",
+          "summary": "",
+          "publishedUtc": "2026-12-06T14:25Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
