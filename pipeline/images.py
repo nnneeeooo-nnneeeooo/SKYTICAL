@@ -705,7 +705,7 @@ def lookup_commons(query: str, require_tokens: list[str],
                    prefer_recent: bool = False, prefer_landscape: bool = False,
                    required_model: str | None = None,
                    reject_title_re=None, article=None, usage=None,
-                   all_matches=False):
+                   all_matches=False, require_documented_aircraft=False):
     """First freely-licensed Commons bitmap matching the query.
 
     require_tokens: title tokens used to reject unrelated search results.
@@ -758,6 +758,14 @@ def lookup_commons(query: str, require_tokens: list[str],
                 continue
             artist = _strip_html(
                 str((meta.get("Artist") or {}).get("value") or ""))[:80]
+            license_url = str((meta.get("LicenseUrl") or {}).get("value") or "")
+            if require_documented_aircraft and (
+                    not _aircraft_types_in_text(title)
+                    or not artist
+                    or not re.fullmatch(
+                        r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/[1-4]\.0|publicdomain/zero/1\.0)/?",
+                        license_url)):
+                continue
             candidate = {
                 "url": str(thumb),
                 "link": str(info.get("descriptionshorturl")
@@ -771,6 +779,8 @@ def lookup_commons(query: str, require_tokens: list[str],
                 "description": title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " "),
                 "photoYear": photo_year,
             }
+            if require_documented_aircraft:
+                candidate["licenseUrl"] = license_url
             if article is not None and not existing_image_matches(article, candidate):
                 continue
             count = (usage or {}).get(image_key(candidate), 0)
@@ -792,6 +802,18 @@ def lookup_commons(query: str, require_tokens: list[str],
     if all_matches:
         return [row[-1] for row in sorted(candidates, key=lambda row: row[:-1], reverse=True)]
     return max(candidates, key=lambda row: row[:-1])[-1] if candidates else None
+
+
+def lookup_commons_airline_exterior(article, airline, *, usage=None, all_matches=False):
+    title_name = airline.replace('"', " ").strip()
+    if not title_name:
+        return [] if all_matches else None
+    return lookup_commons(
+        f'intitle:"{title_name}"', [airline], subject=airline,
+        min_year=_article_year(article)-GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
+        prefer_recent=True, prefer_landscape=True,
+        reject_title_re=_BAD_AIRLINE_IMAGE_RE, article=article, usage=usage,
+        all_matches=all_matches, require_documented_aircraft=True)
 
 
 def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None:
@@ -870,6 +892,8 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None
                 min_year=_article_year(article)-GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
                 prefer_recent=True, prefer_landscape=True,
                 reject_title_re=_BAD_AIRLINE_IMAGE_RE)
+            if not photo and role != "cargo":
+                photo = attempt(lookup_commons_airline_exterior, article, airline, usage=usage)
     else:
         org = find_org(article)
         if org:

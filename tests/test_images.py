@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO / "pipeline"))
 import images  # noqa: E402
 import build  # noqa: E402
 from common import now_utc  # noqa: E402
+from image_galleries import collect as collect_gallery  # noqa: E402
 
 CHECKS = 0
 FAILED = 0
@@ -55,6 +56,7 @@ class FakeHttp:
         self.calls = []
         self.planespotters = FakeResp(200, {"photos": []})
         self.commons = FakeResp(200, {})
+        self.commons_queries = {}
         self.source_pages = {}
 
     def get(self, url, **kwargs):
@@ -63,7 +65,7 @@ class FakeHttp:
             return self.planespotters
         if url in self.source_pages:
             return self.source_pages[url]
-        return self.commons
+        return self.commons_queries.get((kwargs.get("params") or {}).get("gsrsearch"), self.commons)
 
 
 fake = FakeHttp()
@@ -323,6 +325,39 @@ generic_exterior = images.lookup_commons(
 check("generic airline fallback rejects a newer cabin file in favor of exterior aircraft",
       generic_exterior["url"]
       == "https://upload.wikimedia.org/china-exterior-2025.jpg")
+
+spicejet = make_article("a-spicejet", "SpiceJet extends flight suspensions")
+spicejet["entities"]["airlines"] = ["SpiceJet"]
+photo_metadata = {
+    "DateTimeOriginal": {"value": "2022-03-25"},
+    "LicenseShortName": {"value": "CC BY-SA 2.0"},
+    "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/2.0"},
+    "Artist": {"value": "Anna Zvereva"},
+}
+spicejet_title = 'filetype:bitmap intitle:"SpiceJet"'
+fake.commons_queries = {
+    "filetype:bitmap SpiceJet aircraft exterior": FakeResp(),
+    spicejet_title: FakeResp(200, {"query": {"pages": {
+        "1": {"title": "File:SpiceJet bus at Chennai International Airport.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/bus.jpg",
+                             "extmetadata": photo_metadata}]},
+        "2": {"title": "File:SpiceJet Boeing 737-8 MAX without reuse evidence.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/unverified.jpg",
+                             "extmetadata": {**photo_metadata, "LicenseUrl": {}}}]},
+        "3": {"title": "File:SpiceJet Boeing 737-8 MAX VT-MXK.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/spicejet-737.jpg",
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:SpiceJet.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}}),
+}
+fallback_photo = images.resolve_image(spicejet)
+check("carrier title fallback recovers an attributed exterior aircraft, not a bus or unlicensed result",
+      fallback_photo is not None
+      and fallback_photo["url"] == "https://upload.wikimedia.org/spicejet-737.jpg"
+      and fallback_photo["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/2.0")
+check("gallery uses the same title fallback for missing first images",
+      collect_gallery(spicejet) == [fallback_photo])
+fake.commons_queries = {}
 
 fake.commons = FakeResp(200, {"query": {"pages": {
     "1": {"index": 0,
