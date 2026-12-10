@@ -47,13 +47,13 @@
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash": {
-      "status": "verified",
-      "checkedUtc": "2026-12-10T11:46Z",
-      "untilUtc": "2026-12-11T11:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-10T12:54Z",
+      "untilUtc": "2026-12-10T18:54Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T04:10Z",
-      "checkedUtc": "2026-12-10T04:09Z",
+      "untilUtc": "2026-12-10T12:47Z",
+      "checkedUtc": "2026-12-10T12:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T04:10Z",
-      "checkedUtc": "2026-12-10T04:09Z",
+      "untilUtc": "2026-12-10T12:47Z",
+      "checkedUtc": "2026-12-10T12:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -363,10 +363,10 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T10:46Z",
-      "checkedUtc": "2026-12-10T04:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "entity evidence quote not found in current source: locations='Mount Pennsylvania'",
+      "untilUtc": "2026-12-10T18:46Z",
+      "checkedUtc": "2026-12-10T12:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 4,
       "schemaMode": null
     }

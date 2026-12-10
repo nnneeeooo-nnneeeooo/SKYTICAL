@@ -1,6 +1,178 @@
 {
   "lastEdition": "2026-12-10-18",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-10T12:46Z",
+      "routeReason": "published_short_excerpt",
+      "sourceGroupId": "",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261210-1246-world-s-oldest-boeing-737-800-completes",
+        "publishedUtc": "2026-12-10T12:46Z",
+        "cat": "biz",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/95_lh_worlds-oldest-boeing-737-800-final-week-tracked_h_site-copy.jpg",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "全球最老波音737-800完成最後飛行 Jet2引進A321neo",
+          "summary": "全球最老波音737-800退役；Jet2以空中巴士A321neo替換舊機",
+          "body": [
+            "航空媒體 Simple Flying 報導，全球現役最古老的波音737-800客機已完成最後一次飛行。該架飛機最初作為波音公司的原型機使用，隨後轉為歐洲度假航線的主力機種。",
+            "隨著機隊更新計畫推進，航空公司 Jet2 正逐步引進空中巴士 A321neo 新世代客機，用以替換旗下較舊的波音737系列機型。",
+            "根據過往公開紀錄，Jet2 曾於2026年10月退役一架機齡29年的波音737-800客機，結束該型號當時全球現役最古老飛機的飛行生涯。"
+          ]
+        },
+        "en": {
+          "title": "World's Oldest Boeing 737-800 Completes Final Flight as Jet2 Retires Older Fleet",
+          "summary": "World's oldest Boeing 737-800 completes final flight as Jet2 replaces older fleet with Airbus A321neos.",
+          "body": [
+            "A report published by aviation news outlet Simple Flying confirms that the world's oldest Boeing 737-800 aircraft has completed its final flight. The aircraft initially served as a Boeing test prototype before being deployed as a primary workhorse for European holiday flights.",
+            "As part of its fleet renewal strategy, leisure airline Jet2 is replacing its older Boeing 737 aircraft with new Airbus A321neo passenger jets.",
+            "According to verified historical records from October 2026, Jet2 retired a 29-year-old Boeing 737-800 aircraft, ending the flying career of the oldest plane of its type then still in service worldwide."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — The World's Oldest Boeing 737-800 Has Flown Its Last Flight",
+            "url": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          },
+          {
+            "name": "Archive: Aerospace Global News — Jet2 retires world’s oldest Boeing 737-800 after 29 years — a-20261028-2122-jet2-retires-worlds-oldest-boeing-737800",
+            "url": "https://aerospaceglobalnews.com/news/jet2-retires-worlds-oldest-boeing-737-800/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-10T12:00Z",
+        "writer": "gemini:gemini-3.5-flash",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Simple Flying reported that the world's oldest Boeing 737-800 has completed its last flight.",
+            "sourceQuote": "The World's Oldest Boeing 737-800 Has Flown Its Last Flight",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "Jet2 is replacing its older 737 aircraft with Airbus A321neos.",
+            "sourceQuote": "explain why Jet2 is replacing its older 737s with Airbus A321neos.",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The aircraft transitioned from a Boeing prototype to a European holiday workhorse.",
+            "sourceQuote": "explore its remarkable journey from Boeing prototype to European holiday workhorse",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "Jet2 retired a 29-year-old Boeing 737-800, ending the flying career of the oldest aircraft of its type still in service worldwide.",
+            "sourceQuote": "Jet2 has retired a 29-year-old Boeing 737-800 , ending the flying career of the oldest aircraft of its type still in service worldwide.",
+            "sourceUrl": "https://aerospaceglobalnews.com/news/jet2-retires-worlds-oldest-boeing-737-800/",
+            "evidenceScope": "archive",
+            "archiveEventId": "a-20261028-2122-jet2-retires-worlds-oldest-boeing-737800",
+            "archiveContext": true
+          }
+        ],
+        "archiveContext": {
+          "archive_context_version": 1,
+          "context_id": "e89036dc117f166b",
+          "selected_events": [
+            {
+              "event_id": "a-20261028-2122-jet2-retires-worlds-oldest-boeing-737800",
+              "relationship_type": "programme_background",
+              "relationship_evidence": [
+                "same aircraft model: BOEING 737-800",
+                "same named core entity: airbus, boeing, jet2",
+                "archive predates source by 43 day(s)"
+              ],
+              "relationship_tier": 2,
+              "confidence_score": 89,
+              "confidence_reason": "tier 2; 3 deterministic evidence item(s); 43 day(s) apart",
+              "event_date": "2026-10-28",
+              "source_name": "Aerospace Global News — Jet2 retires world’s oldest Boeing 737-800 after 29 years",
+              "source_url": "https://aerospaceglobalnews.com/news/jet2-retires-worlds-oldest-boeing-737-800/",
+              "facts": [
+                {
+                  "claim": "Jet2 retired a 29‐year‐old Boeing 737‐800 (registration G‐GDFD), the oldest of its type still in service worldwide.",
+                  "source_quote": "Jet2 has retired a 29-year-old Boeing 737-800 , ending the flying career of the oldest aircraft of its type still in service worldwide.",
+                  "source_url": "https://aerospaceglobalnews.com/news/jet2-retires-worlds-oldest-boeing-737-800/",
+                  "source_name": "Aerospace Global News — Jet2 retires world’s oldest Boeing 737-800 after 29 years"
+                }
+              ]
+            }
+          ]
+        },
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Boeing",
+            "Airbus"
+          ],
+          "airlines": [
+            "Jet2"
+          ],
+          "aircraft_models": [
+            "Boeing 737-800",
+            "Airbus A321neos"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Boeing",
+            "sourceQuote": "explore its remarkable journey from Boeing prototype to European holiday workhorse",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Airbus",
+            "sourceQuote": "Jet2 is replacing its older 737s with Airbus A321neos.",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          },
+          {
+            "entityType": "airlines",
+            "value": "Jet2",
+            "sourceQuote": "Jet2 is replacing its older 737s with Airbus A321neos.",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Boeing 737-800",
+            "sourceQuote": "The World's Oldest Boeing 737-800 Has Flown Its Last Flight",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Airbus A321neos",
+            "sourceQuote": "Jet2 is replacing its older 737s with Airbus A321neos.",
+            "sourceUrl": "https://simpleflying.com/video/the-world-s-oldest-boeing-737-800-has-flown-its-last-flight/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": "a-20261210-1246-world-s-oldest-boeing-737-800-completes"
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
