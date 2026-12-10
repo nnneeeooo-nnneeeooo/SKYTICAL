@@ -58,6 +58,9 @@ def main():
         quota = probe.record('groq:daily', failure='quota', now=now)
         assert probe.parse_iso(limited['untilUtc']) == now + timedelta(minutes=1)
         assert probe.parse_iso(quota['untilUtc']) == now + timedelta(hours=6)
+        for kind in ('timeout', 'connection', 'http_error', 'provider_failure'):
+            transient = probe.record(f'nvidia:{kind}', failure=kind, now=now)
+            assert probe.parse_iso(transient['untilUtc']) == now + timedelta(minutes=50)
         assert probe.PROBE_VERSION == 3
     print('PASS native schema, finite Retry-After, one retry, quota isolation, accounting and minute cooldown')
 
