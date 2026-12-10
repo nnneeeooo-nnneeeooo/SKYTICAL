@@ -827,6 +827,23 @@ def lookup_commons_airline_exterior(article, airline, *, usage=None, all_matches
         all_matches=all_matches, require_documented_aircraft=True)
 
 
+def _search_commons_category(subject):
+    try:
+        response = requests.get(COMMONS_API, headers=HEADERS, timeout=TIMEOUT,
+                                params={"action": "query", "format": "json",
+                                        "list": "search", "srnamespace": 14,
+                                        "srlimit": 1, "srsearch": subject})
+        if response.status_code == 200:
+            results = ((response.json() or {}).get("query") or {}).get("search") or []
+            if results:
+                title = str(results[0].get("title") or "")
+                if title.startswith("Category:"):
+                    return title.removeprefix("Category:").replace('"', " ").strip()
+    except (RequestException, ValueError):
+        return None
+    return None
+
+
 def commons_stock_candidates(article, *, usage=None, include_text=False):
     """Find category candidates; category membership is not subject evidence."""
     if article.get("cat") == "mil" or article.get("articleFormat") == "roundup":
@@ -897,14 +914,24 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
     if registration:
         queries = list(dict.fromkeys([f'intitle:"{registration}"', *queries]))
         tokens = [*tokens, registration]
-    if airline and model and not airport_story:
-        carrier = airline.replace('"', " ").strip()
-        queries = [f'{query} intitle:"{carrier}"' for query in queries]
-    for query in queries:
+    def search(query):
+        if airline and model and not airport_story:
+            carrier = airline.replace('"', " ").strip()
+            query = f'{query} intitle:"{carrier}"'
         yield from lookup_commons(
             query, tokens, subject=label, require_all=True, prefer_recent=True,
             prefer_landscape=True, article=article, usage=usage, all_matches=True,
             require_documented_license=True, **options) or []
+
+    found = False
+    for query in queries:
+        for candidate in search(query):
+            found = True
+            yield candidate
+    if not found and category and subject != registration:
+        resolved = _search_commons_category(category)
+        if resolved and resolved.casefold() != category.casefold():
+            yield from search(f'deepcat:"{resolved}"')
 
 
 def lookup_commons_category(article, *, usage=None):

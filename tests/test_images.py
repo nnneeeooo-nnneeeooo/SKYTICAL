@@ -65,7 +65,8 @@ class FakeHttp:
             return self.planespotters
         if url in self.source_pages:
             return self.source_pages[url]
-        return self.commons_queries.get((kwargs.get("params") or {}).get("gsrsearch"), self.commons)
+        params = kwargs.get("params") or {}
+        return self.commons_queries.get(params.get("gsrsearch") or params.get("srsearch"), self.commons)
 
 
 fake = FakeHttp()
@@ -374,6 +375,25 @@ check("category fallback does not treat a body-only comparison as the primary mo
           "en": {"title": "SpiceJet union reaches tentative agreement",
                  "body": ["A comparison mentioned the Boeing 737."]},
       })))
+logan = make_article("a-logan", "Logan Airport runway reopens")
+logan["entities"]["airports"] = ["Logan Airport"]
+logan_photo = "https://upload.wikimedia.org/logan-runway.jpg"
+fake.commons_queries.update({
+    "Logan Airport": FakeResp(200, {"query": {"search": [
+        {"title": "Category:Logan International Airport"},
+    ]}}),
+    'filetype:bitmap deepcat:"Logan International Airport"': FakeResp(200, {"query": {"pages": {
+        "1": {"title": "File:Logan International Airport runway.jpg",
+              "imageinfo": [{"thumburl": logan_photo,
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:Logan.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}}),
+})
+check("category search resolves the Commons name for a shortened airport name",
+      (images.lookup_commons_category(logan) or {}).get("url") == logan_photo)
+fake.commons_queries["Logan Airport"] = FakeResp(503)
+check("category service failure leaves the unmatched airport without a photo",
+      images.lookup_commons_category(logan) is None)
 fake.commons_queries = {}
 
 fake.commons = FakeResp(200, {"query": {"pages": {
