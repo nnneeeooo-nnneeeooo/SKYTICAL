@@ -15775,12 +15775,12 @@
         "https://simpleflying.com/why-boeing-787s-electric-brakes-occasionally-headache-maintenance-technicians"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-10T10:09Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T06:46Z",
+      "nextRetryUtc": "2026-12-10T16:09Z",
       "title": "Why The Boeing 787's Electric Brakes Can Occasionally Be A Headache For Maintenance Technicians",
       "items": [
         {
@@ -15909,12 +15909,12 @@
         "https://www.cna.com.tw/news/ahel/202612100040.aspx"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-10T04:09Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-10T10:09Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T10:09Z",
+      "nextRetryUtc": "2026-12-10T12:09Z",
       "title": "星宇航空：116年開航美東航線有機會"
     },
     "4e375cdc1d150ae1dc6d5fd1": {
@@ -16297,8 +16297,8 @@
         "https://www.fnn.jp/articles/-/1168706"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -16325,8 +16325,10 @@
           "updatedUtc": "2026-12-10T09:46Z"
         }
       ],
-      "updatedUtc": "2026-12-10T09:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-10T10:09Z",
+      "nextRetryUtc": "2026-12-10T12:09Z",
+      "failureClass": "provider_failure",
+      "title": "JAL（日本航空）女満別－羽田便が仙台空港に緊急着陸"
     },
     "911af9b9166738f950d47ae6": {
       "sourceUrls": [
@@ -16353,6 +16355,32 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T11:46Z",
       "title": "We Tracked 7,536 Boeing 737s For A Week: These Were The Hardest-Working NGs And MAXs"
+    },
+    "53f668367a7e290b116d71de": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/aopl/202612100252.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T10:09Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T12:09Z",
+      "title": "印度香料航空虧損難平暫緩復飛 股票同時暫停交易"
+    },
+    "365cf1cd636b7e712ab167ea": {
+      "sourceUrls": [
+        "https://news.web.nhk/newsweb/na/nd-20261210de89470"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T10:09Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T12:09Z",
+      "title": "火災の可能性で旅客機が仙台空港に緊急着陸「機内から異臭」"
     }
   }
 }
