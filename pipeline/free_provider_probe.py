@@ -25,6 +25,11 @@ from providers import (NVIDIA_DEFAULT_MODEL, NvidiaProvider, ProviderError, clas
 HEALTH_PATH = DATA_DIR / "provider-routes.json"
 FIXTURE_PATH = ROOT / "config" / "free_provider_probe.json"
 PROBE_SECONDS = 180
+# Preserve one complete route-generation slot when a live verified route is
+# already available. The extra 30 seconds cover the account-catalog lookup;
+# if that lookup takes longer, the candidate is deferred without a failure.
+ROUTINE_PROBE_MARGIN_SECONDS = 30
+ROUTINE_PROBE_BUDGET_SECONDS = PROBE_SECONDS + ROUTINE_PROBE_MARGIN_SECONDS
 # API signatures/prompts change independently of the model ID.
 PROBE_VERSION = 3
 NEMOTRON_ULTRA_ROUTE = f"nvidia:{NVIDIA_DEFAULT_MODEL}"
@@ -164,9 +169,23 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
     if not isinstance(fixture, dict) or not fixture.get("items"):
         raise ValueError("missing public provider probe fixture")
     admitted, catalogs, blocked = [], {}, {}
+    previous = load_routes()
+    has_live_verified_route = any(
+        is_free_provider(provider)
+        and getattr(provider, "requires_verification", False)
+        and (row := previous.get(provider.label)) is not None
+        and row.get("status") == "verified"
+        and parse_iso(row["untilUtc"]) > now
+        for provider in candidates)
+    routine_probe_run = time_budget is not None and not force
+    # Hourly drafting already has a qualified route to use. Spend at most one
+    # full verification slot on other candidates this run; full/forced
+    # qualification runs without a cached route retain their larger budget.
+    routine_short_budget = routine_probe_run and has_live_verified_route
+    if routine_short_budget:
+        time_budget = min(time_budget, ROUTINE_PROBE_BUDGET_SECONDS)
     deadline = time.monotonic() + time_budget if time_budget is not None else float("inf")
     deferred = 0
-    previous = load_routes()
     # Probe untested/oldest routes first so early timeouts cannot starve new
     # candidates. Cached admissions still keep the configured drafting order.
     probe_order = (sorted(candidates, key=lambda p: previous.get(p.label, {}).get("checkedUtc") or "")
@@ -196,20 +215,35 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
             if provider.name in blocked:
                 record(provider.label, failure=blocked[provider.name], diagnostic="platform cooldown", now=now)
                 continue
-            if deadline - time.monotonic() < 30:
+            catalog_key = provider.label if provider.name == "cloudflare" else provider.name
+            minimum_slot = PROBE_SECONDS if routine_short_budget else 30
+            if deadline - time.monotonic() < minimum_slot:
                 deferred += 1
                 continue
             # Cloudflare's query returns only the requested model.
-            catalog_key = provider.label if provider.name == "cloudflare" else provider.name
             if catalog_key not in catalogs:
+                catalog_started = time.monotonic()
+                catalog_allowance = deadline - catalog_started
+                if routine_short_budget:
+                    catalog_allowance = min(
+                        catalog_allowance, ROUTINE_PROBE_MARGIN_SECONDS)
+                catalog_deadline = catalog_started + catalog_allowance
                 try:
-                    with draft_timeout(deadline - time.monotonic()):
+                    with draft_timeout(catalog_allowance):
                         catalogs[catalog_key] = catalog(provider)
                 except (ProviderError, ValueError, TypeError) as exc:
                     # Some services deny catalog access while allowing inference.
                     catalogs[catalog_key] = None
                     print(f"free-probe: {provider.name} catalog unavailable: {safe_failure_message(exc)}")
                 except Exception as exc:
+                    # A short routine allowance must never turn a truncated
+                    # catalog lookup into a route failure or cooldown.
+                    if (routine_short_budget
+                            and (time.monotonic() >= catalog_deadline
+                                 or deadline - time.monotonic() < PROBE_SECONDS)):
+                        deferred += 1
+                        print(f"free-probe: deferred {provider.label}; no full verification slot remains")
+                        continue
                     apply_result(provider, classify_failure(exc), safe_failure_message(str(exc)))
                     continue
             ids = catalogs[catalog_key]
@@ -218,17 +252,28 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
                 print(f"free-probe: {provider.label} unavailable in account catalog")
                 continue
             started = time.monotonic()
-            if deadline - started < 30:
+            # Do not start a validation whose aggregate deadline is shorter
+            # than its normal 180-second slot. Unchecked candidates stay
+            # unrecorded and receive oldest-first priority on the next run.
+            minimum_validation = PROBE_SECONDS if routine_short_budget else 30
+            if deadline - started < minimum_validation:
                 deferred += 1
                 continue
             return provider
 
     def apply_result(provider, kind, diagnostic):
+        nonlocal routine_short_budget, deadline
         if kind is None:
             record(provider.label, passed=True, now=now,
                    schema_mode=getattr(provider, "json_schema_mode", None))
             admitted.append(provider)
             print(f"free-probe: {provider.label} publication checks passed")
+            if routine_probe_run and not routine_short_budget:
+                # Once an ordinary run has a verified free route, stop optional
+                # checks for this hour. Remaining candidates keep their state
+                # and rotate ahead of recently checked routes next time.
+                routine_short_budget = True
+                deadline = min(deadline, time.monotonic())
         else:
             if kind == "auth" or (kind == "quota" and provider.name not in MODEL_QUOTA_PROVIDERS):
                 import provider_health
