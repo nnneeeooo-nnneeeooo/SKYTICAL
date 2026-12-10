@@ -705,7 +705,8 @@ def lookup_commons(query: str, require_tokens: list[str],
                    prefer_recent: bool = False, prefer_landscape: bool = False,
                    required_model: str | None = None,
                    reject_title_re=None, article=None, usage=None,
-                   all_matches=False, require_documented_aircraft=False):
+                   all_matches=False, require_documented_aircraft=False,
+                   require_documented_license=False, required_title_re=None):
     """First freely-licensed Commons bitmap matching the query.
 
     require_tokens: title tokens used to reject unrelated search results.
@@ -734,6 +735,8 @@ def lookup_commons(query: str, require_tokens: list[str],
             continue
         if reject_title_re is not None and reject_title_re.search(title):
             continue
+        if required_title_re is not None and not required_title_re.search(title):
+            continue
         from image_selection import phrase
         token_hits = [phrase(t, title) for t in tokens]
         if tokens and (not all(token_hits) if require_all
@@ -759,11 +762,19 @@ def lookup_commons(query: str, require_tokens: list[str],
             artist = _strip_html(
                 str((meta.get("Artist") or {}).get("value") or ""))[:80]
             license_url = str((meta.get("LicenseUrl") or {}).get("value") or "")
-            if require_documented_aircraft and (
-                    not _aircraft_types_in_text(title)
-                    or not artist
+            if require_documented_aircraft and not _aircraft_types_in_text(title):
+                continue
+            documented = require_documented_aircraft or require_documented_license
+            if documented and (
+                    not artist
+                    or urlsplit(str(thumb)).hostname not in {
+                        "upload.wikimedia.org", "thumb.wikimedia.org"}
+                    or urlsplit(str(info.get("descriptionurl") or
+                                    info.get("descriptionshorturl") or "")).hostname
+                    != "commons.wikimedia.org"
                     or not re.fullmatch(
-                        r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/[1-4]\.0|publicdomain/zero/1\.0)/?",
+                        r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/[1-4]\.0|publicdomain/zero/1\.0)"
+                        r"(?:/deed(?:\.[a-zA-Z-]+)?)?/?",
                         license_url)):
                 continue
             candidate = {
@@ -779,7 +790,7 @@ def lookup_commons(query: str, require_tokens: list[str],
                 "description": title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " "),
                 "photoYear": photo_year,
             }
-            if require_documented_aircraft:
+            if documented:
                 candidate["licenseUrl"] = license_url
             if article is not None and not existing_image_matches(article, candidate):
                 continue
@@ -814,6 +825,90 @@ def lookup_commons_airline_exterior(article, airline, *, usage=None, all_matches
         prefer_recent=True, prefer_landscape=True,
         reject_title_re=_BAD_AIRLINE_IMAGE_RE, article=article, usage=usage,
         all_matches=all_matches, require_documented_aircraft=True)
+
+
+def commons_stock_candidates(article, *, usage=None, include_text=False):
+    """Find category candidates; category membership is not subject evidence."""
+    if article.get("cat") == "mil" or article.get("articleFormat") == "roundup":
+        return
+    airline = find_airline(article)
+    model = find_aircraft_type(article)
+    airport = find_airport(article)
+    registration = find_registration(article)
+    headline = article_headline_text(article)
+    from image_selection import phrase
+    carrier_in_headline = airline and any(phrase(alias, headline)
+                                          for alias in _airline_aliases(airline))
+    if re.search(
+            r"\b(?:appoints?|hires?|names?|chief executive|CEO|passenger data|exposed data|"
+            r"lawsuit|elevator|headquarters|forest conservation|cadet intake|"
+            r"\d+-length|\d+-sized)\b|任命|執行長|個資|電梯",
+            headline, re.I):
+        return
+    options = {}
+    airport_story = airport and article_is_airport_operations(article) and not (
+        article_is_incident(article) and model)
+    if airport_story:
+        subject, tokens, label = airport
+        options.update(
+            reject_title_re=BAD_AIRPORT_TITLE_RE,
+            required_title_re=re.compile(r"\b(?:terminal|runway|aerial|taxiway|control tower)\b", re.I))
+    elif model:
+        carrier_route = carrier_in_headline and re.search(
+            r"\b(?:routes?|flights?|resumes? service|launches? service)\b|航線|航班|開航|復航",
+            headline, re.I)
+        if not registration and (
+                len(re.sub(r"[^a-z0-9]", "", model.casefold())) < 4
+                or not (headline_aircraft_types(article) or carrier_route)):
+            return
+        subject, tokens, label = model, [airline] if airline else [], model
+        options.update(
+            required_model=model, reject_title_re=_BAD_AIRLINE_IMAGE_RE,
+            required_title_re=re.compile(
+                r"\b(?:aircraft|airliner|airbus|boeing|beechcraft|bombardier|cessna|"
+                r"embraer|gulfstream|piper|de havilland|atr|comac|dassault|pilatus)\b|"
+                + _REG_RE.pattern, re.I))
+    elif airline and airline_visual_role(article) != "cargo":
+        if not carrier_in_headline:
+            return
+        subject, tokens, label = airline, [airline], airline
+        options.update(
+            min_year=_article_year(article) - GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
+            require_documented_aircraft=True, reject_title_re=_BAD_AIRLINE_IMAGE_RE)
+        profile_models = preferred_airline_models(article, airline)
+        if profile_models:
+            options["required_model"] = profile_models[0]
+    elif registration:
+        subject, tokens, label = registration, [], registration
+        options.update(require_documented_aircraft=True, reject_title_re=BAD_AIRCRAFT_TITLE_RE)
+    else:
+        org = find_org({"en": {"title": headline}})
+        if not org:
+            return
+        facility, tokens, label = org
+        subject = facility.removesuffix(" headquarters")
+        options.update(
+            min_year=_article_year(article) - GENERIC_ORG_MAX_PHOTO_AGE_YEARS,
+            required_title_re=re.compile(r"headquarters?|entrance|總部", re.I))
+    category = subject.replace('"', " ").strip()
+    queries = [f'deepcat:"{category}"'] if subject != registration else []
+    if include_text:
+        queries.insert(0, f'intitle:"{category}"')
+    if registration:
+        queries = list(dict.fromkeys([f'intitle:"{registration}"', *queries]))
+        tokens = [*tokens, registration]
+    if airline and model and not airport_story:
+        carrier = airline.replace('"', " ").strip()
+        queries = [f'{query} intitle:"{carrier}"' for query in queries]
+    for query in queries:
+        yield from lookup_commons(
+            query, tokens, subject=label, require_all=True, prefer_recent=True,
+            prefer_landscape=True, article=article, usage=usage, all_matches=True,
+            require_documented_license=True, **options) or []
+
+
+def lookup_commons_category(article, *, usage=None):
+    return next(commons_stock_candidates(article, usage=usage), None)
 
 
 def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None:
@@ -903,6 +998,10 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None
                             prefer_recent=True)
     if photo:
         return photo
+    if airline or actype or airport or reg or org:
+        photo = attempt(lookup_commons_category, article, usage=usage)
+        if photo:
+            return photo
     # Vetted topic candidates are subject to the identical evidence/reuse gate.
     from image_fallbacks import topic_image
     return attempt(topic_image, article, allow_airport_lookup=False)

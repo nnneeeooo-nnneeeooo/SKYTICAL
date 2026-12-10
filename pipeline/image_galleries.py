@@ -102,6 +102,11 @@ def collect(article, usage=None):
                 article, airline, usage=usage, all_matches=True) or [])
         except Exception as exc:
             print(f"gallery: Commons airline lookup: {type(exc).__name__}")
+    if not photos and (airline or model or airport):
+        try:
+            photos = verified(article, list(images.commons_stock_candidates(article, usage=usage)))
+        except Exception as exc:
+            print(f"gallery: Commons category lookup: {type(exc).__name__}")
     return photos
 
 

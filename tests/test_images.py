@@ -357,6 +357,23 @@ check("carrier title fallback recovers an attributed exterior aircraft, not a bu
       and fallback_photo["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/2.0")
 check("gallery uses the same title fallback for missing first images",
       collect_gallery(spicejet) == [fallback_photo])
+fake.commons_queries['filetype:bitmap deepcat:"SpiceJet"'] = fake.commons_queries.pop(spicejet_title)
+check("category-only recovery keeps the same aircraft, carrier and reuse rights gates",
+      images.resolve_image(spicejet)["url"] == fallback_photo["url"])
+check("gallery also searches the Commons category after a text miss",
+      collect_gallery(spicejet)[0]["url"] == fallback_photo["url"])
+check("category candidate cannot exceed the stock reuse limit",
+      images.resolve_image(spicejet, usage={images.image_key(fallback_photo): images.MAX_STOCK_REUSE})
+      is None)
+check("category fallback will not use stock aircraft for an executive appointment",
+      not list(images.commons_stock_candidates(
+          make_article("a-executive", "SpiceJet names new chief executive"))))
+check("category fallback does not treat a body-only comparison as the primary model",
+      not list(images.commons_stock_candidates({
+          **make_article("a-personnel", "SpiceJet union reaches tentative agreement"),
+          "en": {"title": "SpiceJet union reaches tentative agreement",
+                 "body": ["A comparison mentioned the Boeing 737."]},
+      })))
 fake.commons_queries = {}
 
 fake.commons = FakeResp(200, {"query": {"pages": {
