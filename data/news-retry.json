@@ -15136,7 +15136,7 @@
         "https://simpleflying.com/ryanair-cancels-all-flights-to-3-countries"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "status": "waiting",
       "history": [
         {
@@ -15170,9 +15170,9 @@
           "updatedUtc": "2026-12-09T13:46Z"
         }
       ],
-      "updatedUtc": "2026-12-10T03:46Z",
-      "nextRetryUtc": "2026-12-10T09:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-10T09:46Z",
+      "nextRetryUtc": "2026-12-11T09:46Z",
+      "failureClass": "provider_failure",
       "title": "Qantas Launches 3 New Long-Haul Boeing 787 Routes: See Full List Now",
       "items": [
         {
@@ -16094,34 +16094,6 @@
       "nextRetryUtc": "2026-12-10T06:46Z",
       "title": "Airbus reports share buyback transactions 30 Nov. to 4 Dec. 2026"
     },
-    "719ae74c576801b9910b9ee8": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
-        "https://newsdig.tbs.co.jp/articles/-/3147155",
-        "https://www.fnn.jp/articles/-/1168706"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-10T02:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-10T04:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-10T05:46Z",
-      "nextRetryUtc": "2026-12-10T07:46Z",
-      "failureClass": "content_validation",
-      "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難"
-    },
     "12aca64d5e10e3b99ceddc1d": {
       "sourceUrls": [
         "https://www.yomiuri.co.jp/national/20261210-GYT1T00237"
@@ -16259,12 +16231,12 @@
         "https://www.cna.com.tw/news/aipl/202612100122.aspx"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T07:46Z",
+      "updatedUtc": "2026-12-10T09:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T09:46Z",
+      "nextRetryUtc": "2026-12-10T15:46Z",
       "title": "陸戰隊左高守備演練 勁蜂一型無人機夜間精準打擊"
     },
     "975fe5b365007ea8b65698f8": {
@@ -16280,21 +16252,6 @@
       "nextRetryUtc": "2026-12-10T10:46Z",
       "title": "India suspends trading in SpiceJet shares as airline’s financial crisis deepens"
     },
-    "1e9ec2032d455bc2a9c016d2": {
-      "sourceUrls": [
-        "https://www.fnn.jp/articles/-/1168870",
-        "https://www.nishinippon.co.jp/image/1111821",
-        "https://www.sankei.com/article/20261210-UYTICOIS5NN7JL5V65YN4FKZFY"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-10T08:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T10:46Z",
-      "title": "JAL機内で白煙 仙台空港に緊急着陸 乗客・乗員119人けがなし"
-    },
     "18f8384f85726b9fb24f647f": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/china-flexes-military-muscle-zhuhai-air-show-us-rivalry-intensifies-2026-12-10"
@@ -16307,6 +16264,95 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T10:46Z",
       "title": "China flexes military muscle at Zhuhai air show as US rivalry intensifies"
+    },
+    "1e9ec2032d455bc2a9c016d2": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/ba57e4b8887bd4870d3d9e8c7b0b5dd014681e6b",
+        "https://www.fnn.jp/articles/-/1168870",
+        "https://www.nishinippon.co.jp/image/1111821",
+        "https://www.sankei.com/article/20261210-UYTICOIS5NN7JL5V65YN4FKZFY"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T08:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T09:46Z",
+      "nextRetryUtc": "2026-12-10T11:46Z",
+      "failureClass": "provider_failure",
+      "title": "JAL機内で白煙 仙台空港に緊急着陸 乗客・乗員119人けがなし"
+    },
+    "719ae74c576801b9910b9ee8": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
+        "https://newsdig.tbs.co.jp/articles/-/3147155",
+        "https://newsdig.tbs.co.jp/articles/tbc/3147155",
+        "https://topics.smt.docomo.ne.jp/article/tbcsendai/region/tbcsendai-3147155",
+        "https://www.fnn.jp/articles/-/1168706"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T02:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T04:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-10T05:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-10T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T09:46Z",
+      "nextRetryUtc": null
+    },
+    "911af9b9166738f950d47ae6": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/afe/202612100226.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T11:46Z",
+      "title": "虎航11月營收創同期新高 星宇貨運營收近翻倍創紀錄"
+    },
+    "a1dd83a78750f78c9dab81ab": {
+      "sourceUrls": [
+        "https://simpleflying.com/we-tracked-7536-boeing-737s-week-busiest-ng-max"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T11:46Z",
+      "title": "We Tracked 7,536 Boeing 737s For A Week: These Were The Hardest-Working NGs And MAXs"
     }
   }
 }
