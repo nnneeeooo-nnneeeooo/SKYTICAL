@@ -13742,9 +13742,9 @@
         "https://www.aerotime.aero/articles/airbus-december-deliveries-2026-target",
         "https://www.reuters.com/business/aerospace-defense/airbus-delivers-88-aircraft-november-facing-record-year-end-sprint-2026-12-07"
       ],
-      "contentFailures": 3,
+      "contentFailures": 4,
       "serviceFailures": 1,
-      "status": "waiting",
+      "status": "exhausted",
       "history": [
         {
           "status": "waiting",
@@ -13753,8 +13753,8 @@
           "updatedUtc": "2026-12-07T23:21Z"
         }
       ],
-      "updatedUtc": "2026-12-09T05:46Z",
-      "nextRetryUtc": "2026-12-10T05:46Z",
+      "updatedUtc": "2026-12-10T07:46Z",
+      "nextRetryUtc": null,
       "failureClass": "content_validation",
       "title": "Airbus needs a record 161 deliveries in December to hit year-end target"
     },
@@ -16037,12 +16037,12 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T04:09Z",
+      "updatedUtc": "2026-12-10T07:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T06:09Z",
+      "nextRetryUtc": "2026-12-10T13:46Z",
       "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
     },
     "5a72a9b13e40ba29fdffa8e5": {
@@ -16093,54 +16093,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T06:46Z",
       "title": "Airbus reports share buyback transactions 30 Nov. to 4 Dec. 2026"
-    },
-    "1b6f891b041b3f5769a98dfd": {
-      "sourceUrls": [
-        "https://kahoku.news/articles/JY774YI7TLKHN.html",
-        "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
-        "https://www.47news.jp/15358146.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-10T04:09Z"
-        }
-      ],
-      "updatedUtc": "2026-12-10T05:46Z",
-      "nextRetryUtc": "2026-12-10T11:46Z",
-      "failureClass": "source_insufficient",
-      "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-      "items": [
-        {
-          "url": "https://kahoku.news/articles/JY774YI7TLKHN.html",
-          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-10T03:00Z",
-          "source": "河北新報オンライン",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.47news.jp/15358146.html",
-          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-10T03:00Z",
-          "source": "47NEWS",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
-          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-10T03:00Z",
-          "source": "ｄメニューニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "719ae74c576801b9910b9ee8": {
       "sourceUrls": [
@@ -16238,6 +16190,82 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "1b6f891b041b3f5769a98dfd": {
+      "sourceUrls": [
+        "https://kahoku.news/articles/JY774YI7TLKHN.html",
+        "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN",
+        "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
+        "https://www.47news.jp/15358146.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T04:09Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T05:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T07:46Z",
+      "nextRetryUtc": "2026-12-10T13:46Z",
+      "failureClass": "source_insufficient",
+      "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+      "items": [
+        {
+          "url": "https://kahoku.news/articles/JY774YI7TLKHN.html",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "河北新報オンライン",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15358146.html",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:07Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "ｄメニューニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "ｄメニューニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "8cf1362e9f1383be862aae0b": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/aipl/202612100122.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T07:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T09:46Z",
+      "title": "陸戰隊左高守備演練 勁蜂一型無人機夜間精準打擊"
     }
   }
 }

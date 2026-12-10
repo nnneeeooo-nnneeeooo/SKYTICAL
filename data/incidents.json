@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-10",
+    "sev": "inc",
+    "aircraft": "passenger aircraft",
+    "operator": "日本航空",
+    "phase": {
+      "zh": "巡航中 / 緊急降落",
+      "en": "En route / Emergency landing"
+    },
+    "location": {
+      "zh": "仙台空港（SDJ），日本",
+      "en": "Sendai Airport (SDJ), Japan"
+    },
+    "desc": {
+      "zh": "日本航空562便於飛行途中因機內後方廚房區域出現白煙，緊急降落仙台空港，119人全數安全撤離無受傷。",
+      "en": "Japan Airlines Flight 562 made an emergency landing at Sendai Airport after white smoke was detected in the rear galley; all 119 occupants evacuated safely without injuries."
+    },
+    "status": "prelim",
+    "sources": [
+      "FNNプライムオンライン",
+      "山陽新聞",
+      "西日本新聞me",
+      "Yahoo!ニュース"
+    ],
+    "articleId": "a-20261210-0646-japan-airlines-flight-diverts-and-lands"
+  },
+  {
+    "date": "2026-12-10",
     "sev": "ser",
     "aircraft": "旅客機",
     "operator": "日本航空",
@@ -1371,29 +1397,5 @@
       "Simple Flying"
     ],
     "articleId": "a-20260915-1400-ntsb-releases-flight-data-from-amazon-bo"
-  },
-  {
-    "date": "2026-09-06",
-    "sev": "acc",
-    "aircraft": "Boeing 767-300 freighter",
-    "operator": "21 Air",
-    "phase": {
-      "zh": "著陸衝出跑道",
-      "en": "Landing runway overrun"
-    },
-    "location": {
-      "zh": "邁阿密國際機場 (MIA) 跑道30",
-      "en": "Miami International Airport (MIA) Runway 30"
-    },
-    "desc": {
-      "zh": "波音767-300貨機著陸後衝出跑道30，撞擊機場圍牆外公路車輛，造成地面5人死亡、5人受傷",
-      "en": "Boeing 767-300 freighter overran Runway 30 on landing, struck vehicles on public road beyond airport perimeter, killing five on ground and injuring five"
-    },
-    "status": "open",
-    "sources": [
-      "AeroTime",
-      "Aerospace Global News"
-    ],
-    "articleId": "a-20260914-0819-amazon-pauses-21-air-cargo-flights-follo"
   }
 ]
