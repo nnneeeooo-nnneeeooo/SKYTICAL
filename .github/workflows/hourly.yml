@@ -43,6 +43,9 @@ on:
       - "pipeline/manual_draft.py"
       - "pipeline/airport_codes.py"
       - "config/airport_iata_aliases.json"
+      - "pipeline/news_run_lock.py"
+      - "pipeline/news_backup_*.py"
+      - "pipeline/staging_preview_producer.py"
       - "tests/**"
   push:
     branches: [main]
