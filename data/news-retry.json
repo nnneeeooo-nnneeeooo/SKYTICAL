@@ -15657,12 +15657,12 @@
         "https://www.aerotime.aero/articles/anduril-uk-apache-wingman-drone-project-nyx"
       ],
       "contentFailures": 2,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-10T02:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-10T17:52Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T08:46Z",
+      "nextRetryUtc": "2026-12-10T19:52Z",
       "title": "Anduril wins UK competition to develop wingman drone for British Army Apaches"
     },
     "a68e9872fa958d4174de2070": {
@@ -16597,12 +16597,12 @@
         "https://www.aerotime.aero/articles/france-ukraine-additional-mirage-2000-fighter-jets"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T15:46Z",
+      "updatedUtc": "2026-12-10T17:52Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T17:46Z",
+      "nextRetryUtc": "2026-12-10T23:52Z",
       "title": "France delivers more Mirage 2000 fighters to Ukraine to counter Russian drones"
     },
     "8c7d3c8eabc47bafa6ce49fe": {
@@ -16800,6 +16800,65 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T19:46Z",
       "title": "What’s happening with SpiceJet? How India’s former second-largest airline ran into crisis News"
+    },
+    "bd094f94198edf18e8069ee9": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/singapores-changi-airport-says-data-17-million-passengers-stolen-cyberattack-2026-12-10"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T17:52Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T23:52Z",
+      "title": "Singapore's Changi Airport investigates breach of 1.7 million passengers' data",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/singapores-changi-airport-says-data-17-million-passengers-stolen-cyberattack-2026-12-10/",
+          "title": "Singapore's Changi Airport investigates breach of 1.7 million passengers' data",
+          "summary": "",
+          "publishedUtc": "2026-12-10T11:11Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "de57537976dcbc5f8c5551ae": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1995002?kw=43"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T17:52Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T23:52Z",
+      "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1995002?kw=43",
+          "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T00:09Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "56e020fefbc901ab31840b6f": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/boeing-t-7a-red-hawk-safety-restrictions-us-congress"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T17:52Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T19:52Z",
+      "title": "Boeing’s T-7A Red Hawk could be off-limits to USAF trainee pilots until safety issues are fixed"
     }
   }
 }
