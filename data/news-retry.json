@@ -14999,13 +14999,13 @@
         "https://aerospaceglobalnews.com/news/air-india-first-airbus-a350-1000-delivery",
         "https://www.aerotime.aero/articles/airbus-delivers-air-indias-first-a350-1000-widebody-aircraft"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T19:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-10T01:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T01:46Z",
+      "nextRetryUtc": "2026-12-10T07:46Z",
       "title": "Airbus delivers Air India’s first of 25 A350-1000 widebody aircraft"
     },
     "7b4e850b576ffef3d59dd406": {
@@ -15784,13 +15784,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/fake-pilot-dallas-pokornik-free-flights-prison"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-09T23:46Z",
+      "updatedUtc": "2026-12-10T01:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T01:46Z",
+      "nextRetryUtc": "2026-12-10T07:46Z",
       "title": "Hundreds of free flights posing as pilot land former flight attendant in prison"
     },
     "a66847752d0d5864300f2318": {
@@ -15952,6 +15952,74 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T03:20Z",
       "title": "Bharat Forge-led consortium wins race to build India’s AMCA stealth fighter News"
+    },
+    "c34f8352dc9197affd2302a1": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612100040.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T01:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T03:46Z",
+      "title": "星宇航空：116年開航美東航線有機會"
+    },
+    "46f74b99ea723671e126cb67": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T01:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T07:46Z",
+      "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4",
+          "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-07T22:56Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "4e375cdc1d150ae1dc6d5fd1": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/d4db3f1cb53f42655072c1840734a4a50c46c551",
+        "https://s.japanese.joins.com/JArticle/358681"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T01:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T07:46Z",
+      "title": "「旅客機に爆弾を設置」脅迫電話でクロアチアの空港が一時閉鎖（中央日報日本語版）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/d4db3f1cb53f42655072c1840734a4a50c46c551",
+          "title": "「旅客機に爆弾を設置」脅迫電話でクロアチアの空港が一時閉鎖（中央日報日本語版）",
+          "summary": "",
+          "publishedUtc": "2026-12-07T22:00Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://s.japanese.joins.com/JArticle/358681",
+          "title": "「旅客機に爆弾を設置」脅迫電話でクロアチアの空港が一時閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-07T22:00Z",
+          "source": "中央日報",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }

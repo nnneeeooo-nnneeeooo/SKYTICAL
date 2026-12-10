@@ -39,21 +39,21 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T01:46Z",
-      "checkedUtc": "2026-12-09T19:46Z",
+      "untilUtc": "2026-12-10T07:46Z",
+      "checkedUtc": "2026-12-10T01:46Z",
       "failureClass": "unexpected",
       "diagnostic": "F1 claim adds high-risk atom '13' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-10T01:46Z",
-      "checkedUtc": "2026-12-09T19:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
+      "status": "verified",
+      "checkedUtc": "2026-12-10T01:46Z",
+      "untilUtc": "2026-12-11T01:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-10T01:20Z",
       "untilUtc": "2026-12-10T01:21Z",
+      "checkedUtc": "2026-12-10T01:20Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
