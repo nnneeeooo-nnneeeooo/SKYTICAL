@@ -13814,12 +13814,12 @@
         "https://www.aerotime.aero/articles/flydubai-order-airbus-a321neo-confirm"
       ],
       "contentFailures": 3,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T04:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-10T05:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T04:46Z",
+      "nextRetryUtc": "2026-12-10T11:46Z",
       "title": "flydubai formalizes Dubai Airshow MoU with 150 Airbus A321neo order"
     },
     "e0476e728b88c82a059c0110": {
@@ -14950,12 +14950,12 @@
         "https://simpleflying.com/qantas-surprising-12-hour-nonstop-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-09T11:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-10T05:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-09T17:46Z",
+      "nextRetryUtc": "2026-12-10T11:46Z",
       "title": "Qantas' Surprising 12-Hour Nonstop Australia Flights: Why This Route Exists",
       "items": [
         {
@@ -16045,29 +16045,6 @@
       "nextRetryUtc": "2026-12-10T06:09Z",
       "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
     },
-    "1b6f891b041b3f5769a98dfd": {
-      "sourceUrls": [
-        "https://www.47news.jp/15358146.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-10T04:09Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T10:09Z",
-      "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-      "items": [
-        {
-          "url": "https://www.47news.jp/15358146.html",
-          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-10T03:00Z",
-          "source": "47NEWS",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "5a72a9b13e40ba29fdffa8e5": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/d9678cc12ea37590b5b183aa9157facc1f880940"
@@ -16086,45 +16063,6 @@
           "title": "「焦げ臭いにおいがする」仙台空港に飛行機が緊急着陸 けが人無し 火災の恐れ無し（khb東日本放送）",
           "summary": "",
           "publishedUtc": "2026-12-10T02:57Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "719ae74c576801b9910b9ee8": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
-        "https://newsdig.tbs.co.jp/articles/-/3147155"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-10T02:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-10T04:46Z",
-      "nextRetryUtc": "2026-12-10T10:46Z",
-      "failureClass": "source_insufficient",
-      "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難",
-      "items": [
-        {
-          "url": "https://newsdig.tbs.co.jp/articles/-/3147155",
-          "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難",
-          "summary": "",
-          "publishedUtc": "2026-12-10T02:35Z",
-          "source": "TBS NEWS DIG",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
-          "title": "女満別-羽田便が仙台空港に緊急着陸 乗客は全員避難（tbc東北放送）",
-          "summary": "",
-          "publishedUtc": "2026-12-10T02:36Z",
           "source": "Yahoo!ニュース",
           "sourceKey": "japansafety"
         }
@@ -16155,6 +16093,105 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T06:46Z",
       "title": "Airbus reports share buyback transactions 30 Nov. to 4 Dec. 2026"
+    },
+    "1b6f891b041b3f5769a98dfd": {
+      "sourceUrls": [
+        "https://kahoku.news/articles/JY774YI7TLKHN.html",
+        "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
+        "https://www.47news.jp/15358146.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T04:09Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T05:46Z",
+      "nextRetryUtc": "2026-12-10T11:46Z",
+      "failureClass": "source_insufficient",
+      "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+      "items": [
+        {
+          "url": "https://kahoku.news/articles/JY774YI7TLKHN.html",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "河北新報オンライン",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.47news.jp/15358146.html",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://topics.smt.docomo.ne.jp/article/kahoku/nation/kahoku-JY774YI7TLKHN?fm=latestnews",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "ｄメニューニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "719ae74c576801b9910b9ee8": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/2a60ea85dda6eb7d3aebbb57737d9984ba0ff8c3",
+        "https://newsdig.tbs.co.jp/articles/-/3147155",
+        "https://www.fnn.jp/articles/-/1168706"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T02:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T05:46Z",
+      "nextRetryUtc": "2026-12-10T07:46Z",
+      "failureClass": "content_validation",
+      "title": "女満別－羽田便が仙台空港に緊急着陸 乗客は全員避難"
+    },
+    "12aca64d5e10e3b99ceddc1d": {
+      "sourceUrls": [
+        "https://www.yomiuri.co.jp/national/20261210-GYT1T00237"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T05:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T11:46Z",
+      "title": "ＪＡＬ機、女満別空港を離陸後に「こげくさいにおい」…仙台空港に緊急着陸",
+      "items": [
+        {
+          "url": "https://www.yomiuri.co.jp/national/20261210-GYT1T00237/",
+          "title": "ＪＡＬ機、女満別空港を離陸後に「こげくさいにおい」…仙台空港に緊急着陸",
+          "summary": "",
+          "publishedUtc": "2026-12-10T04:16Z",
+          "source": "読売新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
