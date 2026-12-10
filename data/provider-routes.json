@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-10T21:46Z",
       "untilUtc": "2026-12-10T22:36Z",
+      "checkedUtc": "2026-12-10T21:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -228,17 +228,17 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T19:46Z",
-      "checkedUtc": "2026-12-10T13:46Z",
+      "untilUtc": "2026-12-11T04:16Z",
+      "checkedUtc": "2026-12-10T22:16Z",
       "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T19:46Z",
-      "checkedUtc": "2026-12-10T13:46Z",
+      "untilUtc": "2026-12-11T04:16Z",
+      "checkedUtc": "2026-12-10T22:16Z",
       "failureClass": "quota",
       "diagnostic": "platform cooldown",
       "probeVersion": 3,
@@ -282,10 +282,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T20:46Z",
-      "checkedUtc": "2026-12-10T14:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-10T22:16Z",
+      "untilUtc": "2026-12-11T04:16Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
