@@ -190,3 +190,45 @@ def test_publish_site_dir_to_altare_packages_and_publishes(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_publish_to_altare_rejects_non_local_http_url(tmp_path):
+    zip_path = tmp_path / "site.zip"
+    digest, _ = _make_zip(zip_path, _valid_files("v1"))
+    with pytest.raises(altare_pub.AltarePublishError, match="HTTPS"):
+        altare_pub.publish_to_altare(
+            SLOT_1,
+            zip_path,
+            digest,
+            publish_url="http://example.com",
+            publish_token=TOKEN,
+        )
+
+
+def test_publish_to_altare_runs_readback_on_already_published(tmp_path, monkeypatch):
+    zip_path = tmp_path / "site.zip"
+    digest, _ = _make_zip(zip_path, _valid_files("v1"))
+    server, url, _ = _start_mock_altare()
+    calls = []
+
+    def fake_verify(readback_url, slot, sha256, **kwargs):
+        calls.append((readback_url, slot, sha256))
+        return None
+
+    monkeypatch.setattr(altare_pub.readback, "verify_readback", fake_verify)
+    try:
+        altare_pub.publish_to_altare(SLOT_1, zip_path, digest, publish_url=url, publish_token=TOKEN, workers=2)
+        res = altare_pub.publish_to_altare(
+            SLOT_1,
+            zip_path,
+            digest,
+            publish_url=url,
+            publish_token=TOKEN,
+            readback_url="https://skytical.tech",
+            workers=2,
+        )
+        assert res["status"] == "already_published"
+        assert calls == [("https://skytical.tech", SLOT_1, digest)]
+    finally:
+        server.shutdown()
+        server.server_close()

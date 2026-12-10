@@ -517,4 +517,9 @@ jobs:
         env:
           SLOT: ${{ needs.update.outputs.slot }}
         run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase published
+      - name: Release publication lock on failed Pages deployment
+        if: failure() && needs.update.outputs.guarded == 'true'
+        env:
+          SLOT: ${{ needs.update.outputs.slot }}
+        run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase publish_failed
 

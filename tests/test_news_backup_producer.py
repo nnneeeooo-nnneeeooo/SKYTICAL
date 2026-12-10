@@ -141,6 +141,8 @@ def test_produce_backup_persists_budget_even_when_write_fails(tmp_path):
     joined = [" ".join(c) for c in commands]
     assert "python pipeline/paid_budget_sync.py refresh" in joined
     assert "python pipeline/paid_budget_sync.py persist" in joined
+    assert "git checkout -- data" in joined
+    assert "git clean -fd data" in joined
 
 
 def test_produce_backup_requires_gh_token_when_paid_budget_enabled(tmp_path):

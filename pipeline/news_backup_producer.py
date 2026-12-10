@@ -426,6 +426,15 @@ def produce_backup(
 
     budget_refreshed = False
     try:
+        if push_data:
+            _run_checked(
+                runner,
+                ["git", "pull", "--ff-only", "origin", branch],
+                cwd=repo_root,
+                env=run_env,
+                label="git pull",
+            )
+
         if budget_active:
             _run_checked(
                 runner,
@@ -491,6 +500,10 @@ def produce_backup(
             zip_bytes=zip_bytes,
             pushed=pushed,
         )
+    except Exception:
+        runner(["git", "checkout", "--", "data"], cwd=repo_root, env=run_env)
+        runner(["git", "clean", "-fd", "data"], cwd=repo_root, env=run_env)
+        raise
     finally:
         if budget_refreshed:
             runner(

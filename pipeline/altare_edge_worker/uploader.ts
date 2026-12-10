@@ -108,7 +108,7 @@ function compactSlotFromRelease(release: string): string | null {
 }
 
 export default {
-  async fetch(request: Request, env: any): Promise<Response> {
+  async fetch(request: Request, env: any, ctx?: any): Promise<Response> {
     const authError = checkAuth(request, env);
     if (authError) {
       return authError;
@@ -248,6 +248,40 @@ export default {
 
       const pointer = { schema: 1, release, slot, sha256, zipBytes };
       await env.SITE_STATE.put("current", JSON.stringify(pointer));
+
+      const MAX_RETAINED_RELEASES = 3;
+      const pruneOldReleases = async () => {
+        try {
+          const prev = ((await env.SITE_STATE.get("history", "json")) as string[] | null) || [];
+          const next = [release, ...prev.filter((r) => r !== release)];
+          const keep = next.slice(0, MAX_RETAINED_RELEASES);
+          const evict = next.slice(MAX_RETAINED_RELEASES);
+          await env.SITE_STATE.put("history", JSON.stringify(keep));
+          for (const oldRelease of evict) {
+            if (!RELEASE_RE.test(oldRelease) || oldRelease === release) continue;
+            let cursor: string | undefined;
+            do {
+              const listed = await env.SITE_FILES.list({
+                prefix: `releases/${oldRelease}/`,
+                cursor,
+                limit: 500,
+              });
+              const keys = (listed?.objects || []).map((o: any) => o.key).filter(Boolean);
+              if (keys.length > 0) {
+                await env.SITE_FILES.delete(keys);
+              }
+              cursor = listed?.truncated ? listed.cursor : undefined;
+            } while (cursor);
+          }
+        } catch {
+          // Retention pruning is best-effort and must not fail activation.
+        }
+      };
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(pruneOldReleases());
+      } else {
+        await pruneOldReleases();
+      }
       return Response.json({ status: "published", release, slot, sha256 });
     }
 

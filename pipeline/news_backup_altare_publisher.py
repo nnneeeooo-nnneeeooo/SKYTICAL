@@ -54,6 +54,8 @@ def _normalize_url(raw: str, label: str) -> str:
     parsed = urlsplit(raw.strip())
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise AltarePublishError(f"{label} must be an HTTP(S) URL")
+    if parsed.scheme == "http" and parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+        raise AltarePublishError(f"{label} must use HTTPS for non-local hosts")
     if parsed.username or parsed.password:
         raise AltarePublishError(f"{label} must not embed credentials")
     return f"{parsed.scheme}://{parsed.netloc}{parsed.path.rstrip('/')}"
@@ -199,6 +201,12 @@ def publish_to_altare(
         session.mount("https://", adapter)
         session.mount("http://", adapter)
 
+    target_readback = (
+        readback_url
+        if readback_url is not None
+        else os.environ.get(READBACK_URL_ENV, "").strip()
+    )
+
     try:
         current_resp = _request_with_retry(
             session, "GET", f"{base_url}/current", headers=auth_headers, timeout=timeout, sleep=sleep
@@ -216,6 +224,17 @@ def publish_to_altare(
                 if current.get("sha256") != digest:
                     raise AltarePublishError(
                         "a published slot cannot be replaced with different bytes"
+                    )
+                if target_readback:
+                    readback.verify_readback(
+                        target_readback,
+                        slot,
+                        digest,
+                        zip_bytes=archive_size,
+                        require_noindex=require_noindex,
+                        attempts=5,
+                        retry_delay=2.0,
+                        sleep=sleep,
                     )
                 return {
                     "status": "already_published",
@@ -315,11 +334,6 @@ def publish_to_altare(
             )
         status = (activate_resp.json() or {}).get("status", "published")
 
-        target_readback = (
-            readback_url
-            if readback_url is not None
-            else os.environ.get(READBACK_URL_ENV, "").strip()
-        )
         if target_readback:
             readback.verify_readback(
                 target_readback,
@@ -329,6 +343,7 @@ def publish_to_altare(
                 require_noindex=require_noindex,
                 attempts=5,
                 retry_delay=2.0,
+                sleep=sleep,
             )
 
         return {
