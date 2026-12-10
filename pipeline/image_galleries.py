@@ -64,6 +64,7 @@ def collect(article, usage=None):
     model = images.find_aircraft_type(article)
     airport = images.find_airport(article)
     queries = []
+    generic_exterior = False
     if airport and article_is_airport_operations(article) and not (article_is_incident(article) and model):
         query, tokens, subject = airport
         queries.append((query, tokens, dict(subject=subject, require_all=True,
@@ -83,6 +84,7 @@ def collect(article, usage=None):
                                  min_year=images._article_year(article)-images.GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
                                  reject_title_re=images._BAD_AIRLINE_IMAGE_RE)))
         if not models and images.airline_visual_role(article) != "cargo":
+            generic_exterior = True
             queries.append((f"{airline} aircraft exterior", [airline],
                             dict(subject=airline, prefer_recent=True,
                                  min_year=images._article_year(article)-images.GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
@@ -93,7 +95,19 @@ def collect(article, usage=None):
                                                      usage=usage, all_matches=True, **kwargs) or [])
         except Exception as exc:
             print(f"gallery: Commons lookup: {type(exc).__name__}")
-    return verified(article, candidates)
+    photos = verified(article, candidates)
+    if generic_exterior and not photos:
+        try:
+            photos = verified(article, images.lookup_commons_airline_exterior(
+                article, airline, usage=usage, all_matches=True) or [])
+        except Exception as exc:
+            print(f"gallery: Commons airline lookup: {type(exc).__name__}")
+    if not photos and (airline or model or airport):
+        try:
+            photos = verified(article, list(images.commons_stock_candidates(article, usage=usage)))
+        except Exception as exc:
+            print(f"gallery: Commons category lookup: {type(exc).__name__}")
+    return photos
 
 
 def main():

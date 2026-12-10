@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO / "pipeline"))
 import images  # noqa: E402
 import build  # noqa: E402
 from common import now_utc  # noqa: E402
+from image_galleries import collect as collect_gallery  # noqa: E402
 
 CHECKS = 0
 FAILED = 0
@@ -55,6 +56,7 @@ class FakeHttp:
         self.calls = []
         self.planespotters = FakeResp(200, {"photos": []})
         self.commons = FakeResp(200, {})
+        self.commons_queries = {}
         self.source_pages = {}
 
     def get(self, url, **kwargs):
@@ -63,7 +65,8 @@ class FakeHttp:
             return self.planespotters
         if url in self.source_pages:
             return self.source_pages[url]
-        return self.commons
+        params = kwargs.get("params") or {}
+        return self.commons_queries.get(params.get("gsrsearch") or params.get("srsearch"), self.commons)
 
 
 fake = FakeHttp()
@@ -323,6 +326,91 @@ generic_exterior = images.lookup_commons(
 check("generic airline fallback rejects a newer cabin file in favor of exterior aircraft",
       generic_exterior["url"]
       == "https://upload.wikimedia.org/china-exterior-2025.jpg")
+
+spicejet = make_article("a-spicejet", "SpiceJet extends flight suspensions")
+spicejet["entities"]["airlines"] = ["SpiceJet"]
+photo_metadata = {
+    "DateTimeOriginal": {"value": "2022-03-25"},
+    "LicenseShortName": {"value": "CC BY-SA 2.0"},
+    "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/2.0"},
+    "Artist": {"value": "Anna Zvereva"},
+}
+spicejet_title = 'filetype:bitmap intitle:"SpiceJet"'
+fake.commons_queries = {
+    "filetype:bitmap SpiceJet aircraft exterior": FakeResp(),
+    spicejet_title: FakeResp(200, {"query": {"pages": {
+        "1": {"title": "File:SpiceJet bus at Chennai International Airport.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/bus.jpg",
+                             "extmetadata": photo_metadata}]},
+        "2": {"title": "File:SpiceJet Boeing 737-8 MAX without reuse evidence.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/unverified.jpg",
+                             "extmetadata": {**photo_metadata, "LicenseUrl": {}}}]},
+        "3": {"title": "File:SpiceJet Boeing 737-8 MAX VT-MXK.jpg",
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/spicejet-737.jpg",
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:SpiceJet.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}}),
+}
+fallback_photo = images.resolve_image(spicejet)
+check("carrier title fallback recovers an attributed exterior aircraft, not a bus or unlicensed result",
+      fallback_photo is not None
+      and fallback_photo["url"] == "https://upload.wikimedia.org/spicejet-737.jpg"
+      and fallback_photo["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/2.0")
+check("gallery uses the same title fallback for missing first images",
+      collect_gallery(spicejet) == [fallback_photo])
+fake.commons_queries['filetype:bitmap deepcat:"SpiceJet"'] = fake.commons_queries.pop(spicejet_title)
+check("category-only recovery keeps the same aircraft, carrier and reuse rights gates",
+      images.resolve_image(spicejet)["url"] == fallback_photo["url"])
+check("gallery also searches the Commons category after a text miss",
+      collect_gallery(spicejet)[0]["url"] == fallback_photo["url"])
+check("category candidate cannot exceed the stock reuse limit",
+      images.resolve_image(spicejet, usage={images.image_key(fallback_photo): images.MAX_STOCK_REUSE})
+      is None)
+check("category fallback will not use stock aircraft for an executive appointment",
+      not list(images.commons_stock_candidates(
+          make_article("a-executive", "SpiceJet names new chief executive"))))
+check("category fallback does not treat a body-only comparison as the primary model",
+      not list(images.commons_stock_candidates({
+          **make_article("a-personnel", "SpiceJet union reaches tentative agreement"),
+          "en": {"title": "SpiceJet union reaches tentative agreement",
+                 "body": ["A comparison mentioned the Boeing 737."]},
+      })))
+logan = make_article("a-logan", "Logan Airport runway reopens")
+logan["entities"]["airports"] = ["Logan Airport"]
+logan_photo = "https://upload.wikimedia.org/logan-runway.jpg"
+fake.commons_queries.update({
+    "Logan Airport": FakeResp(200, {"query": {"search": [
+        {"title": "Category:Logan International Airport"},
+    ]}}),
+    'filetype:bitmap deepcat:"Logan International Airport"': FakeResp(200, {"query": {"pages": {
+        "1": {"title": "File:Logan International Airport runway.jpg",
+              "imageinfo": [{"thumburl": logan_photo,
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:Logan.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}}),
+})
+check("category search resolves the Commons name for a shortened airport name",
+      (images.lookup_commons_category(logan) or {}).get("url") == logan_photo)
+fake.commons_queries["Logan Airport"] = FakeResp(503)
+check("category service failure leaves the unmatched airport without a photo",
+      images.lookup_commons_category(logan) is None)
+china = make_article("a-china-category", "China Airlines extends flight suspensions")
+china["entities"]["airlines"] = ["China Airlines"]
+china_alternate = "https://upload.wikimedia.org/china-777.jpg"
+fake.commons_queries['filetype:bitmap deepcat:"China Airlines"'] = FakeResp(
+    200, {"query": {"pages": {
+        "1": {"title": "File:China Airlines Boeing 737-800.jpg", "index": 1,
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/china-737.jpg",
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:China_737.jpg",
+                             "extmetadata": photo_metadata}]},
+        "2": {"title": "File:China Airlines Boeing 777-300ER.jpg", "index": 2,
+              "imageinfo": [{"thumburl": china_alternate,
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:China_777.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}})
+check("category stock accepts the second verified flagship model but not excluded aircraft",
+      [p["url"] for p in images.commons_stock_candidates(china)] == [china_alternate])
+fake.commons_queries = {}
 
 fake.commons = FakeResp(200, {"query": {"pages": {
     "1": {"index": 0,

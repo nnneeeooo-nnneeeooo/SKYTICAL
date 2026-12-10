@@ -6,6 +6,21 @@
   "entries": [
     {
       "date": "2026-12-11",
+      "kind": "fix",
+      "commit": null,
+      "zh": "改善航空新聞配圖\n部分較早的航空新聞現在也有實拍資料照。找不到事件照片時，網站會找與報導主題相符、且可確認授權的資料照；找不到合適照片時，仍會顯示網站預設圖。",
+      "en": "Improved aviation news photos\nSome older aviation stories now also show file photos. When no photo of the event is available, the site looks for a relevant file photo with clear reuse rights. If it cannot find a suitable photo, it still shows the default image.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "改善航空新聞配圖",
+          "en": "Improved aviation news photos"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
       "kind": "feature",
       "commit": null,
       "zh": "手機版面設計調整\n最佳化手機版網頁版面，外觀變得更好看、資訊顯示更整齊；首頁焦點新聞的上一則、下一則按鈕移到圓點兩側，不再遮住照片，左右滑動依然可以切換頭條新聞。",
