@@ -55,11 +55,12 @@ def main():
     now = datetime(2026, 10, 25, tzinfo=timezone.utc)
     with tempfile.TemporaryDirectory() as tmp, patch.object(probe, 'HEALTH_PATH', Path(tmp)/'routes.json'):
         limited = probe.record('groq:test', failure='rate_limit', now=now)
-        transient = probe.record('nvidia:transient', failure='provider_failure', now=now)
         quota = probe.record('groq:daily', failure='quota', now=now)
         assert probe.parse_iso(limited['untilUtc']) == now + timedelta(minutes=1)
-        assert probe.parse_iso(transient['untilUtc']) == now + timedelta(minutes=50)
         assert probe.parse_iso(quota['untilUtc']) == now + timedelta(hours=6)
+        for kind in ('timeout', 'connection', 'http_error', 'provider_failure'):
+            transient = probe.record(f'nvidia:{kind}', failure=kind, now=now)
+            assert probe.parse_iso(transient['untilUtc']) == now + timedelta(minutes=50)
         assert probe.PROBE_VERSION == 3
     print('PASS native schema, finite Retry-After, one retry, quota isolation, accounting and minute cooldown')
 

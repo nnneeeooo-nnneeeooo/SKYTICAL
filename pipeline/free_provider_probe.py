@@ -35,6 +35,7 @@ PROBE_VERSION = 3
 NEMOTRON_ULTRA_ROUTE = f"nvidia:{NVIDIA_DEFAULT_MODEL}"
 FALLBACK_MODEL = "qwen/qwen3.5-397b-a17b"
 MODEL_QUOTA_PROVIDERS = frozenset({"gemini", "groq"})
+TRANSIENT_FAILURES = frozenset({"timeout", "connection", "http_error", "provider_failure"})
 
 
 def _probe_version(label):
@@ -66,7 +67,7 @@ def record(label, *, passed=False, failure="provider_failure", diagnostic="", no
         cooldown = timedelta(minutes=1)
     elif passed or unavailable:
         cooldown = timedelta(hours=24)
-    elif failure == "provider_failure":
+    elif failure in TRANSIENT_FAILURES:
         cooldown = timedelta(minutes=50)
     else:
         cooldown = timedelta(hours=6)
