@@ -407,6 +407,22 @@ jobs:
           # Preserve v3 packaging, including .nojekyll and other site dotfiles.
           include-hidden-files: true
 
+      - name: Mirror built site to Altare backup host
+        if: steps.admission.outputs.proceed == 'true'
+        continue-on-error: true
+        env:
+          SKYTICAL_ALTARE_PUBLISH_URL: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_URL }}
+          SKYTICAL_ALTARE_PUBLISH_TOKEN: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_TOKEN }}
+          SKYTICAL_NEWS_BACKUP_READBACK_URL: ${{ vars.SKYTICAL_ALTARE_READBACK_URL }}
+        run: |
+          if [ -z "${SKYTICAL_ALTARE_PUBLISH_URL:-}" ] || [ -z "${SKYTICAL_ALTARE_PUBLISH_TOKEN:-}" ]; then
+            echo "altare mirror: secrets not configured; skipping"
+            exit 0
+          fi
+          python pipeline/news_backup_altare_publisher.py \
+            --from-site site \
+            --slot "${{ steps.admission.outputs.slot }}"
+
       - name: Commit data
         if: steps.admission.outputs.proceed == 'true'
         continue-on-error: ${{ steps.admission.outputs.guarded != 'true' }}

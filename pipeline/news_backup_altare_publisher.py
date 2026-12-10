@@ -18,6 +18,7 @@ import mimetypes
 import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 from typing import Callable
 from urllib.parse import quote, urlsplit
@@ -26,9 +27,10 @@ import zipfile
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news_backup_producer as backup_producer
 import news_backup_readback as readback
 import news_backup_static_publisher as static_pub
-from news_run_lock import SHA256_RE
+from news_run_lock import SHA256_RE, slot_id_for_time
 
 PUBLISH_URL_ENV = "SKYTICAL_ALTARE_PUBLISH_URL"
 PUBLISH_TOKEN_ENV = "SKYTICAL_ALTARE_PUBLISH_TOKEN"
@@ -341,11 +343,58 @@ def publish_to_altare(
             session.close()
 
 
+def publish_site_dir_to_altare(
+    site_dir: str | Path,
+    slot: str | None = None,
+    *,
+    staging_noindex: bool = False,
+    publish_url: str | None = None,
+    publish_token: str | None = None,
+    readback_url: str | None = None,
+    require_noindex: bool = False,
+    workers: int = DEFAULT_WORKERS,
+    timeout: float = DEFAULT_TIMEOUT,
+    session: requests.Session | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict:
+    resolved_slot = slot.strip() if isinstance(slot, str) and slot.strip() else slot_id_for_time()
+    with tempfile.TemporaryDirectory(prefix="skytical-altare-mirror-") as tmp:
+        archive_path = Path(tmp) / "site.zip"
+        digest, _, _ = backup_producer.package_audited_site(
+            Path(site_dir), archive_path, staging_noindex=staging_noindex
+        )
+        return publish_to_altare(
+            resolved_slot,
+            archive_path,
+            digest,
+            publish_url=publish_url,
+            publish_token=publish_token,
+            readback_url=readback_url,
+            require_noindex=require_noindex,
+            workers=workers,
+            timeout=timeout,
+            session=session,
+            sleep=sleep,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slot", help="UTC :45 publication slot, e.g. 2026-12-10T08:45Z")
-    parser.add_argument("path", type=Path, help="audited public ZIP path")
-    parser.add_argument("sha256", help="expected lowercase SHA-256 digest")
+    parser.add_argument("slot", nargs="?", help="UTC :45 publication slot, e.g. 2026-12-10T08:45Z")
+    parser.add_argument("path", nargs="?", type=Path, help="audited public ZIP path")
+    parser.add_argument("sha256", nargs="?", help="expected lowercase SHA-256 digest")
+    parser.add_argument(
+        "--from-site",
+        type=Path,
+        default=None,
+        help="package a built site directory and publish it to Altare",
+    )
+    parser.add_argument(
+        "--slot",
+        dest="slot_opt",
+        default=None,
+        help="UTC :45 slot when using --from-site (defaults to current UTC :45 slot)",
+    )
     parser.add_argument("--publish-url", default=None, help="override SKYTICAL_ALTARE_PUBLISH_URL")
     parser.add_argument("--readback-url", default=None, help="override SKYTICAL_NEWS_BACKUP_READBACK_URL")
     parser.add_argument(
@@ -356,16 +405,35 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="parallel upload workers")
     options = parser.parse_args(argv)
     try:
-        result = publish_to_altare(
-            options.slot,
-            options.path,
-            options.sha256,
-            publish_url=options.publish_url,
-            readback_url=options.readback_url,
-            require_noindex=options.require_noindex,
-            workers=options.workers,
-        )
-    except (AltarePublishError, readback.ReadbackError, ValueError, OSError, zipfile.BadZipFile) as exc:
+        if options.from_site is not None:
+            result = publish_site_dir_to_altare(
+                options.from_site,
+                options.slot_opt or options.slot,
+                publish_url=options.publish_url,
+                readback_url=options.readback_url,
+                require_noindex=options.require_noindex,
+                workers=options.workers,
+            )
+        else:
+            if not options.slot or options.path is None or not options.sha256:
+                parser.error("slot, path, and sha256 are required unless --from-site is provided")
+            result = publish_to_altare(
+                options.slot,
+                options.path,
+                options.sha256,
+                publish_url=options.publish_url,
+                readback_url=options.readback_url,
+                require_noindex=options.require_noindex,
+                workers=options.workers,
+            )
+    except (
+        AltarePublishError,
+        backup_producer.BackupProductionError,
+        readback.ReadbackError,
+        ValueError,
+        OSError,
+        zipfile.BadZipFile,
+    ) as exc:
         print(f"altare backup publisher failed: {exc}", file=sys.stderr)
         return 1
     print(

@@ -167,3 +167,26 @@ def test_publish_to_altare_rejects_private_zip_content_before_network(tmp_path):
             publish_url="http://127.0.0.1:1",
             publish_token=TOKEN,
         )
+
+
+def test_publish_site_dir_to_altare_packages_and_publishes(tmp_path):
+    site = tmp_path / "site"
+    for rel, content in _valid_files("mirror").items():
+        target = site / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    (site / "admin").mkdir(parents=True, exist_ok=True)
+    (site / "admin" / "index.html").write_text("private", encoding="utf-8")
+
+    server, url, state = _start_mock_altare()
+    try:
+        res = altare_pub.publish_site_dir_to_altare(
+            site, SLOT_1, publish_url=url, publish_token=TOKEN, workers=2
+        )
+        assert res["status"] == "published"
+        assert state["current"]["slot"] == SLOT_1
+        assert f"releases/{res['release']}/index.html" in state["objects"]
+        assert f"releases/{res['release']}/admin/index.html" not in state["objects"]
+    finally:
+        server.shutdown()
+        server.server_close()
