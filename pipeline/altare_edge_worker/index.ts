@@ -87,6 +87,13 @@ export default {
       });
     }
 
+    const url = new URL(request.url);
+    if (url.hostname.toLowerCase() === "www.skytical.tech") {
+      url.hostname = "skytical.tech";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
     const pointer = (await env.SITE_STATE.get("current", "json")) as ReleasePointer | null;
     if (
       !pointer ||
@@ -100,7 +107,6 @@ export default {
       });
     }
 
-    const url = new URL(request.url);
     const normalized = normalizePath(url.pathname);
     if (!normalized) {
       return new Response("Not Found", { status: 404 });
