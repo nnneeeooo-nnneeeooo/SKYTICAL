@@ -14505,27 +14505,6 @@
         }
       ]
     },
-    "314aa4f000ff8dacd810d31f": {
-      "sourceUrls": [
-        "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption",
-        "https://www.reuters.com/world/middle-east/iran-war-airspace-curbs-forced-airlines-fly-extra-733-million-kilometers-iata-2026-12-09"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 3,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 2,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-09T02:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-09T20:46Z",
-      "nextRetryUtc": "2026-12-10T20:46Z",
-      "failureClass": "provider_failure",
-      "title": "IATA Study Finds 73.3 Million Extra Kilometers Flown During Middle East Airspace Disruption"
-    },
     "dd5235dd9bdf612d3875b397": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/china-displays-swarm-strike-drones-air-show-rivals-assess-capabilities-2026-12-09"
@@ -15316,8 +15295,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -15350,8 +15329,36 @@
           "updatedUtc": "2026-12-07T09:52Z"
         }
       ],
-      "updatedUtc": "2026-12-09T18:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-10T20:46Z",
+      "nextRetryUtc": "2026-12-11T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-02-031",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-07T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fntsb%2Fbrief%2Easp%3Fev%25255Fid%3D87041%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-07T04:31Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/WebResource.axd?d=beToSAE3vdsL1QUQUxjWdZNIoqkdXAwKvNND249BUei2DMqlSQ332Q6l2x5pvpXNoOBWq0Meji-GMh4YQAoLuA2&t=639256253503738887",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-06T12:04Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "9699d97c19f654be8f246926": {
       "sourceUrls": [
@@ -16677,45 +16684,6 @@
         }
       ]
     },
-    "a0b6d92a1feb40b1d8157a03": {
-      "sourceUrls": [
-        "https://simpleflying.com/air-canada-launches-new-9-hour-route-in-1-week",
-        "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 3,
-          "updatedUtc": "2026-12-09T07:57Z"
-        }
-      ],
-      "updatedUtc": "2026-12-10T17:46Z",
-      "nextRetryUtc": "2026-12-10T23:46Z",
-      "failureClass": "source_insufficient",
-      "title": "Air Canada Launches New 9-Hour Nonstop Route In 1 Week: See Map Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/air-canada-launches-new-9-hour-route-in-1-week/",
-          "title": "Air Canada Launches New 9-Hour Nonstop Route In 1 Week: See Map Now",
-          "summary": "Air Canada's newest Japanese route will be its shortest-ever Asian service, joining a rapidly evolving 23-route Asia-Pacific network.",
-          "publishedUtc": "2026-12-10T17:10Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week/",
-          "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now",
-          "summary": "A 787-9 overnight service ties Alberta to São Paulo with three-class comfort and early morning arrivals for connections.",
-          "publishedUtc": "2026-12-08T20:15Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "862aba434705e9f00cb78f0c": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/f22-raptor-retirement-ban-2032-ndaa"
@@ -16998,6 +16966,92 @@
           "publishedUtc": "2026-12-07T09:59Z",
           "source": "Safran 官方新聞室",
           "sourceKey": "safran"
+        }
+      ]
+    },
+    "a0b6d92a1feb40b1d8157a03": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-launches-new-9-hour-route-in-1-week",
+        "https://simpleflying.com/american-airlines-launches-14-new-nonstop-routes",
+        "https://simpleflying.com/united-airlines-37-new-nonstop-domestic-routes",
+        "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-09T07:57Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T17:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T20:46Z",
+      "nextRetryUtc": "2026-12-11T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Air Canada Launches New 9-Hour Nonstop Route In 1 Week: See Map Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-launches-new-9-hour-route-in-1-week/",
+          "title": "Air Canada Launches New 9-Hour Nonstop Route In 1 Week: See Map Now",
+          "summary": "Air Canada's newest Japanese route will be its shortest-ever Asian service, joining a rapidly evolving 23-route Asia-Pacific network.",
+          "publishedUtc": "2026-12-10T17:10Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/united-airlines-37-new-nonstop-domestic-routes/",
+          "title": "United Airlines Launches 37 New Routes Across The US: See Full List Now",
+          "summary": "Routes vary from daily transcontinental flights to sub-50-seat regional hops serving smaller US communities this winter.",
+          "publishedUtc": "2026-12-10T18:26Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/westjet-launches-14-hour-nonstop-route-1-week/",
+          "title": "WestJet Launches New 14-Hour Nonstop Route In 1 Week: See Map Now",
+          "summary": "A 787-9 overnight service ties Alberta to São Paulo with three-class comfort and early morning arrivals for connections.",
+          "publishedUtc": "2026-12-08T20:15Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/american-airlines-launches-14-new-nonstop-routes/",
+          "title": "American Airlines Launches 14 New Nonstop Routes: See Full List Now",
+          "summary": "They're from multiple hubs across the US, but there's one notable exception.",
+          "publishedUtc": "2026-12-10T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "f478544734906aec58ec52d8": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-rolls-royce-trent-xwb-engine-costs-airlines-airbus-a350"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T02:46Z",
+      "title": "How Much A Rolls-Royce Trent XWB Engine Costs Airlines For The Airbus A350",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-much-rolls-royce-trent-xwb-engine-costs-airlines-airbus-a350/",
+          "title": "How Much A Rolls-Royce Trent XWB Engine Costs Airlines For The Airbus A350",
+          "summary": "Solid figures are harder to come by in recent years, so what is the financial reality of the Trent XWB?",
+          "publishedUtc": "2026-12-10T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }

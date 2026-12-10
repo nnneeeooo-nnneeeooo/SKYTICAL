@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-10T20:00Z",
       "untilUtc": "2026-12-11T02:00Z",
+      "checkedUtc": "2026-12-10T20:00Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T19:46Z",
-      "checkedUtc": "2026-12-10T13:46Z",
+      "checkedUtc": "2026-12-10T20:46Z",
+      "untilUtc": "2026-12-10T21:36Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
