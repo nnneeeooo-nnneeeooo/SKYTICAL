@@ -12957,60 +12957,6 @@
       "failureClass": "content_validation",
       "title": "MH370 victims’ families say new search for missing aircraft begins this weekend"
     },
-    "aedcde1bce1816b652f79c56": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1973931?kw=%E3%83%AB",
-        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E6%97%A5%E5%8D%88",
-        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-04T04:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-05T03:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-07T02:46Z",
-      "nextRetryUtc": "2026-12-07T08:46Z",
-      "failureClass": "source_insufficient",
-      "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1973931?kw=%E3%83%AB",
-          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-07T00:00Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E6%97%A5%E5%8D%88",
-          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-04T23:38Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021",
-          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-03T21:33Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "4fbb01c65e7a5705cb5193b8": {
       "sourceUrls": [
         "https://news.infoseek.co.jp/article/chibatv_1502472913700651341"
@@ -15893,13 +15839,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612100040.aspx"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-10T10:09Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-10T13:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T12:09Z",
+      "nextRetryUtc": "2026-12-11T13:46Z",
       "title": "星宇航空：116年開航美東航線有機會"
     },
     "4e375cdc1d150ae1dc6d5fd1": {
@@ -16385,12 +16331,12 @@
         "https://www.aerotime.aero/articles/switch-on-13000-airbus-jets-could-cause-accidental-engine-shutdown-says-taic"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T10:53Z",
+      "updatedUtc": "2026-12-10T13:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T12:53Z",
+      "nextRetryUtc": "2026-12-10T19:46Z",
       "title": "Switch on 13,000+ Airbus jets could cause accidental engine shutdown, says TAIC"
     },
     "375c65e58ea495195e05cf62": {
@@ -16513,24 +16459,89 @@
     },
     "c2a2d0ae15375e688ed9a69c": {
       "sourceUrls": [
-        "https://article.auone.jp/b7672e12-aa1f-4412-a07e-9c0227a74a1e"
+        "https://article.auone.jp/b7672e12-aa1f-4412-a07e-9c0227a74a1e",
+        "https://newsdig.tbs.co.jp/articles/-/3147326"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T13:45Z",
+      "nextRetryUtc": null
+    },
+    "aedcde1bce1816b652f79c56": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1973931?kw=%E3%83%AB",
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E3%81%84",
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E6%97%A5%E5%8D%88",
+        "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-04T04:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-05T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-07T02:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T13:45Z",
+      "nextRetryUtc": null
+    },
+    "800b8c157b511836648745b6": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/afe/202612100342.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-10T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T15:46Z",
+      "title": "華航、長榮航11月營收登高 客運強勢AI貨運熱"
+    },
+    "88d1d749a735598ea9040587": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-5-largest-us-air-force-bases-by-active-personnel-in-2026"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-10T12:46Z",
+      "updatedUtc": "2026-12-10T13:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T18:46Z",
-      "title": "日本航空の旅客機が仙台空港に緊急着陸 女満別－羽田便 機内で煙が発生した疑い けが人なし",
+      "nextRetryUtc": "2026-12-10T19:46Z",
+      "title": "The 5 Largest US Air Force Bases By Active Personnel In 2026",
       "items": [
         {
-          "url": "https://article.auone.jp/b7672e12-aa1f-4412-a07e-9c0227a74a1e",
-          "title": "日本航空の旅客機が仙台空港に緊急着陸 女満別－羽田便 機内で煙が発生した疑い けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-10T02:54Z",
-          "source": "au Webポータル",
-          "sourceKey": "japansafety"
+          "url": "https://simpleflying.com/the-5-largest-us-air-force-bases-by-active-personnel-in-2026/",
+          "title": "The 5 Largest US Air Force Bases By Active Personnel In 2026",
+          "summary": "Even the smallest of these big hitters has more than 7,000 troops at its disposal.",
+          "publishedUtc": "2026-12-10T13:06Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
