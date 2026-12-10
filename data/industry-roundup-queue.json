@@ -134,6 +134,164 @@
         }
       },
       "publishedExcerptId": "a-american-airlines-cancels-8-routes-3-hubs-20261208"
+    },
+    {
+      "enqueuedUtc": "2026-12-10T19:15Z",
+      "routeReason": "routine_fleet_assets",
+      "sourceGroupId": "g-20261210-1915-3",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261210-1915-lufthansa-group-sells-18-crj900-jets-to",
+        "publishedUtc": "2026-12-10T19:15Z",
+        "cat": "biz",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "漢莎航空售出18架CRJ900予BeauTech",
+          "summary": "漢莎航空售出18架CRJ900予BeauTech，首批交付預計年底前進行。",
+          "body": [
+            "美國航空租賃公司BeauTech Power Systems於2026年12月10日宣佈，已與漢莎航空集團達成協議，收購18架原屬CityLine的CRJ900區域客機；首批交付預計年底前進行。",
+            "BeauTech表示，18架飛機均為可用資產，部分飛機將推向市場供持續營運。其他CRJ900將提供引擎，供BeauTech擴大中的租賃池使用，並提供可用零件給全球售後市場。"
+          ]
+        },
+        "en": {
+          "title": "Lufthansa Group sells 18 CRJ900 jets to BeauTech",
+          "summary": "Lufthansa Group sold 18 former CityLine CRJ900 jets to BeauTech, with initial deliveries expected before year-end.",
+          "body": [
+            "BeauTech Power Systems, a US-based aviation lessor, announced on December 10, 2026, that it had reached an agreement with Lufthansa Group to acquire the 18 former CityLine CRJ900 regional jets. Initial deliveries are expected before the end of the year.",
+            "BeauTech said all 18 aircraft are serviceable assets, and selected aircraft will be marketed for continued operation. Other CRJ900s will provide engines for BeauTech’s expanding lease pool and serviceable components for the global aftermarket."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Lufthansa sells 18 former CityLine CRJ900 jets to US aviati…",
+            "url": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-10T15:38Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Lufthansa Group has sold 18 former CityLine CRJ900 regional jets to US-based aviation lessor BeauTech Power Systems.",
+            "sourceQuote": "Lufthansa Group has sold 18 former CityLine CRJ900 regional jets to US-based aviation lessor BeauTech Power Systems",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "On December 10, 2026, BeauTech announced it had reached an agreement with Lufthansa Group to acquire the aircraft.",
+            "sourceQuote": "On December 10, 2026, BeauTech announced it had reached an agreement with Lufthansa Group to acquire the aircraft",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "Initial deliveries are expected before the end of the year.",
+            "sourceQuote": "with initial deliveries expected before the end of the year.",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "BeauTech said all 18 aircraft are serviceable assets.",
+            "sourceQuote": "In its statement, BeauTech said all 18 aircraft are serviceable assets",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "Selected aircraft will be marketed for continued operation.",
+            "sourceQuote": "selected aircraft will be marketed for continued operation.",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F6",
+            "claim": "Other CRJ900s will provide engines for BeauTech’s expanding lease pool and serviceable components for the global aftermarket.",
+            "sourceQuote": "Other CRJ900s will provide engines for BeauTech’s expanding lease pool and serviceable components for the global aftermarket.",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [
+          "financial_or_order_claim",
+          "unconfirmed_or_developing"
+        ],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Lufthansa Group",
+            "BeauTech Power Systems"
+          ],
+          "airlines": [
+            "Lufthansa CityLine"
+          ],
+          "aircraft_models": [
+            "CRJ900"
+          ],
+          "locations": [
+            "US"
+          ],
+          "event_dates": [
+            "December 10, 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Lufthansa Group",
+            "sourceQuote": "On December 10, 2026, BeauTech announced it had reached an agreement with Lufthansa Group to acquire the aircraft",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          },
+          {
+            "entityType": "organizations",
+            "value": "BeauTech Power Systems",
+            "sourceQuote": "US-based aviation lessor BeauTech Power Systems",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          },
+          {
+            "entityType": "airlines",
+            "value": "Lufthansa CityLine",
+            "sourceQuote": "The CRJ900 fleet became available after Lufthansa decided to close subsidiary carrier Lufthansa CityLine in April 2026 due to soaring fuel costs and the impact of strikes.",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "CRJ900",
+            "sourceQuote": "Lufthansa Group has sold 18 former CityLine CRJ900 regional jets to US-based aviation lessor BeauTech Power Systems",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          },
+          {
+            "entityType": "locations",
+            "value": "US",
+            "sourceQuote": "US-based aviation lessor BeauTech Power Systems",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "December 10, 2026",
+            "sourceQuote": "On December 10, 2026, BeauTech announced it had reached an agreement with Lufthansa Group to acquire the aircraft",
+            "sourceUrl": "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
     }
   ],
   "history": [

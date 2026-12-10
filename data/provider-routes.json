@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T18:54Z",
-      "checkedUtc": "2026-12-10T12:54Z",
+      "untilUtc": "2026-12-11T01:15Z",
+      "checkedUtc": "2026-12-10T19:15Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T18:14Z",
-      "checkedUtc": "2026-12-10T18:13Z",
+      "untilUtc": "2026-12-10T19:16Z",
+      "checkedUtc": "2026-12-10T19:15Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T18:14Z",
-      "checkedUtc": "2026-12-10T18:13Z",
+      "checkedUtc": "2026-12-10T19:15Z",
+      "untilUtc": "2026-12-10T19:16Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "verified",
-      "checkedUtc": "2026-12-10T18:46Z",
       "untilUtc": "2026-12-11T18:46Z",
+      "checkedUtc": "2026-12-10T18:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 4,
