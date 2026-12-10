@@ -15067,19 +15067,6 @@
         }
       ]
     },
-    "54881a317364250bcd5e7625": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/usaf-infrared-guided-apkws-counter-drone-rockets"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-09T18:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T00:46Z",
-      "title": "US Air Force to test infrared-guided APKWS rockets for drone interception"
-    },
     "26709bd40e71f3a0d43124f9": {
       "sourceUrls": [
         "https://simpleflying.com/video/retiring-a350s-already-malaysia-airlines-chooses-dreamliners-for-next-widebodies"
@@ -15765,13 +15752,23 @@
         "https://simpleflying.com/new-zealand-investigators-warn-13000-airbus-jets-risk-engine-shutdown-without-warning"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-09T22:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-10T00:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T00:46Z",
-      "title": "New Zealand Investigators Warn 13,000 Airbus Jets’ Risk Of Engine Shutdown Without Warning"
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "New Zealand Investigators Warn 13,000 Airbus Jets’ Risk Of Engine Shutdown Without Warning",
+      "items": [
+        {
+          "url": "https://simpleflying.com/new-zealand-investigators-warn-13000-airbus-jets-risk-engine-shutdown-without-warning/",
+          "title": "New Zealand Investigators Warn 13,000 Airbus Jets’ Risk Of Engine Shutdown Without Warning",
+          "summary": "New Zealand investigators warn that defective cockpit fire switches could trigger unexpected engine shutdowns across five Airbus aircraft families.",
+          "publishedUtc": "2026-12-09T22:32Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "b5a3a4ee0bef6bd0599effe3": {
       "sourceUrls": [
@@ -15824,6 +15821,75 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T01:46Z",
       "title": "IATA puts cost of proposed EU carbon market expansion at €2.4bn a year News"
+    },
+    "91d05d55e11ead7dd94c06e6": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-boeing-787s-electric-brakes-occasionally-headache-maintenance-technicians"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "Why The Boeing 787's Electric Brakes Can Occasionally Be A Headache For Maintenance Technicians",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-boeing-787s-electric-brakes-occasionally-headache-maintenance-technicians/",
+          "title": "Why The Boeing 787's Electric Brakes Can Occasionally Be A Headache For Maintenance Technicians",
+          "summary": "The Boeing 787's electric brakes save weight and simplify maintenance, but actuator and electrical faults can frustrate technicians.",
+          "publishedUtc": "2026-12-10T00:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "fab5f9af5613869cdf3dcc0f": {
+      "sourceUrls": [
+        "https://simpleflying.com/new-inflight-addition-that-united-airlines-passengers-are-raving-about"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "The Inflight Addition That United Airlines Passengers Are Raving About",
+      "items": [
+        {
+          "url": "https://simpleflying.com/new-inflight-addition-that-united-airlines-passengers-are-raving-about/",
+          "title": "The Inflight Addition That United Airlines Passengers Are Raving About",
+          "summary": "United's new premium-heavy layout on its Boeing 787-9 fleet is designed to compete with the world's best airlines.",
+          "publishedUtc": "2026-12-09T23:45Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "fd48974155350b60e98bbbac": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/new-zealand-urges-action-airbus-fire-switches-that-can-trigger-unintended-engine-2026-12-09"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:46Z",
+      "title": "New Zealand urges action on Airbus fire switches that can trigger unintended engine shutdowns",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/new-zealand-urges-action-airbus-fire-switches-that-can-trigger-unintended-engine-2026-12-09/",
+          "title": "New Zealand urges action on Airbus fire switches that can trigger unintended engine shutdowns",
+          "summary": "",
+          "publishedUtc": "2026-12-09T19:51Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
