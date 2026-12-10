@@ -82,18 +82,4 @@
   media.addEventListener('change', updateLayout);
   new MutationObserver(updateLayout).observe(root, {attributes: true, attributeFilter: ['data-theme']});
   updateLayout();
-
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
-  var headings = Array.prototype.slice.call(document.querySelectorAll('.feed-day-heading'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.home-feed-row'));
-  function updateGroups() {
-    buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.classList.contains('active'))); });
-    headings.forEach(function (heading) {
-      heading.hidden = !rows.some(function (row) {
-        return row.dataset.feedDay === heading.dataset.feedDay && !row.classList.contains('is-hidden');
-      });
-    });
-  }
-  buttons.forEach(function (button) { button.addEventListener('click', updateGroups); });
-  updateGroups();
 })();

@@ -35,9 +35,6 @@
           {% endif %}
           <div class="news-story-footer">
             <span class="news-story-source">{{ item.source }}</span>
-            {% if item.image and (item.image.credit or item.image.license) %}
-            <span class="news-image-credit">{% if item.image.credit %}© {{ item.image.credit }}{% endif %}{% if item.image.credit and item.image.license %} · {% endif %}{{ item.image.license or '' }}</span>
-            {% endif %}
           </div>
         </div>
       </a>

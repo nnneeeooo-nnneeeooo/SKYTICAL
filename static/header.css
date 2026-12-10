@@ -42,7 +42,7 @@
 @media(max-width:720px){
   .mobile-refresh .header-search-row{grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;padding:6px 12px}
   .mobile-refresh .header-search-row .mobile-search-brand{width:36px;height:36px}
-  .mobile-refresh .header-search-row .header-search-form,.mobile-refresh .header-search-row.is-search-open .header-search-form{height:36px;min-height:36px;box-shadow:none;background:var(--color-bg)}
+  .mobile-refresh .header-search-row .header-search-form{height:36px;min-height:36px;box-shadow:none;background:var(--color-bg)}
   .mobile-refresh .header-search-row .mobile-more{width:36px}
   .mobile-refresh .header-search-row .mobile-more>summary{height:36px;min-height:36px;margin:0;padding:6px 8px}
   .mobile-refresh .mobile-more-panel .header-social-links{gap:8px}

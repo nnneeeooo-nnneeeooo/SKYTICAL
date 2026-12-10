@@ -40,14 +40,13 @@ def test_taiwan_sidebar_selection():
 def test_mobile_feed_date_uses_taipei_publication_day():
     article = build.prep_article({
         "id": "a-mobile-date", "publishedUtc": "2026-10-30T17:30:00Z",
+        "sortDateOnly": True,
         "cat": "ops", "zh": {"title": "臺灣航空新聞", "body": ["正文"]},
         "sources": [{"name": "Test", "url": "https://example.com/news"}],
     })
     zh = build.art_view(article, "zh")
     en = build.art_view(article, "en")
-    assert zh["feed_day"] == en["feed_day"] == "2026-10-31"
-    assert zh["feed_day_label"] == "10 月 31 日"
-    assert en["feed_day_label"] == "Oct 31, 2026"
+    assert zh["time"] == en["time"] == "10/31"
     assert zh["published_iso"] == article["published_iso"]
 
 
@@ -57,9 +56,24 @@ def test_rendered_sidebar():
         path = build.SITE_DIR / prefix / "index.html"
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         rows = soup.select(".home-feed-row")
-        headings = soup.select(".feed-day-heading")
-        days = list(dict.fromkeys(row["data-feed-day"] for row in rows))
-        assert [heading["data-feed-day"] for heading in headings] == days
+        news_path = build.SITE_DIR / prefix / "news" / "index.html"
+        news = BeautifulSoup(news_path.read_text(encoding="utf-8"), "html.parser")
+        for listing, cards, source_selector, category_selector, time_selector in (
+            (soup, rows, ".feed-source", ".feed-time + .feed-category", ".feed-time"),
+            (news, news.select(".feed-row--illustrated"), ".news-story-source",
+             ".news-story-meta > .tag:has(+ .news-story-time)", ".news-story-time"),
+        ):
+            assert cards
+            assert not listing.select_one(".feed-day-heading, [data-feed-day]")
+            for card in cards:
+                assert card.select_one(":scope > .news-thumbnail img[data-fallback]")
+                assert card.select_one(source_selector).get_text(strip=True)
+                assert not card.select_one(".news-image-credit")
+                assert card.select_one(category_selector).get_text(strip=True)
+                assert card.select_one(time_selector).get_text(strip=True)
+        filters = soup.select("[data-filter-cat]")
+        assert len(filters) > 1
+        assert [button["data-filter-cat"] for button in filters if button["aria-pressed"] == "true"] == ["all"]
         assert soup.select_one(".nav-link-briefing")
         rail = soup.select_one(".rail-right")
         assert rail.select_one("#taiwan-focus-heading").text == build.L[lang]["taiwanFocusTitle"]
