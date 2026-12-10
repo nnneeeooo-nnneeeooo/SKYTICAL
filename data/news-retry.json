@@ -15113,29 +15113,6 @@
         }
       ]
     },
-    "23fcdd14ce20a0ce943ab4b9": {
-      "sourceUrls": [
-        "https://www.airbus.com/en/newsroom/stories/2026-12-nurturing-africas-aerospace-talent"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-09T16:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-09T22:46Z",
-      "title": "Nurturing Africa’s aerospace talent",
-      "items": [
-        {
-          "url": "https://www.airbus.com/en/newsroom/stories/2026-12-nurturing-africas-aerospace-talent",
-          "title": "Nurturing Africa’s aerospace talent",
-          "summary": "Read more about Airbus' education initiatives in Africa",
-          "publishedUtc": "2026-12-09T12:16Z",
-          "source": "Airbus",
-          "sourceKey": "airbus"
-        }
-      ]
-    },
     "dd09946a81e7d361c6356047": {
       "sourceUrls": [
         "https://simpleflying.com/emirates-unveils-rare-a380-flight-to-worlds-111th-busiest-airport"
@@ -15957,37 +15934,14 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612100040.aspx"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-10T01:46Z",
+      "updatedUtc": "2026-12-10T04:09Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T03:46Z",
+      "nextRetryUtc": "2026-12-10T10:09Z",
       "title": "星宇航空：116年開航美東航線有機會"
-    },
-    "46f74b99ea723671e126cb67": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-10T01:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-10T07:46Z",
-      "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4",
-          "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-07T22:56Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "4e375cdc1d150ae1dc6d5fd1": {
       "sourceUrls": [
@@ -16105,6 +16059,86 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-10T05:46Z",
       "title": "「焦げ臭いにおいがする」JAL562便が仙台空港に”緊急着陸”…女満別発羽田行きの客室後方で異臭＿乗客113人にケガ人なし＜日本航空＞"
+    },
+    "46f74b99ea723671e126cb67": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1995002?kw=%E5%80%A4",
+        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T01:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-10T04:09Z",
+      "nextRetryUtc": null
+    },
+    "af9b1ea9c0971a65536dbbd0": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59451",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59453",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T04:09Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T06:09Z",
+      "title": "台灣智慧航管全面升級！新一代航管、桃機二塔雙箭齊發"
+    },
+    "1b6f891b041b3f5769a98dfd": {
+      "sourceUrls": [
+        "https://www.47news.jp/15358146.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T04:09Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T10:09Z",
+      "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+      "items": [
+        {
+          "url": "https://www.47news.jp/15358146.html",
+          "title": "【速報】仙台空港に女満別発羽田行きの便が緊急着陸 けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T03:00Z",
+          "source": "47NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "5a72a9b13e40ba29fdffa8e5": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/d9678cc12ea37590b5b183aa9157facc1f880940"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T04:09Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T10:09Z",
+      "title": "「焦げ臭いにおいがする」仙台空港に飛行機が緊急着陸 けが人無し 火災の恐れ無し（khb東日本放送）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/d9678cc12ea37590b5b183aa9157facc1f880940",
+          "title": "「焦げ臭いにおいがする」仙台空港に飛行機が緊急着陸 けが人無し 火災の恐れ無し（khb東日本放送）",
+          "summary": "",
+          "publishedUtc": "2026-12-10T02:57Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
