@@ -33,6 +33,20 @@ def paired_fixture(provider, source, *, record_run=None, **kwargs):
     return {"status": "publish_brief"}, [{"factId": "F1"}]
 
 
+class AdvancingClock:
+    """A monotonic test clock that advances slightly on every read."""
+
+    def __init__(self):
+        self.value = 0.0
+
+    def monotonic(self):
+        self.value += 0.0001
+        return self.value
+
+    def advance(self, seconds):
+        self.value += seconds
+
+
 def test_independent_accounts_overlap_without_losing_checks_or_accounting(tmp_path):
     import usage
     models = [providers.GeminiProvider("gemini-3.6-flash"), providers.GroqProvider("openai/gpt-oss-120b")]
@@ -47,6 +61,129 @@ def test_independent_accounts_overlap_without_losing_checks_or_accounting(tmp_pa
         assert [p.http_calls for p in models] == [1, 1]
         assert all(row["status"] == "verified" for row in probe.load_routes().values())
         record_run.assert_called_once_with({"label": models[1].label})
+
+
+def test_live_admission_cuts_optional_probe_time_and_rotates_candidates(tmp_path):
+    now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+    cached = providers.GeminiProvider("gemini-3.6-flash")
+    first = providers.GeminiProvider("gemini-3.5-flash")
+    second = providers.GeminiProvider("gemini-3.1-flash-lite")
+
+    def run_pair(clock, path, time_budget, *, old_budget=False):
+        checked = []
+
+        def catalog(route):
+            clock.advance(21)  # one bounded account-catalog lookup
+            return {first.model, second.model}
+
+        def validate(route, fixture, **kwargs):
+            assert fixture["id"] == "free-provider-probe-h140-v1"
+            assert kwargs["max_attempt_seconds"] == probe.PROBE_SECONDS
+            assert kwargs["deadline"] - clock.value >= probe.PROBE_SECONDS - 0.01
+            checked.append(route.label)
+            clock.advance(probe.PROBE_SECONDS)
+            return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+        with patch.object(probe, "HEALTH_PATH", path), \
+                patch.object(probe, "model_route_allowed", return_value=True), \
+                patch.object(probe, "catalog", side_effect=catalog), \
+                patch.object(probe.time, "monotonic", side_effect=clock.monotonic):
+            probe.record(cached.label, passed=True, now=now)
+            if old_budget:
+                # Reproduce the former hourly allowance for the before timing.
+                with patch.object(probe, "ROUTINE_PROBE_BUDGET_SECONDS", 480):
+                    result = probe.prepare_routes(
+                        [cached, first, second], now, validate,
+                        time_budget=time_budget, parallel=False)
+            else:
+                result = probe.prepare_routes(
+                    [cached, first, second], now, validate,
+                    time_budget=time_budget, parallel=False)
+            return result, checked, probe.load_routes()
+
+    before_clock = AdvancingClock()
+    before_start = before_clock.value
+    before, before_checked, _ = run_pair(
+        before_clock, tmp_path / "before-routes.json", 480, old_budget=True)
+    before_elapsed = before_clock.value - before_start
+    assert before == [cached, first, second]
+    assert before_checked == [first.label, second.label]
+    assert abs(before_elapsed - 381) < 0.01
+
+    after_clock = AdvancingClock()
+    after_start = after_clock.value
+    after, after_checked, after_rows = run_pair(
+        after_clock, tmp_path / "after-routes.json", 480)
+    after_elapsed = after_clock.value - after_start
+    assert after == [cached, first]
+    assert after_checked == [first.label]
+    assert second.label not in after_rows
+    assert abs(after_elapsed - 201) < 0.01
+
+    def catalog(route):
+        after_clock.advance(21)
+        return {route.model}
+
+    def validate(route, fixture, **kwargs):
+        assert kwargs["deadline"] - after_clock.value >= probe.PROBE_SECONDS - 0.01
+        after_clock.advance(probe.PROBE_SECONDS)
+        after_checked.append(route.label)
+        return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+    with patch.object(probe, "HEALTH_PATH", tmp_path / "after-routes.json"), \
+            patch.object(probe, "model_route_allowed", return_value=True), \
+            patch.object(probe, "catalog", side_effect=catalog), \
+            patch.object(probe.time, "monotonic", side_effect=after_clock.monotonic):
+        next_hour = probe.prepare_routes(
+            [cached, first, second], now + timedelta(hours=1), validate,
+            time_budget=480, parallel=False)
+        assert next_hour == [cached, first, second]
+        assert after_checked == [first.label, second.label]
+        assert probe.load_routes()[second.label]["status"] == "verified"
+
+
+def test_routine_catalog_timeout_is_deferred_without_route_failure(tmp_path):
+    now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+    cached = providers.GeminiProvider("gemini-3.6-flash")
+    candidate = providers.GeminiProvider("gemini-3.5-flash")
+    clock = AdvancingClock()
+    validation_calls = []
+    path = tmp_path / "routes.json"
+
+    def slow_catalog(_route):
+        clock.advance(probe.ROUTINE_PROBE_MARGIN_SECONDS + 1)
+        raise TimeoutError("simulated catalog budget timeout")
+
+    with patch.object(probe, "HEALTH_PATH", path), \
+            patch.object(probe, "model_route_allowed", return_value=True), \
+            patch.object(probe, "catalog", side_effect=slow_catalog), \
+            patch.object(probe.time, "monotonic", side_effect=clock.monotonic):
+        probe.record(cached.label, passed=True, now=now)
+        first_run = probe.prepare_routes(
+            [cached, candidate], now, lambda *args, **kwargs: validation_calls.append(args),
+            time_budget=480, parallel=False)
+        assert first_run == [cached]
+        assert candidate.label not in probe.load_routes()
+        assert validation_calls == []
+
+    def catalog(route):
+        clock.advance(21)
+        return {route.model}
+
+    def validate(route, fixture, **kwargs):
+        assert kwargs["deadline"] - clock.value >= probe.PROBE_SECONDS - 0.01
+        clock.advance(probe.PROBE_SECONDS)
+        return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+    with patch.object(probe, "HEALTH_PATH", path), \
+            patch.object(probe, "model_route_allowed", return_value=True), \
+            patch.object(probe, "catalog", side_effect=catalog), \
+            patch.object(probe.time, "monotonic", side_effect=clock.monotonic):
+        next_hour = probe.prepare_routes(
+            [cached, candidate], now + timedelta(hours=1), validate,
+            time_budget=480, parallel=False)
+        assert next_hour == [cached, candidate]
+        assert probe.load_routes()[candidate.label]["status"] == "verified"
 
 
 def main():
