@@ -394,6 +394,22 @@ check("category search resolves the Commons name for a shortened airport name",
 fake.commons_queries["Logan Airport"] = FakeResp(503)
 check("category service failure leaves the unmatched airport without a photo",
       images.lookup_commons_category(logan) is None)
+china = make_article("a-china-category", "China Airlines extends flight suspensions")
+china["entities"]["airlines"] = ["China Airlines"]
+china_alternate = "https://upload.wikimedia.org/china-777.jpg"
+fake.commons_queries['filetype:bitmap deepcat:"China Airlines"'] = FakeResp(
+    200, {"query": {"pages": {
+        "1": {"title": "File:China Airlines Boeing 737-800.jpg", "index": 1,
+              "imageinfo": [{"thumburl": "https://upload.wikimedia.org/china-737.jpg",
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:China_737.jpg",
+                             "extmetadata": photo_metadata}]},
+        "2": {"title": "File:China Airlines Boeing 777-300ER.jpg", "index": 2,
+              "imageinfo": [{"thumburl": china_alternate,
+                             "descriptionurl": "https://commons.wikimedia.org/wiki/File:China_777.jpg",
+                             "extmetadata": photo_metadata}]},
+    }}})
+check("category stock accepts the second verified flagship model but not excluded aircraft",
+      [p["url"] for p in images.commons_stock_candidates(china)] == [china_alternate])
 fake.commons_queries = {}
 
 fake.commons = FakeResp(200, {"query": {"pages": {

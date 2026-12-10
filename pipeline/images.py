@@ -892,9 +892,6 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
         options.update(
             min_year=_article_year(article) - GENERIC_AIRLINE_MAX_PHOTO_AGE_YEARS,
             require_documented_aircraft=True, reject_title_re=_BAD_AIRLINE_IMAGE_RE)
-        profile_models = preferred_airline_models(article, airline)
-        if profile_models:
-            options["required_model"] = profile_models[0]
     elif registration:
         subject, tokens, label = registration, [], registration
         options.update(require_documented_aircraft=True, reject_title_re=BAD_AIRCRAFT_TITLE_RE)
