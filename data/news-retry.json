@@ -15667,12 +15667,12 @@
         "https://www.aerotime.aero/articles/fake-pilot-dallas-pokornik-free-flights-prison"
       ],
       "contentFailures": 2,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T10:53Z",
+      "updatedUtc": "2026-12-10T17:07Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T12:53Z",
+      "nextRetryUtc": "2026-12-10T23:07Z",
       "title": "Hundreds of free flights posing as pilot land former flight attendant in prison"
     },
     "a66847752d0d5864300f2318": {
@@ -16149,12 +16149,12 @@
         "https://www.aerotime.aero/articles/spicejet-share-trading-suspended-financial-crisis"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-10T10:46Z",
+      "updatedUtc": "2026-12-10T17:07Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-10T16:46Z",
+      "nextRetryUtc": "2026-12-11T17:07Z",
       "title": "India suspends trading in SpiceJet shares as airline’s financial crisis deepens"
     },
     "18f8384f85726b9fb24f647f": {
@@ -16496,8 +16496,8 @@
         "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=2021"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -16518,8 +16518,20 @@
           "updatedUtc": "2026-12-07T02:46Z"
         }
       ],
-      "updatedUtc": "2026-12-10T13:45Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-10T17:07Z",
+      "nextRetryUtc": "2026-12-10T23:07Z",
+      "failureClass": "source_insufficient",
+      "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1973931?rct=global_syakai_c&kw=%E3%81%84",
+          "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
+          "summary": "",
+          "publishedUtc": "2026-12-10T00:28Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "800b8c157b511836648745b6": {
       "sourceUrls": [
@@ -16710,6 +16722,42 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "9a3e8a71fa56d0ce084354c4": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-airbus-a350-1000-delivery-delays"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T17:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T23:07Z",
+      "title": "Delivery Delays: Delta Air Lines To Get Just 2 Airbus A350-1000s In 2027, Down From 8",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-air-lines-airbus-a350-1000-delivery-delays/",
+          "title": "Delivery Delays: Delta Air Lines To Get Just 2 Airbus A350-1000s In 2027, Down From 8",
+          "summary": "Deliveries next year will be slow, although Delta is expecting 18 jets to arrive in 2028.",
+          "publishedUtc": "2026-12-10T17:02Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "ab234c3b1f0abf33ad3107e1": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/lufthansa-cityline-crj900-jets-aviation-lessor-beautech"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-10T17:07Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-10T19:07Z",
+      "title": "Lufthansa sells 18 former CityLine CRJ900 jets to US aviation lessor BeauTech"
     }
   }
 }
