@@ -1,0 +1,169 @@
+"""Verify Altare U3+KV atomic backup publisher against an in-process mock edge server."""
+import base64
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+import threading
+import zipfile
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import news_backup_altare_publisher as altare_pub
+
+TOKEN = "t" * 64
+SLOT_1 = "2026-12-10T06:45Z"
+SLOT_2 = "2026-12-10T07:45Z"
+
+
+def _make_zip(path: Path, files: dict[str, bytes]) -> tuple[str, int]:
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name, data in files.items():
+            zf.writestr(name, data)
+    raw = path.read_bytes()
+    return hashlib.sha256(raw).hexdigest(), len(raw)
+
+
+def _valid_files(tag: str = "v1") -> dict[str, bytes]:
+    return {
+        "index.html": f'<html lang="zh-Hant">SKYTICAL {tag}</html>'.encode(),
+        "news/index.html": f'<html lang="zh-Hant">News {tag}</html>'.encode(),
+        "en/index.html": f'<html lang="en">SKYTICAL {tag}</html>'.encode(),
+        "en/news/index.html": f'<html lang="en">News {tag}</html>'.encode(),
+        "robots.txt": b"User-agent: *\nDisallow: /\n",
+    }
+
+
+def _start_mock_altare():
+    state = {"current": None, "objects": {}}
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format, *args):
+            pass
+
+        def _auth_ok(self) -> bool:
+            if self.headers.get("Authorization") != f"Bearer {TOKEN}":
+                self.send_response(401)
+                self.end_headers()
+                return False
+            return True
+
+        def do_GET(self):
+            if not self._auth_ok():
+                return
+            if self.path == "/current":
+                body = json.dumps({"current": state["current"]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self.send_response(404)
+            self.end_headers()
+
+        def do_PUT(self):
+            if not self._auth_ok():
+                return
+            if self.path.startswith("/object/"):
+                length = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(length)
+                key = "releases/" + self.path[len("/object/"):]
+                state["objects"][key] = raw
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"ok":true}')
+                return
+            self.send_response(404)
+            self.end_headers()
+
+        def do_POST(self):
+            if not self._auth_ok():
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(length).decode())
+            if self.path.startswith("/batch/"):
+                release = self.path[len("/batch/"):]
+                for item in body["files"]:
+                    key = f"releases/{release}/{item['path']}"
+                    state["objects"][key] = base64.b64decode(item["base64"])
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "uploaded": len(body["files"])}).encode())
+                return
+            if self.path == "/activate":
+                state["current"] = body
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "published", "release": body["release"]}).encode())
+                return
+            self.send_response(404)
+            self.end_headers()
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, f"http://127.0.0.1:{server.server_port}", state
+
+
+def test_publish_to_altare_uploads_activates_and_enforces_slot_invariants(tmp_path):
+    server, url, state = _start_mock_altare()
+    try:
+        z1 = tmp_path / "20261210T0645Z.zip"
+        d1, _ = _make_zip(z1, _valid_files("v1"))
+        res1 = altare_pub.publish_to_altare(
+            SLOT_1, z1, d1, publish_url=url, publish_token=TOKEN, workers=2
+        )
+        assert res1["status"] == "published"
+        assert state["current"]["slot"] == SLOT_1
+        assert f"releases/{res1['release']}/index.html" in state["objects"]
+        assert f"releases/{res1['release']}/news-backup-version.json" in state["objects"]
+
+        # Re-publishing the exact same slot + digest is idempotent
+        res_same = altare_pub.publish_to_altare(
+            SLOT_1, z1, d1, publish_url=url, publish_token=TOKEN, workers=2
+        )
+        assert res_same["status"] == "already_published"
+
+        # Same slot with different bytes is rejected
+        z1_mut = tmp_path / "mutated.zip"
+        d1_mut, _ = _make_zip(z1_mut, _valid_files("mutated"))
+        with pytest.raises(altare_pub.AltarePublishError, match="different bytes"):
+            altare_pub.publish_to_altare(
+                SLOT_1, z1_mut, d1_mut, publish_url=url, publish_token=TOKEN
+            )
+
+        # Newer slot succeeds
+        z2 = tmp_path / "20261210T0745Z.zip"
+        d2, _ = _make_zip(z2, _valid_files("v2"))
+        res2 = altare_pub.publish_to_altare(
+            SLOT_2, z2, d2, publish_url=url, publish_token=TOKEN, workers=2
+        )
+        assert res2["status"] == "published"
+        assert state["current"]["slot"] == SLOT_2
+
+        # Stale slot is rejected
+        with pytest.raises(altare_pub.AltarePublishError, match="stale slot"):
+            altare_pub.publish_to_altare(
+                SLOT_1, z1, d1, publish_url=url, publish_token=TOKEN
+            )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_publish_to_altare_rejects_private_zip_content_before_network(tmp_path):
+    bad_zip = tmp_path / "private.zip"
+    files = _valid_files("v1")
+    files["admin/index.html"] = b"<html>secret</html>"
+    digest, _ = _make_zip(bad_zip, files)
+    with pytest.raises(altare_pub.AltarePublishError, match="private"):
+        altare_pub.publish_to_altare(
+            SLOT_1,
+            bad_zip,
+            digest,
+            publish_url="http://127.0.0.1:1",
+            publish_token=TOKEN,
+        )
