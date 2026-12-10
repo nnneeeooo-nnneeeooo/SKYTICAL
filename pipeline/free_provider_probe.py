@@ -62,8 +62,14 @@ def record(label, *, passed=False, failure="provider_failure", diagnostic="", no
     now = now or now_utc()
     rows = load_routes()
     unavailable = failure == "model_unavailable"
-    cooldown = (timedelta(minutes=1) if failure == "rate_limit"
-                else timedelta(hours=24 if passed or unavailable else 6))
+    if failure == "rate_limit":
+        cooldown = timedelta(minutes=1)
+    elif passed or unavailable:
+        cooldown = timedelta(hours=24)
+    elif failure == "provider_failure":
+        cooldown = timedelta(minutes=50)
+    else:
+        cooldown = timedelta(hours=6)
     rows[label] = {"status": "verified" if passed else "unavailable" if unavailable else "waiting",
                    "checkedUtc": iso_minute(now),
                    "untilUtc": iso_minute(now + cooldown),

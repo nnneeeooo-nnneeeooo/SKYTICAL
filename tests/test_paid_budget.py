@@ -81,14 +81,14 @@ def test_invalid_explicit_output_limit_is_rejected(invalid):
 
 
 def test_daily_cap_is_shared_by_all_purposes_without_a_monthly_cap():
-    seed(day=0, month=79000000, optional=50000000)
+    seed(day=800000, month=79000000, optional=50000000)
     for purpose in ("draft", "review", "summary"):
         assert budget.reserve({"input": "source"}, purpose, now=NOW)
     assert read()["months"]["2026-11"]["total"] > 79000000
     sender = Mock()
     with patch.object(budget, "datetime") as clock:
         clock.now.return_value = NOW
-        with pytest.raises(budget.BudgetDenied, match="US[$]0.25"):
+        with pytest.raises(budget.BudgetDenied, match="US[$]1.00"):
             budget.post(sender, "unused", {"input": "source"}, purpose="review")
     sender.assert_not_called()
 
@@ -98,9 +98,9 @@ def test_daily_cap_accepts_exact_fit_and_resets_at_taipei_midnight():
 
     probe = budget.reserve(PAYLOAD, now=NOW)
     amount = read()["reservations"][probe]["micros"]
-    seed(day=250000 - amount, month=250000 - amount)
+    seed(day=1000000 - amount, month=1000000 - amount)
     assert budget.reserve(PAYLOAD, now=NOW)
-    assert read()["days"]["2026-11-01"]["total"] == 250000
+    assert read()["days"]["2026-11-01"]["total"] == 1000000
     with pytest.raises(budget.BudgetDenied):
         budget.reserve(PAYLOAD, now=NOW)
     assert budget.reserve(PAYLOAD, now=NOW + timedelta(days=1))
@@ -154,6 +154,7 @@ def test_corrupt_ledger_fails_closed(bad):
 
 
 def test_search_and_unknown_model_are_bounded():
+    seed(day=750000, month=750000)
     with pytest.raises(budget.BudgetDenied, match="daily budget"):
         budget.reserve({**PAYLOAD, "tools": [{"type": "web_search"}], "max_tool_calls": 4}, now=NOW)
     with pytest.raises(budget.BudgetDenied):
@@ -237,6 +238,8 @@ def test_sync_does_not_overwrite_concurrent_remote_change(monkeypatch):
 def test_shared_file_lock_prevents_parallel_reservations_exceeding_cap():
     from concurrent.futures import ThreadPoolExecutor
 
+    seed(day=750000, month=750000)
+
     def reserve(_):
         try:
             return budget.reserve(PAYLOAD, now=NOW)
@@ -247,9 +250,9 @@ def test_shared_file_lock_prevents_parallel_reservations_exceeding_cap():
         tokens = [token for token in pool.map(reserve, range(16)) if token]
     row = read()
     assert len(tokens) == len(set(tokens)) == 10
-    assert row["days"]["2026-11-01"]["total"] == sum(
+    assert row["days"]["2026-11-01"]["total"] == 750000 + sum(
         hold["micros"] for hold in row["reservations"].values())
-    assert 225000 < row["days"]["2026-11-01"]["total"] <= 250000
+    assert 975000 < row["days"]["2026-11-01"]["total"] <= 1000000
 
 
 def test_ci_persists_every_request_hold_then_settled_usage(monkeypatch):
