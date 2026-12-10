@@ -7,9 +7,6 @@
       if (image.dataset.fallbackTried === "true") return;
       image.dataset.fallbackTried = "true";
       image.alt = "SKYTICAL";
-      var row = image.closest(".feed-row");
-      var credit = row && row.querySelector(".news-image-credit");
-      if (credit) credit.hidden = true;
       image.src = image.dataset.fallback;
     }
     image.addEventListener("error", useFallback);
@@ -288,7 +285,10 @@
   catBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       var v = b.dataset.filterCat;
-      catBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      catBtns.forEach(function (x) {
+        x.classList.toggle("active", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      });
       Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"), function (row) {
         row.classList.toggle("is-hidden", v !== "all" && row.dataset.cat !== v);
       });

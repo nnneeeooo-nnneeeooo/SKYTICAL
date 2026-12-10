@@ -1764,10 +1764,6 @@ def art_view(a, lang: str):
         url=page_url(lang, f"news/{a['id']}/"),
         writer_model=a["writer_model"],
         article_format=a["article_format"],
-        feed_day=a["news_dt"].astimezone(TPE).strftime("%Y-%m-%d"),
-        feed_day_label=(f'{a["news_dt"].astimezone(TPE).month} 月 '
-                        f'{a["news_dt"].astimezone(TPE).day} 日' if lang == "zh"
-                        else a["news_dt"].astimezone(TPE).strftime("%b %d, %Y")),
         news_iso=a["news_iso"],
         show_news_time=a["show_news_time"],
         published_iso=a["published_iso"],

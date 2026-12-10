@@ -20,6 +20,8 @@ def main() -> None:
     home_template = (ROOT / "templates" / "home.html").read_text(
         encoding="utf-8")
     css = (ROOT / "static" / "site.css").read_text(encoding="utf-8")
+    mobile_css = (ROOT / "static" / "mobile.css").read_text(encoding="utf-8")
+    reader_css = (ROOT / "static" / "reader-layout.css").read_text(encoding="utf-8")
     script = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
     # The news tree also contains pagination and legacy redirect pages.
     # Use a canonical article rather than the filesystem's first entry.
@@ -86,6 +88,22 @@ def main() -> None:
         re.DOTALL,
     )
     assert feed_summaries and all(summary.strip() for summary in feed_summaries)
+    for html, prefix in ((home, ""), (en_home, "en")):
+        news = ROOT / "site" / prefix / "news" / "index.html"
+        homepage = BeautifulSoup(html, "html.parser")
+        news_index = BeautifulSoup(news.read_text(encoding="utf-8"), "html.parser")
+        hero_icon = homepage.select_one(".summary-preview--hero .summary-preview__icon path")
+        assert hero_icon
+        for document, selector in (
+            (homepage, ".home-feed-row .feed-copy + .summary-preview--feed"),
+            (news_index, ".news-story-title + .summary-preview--feed"),
+        ):
+            summaries = document.select(selector)
+            assert summaries
+            for summary in summaries:
+                assert summary.select_one(".summary-preview__text").get_text(strip=True)
+                icon = summary.select_one(".summary-preview__icon[aria-hidden=true] path")
+                assert icon and icon["d"] == hero_icon["d"]
     for article_html in (airadvisor, jetstar, emirates):
         assert 'class="summary-preview' not in article_html
 
@@ -122,6 +140,53 @@ def main() -> None:
     assert '". . source"' in css
     assert '"summary summary"' in css
     assert ".summary-preview--feed { grid-area: summary; margin-top: 7px; }" in css
+    assert '"thumbnail summary"' in css
+    assert '"time category thumbnail" "copy copy thumbnail" "summary summary thumbnail" "source source thumbnail" ". . thumbnail"' in mobile_css
+    assert 'grid-template-areas:"body thumbnail"' in mobile_css
+    assert 'grid-template-areas:"meta" "title" "summary" "footer"' in mobile_css
+    assert re.search(
+        r":is\(\.feed-row\.home-feed-row,\.feed-row--illustrated\)\{height:153px;", mobile_css,
+    )
+    assert re.search(r"\.feed-row\.home-feed-row\{[^}]*grid-template-rows:repeat\(4,max-content\) 1fr", mobile_css)
+    assert re.search(r"\.news-story-body\{[^}]*grid-template-rows:repeat\(4,max-content\)", mobile_css)
+    assert re.search(r"\.summary-preview--feed\{margin:3px 0 0", mobile_css)
+    assert re.search(r"\.news-story-title\)\{[^}]*-webkit-line-clamp:2", mobile_css)
+    assert re.search(r"\.summary-preview--feed \.summary-preview__text\{display:-webkit-box;max-height:3em", mobile_css)
+    assert re.search(r"\.seg-cat\{[^}]*border:0;(?![^}]*border-bottom:)", mobile_css)
+    assert re.search(r"\.home-feed-row \.feed-category\{[^}]*grid-area:category;[^}]*align-self:center", mobile_css)
+    assert re.search(r"\.news-story-meta\{[^}]*flex-wrap:nowrap", mobile_css)
+    assert re.search(r"\.news-story-time\{[^}]*order:-1", mobile_css)
+    assert re.search(
+        r"\.feed-source, \.mobile-refresh \.news-story-source\s*\{[^}]*"
+        r"padding: 3px 9px; border: 1px solid var\(--color-divider\)",
+        css,
+    )
+    assert not re.search(
+        r"\.(?:home-feed-row|news-story-body)\s+\.summary-preview--feed\s*\{[^}]*\bdisplay\s*:\s*none",
+        css + mobile_css,
+    )
+    assert not re.search(
+        r"\.summary-preview--feed\s+\.summary-preview__label\s*\{[^}]*\bdisplay\s*:\s*none",
+        css + mobile_css,
+    )
+    assert re.search(
+        r":is\(\.home-feed-thumbnail, \.feed-row--illustrated \.news-thumbnail\)\s*"
+        r"\{[^}]*align-self: center;[^}]*aspect-ratio: 3 / 2;",
+        css,
+    )
+    assert re.search(
+        r"\.seg-lang>\.seg-btn\{[^}]*min-width:44px;min-height:44px;[^}]*background:none",
+        reader_css,
+    )
+    assert re.search(
+        r"\.seg-lang>\.seg-btn\.active::after\{[^}]*height:1px;background:currentColor",
+        reader_css,
+    )
+    assert re.search(
+        r"\.header-search-form\{[^}]*min-height:44px;[^}]*border:0;border-bottom:1px solid",
+        reader_css,
+    )
+    assert "border-bottom-color:var(--color-accent)" in reader_css
     assert ".summary-preview__text" in css
     assert "grid-template-columns: auto minmax(0, 1fr);" in css
     assert "-webkit-line-clamp: 2" in css
@@ -141,6 +206,13 @@ def main() -> None:
     assert 'id="hero-prev"' in home_template
     assert 'id="hero-next"' in home_template
     assert 'id="hero-dots"' in home_template
+    assert BeautifulSoup(home, "html.parser").select_one(
+        ".hero-controls > #hero-prev + #hero-dots + #hero-next"
+    )
+    assert re.search(
+        r"\.hero-controls \.hero-nav\{[^}]*position:static;width:44px;height:44px;[^}]*background:none",
+        mobile_css,
+    )
     assert 'aria-roledescription="carousel"' in home_template
     assert 'aria-label="{% if html_lang.startswith(\'zh\') %}頭條新聞輪播' in home_template
     assert "hero-enter-right" in css
