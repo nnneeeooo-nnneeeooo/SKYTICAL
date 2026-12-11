@@ -246,6 +246,19 @@
           "sourceUrls": [
             "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
             "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
+          ],
+          "images": [
+            {
+              "url": "https://www.aerotime.aero/images/2026/12/Airbus-Helicopters-first-Tiger-Mk-III-attack-helicopter-prototype-F-ZWDC-during-flight-testing-in-December-2026-1200x675.jpg",
+              "link": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+              "subject": "Tiger Mk III",
+              "sourceCaption": "Airbus Helicopters’ first Tiger Mk III attack helicopter prototype (F-ZWDC) during flight testing in December 2026. (Credit: Airbus Helicopters)",
+              "credit": "Airbus Helicopters",
+              "license": null,
+              "provider": "AeroTime",
+              "kind": "event_photo",
+              "matched": "source:aerotime"
+            }
           ]
         },
         {
@@ -437,6 +450,136 @@
       "writer": "rules:published-news-roundup",
       "generationMode": "published-news-compilation",
       "sourcePublishedUtc": "2026-12-11T15:14Z"
+    },
+    {
+      "id": "a-20261211-2231-parts-possibly-from-missing-small-aircra",
+      "publishedUtc": "2026-12-11T22:31Z",
+      "cat": "safety",
+      "primarySource": "NHKニュース",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "載有3人的小型機失聯 佐田岬外海發現疑似機體零件 搜尋持續",
+        "summary": "載有3人的小型機自大分空港起飛後失聯，佐田岬外海發現疑似機體零件，搜尋持續。",
+        "body": [
+          "11日上午，一架小型機載有3人，自大分空港起飛後行蹤不明。機上3人是為飛行員訓練而搭機。",
+          "海上保安廳等單位隨後搜尋這架失聯小型機，並在愛媛縣佐田岬外海發現多個零件。報導稱，這些零件被認為可能是機體的一部分。",
+          "報導稱，搜尋仍持續，並以飛機可能墜落為研判；目前尚未確認飛機已墜落，尋獲零件也仍只被認為可能屬於機體的一部分。"
+        ]
+      },
+      "en": {
+        "title": "Parts Possibly From Missing Small Aircraft Found Off Cape Sada; Search Continues",
+        "summary": "A small aircraft with three aboard went missing; possible aircraft parts were found off Cape Sada; search continues.",
+        "body": [
+          "On the morning of the 11th, a small aircraft carrying three people took off from Oita Airport (OIT) and went missing. The three were aboard for pilot training. The Japan Coast Guard and others then searched for the aircraft.",
+          "During the search, multiple pieces were found offshore of Cape Sada in Ehime Prefecture. They were thought to be part of the aircraft.",
+          "The report says the search continues while a crash is presumed. A crash has not been confirmed, and the pieces are still described only as possibly belonging to the missing aircraft."
+        ]
+      },
+      "sources": [
+        {
+          "name": "NHKニュース — 不明小型機の機体の一部か 墜落とみて捜索続ける",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261211de90368"
+        },
+        {
+          "name": "NHKニュース — 愛媛県沖で不明小型機の機体の一部か 墜落とみて捜索続く",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261211de90024"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-11T09:17Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "On the morning of the 11th, a small aircraft carrying three people for pilot training took off from Oita Airport and went missing.",
+          "sourceQuote": "11日午前、パイロットの訓練のため3人が搭乗して大分空港を離陸した小型機の行方がわからなくなり",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The Japan Coast Guard and others searched after the small aircraft went missing.",
+          "sourceQuote": "小型機の行方がわからなくなり、海上保安庁などが捜索したところ",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90368",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "During the search for the missing small aircraft, multiple pieces thought to be part of it were found offshore of Cape Sada in Ehime Prefecture.",
+          "sourceQuote": "小型機の行方がわからなくなり、海上保安庁などが捜索したところ、愛媛県の佐田岬の沖合で機体の一部とみられる複数の部品が見つかりました",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The search continued with a crash presumed.",
+          "sourceQuote": "愛媛県沖で不明小型機の機体の一部か 墜落とみて捜索続く",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "preliminary",
+      "entities": {
+        "organizations": [
+          "海上保安庁"
+        ],
+        "airports": [
+          "大分空港"
+        ],
+        "locations": [
+          "愛媛県",
+          "佐田岬"
+        ],
+        "event_dates": [
+          "11日午前"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "海上保安庁",
+          "sourceQuote": "海上保安庁などが捜索したところ",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90368"
+        },
+        {
+          "entityType": "airports",
+          "value": "大分空港",
+          "sourceQuote": "大分空港を離陸した小型機",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90368"
+        },
+        {
+          "entityType": "locations",
+          "value": "愛媛県",
+          "sourceQuote": "愛媛県の佐田岬の沖合で機体の一部とみられる複数の部品が見つかりました",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024"
+        },
+        {
+          "entityType": "locations",
+          "value": "佐田岬",
+          "sourceQuote": "愛媛県の佐田岬の沖合で機体の一部とみられる複数の部品が見つかりました",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "11日午前",
+          "sourceQuote": "11日午前",
+          "sourceUrl": "https://news.web.nhk/newsweb/na/nd-20261211de90024"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }

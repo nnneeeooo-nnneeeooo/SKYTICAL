@@ -17495,11 +17495,14 @@
     "2377662db0416efdcb0fe932": {
       "sourceUrls": [
         "https://news.tv-asahi.co.jp/news_society/articles/900206402.html",
-        "https://news.yahoo.co.jp/articles/6a4bbaf0ed4530477b5598138840a40dfa1ece12"
+        "https://news.yahoo.co.jp/articles/6a4bbaf0ed4530477b5598138840a40dfa1ece12",
+        "https://news.yahoo.co.jp/articles/74a888b8095481e3c96b10f7468bb77791c6348b",
+        "https://news.yahoo.co.jp/articles/e1c971d3e4ed0bc3a4785919f78e46f355c682b3",
+        "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -17508,8 +17511,44 @@
           "updatedUtc": "2026-12-11T04:46Z"
         }
       ],
-      "updatedUtc": "2026-12-11T11:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-11T22:31Z",
+      "nextRetryUtc": "2026-12-12T04:31Z",
+      "failureClass": "source_insufficient",
+      "title": "【続報】機体の複数の破片発見 行方不明の小型機か 大分空港離陸後 交信途絶えた3人搭乗の小型機（TOSテレビ大分）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/74a888b8095481e3c96b10f7468bb77791c6348b",
+          "title": "【続報】機体の複数の破片発見 行方不明の小型機か 大分空港離陸後 交信途絶えた3人搭乗の小型機（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-11T09:57Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/900206402.html",
+          "title": "【更新中】訓練で大分空港発の3人乗り小型機が消息絶つ 本田航空所属 海上保安庁や自衛隊などが愛媛沖で捜索中 現場海域から油が湧出、機体の破片のようなものを回収",
+          "summary": "",
+          "publishedUtc": "2026-12-11T09:00Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html",
+          "title": "大分空港発の3人乗り小型機が遭難、訓練中か 愛媛・佐田岬沖を捜索",
+          "summary": "",
+          "publishedUtc": "2026-12-11T03:35Z",
+          "source": "朝日新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/e1c971d3e4ed0bc3a4785919f78e46f355c682b3",
+          "title": "大分空港離陸後 訓練中の本田航空の小型機が行方不明 2人の教官と20代訓練生計3人搭乗 海上に油確認（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-11T02:53Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "c8555b30f9973ff997d9c7b4": {
       "sourceUrls": [
@@ -17523,25 +17562,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-11T19:46Z",
       "title": "Air France Launches Flights To UK's 19th-Busiest Airport: See Map Now"
-    },
-    "612de7f57b3097b9e4324f7f": {
-      "sourceUrls": [
-        "https://news.web.nhk/newsweb/na/nd-20261211de90024",
-        "https://news.web.nhk/newsweb/na/nd-20261211de90368"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-11T08:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-11T12:46Z",
-      "nextRetryUtc": null
     },
     "e0c2d7d7cb0c2e39cb0e08d5": {
       "sourceUrls": [

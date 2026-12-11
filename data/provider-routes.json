@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-11T22:14Z",
       "untilUtc": "2026-12-12T22:14Z",
+      "checkedUtc": "2026-12-11T22:14Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T22:07Z",
-      "checkedUtc": "2026-12-11T16:07Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-12T04:31Z",
+      "checkedUtc": "2026-12-11T22:31Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T18:36Z",
-      "checkedUtc": "2026-12-11T17:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-11T22:31Z",
+      "untilUtc": "2026-12-12T04:31Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
