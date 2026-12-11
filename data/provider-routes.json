@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "waiting",
-      "untilUtc": "2026-12-11T04:46Z",
-      "checkedUtc": "2026-12-10T22:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "status": "verified",
+      "checkedUtc": "2026-12-11T07:46Z",
+      "untilUtc": "2026-12-12T07:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T04:46Z",
-      "checkedUtc": "2026-12-10T22:46Z",
+      "untilUtc": "2026-12-11T13:46Z",
+      "checkedUtc": "2026-12-11T07:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -210,8 +210,8 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T04:46Z",
-      "checkedUtc": "2026-12-10T22:46Z",
+      "untilUtc": "2026-12-11T13:46Z",
+      "checkedUtc": "2026-12-11T07:46Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-11T06:46Z",
       "untilUtc": "2026-12-11T12:46Z",
+      "checkedUtc": "2026-12-11T06:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
