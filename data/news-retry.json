@@ -15789,12 +15789,12 @@
         "https://www.cna.com.tw/news/ahel/202612100040.aspx"
       ],
       "contentFailures": 3,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-10T13:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-11T13:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T13:46Z",
+      "nextRetryUtc": "2026-12-11T19:46Z",
       "title": "星宇航空：116年開航美東航線有機會"
     },
     "4e375cdc1d150ae1dc6d5fd1": {
@@ -16834,29 +16834,6 @@
         }
       ]
     },
-    "ac0648a66a7c2d0c1f96a40e": {
-      "sourceUrls": [
-        "https://www.ntsb.gov/news/press-releases/Pages/nr-20261210.aspx"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 3,
-      "history": [],
-      "updatedUtc": "2026-12-11T08:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-11T14:46Z",
-      "title": "NTSB Calls for Stronger Bird-Strike Standards Following Hudson River Helicopter Crash",
-      "items": [
-        {
-          "url": "https://www.ntsb.gov/news/press-releases/Pages/nr-20261210.aspx",
-          "title": "NTSB Calls for Stronger Bird-Strike Standards Following Hudson River Helicopter Crash",
-          "summary": "",
-          "publishedUtc": "2026-12-10T19:15Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        }
-      ]
-    },
     "cc995570927ec39fa9e345b0": {
       "sourceUrls": [
         "https://www.safran-group.com/pressroom/china-southern-selects-cfm-leap-engines-power-more-60-airbus-aircraft-2026-12-07"
@@ -17289,29 +17266,6 @@
         }
       ]
     },
-    "6441a8cf3aeea8f3b7723af3": {
-      "sourceUrls": [
-        "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-11T05:03Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-11T11:03Z",
-      "title": "大分空港発の3人乗り小型機から遭難通報 佐田岬沖を海保が捜索",
-      "items": [
-        {
-          "url": "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html",
-          "title": "大分空港発の3人乗り小型機から遭難通報 佐田岬沖を海保が捜索",
-          "summary": "",
-          "publishedUtc": "2026-12-11T03:35Z",
-          "source": "朝日新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "6148959ea4abea4fc572933a": {
       "sourceUrls": [
         "https://news.yahoo.co.jp/articles/61b54c1fc46a0ee778bbcb09772d8686de48adae"
@@ -17624,12 +17578,12 @@
         "https://simpleflying.com/air-france-launches-flights-to-uks-19th-busiest-airport"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-11T11:46Z",
+      "updatedUtc": "2026-12-11T13:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T13:46Z",
+      "nextRetryUtc": "2026-12-11T19:46Z",
       "title": "Air France Launches Flights To UK's 19th-Busiest Airport: See Map Now"
     },
     "3884a1f462002de51e5d60b7": {
@@ -17644,19 +17598,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-11T13:46Z",
       "title": "USAF F-16 reportedly lost to friendly fire without a shot being fired"
-    },
-    "e09bf8a867b8ecb51a6a1734": {
-      "sourceUrls": [
-        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-11T11:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-11T13:46Z",
-      "title": "Airbus attack helicopter Tiger Mark III starts flight testing"
     },
     "612de7f57b3097b9e4324f7f": {
       "sourceUrls": [
@@ -17745,6 +17686,91 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "e09bf8a867b8ecb51a6a1734": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-11T11:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-11T13:46Z",
+      "nextRetryUtc": null
+    },
+    "ac0648a66a7c2d0c1f96a40e": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/ntsb-bird-strike-helicopter-crash-hudson-river",
+        "https://www.ntsb.gov/news/press-releases/Pages/nr-20261210.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-11T08:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-11T13:46Z",
+      "nextRetryUtc": "2026-12-11T15:46Z",
+      "failureClass": "provider_failure",
+      "title": "NTSB calls for standards reform after bird strike led to tragic helicopter crash"
+    },
+    "6441a8cf3aeea8f3b7723af3": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000554458.html",
+        "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-11T05:03Z"
+        }
+      ],
+      "updatedUtc": "2026-12-11T13:46Z",
+      "nextRetryUtc": null
+    },
+    "5c4301d335e1e41b9c8184a9": {
+      "sourceUrls": [
+        "https://simpleflying.com/video/american-airlines-threatens-to-call-police-on-first-class-passenger-over-economy-downgrade"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T13:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T15:46Z",
+      "title": "American Airlines Threatens To Call Police On First Class Passenger Over Economy Downgrade"
+    },
+    "d82d743c4e045de4219f84cd": {
+      "sourceUrls": [
+        "https://simpleflying.com/southwest-airlines-longest-serving-female-pilot-retiring"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T13:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T15:46Z",
+      "title": "After 38 Years, Southwest’s Longest-Serving Female Pilot Flies One Last Time"
     }
   }
 }
