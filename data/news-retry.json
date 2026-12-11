@@ -15431,12 +15431,12 @@
         "https://www.reuters.com/business/aerospace-defense/us-plans-space-weapon-test-2027-air-force-chief-says-2026-12-09"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-11T04:08Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-11T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T10:08Z",
+      "nextRetryUtc": "2026-12-12T10:46Z",
       "title": "US plans space weapon test in 2027, Air Force chief says",
       "items": [
         {
@@ -16708,12 +16708,12 @@
         "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-11T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-11T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T06:46Z",
+      "nextRetryUtc": "2026-12-12T10:46Z",
       "title": "Emirates Is Doubling Down On The A350-900, Its First New Mid-Size Widebody In Years",
       "items": [
         {
@@ -17266,47 +17266,6 @@
         }
       ]
     },
-    "af9b1ea9c0971a65536dbbd0": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59451",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59453",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59455",
-        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 3,
-          "updatedUtc": "2026-12-10T14:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-11T04:46Z",
-      "nextRetryUtc": "2026-12-11T10:46Z",
-      "failureClass": "source_insufficient",
-      "title": "中共解放軍臺海周邊海、空域動態（115年12月11日）",
-      "items": [
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59455",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月11日）",
-          "summary": "",
-          "publishedUtc": "2026-12-11T03:25Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59453",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月10日）",
-          "summary": "",
-          "publishedUtc": "2026-12-10T03:26Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "2377662db0416efdcb0fe932": {
       "sourceUrls": [
         "https://news.tv-asahi.co.jp/news_society/articles/900206402.html"
@@ -17620,6 +17579,62 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-11T12:08Z",
       "title": "IATA and EASA Share Lithium Battery Safety Tips for Christmas Travellers"
+    },
+    "af9b1ea9c0971a65536dbbd0": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59451",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59453",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59455",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2610&lang=1",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2612&lang=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-10T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-11T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-11T10:46Z",
+      "nextRetryUtc": "2026-12-11T12:46Z",
+      "failureClass": "provider_failure",
+      "title": "無人機測試場域提供申用，中央地方聯防管理"
+    },
+    "72406230b356afd11341764e": {
+      "sourceUrls": [
+        "https://simpleflying.com/alaska-airlines-717-replacement-why"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T12:46Z",
+      "title": "Why Alaska Airlines Picked A 25-Year-Old Boeing Design To Replace Hawaiian's 717 Fleet"
+    },
+    "12aad199278ac478f5f2d4e2": {
+      "sourceUrls": [
+        "https://newsdig.tbs.co.jp/articles/obs/3150387"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T12:46Z",
+      "title": "【速報】大分空港を離陸した小型機、連絡途絶える 愛媛県佐田岬北側の海上で消息絶つ"
     }
   }
 }
