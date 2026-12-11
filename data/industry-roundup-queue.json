@@ -1,6 +1,178 @@
 {
   "lastEdition": "2026-12-11-06",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-11T17:46Z",
+      "routeReason": "routine_development_or_military_test",
+      "sourceGroupId": "g-20261211-1746-3",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261211-1746-airbus-tiger-mk-iii-attack-helicopter-be",
+        "publishedUtc": "2026-12-11T17:46Z",
+        "cat": "mil",
+        "primarySource": "AeroTime",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "Tiger Mk III攻擊直升機開始飛行測試",
+          "summary": "空中巴士Tiger Mk III首架原型機於2026年12月3日開始飛行測試",
+          "body": [
+            "空中巴士直升機表示，Tiger Mk III三架原型機中的首架於2026年12月3日升空，並展開飛行測試。Mk III是Tiger攻擊直升機的升級版。",
+            "合約於2022年授予時，空中巴士以2025年為首次飛行目標。計畫涵蓋法國42架及西班牙18架直升機的現代化。",
+            "空中巴士將Mk III升級描述為面向高強度協同作戰，並納入新一代連結能力、感測器及火力。座艙將配備Thales FlytX觸控航電套件與TopOwl DD數位頭盔。"
+          ]
+        },
+        "en": {
+          "title": "Airbus Tiger Mk III Attack Helicopter Begins Flight Tests",
+          "summary": "Airbus Helicopters began flight-testing the first of three Tiger Mk III prototypes on December 3, 2026.",
+          "body": [
+            "The first of three Tiger Mk III prototypes took to the skies on December 3, 2026, as Airbus Helicopters began flight testing. The Mk III is an upgrade of the Tiger attack helicopter.",
+            "When the contract was awarded in 2022, Airbus was targeting a first flight in 2025. The program covers modernization of 42 French and 18 Spanish helicopters.",
+            "Airbus describes the Mk III upgrade as designed for high-intensity, collaborative warfare, with next-generation connectivity, sensors and firepower. The cockpit will feature the Thales FlytX touchscreen avionics suite and TopOwl DD digital helmet."
+          ]
+        },
+        "sources": [
+          {
+            "name": "AeroTime — Airbus Tiger Mk III attack helicopter takes to the skies fo…",
+            "url": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "name": "Airbus — Airbus attack helicopter Tiger Mark III starts flight testi…",
+            "url": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-11T12:37Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Airbus Helicopters began flight-testing the Tiger Mk III, an upgrade of the Tiger attack helicopter; the first of three prototypes took to the skies on December 3, 2026.",
+            "sourceQuote": "Airbus Helicopters has begun flight-testing the Tiger Mk III, the Franco-Spanish upgrade of its Tiger attack helicopter. The first of three prototypes took to the skies on December 3, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "When the contract was awarded in 2022, Airbus was targeting a first flight in 2025.",
+            "sourceQuote": "When the contract was awarded in 2022, Airbus was targeting a first flight in 2025",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The program covers modernization of 42 French and 18 Spanish helicopters.",
+            "sourceQuote": "The program covers the modernization of 42 French and 18 Spanish helicopters",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "The Tiger Mk III upgrade is designed for high-intensity, collaborative warfare and equips the attack helicopter with next-generation connectivity, sensors and firepower.",
+            "sourceQuote": "Designed for high-intensity, collaborative warfare, the Tiger Mk III upgrade equips the attack helicopter with next-generation connectivity, sensors, and firepower.",
+            "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "The cockpit will feature the Thales FlytX touchscreen avionics suite and TopOwl DD digital helmet.",
+            "sourceQuote": "The cockpit will feature the Thales FlytX touchscreen avionics suite and TopOwl DD digital helmet.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Airbus Helicopters",
+            "Thales"
+          ],
+          "aircraft_models": [
+            "Tiger Mk III",
+            "Tiger"
+          ],
+          "locations": [
+            "France",
+            "Spain"
+          ],
+          "event_dates": [
+            "2022",
+            "2025",
+            "December 3, 2026"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Airbus Helicopters",
+            "sourceQuote": "Airbus Helicopters has begun flight-testing the Tiger Mk III",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "organizations",
+            "value": "Thales",
+            "sourceQuote": "The cockpit will feature the Thales FlytX touchscreen avionics suite and TopOwl DD digital helmet.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Tiger Mk III",
+            "sourceQuote": "Airbus Helicopters has begun flight-testing the Tiger Mk III",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Tiger",
+            "sourceQuote": "its Tiger attack helicopter",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "locations",
+            "value": "France",
+            "sourceQuote": "followed by initial deliveries to France in late 2029 and Spain in 2030.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "locations",
+            "value": "Spain",
+            "sourceQuote": "followed by initial deliveries to France in late 2029 and Spain in 2030.",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2022",
+            "sourceQuote": "When the contract was awarded in 2022",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2025",
+            "sourceQuote": "Airbus was targeting a first flight in 2025",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "December 3, 2026",
+            "sourceQuote": "The first of three prototypes took to the skies on December 3, 2026",
+            "sourceUrl": "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",

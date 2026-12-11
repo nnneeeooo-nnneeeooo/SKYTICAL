@@ -17340,12 +17340,12 @@
         "https://www.cna.com.tw/news/afe/202612110159.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-11T11:46Z",
+      "updatedUtc": "2026-12-11T17:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T17:46Z",
+      "nextRetryUtc": "2026-12-12T17:46Z",
       "title": "星宇航空：明年首季訂位年增4成 長程開3到5個航線"
     },
     "c86b04673a5ef92ac235357b": {
@@ -17638,27 +17638,6 @@
         }
       ]
     },
-    "e09bf8a867b8ecb51a6a1734": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/airbus-tiger-mk-iii-attack-helicopter-first-flight",
-        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-11T11:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-11T14:46Z",
-      "nextRetryUtc": "2026-12-11T16:46Z",
-      "failureClass": "content_validation",
-      "title": "Airbus Tiger Mk III attack helicopter takes to the skies for the first time"
-    },
     "ac0648a66a7c2d0c1f96a40e": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/ntsb-bird-strike-helicopter-crash-hudson-river",
@@ -17851,6 +17830,52 @@
           "publishedUtc": "2026-12-10T02:36Z",
           "source": "Yahoo!ニュース",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "7aba234095e3f28c6a623ade": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-far-boeing-777-8f-fly-full-load"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T23:46Z",
+      "title": "How Far Can The Boeing 777-8F Fly With A Full Load?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-far-boeing-777-8f-fly-full-load/",
+          "title": "How Far Can The Boeing 777-8F Fly With A Full Load?",
+          "summary": "Are the published stats really reflective of real-world operations?",
+          "publishedUtc": "2026-12-11T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "ddfacb4a86ab305ae3c5c3e6": {
+      "sourceUrls": [
+        "https://news.aa.com/news/news-details/2026/Home-for-the-holidays-American-Airlines-prepares-for-nearly-12-4-million-customers-OPS-OTH-12/default.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T23:46Z",
+      "title": "Home for the holidays: American Airlines prepares for nearly 12.4 million customers",
+      "items": [
+        {
+          "url": "https://news.aa.com/news/news-details/2026/Home-for-the-holidays-American-Airlines-prepares-for-nearly-12-4-million-customers-OPS-OTH-12/default.aspx",
+          "title": "Home for the holidays: American Airlines prepares for nearly 12.4 million customers",
+          "summary": "",
+          "publishedUtc": "2026-12-11T17:36Z",
+          "source": "American Airlines",
+          "sourceKey": "americannews"
         }
       ]
     }
