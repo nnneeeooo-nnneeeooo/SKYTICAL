@@ -84,10 +84,10 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T10:08Z",
-      "checkedUtc": "2026-12-11T04:08Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "checkedUtc": "2026-12-11T11:46Z",
+      "untilUtc": "2026-12-11T12:36Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-11T10:46Z",
       "untilUtc": "2026-12-11T16:46Z",
+      "checkedUtc": "2026-12-11T10:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,

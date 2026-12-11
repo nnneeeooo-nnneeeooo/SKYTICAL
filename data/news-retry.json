@@ -17266,29 +17266,6 @@
         }
       ]
     },
-    "2377662db0416efdcb0fe932": {
-      "sourceUrls": [
-        "https://news.tv-asahi.co.jp/news_society/articles/900206402.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-11T04:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-11T10:46Z",
-      "title": "【更新中】大分空港を離陸した3人乗り小型機 連絡取れず 20～60代の男性3人が搭乗 海上保安庁",
-      "items": [
-        {
-          "url": "https://news.tv-asahi.co.jp/news_society/articles/900206402.html",
-          "title": "【更新中】大分空港を離陸した3人乗り小型機 連絡取れず 20～60代の男性3人が搭乗 海上保安庁",
-          "summary": "",
-          "publishedUtc": "2026-12-11T03:04Z",
-          "source": "テレ朝NEWS",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "99b2a26e317f61533e386e63": {
       "sourceUrls": [
         "https://www.reuters.com/world/us-senate-approves-landmark-aviation-safety-legislation-2026-12-11"
@@ -17409,12 +17386,12 @@
         "https://www.cna.com.tw/news/afe/202612110159.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-11T09:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-11T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T11:46Z",
+      "nextRetryUtc": "2026-12-11T17:46Z",
       "title": "星宇航空：明年首季訂位年增4成 長程開3到5個航線"
     },
     "c86b04673a5ef92ac235357b": {
@@ -17422,12 +17399,12 @@
         "https://www.cna.com.tw/news/ahel/202612110147.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-11T09:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-11T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T11:46Z",
+      "nextRetryUtc": "2026-12-11T17:46Z",
       "title": "華航慶67週年限時優惠抽機票 長榮航空推集章活動"
     },
     "6ec1221756e20e4a5a9db03f": {
@@ -17635,6 +17612,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-11T12:46Z",
       "title": "【速報】大分空港を離陸した小型機、連絡途絶える 愛媛県佐田岬北側の海上で消息絶つ"
+    },
+    "2377662db0416efdcb0fe932": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/900206402.html",
+        "https://news.yahoo.co.jp/articles/6a4bbaf0ed4530477b5598138840a40dfa1ece12"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-11T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-11T11:46Z",
+      "nextRetryUtc": null
+    },
+    "c8555b30f9973ff997d9c7b4": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-france-launches-flights-to-uks-19th-busiest-airport"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T13:46Z",
+      "title": "Air France Launches Flights To UK's 19th-Busiest Airport: See Map Now"
+    },
+    "3884a1f462002de51e5d60b7": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T13:46Z",
+      "title": "USAF F-16 reportedly lost to friendly fire without a shot being fired"
+    },
+    "e09bf8a867b8ecb51a6a1734": {
+      "sourceUrls": [
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-attack-helicopter-tiger-mark-iii-starts-flight-testing"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-11T13:46Z",
+      "title": "Airbus attack helicopter Tiger Mark III starts flight testing"
     }
   }
 }
