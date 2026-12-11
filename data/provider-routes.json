@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-11T22:07Z",
-      "checkedUtc": "2026-12-11T16:07Z",
+      "untilUtc": "2026-12-12T04:14Z",
+      "checkedUtc": "2026-12-11T22:14Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=131 content characters, en=54 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=132 content characters, en=54 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -137,11 +137,11 @@
       "schemaMode": null
     },
     "nvidia:z-ai/glm-5.3-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-11T16:57Z",
-      "checkedUtc": "2026-12-11T16:07Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "checkedUtc": "2026-12-11T22:14Z",
+      "untilUtc": "2026-12-12T22:14Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-11T21:46Z",
       "untilUtc": "2026-12-12T03:46Z",
+      "checkedUtc": "2026-12-11T21:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
