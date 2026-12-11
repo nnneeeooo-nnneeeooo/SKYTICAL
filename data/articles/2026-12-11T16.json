@@ -193,6 +193,654 @@
           "matched": "source:aerotime"
         }
       ]
+    },
+    {
+      "id": "a-20261211-1646-middle-east-airlines-takes-delivery-of-i",
+      "publishedUtc": "2026-12-11T16:46Z",
+      "cat": "biz",
+      "primarySource": "Airbus",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "Middle East Airlines 接收首架 A330-900",
+        "summary": "Middle East Airlines 接收首架 A330-900 客機",
+        "body": [
+          "黎巴嫩國家航空公司Middle East Airlines（MEA）已接收首架A330-900。空中巴士表示，這架飛機是該公司四架A330-900確定訂單中的首架；此次交付也使MEA成為首家同時營運A321XLR與A330neo的航空公司。",
+          "這架A330-900採兩艙等配置，共有281個座位，包括43個可全平躺的商務艙座位及238個經濟艙座位。空中巴士表示，該機型與MEA的A320系列機隊具有營運共通性。空中巴士的Cross-Crew Qualification（CCQ）可讓符合資格的A320系列飛行員透過縮減型別等級課程取得A330資格，課程著重於機型差異。"
+        ]
+      },
+      "en": {
+        "title": "Middle East Airlines takes delivery of its first A330-900",
+        "summary": "Middle East Airlines has taken delivery of its first A330-900, the first of four A330-900s on firm order.",
+        "body": [
+          "Middle East Airlines (MEA), Lebanon’s national carrier, has taken delivery of its first A330-900. Airbus says the aircraft is the first of four A330-900s on firm order. The delivery also makes MEA the first airline to operate both the A321XLR and the A330neo.",
+          "MEA’s A330-900 is configured with 281 seats: 43 full-flat Business Class seats and 238 Economy Class seats. Airbus says the aircraft brings operational commonality with MEA’s A320 Family fleet. Airbus Cross-Crew Qualification (CCQ) enables eligible A320 Family pilots to qualify on the A330 through a reduced type-rating course focused on differences between the aircraft."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Airbus — Middle East Airlines takes delivery of its first Airbus A33…",
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-11T10:17Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Middle East Airlines has taken delivery of its first A330-900.",
+          "sourceQuote": "Middle East Airlines (MEA), Lebanon’s national carrier, has taken delivery of its first A330-900",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The aircraft is the first of four A330-900s on firm order.",
+          "sourceQuote": "The aircraft is the first of four A330-900s on firm order.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "With this delivery, MEA becomes the first airline to operate both the A321XLR and the A330neo.",
+          "sourceQuote": "With this delivery, MEA becomes the first airline to operate both the A321XLR and the A330neo",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "MEA’s A330-900 has 281 seats, including 43 Business Class seats and 238 Economy Class seats.",
+          "sourceQuote": "MEA’s A330-900 is configured with 281 seats in a premium two-class configuration, comprising 43 full flat Business Class and 238 Economy Class seats.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The A330-900 brings operational commonality benefits with MEA’s A320 Family fleet.",
+          "sourceQuote": "The A330-900 also brings operational commonality benefits with MEA’s A320 Family fleet.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Airbus Cross-Crew Qualification enables eligible A320 Family pilots to qualify on the A330 through a reduced type-rating course focused on aircraft differences.",
+          "sourceQuote": "Airbus Cross-Crew Qualification (CCQ) enables eligible A320 Family pilots to qualify on the A330 through a reduced type-rating course focused on the differences between the aircraft.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Airbus"
+        ],
+        "airlines": [
+          "Middle East Airlines",
+          "MEA"
+        ],
+        "aircraft_models": [
+          "A330-900",
+          "A321XLR",
+          "A330neo",
+          "A320 Family",
+          "A330"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Airbus",
+          "sourceQuote": "Airbus Cross-Crew Qualification (CCQ)",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Middle East Airlines",
+          "sourceQuote": "Middle East Airlines (MEA)",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "airlines",
+          "value": "MEA",
+          "sourceQuote": "Middle East Airlines (MEA)",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A330-900",
+          "sourceQuote": "has taken delivery of its first A330-900",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A321XLR",
+          "sourceQuote": "With this delivery, MEA becomes the first airline to operate both the A321XLR and the A330neo",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A330neo",
+          "sourceQuote": "With this delivery, MEA becomes the first airline to operate both the A321XLR and the A330neo",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A320 Family",
+          "sourceQuote": "The A330-900 also brings operational commonality benefits with MEA’s A320 Family fleet.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A330",
+          "sourceQuote": "Airbus Cross-Crew Qualification (CCQ) enables eligible A320 Family pilots to qualify on the A330 through a reduced type-rating course focused on the differences between the aircraft.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-middle-east-airlines-takes-delivery-of-its-first-airbus-a330neo"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261211-1646-easa-management-board-appoints-new-and-a",
+      "publishedUtc": "2026-12-11T16:46Z",
+      "cat": "reg",
+      "primarySource": "EASA",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/EASA_Headquarters_-_EASA_Direktion.jpg/1280px-EASA_Headquarters_-_EASA_Direktion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49320120",
+        "credit": null,
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "European Union Aviation Safety Agency",
+        "subject": "歐盟航空安全局（EASA）",
+        "description": "EASA Headquarters - EASA Direktion",
+        "photoYear": 2016
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "EASA管理委員會任命上訴委員會新成員及候補成員",
+        "summary": "EASA管理委員會於2026年12月8至9日任命上訴委員會新成員及候補成員。",
+        "body": [
+          "EASA管理委員會於2026年12月8至9日舉行的會議中，透過MB Decision No 15-2026任命該署上訴委員會的新成員及候補成員。EASA表示，這些任命接續歐盟執委會於2026年3月啟動的遴選程序。",
+          "上訴委員會是EASA行政架構內的獨立機構，負責審查針對該署部分決定提出的上訴。其職權涵蓋與事業者調查、適航及環境認證、費用與收費有關的決定，也包括《ReFuelEU Aviation Regulation》下與EU Flight Emissions Label相關的個別決定。"
+        ]
+      },
+      "en": {
+        "title": "EASA Management Board appoints new and alternate Board of Appeal members",
+        "summary": "EASA's Management Board appoints new and alternate Board of Appeal members at its 8–9 December 2026 meeting.",
+        "body": [
+          "At its meeting on 8–9 December 2026, the EASA Management Board appointed new and alternate members to the Agency’s Board of Appeal in MB Decision No 15-2026. EASA said the appointments followed a selection process launched by the European Commission in March 2026.",
+          "The Board of Appeal is an independent body within EASA’s administrative structure, responsible for reviewing appeals against certain decisions taken by the Agency. Its remit covers decisions concerning investigations of undertakings, airworthiness and environmental certification, fees and charges, as well as individual decisions relating to the EU Flight Emissions Label under the ReFuelEU Aviation Regulation."
+        ]
+      },
+      "sources": [
+        {
+          "name": "EASA — EASA Management Board appoints new members to the Board of…",
+          "url": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-10T22:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "At its 8-9 December 2026 meeting, the EASA Management Board appointed new and alternate members to the Agency’s Board of Appeal through MB Decision No 15-2026.",
+          "sourceQuote": "At its meeting of 8-9 December 2026, the EASA Management Board appointed with the MB Decision No 15-2026 new members and alternate members to the Agency’s Board of Appeal.",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The appointments followed a selection process launched by the European Commission in March 2026.",
+          "sourceQuote": "The appointments follow a selection process launched by the European Commission in March 2026.",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The Board of Appeal is an independent body within EASA’s administrative structure, responsible for reviewing appeals against certain Agency decisions.",
+          "sourceQuote": "The Board of Appeal is an independent body within EASA's administrative structure, responsible for reviewing appeals against certain decisions taken by the Agency.",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The remit covers decisions concerning investigations of undertakings, airworthiness and environmental certification, fees and charges.",
+          "sourceQuote": "Its remit covers decisions concerning investigations of undertakings, airworthiness and environmental certification, fees and charges",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The remit also includes individual decisions relating to the EU Flight Emissions Label under the ReFuelEU Aviation Regulation.",
+          "sourceQuote": "as well as individual decisions relating to the EU Flight Emissions Label under the ReFuelEU Aviation Regulation.",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "EASA",
+          "EASA Management Board",
+          "Agency’s Board of Appeal",
+          "European Commission"
+        ],
+        "event_dates": [
+          "8-9 December 2026",
+          "March 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "EASA",
+          "sourceQuote": "The Board of Appeal is an independent body within EASA's administrative structure",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        },
+        {
+          "entityType": "organizations",
+          "value": "EASA Management Board",
+          "sourceQuote": "the EASA Management Board appointed with the MB Decision No 15-2026",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Agency’s Board of Appeal",
+          "sourceQuote": "new members and alternate members to the Agency’s Board of Appeal",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        },
+        {
+          "entityType": "organizations",
+          "value": "European Commission",
+          "sourceQuote": "selection process launched by the European Commission in March 2026",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "8-9 December 2026",
+          "sourceQuote": "At its meeting of 8-9 December 2026, the EASA Management Board appointed",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "March 2026",
+          "sourceQuote": "The appointments follow a selection process launched by the European Commission in March 2026.",
+          "sourceUrl": "https://www.easa.europa.eu/newsroom-and-events/news/easa-management-board-appoints-new-members-board-appeal"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261211-1646-us-air-force-f-16-pilot-reportedly-eject",
+      "publishedUtc": "2026-12-11T16:46Z",
+      "cat": "mil",
+      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/US-Air-Force-F-16-Fighting-Falcons-fly-in-formation-over-the-Persian-Gulf-on-February-26-2022-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+        "subject": "F-16",
+        "sourceCaption": "US Air Force F-16 Fighting Falcons fly in formation over the Persian Gulf on February 26, 2022.(Credit: U.S. Air Force photo)",
+        "credit": "U.S. Air Force photo",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "美國空軍F-16飛行員據報在荷莫茲海峽附近彈射",
+        "summary": "美國空軍F-16飛行員據報12月4日在荷莫茲海峽附近彈射，全面調查據報仍在進行。",
+        "body": [
+          "美國空軍F-16飛行員據報於2026年12月4日在荷莫茲海峽附近彈射。AeroTime報導指出，兩名熟悉事件的消息人士向CNN表示，另一名美國飛行員將該戰機誤認為敵機，並以雷達鎖定。",
+          "2026年12月4日的媒體報導稱，五角大廈當時認為該機可能遭伊朗地對空飛彈擊落。美國中央司令部（CENTCOM）於2026年12月6日在X發布聲明，將緊急彈射歸因於另一架美國飛機的「錯誤瞄準」。",
+          "報導稱，全面調查仍在進行；CENTCOM發言人拒絕確認細節。"
+        ]
+      },
+      "en": {
+        "title": "US Air Force F-16 pilot reportedly ejected near the Strait of Hormuz",
+        "summary": "US Air Force F-16 pilot reportedly ejected near the Strait of Hormuz; a full investigation was reportedly underway.",
+        "body": [
+          "A US Air Force F-16 pilot reportedly ejected near the Strait of Hormuz on December 4, 2026. AeroTime reported that two sources familiar with the incident told CNN that another American pilot mistook the fighter for a hostile aircraft and locked onto it with radar.",
+          "Media reports on December 4, 2026, said the Pentagon was treating the loss as a likely shootdown by an Iranian surface-to-air missile. On December 6, 2026, US Central Command (CENTCOM) attributed the emergency ejection to “incorrect targeting by another U.S. aircraft” in a statement posted on X.",
+          "A full investigation was reported to be underway. CENTCOM spokesperson Capt. Tim Hawkins declined to confirm the details."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — USAF F-16 reportedly lost to friendly fire without a shot b…",
+          "url": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-11T10:14Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A US Air Force F-16 pilot reportedly ejected near the Strait of Hormuz on December 4, 2026.",
+          "sourceQuote": "A US Air Force F-16 pilot reportedly ejected near the Strait of Hormuz on December 4, 2026",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Two sources familiar with the incident told CNN that another American pilot mistook the fighter jet for a hostile aircraft and locked onto it with radar.",
+          "sourceQuote": "another American pilot mistook the fighter jet for a hostile aircraft and locked onto it with radar. Two sources familiar with the incident made this claim to CNN",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "On December 6, 2026, CENTCOM attributed the emergency ejection to “incorrect targeting by another U.S. aircraft” in a statement posted on X.",
+          "sourceQuote": "In a statement posted on X on December 6, 2026, CENTCOM attributed the emergency ejection to “incorrect targeting by another U.S. aircraft”.",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "A full investigation was said to be underway.",
+          "sourceQuote": "A full investigation was said to be underway",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "On December 4, 2026, media reports said the Pentagon was treating the loss as a likely shootdown by an Iranian surface-to-air missile.",
+          "sourceQuote": "On December 4, 2026, media reports indicated that the Pentagon was treating the loss as a likely shootdown by an Iranian surface-to-air missile.",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "CENTCOM spokesperson Capt. Tim Hawkins declined to confirm the details.",
+          "sourceQuote": "US Central Command (CENTCOM) spokesperson Capt. Tim Hawkins declined to confirm the details",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident",
+        "investigation",
+        "unconfirmed_or_developing",
+        "conflicting_information"
+      ],
+      "eventStatus": "under_investigation",
+      "entities": {
+        "organizations": [
+          "AeroTime",
+          "US Air Force",
+          "CNN",
+          "Pentagon",
+          "US Central Command (CENTCOM)"
+        ],
+        "aircraft_models": [
+          "F-16"
+        ],
+        "locations": [
+          "Strait of Hormuz",
+          "Iran"
+        ],
+        "event_dates": [
+          "December 4, 2026",
+          "December 6, 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "AeroTime",
+          "sourceQuote": "AeroTime",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "organizations",
+          "value": "US Air Force",
+          "sourceQuote": "A US Air Force F-16 pilot reportedly ejected",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "organizations",
+          "value": "CNN",
+          "sourceQuote": "made this claim to CNN",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Pentagon",
+          "sourceQuote": "the Pentagon was treating the loss",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "organizations",
+          "value": "US Central Command (CENTCOM)",
+          "sourceQuote": "US Central Command (CENTCOM) spokesperson Capt. Tim Hawkins",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "F-16",
+          "sourceQuote": "A US Air Force F-16 pilot reportedly ejected",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "locations",
+          "value": "Strait of Hormuz",
+          "sourceQuote": "near the Strait of Hormuz",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "locations",
+          "value": "Iran",
+          "sourceQuote": "operations against Iran",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "December 4, 2026",
+          "sourceQuote": "on December 4, 2026",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "December 6, 2026",
+          "sourceQuote": "on December 6, 2026",
+          "sourceUrl": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261211-1646-boeing-s-first-north-line-built-737-max",
+      "publishedUtc": "2026-12-11T16:46Z",
+      "cat": "biz",
+      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Boeing-737-MAX-10-first-Everett-built-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+        "subject": "Boeing 737 MAX 10",
+        "sourceCaption": "Boeing",
+        "credit": "Boeing",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "波音首架由North Line製造的737 MAX完成首飛",
+        "summary": "波音首架由North Line製造的737 MAX於2026年12月9日完成首飛",
+        "body": [
+          "波音首架由North Line製造的737 MAX已完成首飛。AeroTime報導，這架737 MAX 10於2026年12月9日08:40（當地時間）自Paine Field（PAE）起飛，飛往加州Victorville。",
+          "這趟飛行持續3小時55分鐘；AeroTime指出，波音員工在飛行期間首次得以測試系統。",
+          "AeroTime另報導，North Line本週完成Federal Aviation Administration（FAA）的符合性檢查與稽覈；這項程序是生產線取得監管覈準所需。報導並稱，相關符合性檢查完成後，波音將能開始向客戶交付飛機。"
+        ]
+      },
+      "en": {
+        "title": "Boeing's first North Line-built 737 MAX completes maiden flight",
+        "summary": "Boeing's first North Line-built 737 MAX completed its maiden flight to Victorville, California, on December 9, 2026.",
+        "body": [
+          "Boeing's first North Line-built 737 MAX has completed its maiden flight. AeroTime reported that the Boeing 737 MAX 10 took off from Paine Field (PAE) at 08:40 local time on December 9, 2026, and flew to Victorville, California.",
+          "The flight lasted three hours and 55 minutes. AeroTime said Boeing staff were able to test systems in flight for the first time during that period.",
+          "AeroTime also reported that the North Line completed its Federal Aviation Administration (FAA) conformities and audits that week, a process required for regulatory approval of the production line. The report said that, with those conformities completed, Boeing would be able to begin delivering planes to customers."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — Boeing’s first North Line-built 737 MAX completes maiden fl…",
+          "url": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-11T09:35Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Boeing's first North Line-built 737 MAX completed its maiden flight.",
+          "sourceQuote": "Boeing’s first North Line-built 737 MAX completes maiden flight from Everett",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "A recently certified Boeing 737 MAX 10 departed Paine Field (PAE) at 08:40 local time on December 9, 2026, and flew to Victorville, California.",
+          "sourceQuote": "The recently certified Boeing 737 MAX 10 took off from Paine Field (PAE) on December 9, 2026, at 08:40 local time, and flew to Victorville, California.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The largest MAX variant flew for three hours and 55 minutes, during which Boeing staff were able to test systems in flight for the first time.",
+          "sourceQuote": "The largest MAX variant flew for three hours and 55 minutes, during which period Boeing staff were able to test systems in-flight for the first time.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The North Line completed Federal Aviation Administration (FAA) conformities and audits that week; the process is required for regulatory approval of the production line.",
+          "sourceQuote": "This week, the North Line also completed its Federal Aviation Administration (FAA) conformities and audits – a process required for regulatory approval of the production line.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "With the FAA conformities completed, Boeing will be able to begin delivering planes to its customers.",
+          "sourceQuote": "With these FAA conformities now completed, Boeing will be able to begin delivering planes to its customers.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "regulatory_action"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Boeing",
+          "Federal Aviation Administration"
+        ],
+        "aircraft_models": [
+          "Boeing 737 MAX 10"
+        ],
+        "airports": [
+          "Paine Field"
+        ],
+        "locations": [
+          "Victorville, California"
+        ],
+        "event_dates": [
+          "December 9, 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing’s first North Line-built 737 MAX completes maiden flight from Everett",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Federal Aviation Administration",
+          "sourceQuote": "This week, the North Line also completed its Federal Aviation Administration (FAA) conformities and audits – a process required for regulatory approval of the production line.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737 MAX 10",
+          "sourceQuote": "The recently certified Boeing 737 MAX 10 took off from Paine Field (PAE) on December 9, 2026, at 08:40 local time, and flew to Victorville, California.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        },
+        {
+          "entityType": "airports",
+          "value": "Paine Field",
+          "sourceQuote": "The recently certified Boeing 737 MAX 10 took off from Paine Field (PAE) on December 9, 2026, at 08:40 local time, and flew to Victorville, California.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        },
+        {
+          "entityType": "locations",
+          "value": "Victorville, California",
+          "sourceQuote": "The recently certified Boeing 737 MAX 10 took off from Paine Field (PAE) on December 9, 2026, at 08:40 local time, and flew to Victorville, California.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "December 9, 2026",
+          "sourceQuote": "The recently certified Boeing 737 MAX 10 took off from Paine Field (PAE) on December 9, 2026, at 08:40 local time, and flew to Victorville, California.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
