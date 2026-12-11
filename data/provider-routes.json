@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-11T01:46Z",
       "untilUtc": "2026-12-11T07:46Z",
+      "checkedUtc": "2026-12-11T01:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-10T22:52Z",
-      "checkedUtc": "2026-12-10T16:52Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=119 content characters, en=94 words, paragraphs=3/4)",
+      "checkedUtc": "2026-12-11T02:46Z",
+      "untilUtc": "2026-12-11T08:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
