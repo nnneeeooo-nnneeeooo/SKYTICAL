@@ -14187,12 +14187,12 @@
         "https://www.cna.com.tw/news/ahel/202612090081.aspx"
       ],
       "contentFailures": 2,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-10T19:51Z",
+      "updatedUtc": "2026-12-11T20:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-11T19:51Z",
+      "nextRetryUtc": "2026-12-12T20:46Z",
       "title": "長榮航空工會陳情大量聘外籍空服員排擠本國勞工 勞動部將邀協商"
     },
     "0a51bd589d2b5fa25790f59a": {
@@ -17654,8 +17654,8 @@
         "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -17664,21 +17664,36 @@
           "updatedUtc": "2026-12-11T12:46Z"
         }
       ],
-      "updatedUtc": "2026-12-11T15:46Z",
-      "nextRetryUtc": null
-    },
-    "a5cc5e8b1bed7ab6268c5b00": {
-      "sourceUrls": [
-        "https://simpleflying.com/united-airlines-sapporo-polaris-miles-auction-somebody-feed-phil"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-11T15:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-11T17:46Z",
-      "title": "United Airlines Marks Its 1st-Ever Sapporo Flights By Auctioning A Polaris Trip For Miles"
+      "updatedUtc": "2026-12-11T20:46Z",
+      "nextRetryUtc": "2026-12-12T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "【続報】機体の複数の破片発見 行方不明の小型機か 大分空港離陸後 交信途絶えた3人搭乗の小型機（TOSテレビ大分）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/74a888b8095481e3c96b10f7468bb77791c6348b",
+          "title": "【続報】機体の複数の破片発見 行方不明の小型機か 大分空港離陸後 交信途絶えた3人搭乗の小型機（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-11T09:57Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html",
+          "title": "大分空港発の3人乗り小型機が遭難、訓練中か 愛媛・佐田岬沖を捜索",
+          "summary": "",
+          "publishedUtc": "2026-12-11T03:35Z",
+          "source": "朝日新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/e1c971d3e4ed0bc3a4785919f78e46f355c682b3",
+          "title": "大分空港離陸後 訓練中の本田航空の小型機が行方不明 2人の教官と20代訓練生計3人搭乗 海上に油確認（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-11T02:53Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "2cd36dd770ef67a0c77b53b0": {
       "sourceUrls": [
@@ -17958,6 +17973,52 @@
           "publishedUtc": "2026-12-11T19:35Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "7f6ac67831be6fd315a70e0d": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-vs-delta-vs-united-top-10-fortress-hubs-ranked"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T02:46Z",
+      "title": "American Vs. Delta Vs. United: The Top 10 Fortress Hubs Ranked",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-vs-delta-vs-united-top-10-fortress-hubs-ranked/",
+          "title": "American Vs. Delta Vs. United: The Top 10 Fortress Hubs Ranked",
+          "summary": "Which US airports are controlled by one airline? See our ranking of the top 10 American, Delta, and United fortress hubs...",
+          "publishedUtc": "2026-12-11T20:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "3cfd01429041f165ea32a97e": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/3c776ee849faed9d66c43b77ee56a63891032ff8"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-11T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T02:46Z",
+      "title": "小型機不明、愛媛沖で部品発見…教官２人と訓練生１人が搭乗（読売新聞オンライン）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/3c776ee849faed9d66c43b77ee56a63891032ff8",
+          "title": "小型機不明、愛媛沖で部品発見…教官２人と訓練生１人が搭乗（読売新聞オンライン）",
+          "summary": "",
+          "publishedUtc": "2026-12-11T12:03Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
