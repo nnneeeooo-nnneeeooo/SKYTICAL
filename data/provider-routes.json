@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-13T00:46Z",
-      "checkedUtc": "2026-12-12T00:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-12T05:50Z",
+      "untilUtc": "2026-12-12T11:50Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
@@ -237,8 +237,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-12T04:46Z",
       "untilUtc": "2026-12-12T10:46Z",
+      "checkedUtc": "2026-12-12T04:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T03:46Z",
-      "checkedUtc": "2026-12-11T21:46Z",
+      "untilUtc": "2026-12-12T11:46Z",
+      "checkedUtc": "2026-12-12T05:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
