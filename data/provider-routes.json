@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-12T07:46Z",
       "untilUtc": "2026-12-12T13:46Z",
+      "checkedUtc": "2026-12-12T07:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T04:55Z",
-      "checkedUtc": "2026-12-11T22:55Z",
+      "untilUtc": "2026-12-12T14:46Z",
+      "checkedUtc": "2026-12-12T08:46Z",
       "failureClass": "unexpected",
       "diagnostic": "no machine-verifiable sourceQuote",
       "probeVersion": 3,
@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-12T08:46Z",
-      "checkedUtc": "2026-12-11T08:46Z",
+      "untilUtc": "2026-12-13T08:46Z",
+      "checkedUtc": "2026-12-12T08:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T04:55Z",
-      "checkedUtc": "2026-12-11T22:55Z",
+      "checkedUtc": "2026-12-12T08:46Z",
+      "untilUtc": "2026-12-12T14:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,

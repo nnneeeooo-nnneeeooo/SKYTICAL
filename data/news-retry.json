@@ -17629,7 +17629,7 @@
         "https://simpleflying.com/changi-airport-hack-passport-details-1-7-million-passengers",
         "https://www.reuters.com/world/singapores-changi-airport-says-data-17-million-passengers-stolen-cyberattack-2026-12-10"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "status": "waiting",
       "history": [
@@ -17640,9 +17640,9 @@
           "updatedUtc": "2026-12-10T17:52Z"
         }
       ],
-      "updatedUtc": "2026-12-12T02:46Z",
-      "nextRetryUtc": "2026-12-12T08:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-12T08:46Z",
+      "nextRetryUtc": "2026-12-12T10:46Z",
+      "failureClass": "content_validation",
       "title": "Hackers Steal Passport Details Of 1.7 Million Passengers From The World's Best Airport",
       "items": [
         {
@@ -17737,12 +17737,12 @@
         "https://simpleflying.com/united-airlines-suspends-15-hour-nonstop-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-12T01:46Z",
+      "updatedUtc": "2026-12-12T08:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T07:46Z",
+      "nextRetryUtc": "2026-12-12T14:46Z",
       "title": "United Airlines Suspends 15-Hour Nonstop Route: See Affected Flights Now",
       "items": [
         {
@@ -18462,6 +18462,52 @@
           "publishedUtc": "2026-12-10T08:00Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "f2c7feb61d38361554e2b71c": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/0f6ebf4b901de8850b6d2c85832f254765631451"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T08:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T14:46Z",
+      "title": "国交省、大分空港離陸の小型機「墜落」と断定 航空事故調査官が現地入り 測量船で海底調査も手がかりなし",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/0f6ebf4b901de8850b6d2c85832f254765631451",
+          "title": "国交省、大分空港離陸の小型機「墜落」と断定 航空事故調査官が現地入り 測量船で海底調査も手がかりなし",
+          "summary": "",
+          "publishedUtc": "2026-12-12T08:34Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "8bb92a6444b80bc35faaf42a": {
+      "sourceUrls": [
+        "https://www.nikkansports.com/general/news/202612120000978.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T08:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T14:46Z",
+      "title": "本田航空の小型機墜落、潜水捜索開始「通常なら事故に至る状況ではない」教官ら３人不明 愛媛沖",
+      "items": [
+        {
+          "url": "https://www.nikkansports.com/general/news/202612120000978.html",
+          "title": "本田航空の小型機墜落、潜水捜索開始「通常なら事故に至る状況ではない」教官ら３人不明 愛媛沖",
+          "summary": "",
+          "publishedUtc": "2026-12-12T06:47Z",
+          "source": "日刊スポーツ",
+          "sourceKey": "japansafety"
         }
       ]
     }
