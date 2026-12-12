@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-11T23:02Z",
       "untilUtc": "2026-12-12T05:02Z",
+      "checkedUtc": "2026-12-11T23:02Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -128,13 +128,13 @@
       "schemaMode": null
     },
     "gemini:gemma-4-26b-a4b-it": {
-      "status": "waiting",
-      "untilUtc": "2026-12-11T17:59Z",
-      "checkedUtc": "2026-12-11T17:58Z",
-      "failureClass": "rate_limit",
-      "diagnostic": "HTTP 429 (per-minute rate limit)",
+      "status": "verified",
+      "checkedUtc": "2026-12-11T23:46Z",
+      "untilUtc": "2026-12-12T23:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "verified",
