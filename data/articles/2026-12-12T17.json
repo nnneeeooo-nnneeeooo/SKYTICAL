@@ -1,0 +1,126 @@
+{
+  "articles": [
+    {
+      "id": "a-20261212-1746-roundup-two-independent-aviation-inciden",
+      "publishedUtc": "2026-12-12T17:46Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "兩起獨立航空事件彙整：Delta與Singapore",
+        "summary": "Delta與Singapore兩起航空事件均於2026年12月11日發生。",
+        "body": [
+          "以下彙整兩起彼此獨立的航空事件；現有資料未指出兩者之間有關聯。",
+          "1. Delta波音757-200（ICAO機型代碼B752）於2026年12月11日在洛杉磯發生事件，描述用語為「flaps disagree」（襟翼不一致）。",
+          "2. Singapore波音777-300（ICAO機型代碼B773）於2026年12月11日在伊斯坦堡附近發生事件，描述用語為「smoked coffee」。"
+        ]
+      },
+      "en": {
+        "title": "Roundup: Two Independent Aviation Incidents Involving Delta and Singapore",
+        "summary": "Delta and Singapore each had an incident on Dec. 11, 2026.",
+        "body": [
+          "These two independent aviation incidents are presented separately; no relationship between them is stated in the available information.",
+          "1. A Delta Boeing 757-200 aircraft (ICAO type code B752) was involved in an incident at Los Angeles on Dec. 11, 2026; the exact phrase was “flaps disagree.”",
+          "2. A Singapore Boeing 777-300 aircraft (ICAO type code B773) was involved in an incident near Istanbul on Dec. 11, 2026; the exact phrase was “smoked coffee.”"
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: Delta B752 at Los Angeles on Dec 11th 2026, flaps…",
+          "url": "https://avherald.com/h?article=549e9a39&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Singapore B773 near Istanbul on Dec 11th 2026, sm…",
+          "url": "https://avherald.com/h?article=549e923c&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-11T08:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The source identifies an incident involving Delta B752 at Los Angeles on Dec 11th 2026, with the descriptor “flaps disagree.”",
+          "sourceQuote": "Incident: Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree",
+          "sourceUrl": "https://avherald.com/h?article=549e9a39&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The source identifies an incident involving Singapore B773 near Istanbul on Dec 11th 2026, with the descriptor “smoked coffee.”",
+          "sourceQuote": "Incident: Singapore B773 near Istanbul on Dec 11th 2026, smoked coffee",
+          "sourceUrl": "https://avherald.com/h?article=549e923c&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "Delta",
+          "Singapore"
+        ],
+        "aircraft_models": [
+          "B752",
+          "B773"
+        ],
+        "locations": [
+          "Los Angeles",
+          "near Istanbul"
+        ],
+        "event_dates": [
+          "Dec 11th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Delta",
+          "sourceQuote": "Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree",
+          "sourceUrl": "https://avherald.com/h?article=549e9a39&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Singapore",
+          "sourceQuote": "Singapore B773 near Istanbul on Dec 11th 2026, smoked coffee",
+          "sourceUrl": "https://avherald.com/h?article=549e923c&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B752",
+          "sourceQuote": "Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree",
+          "sourceUrl": "https://avherald.com/h?article=549e9a39&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B773",
+          "sourceQuote": "Singapore B773 near Istanbul on Dec 11th 2026, smoked coffee",
+          "sourceUrl": "https://avherald.com/h?article=549e923c&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Los Angeles",
+          "sourceQuote": "Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree",
+          "sourceUrl": "https://avherald.com/h?article=549e9a39&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "near Istanbul",
+          "sourceQuote": "Singapore B773 near Istanbul on Dec 11th 2026, smoked coffee",
+          "sourceUrl": "https://avherald.com/h?article=549e923c&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 11th 2026",
+          "sourceQuote": "Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree",
+          "sourceUrl": "https://avherald.com/h?article=549e9a39&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
