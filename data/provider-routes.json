@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-12T09:46Z",
       "untilUtc": "2026-12-13T09:46Z",
+      "checkedUtc": "2026-12-12T09:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -111,19 +111,19 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T08:46Z",
-      "checkedUtc": "2026-12-12T02:46Z",
+      "untilUtc": "2026-12-12T16:04Z",
+      "checkedUtc": "2026-12-12T10:04Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T03:36Z",
-      "checkedUtc": "2026-12-12T02:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-12T10:04Z",
+      "untilUtc": "2026-12-12T16:04Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
