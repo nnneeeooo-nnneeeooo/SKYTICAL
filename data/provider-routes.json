@@ -83,18 +83,18 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-13T14:46Z",
-      "checkedUtc": "2026-12-12T14:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-12T18:57Z",
+      "untilUtc": "2026-12-13T00:57Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-12T17:46Z",
       "untilUtc": "2026-12-13T17:46Z",
+      "checkedUtc": "2026-12-12T17:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "verified",
-      "untilUtc": "2026-12-12T18:46Z",
-      "checkedUtc": "2026-12-11T18:46Z",
+      "untilUtc": "2026-12-13T18:46Z",
+      "checkedUtc": "2026-12-12T18:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 4,
