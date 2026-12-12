@@ -15744,13 +15744,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/afe/202612100107.aspx"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-11T14:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-12T15:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T14:46Z",
+      "nextRetryUtc": "2026-12-12T21:46Z",
       "title": "軍工股起飛台船漢翔走強 華航領漲航空族群"
     },
     "9da5ec3a874ef71f55c0956f": {
@@ -18232,12 +18232,12 @@
         "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2612&lang=1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-12T06:46Z",
+      "updatedUtc": "2026-12-12T15:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T12:46Z",
+      "nextRetryUtc": "2026-12-12T21:46Z",
       "title": "無人機測試場域提供申用，中央地方聯防管理",
       "items": [
         {
@@ -18672,45 +18672,6 @@
         }
       ]
     },
-    "2fe37576b91d82f180c5d8c9": {
-      "sourceUrls": [
-        "https://www.nishinippon.co.jp/image/1112647",
-        "https://www.nishinippon.co.jp/item/1571148"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-12T13:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-12T14:46Z",
-      "nextRetryUtc": "2026-12-12T20:46Z",
-      "failureClass": "source_insufficient",
-      "title": "チェジュ航空事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
-      "items": [
-        {
-          "url": "https://www.nishinippon.co.jp/item/1571148/",
-          "title": "チェジュ航空事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
-          "summary": "",
-          "publishedUtc": "2026-12-12T13:30Z",
-          "source": "西日本新聞me",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.nishinippon.co.jp/image/1112647/",
-          "title": "オーバーランした機体が衝突した場所に、大破したまま残る着陸誘導装置のコンクリート製土台＝12月12日、韓国南西部の務安国際空港 - チェジュ航空機事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に - 写真・画像(1/4)｜【西日本新聞me】",
-          "summary": "",
-          "publishedUtc": "2026-12-12T14:07Z",
-          "source": "西日本新聞me",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "cfa8b44e86cc04612073fc08": {
       "sourceUrls": [
         "https://simpleflying.com/iberia-international-cuts",
@@ -18765,6 +18726,96 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "2fe37576b91d82f180c5d8c9": {
+      "sourceUrls": [
+        "https://article.auone.jp/11e365d3-6639-495d-b766-3f2d83d03179",
+        "https://www.nishinippon.co.jp/image/1112647",
+        "https://www.nishinippon.co.jp/item/1571148"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T13:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T14:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-12T15:46Z",
+      "nextRetryUtc": "2026-12-12T21:46Z",
+      "failureClass": "source_insufficient",
+      "title": "チェジュ航空機事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
+      "items": [
+        {
+          "url": "https://article.auone.jp/11e365d3-6639-495d-b766-3f2d83d03179",
+          "title": "チェジュ航空機事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
+          "summary": "",
+          "publishedUtc": "2026-12-12T15:04Z",
+          "source": "au Webポータル",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.nishinippon.co.jp/item/1571148/",
+          "title": "チェジュ航空事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
+          "summary": "",
+          "publishedUtc": "2026-12-12T13:30Z",
+          "source": "西日本新聞me",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.nishinippon.co.jp/image/1112647/",
+          "title": "オーバーランした機体が衝突した場所に、大破したまま残る着陸誘導装置のコンクリート製土台＝12月12日、韓国南西部の務安国際空港 - チェジュ航空機事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に - 写真・画像(1/4)｜【西日本新聞me】",
+          "summary": "",
+          "publishedUtc": "2026-12-12T14:07Z",
+          "source": "西日本新聞me",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "df910d283474b489ae15c11d": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-quad-engine-freighters-boeing-747f-new-flight-planning-complexities-uk-edto-rules"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T21:46Z",
+      "title": "Why Quad-Engine Freighters Like The Boeing 747F Face New Flight Planning Complexities Under The UK's Proposed EDTO Rules",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-quad-engine-freighters-boeing-747f-new-flight-planning-complexities-uk-edto-rules/",
+          "title": "Why Quad-Engine Freighters Like The Boeing 747F Face New Flight Planning Complexities Under The UK's Proposed EDTO Rules",
+          "summary": "UK EDTO rules could reshape Boeing 747F flight planning, making cargo fire suppression, diversion limits and airport availability crucial.",
+          "publishedUtc": "2026-12-12T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "372d1f8b560a7bff7ea9bd4e": {
+      "sourceUrls": [
+        "https://www.fnn.jp/articles/-/1170313"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-12T15:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T17:46Z",
+      "title": "大分空港を離陸後に墜落した小型機 海底で機体発見 教官2人と訓練生1人の行方不明続く 運輸安全委員会も調査"
     }
   }
 }
