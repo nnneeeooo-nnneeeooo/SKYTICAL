@@ -17408,12 +17408,12 @@
         "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 5,
+      "serviceFailures": 6,
       "history": [],
-      "updatedUtc": "2026-12-12T16:46Z",
+      "updatedUtc": "2026-12-12T22:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T22:46Z",
+      "nextRetryUtc": "2026-12-13T04:46Z",
       "title": "Gone After Just 5 Months: United Airlines Cancels 6-Hour Transatlantic Route",
       "items": [
         {
@@ -18644,12 +18644,12 @@
         "https://simpleflying.com/why-early-southwest-airlines-crews-learned-turnaround-flights-10-minutes"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-12T14:46Z",
+      "updatedUtc": "2026-12-12T22:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T20:46Z",
+      "nextRetryUtc": "2026-12-13T04:46Z",
       "title": "Plane For Payroll: Why Early Southwest Airlines Crews Learned To Turnaround Flights In 10 Minutes",
       "items": [
         {
@@ -19001,15 +19001,23 @@
     },
     "a9b32c4c0c20a0d4624883b7": {
       "sourceUrls": [
-        "https://news.tv-asahi.co.jp/news_society/articles/000554825.html"
+        "https://news.tv-asahi.co.jp/news_society/articles/000554825.html",
+        "https://www.home-tv.co.jp/news/content?news_id=000554825"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-12T22:12Z",
-      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-13T04:12Z",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T22:12Z"
+        }
+      ],
+      "updatedUtc": "2026-12-12T22:46Z",
+      "nextRetryUtc": "2026-12-13T04:46Z",
+      "failureClass": "source_insufficient",
       "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”",
       "items": [
         {
@@ -19019,6 +19027,37 @@
           "publishedUtc": "2026-12-12T21:32Z",
           "source": "テレ朝NEWS",
           "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.home-tv.co.jp/news/content/?news_id=000554825",
+          "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”",
+          "summary": "",
+          "publishedUtc": "2026-12-12T21:32Z",
+          "source": "HOME広島ホームテレビ",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "41287c7d5a7f3850eb1e6553": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-737-has-no-landing-gear-doors-why"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T22:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-13T04:46Z",
+      "title": "Why Doesn't The Boeing 737 Have Landing Gear Doors?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/boeing-737-has-no-landing-gear-doors-why/",
+          "title": "Why Doesn't The Boeing 737 Have Landing Gear Doors?",
+          "summary": "What is behind this design feature, and is it really all that unusual at all?",
+          "publishedUtc": "2026-12-12T22:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }

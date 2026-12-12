@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-12T22:17Z",
       "untilUtc": "2026-12-13T04:17Z",
+      "checkedUtc": "2026-12-12T22:17Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -137,11 +137,11 @@
       "schemaMode": "prompt"
     },
     "nvidia:z-ai/glm-5.3-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-12T22:14Z",
-      "checkedUtc": "2026-12-11T22:14Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-12T22:46Z",
+      "untilUtc": "2026-12-12T23:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
