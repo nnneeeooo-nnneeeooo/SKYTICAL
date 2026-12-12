@@ -228,8 +228,8 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-12T04:11Z",
       "untilUtc": "2026-12-12T10:11Z",
+      "checkedUtc": "2026-12-12T04:11Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -237,10 +237,10 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T03:46Z",
-      "checkedUtc": "2026-12-11T21:46Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "checkedUtc": "2026-12-12T04:46Z",
+      "untilUtc": "2026-12-12T10:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
