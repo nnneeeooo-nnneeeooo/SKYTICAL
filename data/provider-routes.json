@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "verified",
-      "untilUtc": "2026-12-12T07:46Z",
-      "checkedUtc": "2026-12-11T07:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-12T07:46Z",
+      "untilUtc": "2026-12-12T13:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-12T06:46Z",
       "untilUtc": "2026-12-12T07:36Z",
+      "checkedUtc": "2026-12-12T06:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
