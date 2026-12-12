@@ -17607,12 +17607,12 @@
         "https://simpleflying.com/united-airlines-suspends-15-hour-nonstop-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-12T08:46Z",
+      "updatedUtc": "2026-12-12T14:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T14:46Z",
+      "nextRetryUtc": "2026-12-12T20:46Z",
       "title": "United Airlines Suspends 15-Hour Nonstop Route: See Affected Flights Now",
       "items": [
         {
@@ -18603,19 +18603,6 @@
       "updatedUtc": "2026-12-12T12:45Z",
       "nextRetryUtc": null
     },
-    "6986d6ecc16ad52ed38afdce": {
-      "sourceUrls": [
-        "https://simpleflying.com/american-airlines-boeing-737-runaway-engine-overspeed-emergency"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-12T12:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-12T14:46Z",
-      "title": "American Airlines 737 Nears Dangerous Overspeed As Runaway Engine Forces Emergency Landing"
-    },
     "699b2b994ca6a91b92087972": {
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-keeps-maintenance-base-250-miles-from-fort-worth-hub"
@@ -18687,15 +18674,23 @@
     },
     "2fe37576b91d82f180c5d8c9": {
       "sourceUrls": [
+        "https://www.nishinippon.co.jp/image/1112647",
         "https://www.nishinippon.co.jp/item/1571148"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-12T13:46Z",
-      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T19:46Z",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T13:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-12T14:46Z",
+      "nextRetryUtc": "2026-12-12T20:46Z",
+      "failureClass": "source_insufficient",
       "title": "チェジュ航空事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に",
       "items": [
         {
@@ -18705,6 +18700,69 @@
           "publishedUtc": "2026-12-12T13:30Z",
           "source": "西日本新聞me",
           "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.nishinippon.co.jp/image/1112647/",
+          "title": "オーバーランした機体が衝突した場所に、大破したまま残る着陸誘導装置のコンクリート製土台＝12月12日、韓国南西部の務安国際空港 - チェジュ航空機事故2年、真相究明進まず 韓国・務安空港、遺骨1800点が現場に - 写真・画像(1/4)｜【西日本新聞me】",
+          "summary": "",
+          "publishedUtc": "2026-12-12T14:07Z",
+          "source": "西日本新聞me",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "cfa8b44e86cc04612073fc08": {
+      "sourceUrls": [
+        "https://simpleflying.com/iberia-international-cuts",
+        "https://simpleflying.com/wizz-air-cancels-10-uk-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T14:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T20:46Z",
+      "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/wizz-air-cancels-10-uk-routes/",
+          "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+          "summary": "This comes as the low-cost carrier is adding more routes from its two UK hubs.",
+          "publishedUtc": "2026-12-12T14:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/iberia-international-cuts/",
+          "title": "Iberia Cancels All Flights On 7 International Routes: See Full List Now",
+          "summary": "Most of the services in question are short-haul.",
+          "publishedUtc": "2026-12-12T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "305338a10e67465f028837c5": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-early-southwest-airlines-crews-learned-turnaround-flights-10-minutes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-12T14:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-12T20:46Z",
+      "title": "Plane For Payroll: Why Early Southwest Airlines Crews Learned To Turnaround Flights In 10 Minutes",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-early-southwest-airlines-crews-learned-turnaround-flights-10-minutes/",
+          "title": "Plane For Payroll: Why Early Southwest Airlines Crews Learned To Turnaround Flights In 10 Minutes",
+          "summary": "Legal battles put Southwest in extreme financial hardship, necessitating a revolutionary turnaround strategy.",
+          "publishedUtc": "2026-12-12T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
