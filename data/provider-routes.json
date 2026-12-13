@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-13T09:46Z",
       "untilUtc": "2026-12-13T15:46Z",
+      "checkedUtc": "2026-12-13T09:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief body does not meet brief contract (zh=146 content characters, en=68 words, paragraphs=2/2)",
       "probeVersion": 3,
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T22:36Z",
-      "checkedUtc": "2026-12-12T21:46Z",
+      "checkedUtc": "2026-12-13T10:46Z",
+      "untilUtc": "2026-12-13T11:36Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
