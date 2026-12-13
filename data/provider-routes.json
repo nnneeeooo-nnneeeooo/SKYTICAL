@@ -111,17 +111,17 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T10:46Z",
-      "checkedUtc": "2026-12-13T04:46Z",
+      "untilUtc": "2026-12-13T20:46Z",
+      "checkedUtc": "2026-12-13T14:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T05:47Z",
-      "checkedUtc": "2026-12-13T04:57Z",
+      "checkedUtc": "2026-12-13T14:46Z",
+      "untilUtc": "2026-12-13T15:36Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-13T13:46Z",
       "untilUtc": "2026-12-13T19:46Z",
+      "checkedUtc": "2026-12-13T13:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
