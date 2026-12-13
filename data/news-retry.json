@@ -16994,12 +16994,12 @@
         "https://www.cna.com.tw/news/afe/202612110159.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-12T18:46Z",
+      "updatedUtc": "2026-12-13T18:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-13T18:46Z",
+      "nextRetryUtc": "2026-12-14T18:46Z",
       "title": "星宇航空：明年首季訂位年增4成 長程開3到5個航線"
     },
     "6ec1221756e20e4a5a9db03f": {
@@ -19125,12 +19125,12 @@
         "https://simpleflying.com/how-much-general-electric-genx-engine-costs-boeing-787-dreamliner-747-8"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-13T11:46Z",
+      "updatedUtc": "2026-12-13T18:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-13T17:46Z",
+      "nextRetryUtc": "2026-12-14T00:46Z",
       "title": "How Much A General Electric GEnx Engine Costs For The Boeing 787 Dreamliner & 747-8",
       "items": [
         {
@@ -19155,20 +19155,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-13T19:46Z",
       "title": "Cyberattacks put airline passenger data at risk across Europe"
-    },
-    "f207147ac37db0029c1c406a": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=549e923c&opt=0",
-        "https://avherald.com/h?article=549e9a39"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-13T12:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-13T14:46Z",
-      "title": "Incident: Delta B752 at Los Angeles on Dec 11th 2026, flaps disagree"
     },
     "89abf9a16ec23b8f43c0c60e": {
       "sourceUrls": [
@@ -19665,6 +19651,74 @@
           "publishedUtc": "2026-12-13T17:01Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "f207147ac37db0029c1c406a": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=549e923c&opt=0",
+        "https://avherald.com/h?article=549e9a39",
+        "https://avherald.com/h?article=549fb767&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-13T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-13T18:46Z",
+      "nextRetryUtc": "2026-12-13T20:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: Delta A21N at Minneapolis on Dec 12th 2026, engine bleed fault in icing conditions"
+    },
+    "631fb95f74ff06a5b2e1dbdf": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-flagship-real-answer-long-haul-transpacific-expansion"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-13T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T00:46Z",
+      "title": "Delta Air Lines' Flagship Is The Real Answer To Its Long-Haul & Transpacific Expansion",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-air-lines-flagship-real-answer-long-haul-transpacific-expansion/",
+          "title": "Delta Air Lines' Flagship Is The Real Answer To Its Long-Haul & Transpacific Expansion",
+          "summary": "How important is the A350 for Delta in the Pacific?",
+          "publishedUtc": "2026-12-13T18:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "07fc5f0e48f672c66404560c": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-used-boeing-747-8-sells-for-production-ended"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-13T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T00:46Z",
+      "title": "How Much A Used Boeing 747-8 Sells For Now That Production Has Ended",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-much-used-boeing-747-8-sells-for-production-ended/",
+          "title": "How Much A Used Boeing 747-8 Sells For Now That Production Has Ended",
+          "summary": "Production of the Boeing 747-8 ended around four years ago.",
+          "publishedUtc": "2026-12-13T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
