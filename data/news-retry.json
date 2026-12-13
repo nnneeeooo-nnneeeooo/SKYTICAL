@@ -17278,12 +17278,12 @@
         "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 8,
+      "serviceFailures": 9,
       "history": [],
-      "updatedUtc": "2026-12-13T10:46Z",
+      "updatedUtc": "2026-12-13T17:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-13T16:46Z",
+      "nextRetryUtc": "2026-12-13T23:46Z",
       "title": "Gone After Just 5 Months: United Airlines Cancels 6-Hour Transatlantic Route",
       "items": [
         {
@@ -18250,38 +18250,6 @@
           "title": "227 Flights & 100 Different Airbus A380s: What This Frequent Flyer Has Learned About The World's Largest Passenger Jet",
           "summary": "We caught up with this Airbus A380 superfan.",
           "publishedUtc": "2026-12-12T13:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "cfa8b44e86cc04612073fc08": {
-      "sourceUrls": [
-        "https://simpleflying.com/iberia-international-cuts",
-        "https://simpleflying.com/wizz-air-cancels-10-uk-routes"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 5,
-      "history": [],
-      "updatedUtc": "2026-12-13T15:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-13T21:46Z",
-      "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/wizz-air-cancels-10-uk-routes/",
-          "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
-          "summary": "This comes as the low-cost carrier is adding more routes from its two UK hubs.",
-          "publishedUtc": "2026-12-12T14:30Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/iberia-international-cuts/",
-          "title": "Iberia Cancels All Flights On 7 International Routes: See Full List Now",
-          "summary": "Most of the services in question are short-haul.",
-          "publishedUtc": "2026-12-12T14:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
@@ -19514,19 +19482,6 @@
         }
       ]
     },
-    "6c4ed38a98b112038bb21f05": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/atr-confirms-advanced-talks-on-potential-india-assembly-line"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-13T14:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-13T16:46Z",
-      "title": "ATR confirms advanced talks on potential India assembly line"
-    },
     "8530ed37125e5c38bf26aa9a": {
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-165-airbus-a320-family-jets-on-order"
@@ -19616,6 +19571,100 @@
           "publishedUtc": "2026-12-13T01:41Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "cfa8b44e86cc04612073fc08": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes",
+        "https://simpleflying.com/iberia-international-cuts",
+        "https://simpleflying.com/wizz-air-cancels-10-uk-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 5,
+          "updatedUtc": "2026-12-13T15:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-13T17:46Z",
+      "nextRetryUtc": "2026-12-13T23:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/wizz-air-cancels-10-uk-routes/",
+          "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+          "summary": "This comes as the low-cost carrier is adding more routes from its two UK hubs.",
+          "publishedUtc": "2026-12-12T14:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes/",
+          "title": "Delta Air Lines Cancels 18 Airbus A330 Routes: See Full List Now",
+          "summary": "A closer look at the US legacy carrier's shifting widebody fleet strategy.",
+          "publishedUtc": "2026-12-13T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/iberia-international-cuts/",
+          "title": "Iberia Cancels All Flights On 7 International Routes: See Full List Now",
+          "summary": "Most of the services in question are short-haul.",
+          "publishedUtc": "2026-12-12T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "c4c95a0bacba1d217d905a2b": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-13T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-13T23:46Z",
+      "title": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/",
+          "title": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+          "summary": "ATC audio captures the moment an American Airlines jet was ordered to halt its takeoff at O'Hare.",
+          "publishedUtc": "2026-12-13T17:27Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "e17d3ed472ea1ee53c7c2fe5": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/africa/somali-airlines-resumes-flights-after-35-year-hiatus-2026-12-13"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-13T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-13T23:46Z",
+      "title": "Somali Airlines resumes flights after 35-year hiatus",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/africa/somali-airlines-resumes-flights-after-35-year-hiatus-2026-12-13/",
+          "title": "Somali Airlines resumes flights after 35-year hiatus",
+          "summary": "",
+          "publishedUtc": "2026-12-13T17:01Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
