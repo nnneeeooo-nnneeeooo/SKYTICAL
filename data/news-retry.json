@@ -1,19 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "d9526484a8d4623c447a4946": {
-      "sourceUrls": [
-        "https://simpleflying.com/boeing-737-ng-years-flying-left-largest-operator-doesnt-want-anymore"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-13T03:47Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-13T05:47Z",
-      "title": "The Boeing 737 NG Still Has Years Of Flying Left, But Its Largest Operator Doesn't Want It Anymore"
-    },
     "92d4eb431bdfa674ecf7f2a9": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/faa-nationwide-ground-stop-atc-communications-november-2026"
@@ -18462,12 +18449,12 @@
         "https://simpleflying.com/video/southwest-airlines-new-6-hour-alaska-route-is-flopping-here-s-why"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-12T13:46Z",
+      "updatedUtc": "2026-12-13T04:13Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T19:46Z",
+      "nextRetryUtc": "2026-12-13T10:13Z",
       "title": "Southwest Airlines' New 6-Hour Alaska Route Is Flopping: Here's Why",
       "items": [
         {
@@ -18485,12 +18472,12 @@
         "https://simpleflying.com/227-flights-100-airbus-a380s-passenger-perspective"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-12T13:46Z",
+      "updatedUtc": "2026-12-13T04:13Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-12T19:46Z",
+      "nextRetryUtc": "2026-12-13T10:13Z",
       "title": "227 Flights & 100 Different Airbus A380s: What This Frequent Flyer Has Learned About The World's Largest Passenger Jet",
       "items": [
         {
@@ -19163,17 +19150,33 @@
     },
     "f441a6b5b15974ec6f9ac41f": {
       "sourceUrls": [
+        "https://news.ntv.co.jp/n/rnb/category/society/rb47b4b0eeb4d640baaedfe5d1b30ca091",
         "https://news.yahoo.co.jp/articles/0cd5120fff100239bf8428a0cd92dbbf9bf91946"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-13T03:46Z",
-      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-13T09:46Z",
-      "title": "小型機墜落事故 海上での行方不明者３人の捜索続く【愛媛・佐田岬沖】（南海放送）",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-13T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-13T04:13Z",
+      "nextRetryUtc": "2026-12-13T10:13Z",
+      "failureClass": "source_insufficient",
+      "title": "小型機墜落事故 海上での行方不明者３人の捜索続く【愛媛・佐田岬沖】（2026年12月12日掲載）｜南海放送NEWS NNN",
       "items": [
+        {
+          "url": "https://news.ntv.co.jp/n/rnb/category/society/rb47b4b0eeb4d640baaedfe5d1b30ca091",
+          "title": "小型機墜落事故 海上での行方不明者３人の捜索続く【愛媛・佐田岬沖】（2026年12月12日掲載）｜南海放送NEWS NNN",
+          "summary": "",
+          "publishedUtc": "2026-12-13T01:48Z",
+          "source": "日テレNEWS NNN",
+          "sourceKey": "japansafety"
+        },
         {
           "url": "https://news.yahoo.co.jp/articles/0cd5120fff100239bf8428a0cd92dbbf9bf91946",
           "title": "小型機墜落事故 海上での行方不明者３人の捜索続く【愛媛・佐田岬沖】（南海放送）",
