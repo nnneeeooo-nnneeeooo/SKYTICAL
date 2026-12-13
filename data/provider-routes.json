@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T22:14Z",
-      "checkedUtc": "2026-12-12T16:14Z",
+      "checkedUtc": "2026-12-13T03:46Z",
+      "untilUtc": "2026-12-13T09:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-13T02:46Z",
       "untilUtc": "2026-12-13T08:46Z",
+      "checkedUtc": "2026-12-13T02:46Z",
       "failureClass": "unexpected",
       "diagnostic": "flash missing zh/en",
       "probeVersion": 3,
