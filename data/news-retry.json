@@ -18859,45 +18859,6 @@
         }
       ]
     },
-    "a9b32c4c0c20a0d4624883b7": {
-      "sourceUrls": [
-        "https://news.tv-asahi.co.jp/news_society/articles/000554825.html",
-        "https://www.home-tv.co.jp/news/content?news_id=000554825"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-12T22:12Z"
-        }
-      ],
-      "updatedUtc": "2026-12-12T22:46Z",
-      "nextRetryUtc": "2026-12-13T04:46Z",
-      "failureClass": "source_insufficient",
-      "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”",
-      "items": [
-        {
-          "url": "https://news.tv-asahi.co.jp/news_society/articles/000554825.html",
-          "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”",
-          "summary": "",
-          "publishedUtc": "2026-12-12T21:32Z",
-          "source": "テレ朝NEWS",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.home-tv.co.jp/news/content/?news_id=000554825",
-          "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”",
-          "summary": "",
-          "publishedUtc": "2026-12-12T21:32Z",
-          "source": "HOME広島ホームテレビ",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "41287c7d5a7f3850eb1e6553": {
       "sourceUrls": [
         "https://simpleflying.com/boeing-737-has-no-landing-gear-doors-why"
@@ -19184,6 +19145,55 @@
           "publishedUtc": "2026-12-13T01:48Z",
           "source": "Yahoo!ニュース",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "a9b32c4c0c20a0d4624883b7": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000554825.html",
+        "https://news.yahoo.co.jp/articles/9dff155af6b992b5140d4296102cf60090985a60",
+        "https://www.home-tv.co.jp/news/content?news_id=000554825"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T22:12Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-12T22:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-13T06:45Z",
+      "nextRetryUtc": null
+    },
+    "2272139c5ab588f1dd5666e8": {
+      "sourceUrls": [
+        "https://simpleflying.com/n878up-pixar-up-balloon-house-8-hour-world-record-attempt"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-13T06:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-13T12:46Z",
+      "title": "N878UP: Pixar-Inspired ‘Up’ Balloon House Flies 8 Hours In World Record Attempt",
+      "items": [
+        {
+          "url": "https://simpleflying.com/n878up-pixar-up-balloon-house-8-hour-world-record-attempt/",
+          "title": "N878UP: Pixar-Inspired ‘Up’ Balloon House Flies 8 Hours In World Record Attempt",
+          "summary": "The craft drifted 82 miles and climbed above 12,000 feet before landing safely in California’s Coachella Valley.",
+          "publishedUtc": "2026-12-13T06:34Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
