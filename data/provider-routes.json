@@ -3,19 +3,19 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T15:46Z",
-      "checkedUtc": "2026-12-13T09:46Z",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=146 content characters, en=68 words, paragraphs=2/2)",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T19:46Z",
-      "checkedUtc": "2026-12-13T13:46Z",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "entity evidence quote not found in current source: organizations='Airbus Helicopters'",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -38,13 +38,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.6-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-13T16:36Z",
-      "checkedUtc": "2026-12-13T15:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-13T19:46Z",
+      "untilUtc": "2026-12-14T19:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T14:46Z",
-      "checkedUtc": "2026-12-13T08:46Z",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=141 content characters, en=61 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=136 content characters, en=54 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-13T18:56Z",
       "untilUtc": "2026-12-14T00:56Z",
+      "checkedUtc": "2026-12-13T18:56Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2026-12-13T19:46Z",
-      "checkedUtc": "2026-12-12T19:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-13T20:36Z",
+      "checkedUtc": "2026-12-13T19:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T15:36Z",
-      "checkedUtc": "2026-12-13T14:46Z",
+      "untilUtc": "2026-12-13T20:36Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -210,8 +210,8 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T14:46Z",
-      "checkedUtc": "2026-12-13T08:46Z",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T19:46Z",
-      "checkedUtc": "2026-12-13T13:46Z",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T14:46Z",
-      "checkedUtc": "2026-12-13T08:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "missing zh block",
+      "untilUtc": "2026-12-14T01:46Z",
+      "checkedUtc": "2026-12-13T19:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
