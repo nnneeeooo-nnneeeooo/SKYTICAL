@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T20:46Z",
-      "checkedUtc": "2026-12-12T14:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=132 content characters, en=54 words, paragraphs=3/3)",
+      "untilUtc": "2026-12-13T08:46Z",
+      "checkedUtc": "2026-12-13T02:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -210,8 +210,8 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T21:46Z",
-      "checkedUtc": "2026-12-12T15:46Z",
+      "untilUtc": "2026-12-13T08:46Z",
+      "checkedUtc": "2026-12-13T02:46Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-13T01:46Z",
       "untilUtc": "2026-12-13T07:46Z",
+      "checkedUtc": "2026-12-13T01:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-12T16:36Z",
-      "checkedUtc": "2026-12-12T15:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-13T02:46Z",
+      "untilUtc": "2026-12-13T08:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "flash missing zh/en",
       "probeVersion": 3,
       "schemaMode": null
     },
