@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-14T16:38Z",
       "untilUtc": "2026-12-14T17:28Z",
+      "checkedUtc": "2026-12-14T16:38Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -111,8 +111,8 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-14T10:46Z",
+      "untilUtc": "2026-12-14T23:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "unexpected",
       "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
@@ -147,8 +147,8 @@
     },
     "nvidia:z-ai/glm-5.2": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-13T16:46Z",
+      "untilUtc": "2026-12-15T17:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -165,8 +165,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4.1-flash": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-13T16:46Z",
+      "untilUtc": "2026-12-15T17:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -174,8 +174,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4-pro": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-13T16:46Z",
+      "untilUtc": "2026-12-15T17:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -192,8 +192,8 @@
     },
     "nvidia:nvidia/nemotron-3-super-120b-a12b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-13T16:46Z",
+      "untilUtc": "2026-12-15T17:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -201,8 +201,8 @@
     },
     "nvidia:mistralai/mistral-medium-3.5-128b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-13T16:46Z",
+      "untilUtc": "2026-12-15T17:24Z",
+      "checkedUtc": "2026-12-14T17:24Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -219,10 +219,10 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T16:46Z",
-      "checkedUtc": "2026-12-14T10:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "checkedUtc": "2026-12-14T17:24Z",
+      "untilUtc": "2026-12-14T18:14Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },

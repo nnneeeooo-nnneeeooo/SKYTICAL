@@ -136,14 +136,15 @@
       "cat": "biz",
       "primarySource": "AeroTime",
       "image": {
-        "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/05/K66778-08.jpg",
-        "link": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/",
-        "provider": "Aerospace Global News",
-        "subject": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
-        "sourceCaption": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
-        "kind": "file_photo",
-        "matched": "source:caption",
-        "captionSource": "source-image-metadata"
+        "url": "https://www.aerotime.aero/images/2026/12/The-first-Boeing-777-9-test-aircraft-following-the-installation-of-its-first-GE9X-turbofan-engine-in-January-2019-800x533.jpg.webp",
+        "link": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+        "subject": "Boeing 777X",
+        "sourceCaption": "The first Boeing 777-9 test aircraft following the installation of its first GE9X turbofan engine in January 2019. (Credit: Boeing)",
+        "credit": "Boeing",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
       },
       "sourceImageCandidates": [
         {
@@ -157,19 +158,21 @@
         }
       ],
       "zh": {
-        "title": "GE9X耐久問題改善方案未能通過測試 波音777X交付時程仍有變數",
-        "summary": "GE Aerospace的GE9X改善方案未能通過測試；公司正尋求替代方案",
+        "title": "測試未能驗證GE9X修正方案，波音777X交付前景添不確定性",
+        "summary": "GE Aerospace稱GE9X修正方案測試未能通過，正尋求替代方案。",
         "body": [
-          "GE Aerospace正為GE9X引擎的耐久性問題尋求替代方案；此前測試未能驗證其提出的改善方案。GE9X是波音777X的專屬動力來源。波音表示正在評估測試結果及其對計畫的影響。",
-          "波音777-9的認證飛行測試仍依既有程序進行，包括定期引擎檢查。波音與GE Aerospace尚未說明解決mid-seal問題所需時間，也未說明該問題是否可能將777X首架交付延至2027年之後。"
+          "GE Aerospace表示，針對GE9X耐久性問題提出的一項修正方案，在測試中未能獲得驗證，該公司正尋求替代方案。GE9X是波音777X的專用動力裝置。",
+          "波音表示正在評估測試結果及其對計畫的影響；777-9的認證飛行測試仍依既有程序進行，包括定期引擎檢查。",
+          "目前，波音與GE Aerospace尚未說明mid-seal問題需要多久才能解決，也未表示是否可能使777X首次交付延至2027年之後。"
         ]
       },
       "en": {
-        "title": "GE9X durability fix fails testing; Boeing 777X delivery timing remains uncertain",
-        "summary": "GE Aerospace’s GE9X fix fails testing; the company is pursuing an alternative solution",
+        "title": "GE9X Fix Fails Testing, Adding Uncertainty to Boeing 777X Delivery Timing",
+        "summary": "GE Aerospace pursues an alternative after its GE9X fix fails testing.",
         "body": [
-          "GE Aerospace is pursuing an alternative solution to a durability issue affecting the GE9X engine after testing failed to validate its proposed fix. The GE9X is the exclusive powerplant of the Boeing 777X. Boeing said it was assessing the test results and their implications for the program.",
-          "Certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections. Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X’s first delivery beyond 2027."
+          "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine. The GE9X is the exclusive powerplant of the Boeing 777X. Testing failed to validate GE Aerospace’s proposed fix.",
+          "Boeing said it was assessing the test results and their implications for the program. Certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
+          "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether this issue could push the 777X’s first delivery beyond 2027."
         ]
       },
       "sources": [
@@ -182,17 +185,23 @@
           "url": "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14/"
         },
         {
+          "name": "Reuters — Boeing shares slide as GE engine fix raises fresh 777X dela…",
+          "url": "https://www.reuters.com/business/autos-transportation/boeing-shares-slide-ge-engine-fix-raises-fresh-777x-uncertainty-2026-12-14/"
+        },
+        {
           "name": "Aerospace Global News — Boeing 777X hit by fresh setback as engine fix fails testin…",
           "url": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/"
         }
       ],
       "articleFormat": "brief",
-      "sourcePublishedUtc": "2026-12-14T09:44Z",
+      "updatedUtc": "2026-12-14T17:24Z",
+      "revision": 2,
+      "sourcePublishedUtc": "2026-12-14T15:57Z",
       "writer": "openai:gpt-6-luna",
       "facts": [
         {
           "factId": "F1",
-          "claim": "Testing failed to validate GE Aerospace’s proposed fix for a durability issue affecting the GE9X engine, the exclusive powerplant of the Boeing 777X.",
+          "claim": "Testing failed to validate GE Aerospace's proposed fix for a durability issue affecting the GE9X engine.",
           "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
           "evidenceScope": "source",
@@ -201,8 +210,8 @@
         },
         {
           "factId": "F2",
-          "claim": "GE Aerospace is pursuing an alternative solution to the durability issue affecting its GE9X engine.",
-          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine",
+          "claim": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine.",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -210,8 +219,8 @@
         },
         {
           "factId": "F3",
-          "claim": "Boeing said it was assessing the test results and their implications for the program.",
-          "sourceQuote": "Boeing said it was assessing the test results and their implications for the program",
+          "claim": "The GE9X is the exclusive powerplant of the Boeing 777X.",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -219,6 +228,15 @@
         },
         {
           "factId": "F4",
+          "claim": "Boeing is assessing the test results and their implications for the program.",
+          "sourceQuote": "Boeing said it was assessing the test results and their implications for the program",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
           "claim": "Certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
           "sourceQuote": "certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
@@ -227,17 +245,8 @@
           "archiveContext": false
         },
         {
-          "factId": "F5",
-          "claim": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue.",
-          "sourceQuote": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue",
-          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
           "factId": "F6",
-          "claim": "Neither Boeing nor GE Aerospace has said whether the mid-seal issue could push the 777X’s first delivery beyond 2027.",
+          "claim": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X's first delivery beyond 2027.",
           "sourceQuote": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X’s first delivery beyond 2027.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
           "evidenceScope": "source",
@@ -266,7 +275,7 @@
         {
           "entityType": "organizations",
           "value": "GE Aerospace",
-          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
         },
         {
@@ -294,7 +303,41 @@
           "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
         }
       ],
-      "evidenceVersion": 2
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://www.aerotime.aero/images/2026/12/The-first-Boeing-777-9-test-aircraft-following-the-installation-of-its-first-GE9X-turbofan-engine-in-January-2019-800x533.jpg.webp",
+          "link": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "subject": "Boeing 777X",
+          "sourceCaption": "The first Boeing 777-9 test aircraft following the installation of its first GE9X turbofan engine in January 2019. (Credit: Boeing)",
+          "credit": "Boeing",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "event_photo",
+          "matched": "source:aerotime"
+        },
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/05/K66778-08.jpg",
+          "link": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/",
+          "provider": "Aerospace Global News",
+          "subject": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
+          "sourceCaption": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
+          "kind": "file_photo",
+          "matched": "source:caption",
+          "captionSource": "source-image-metadata"
+        },
+        {
+          "url": "https://www.aerotime.aero/images/2026/12/A-GE9X-turbofan-engine-mounted-on-the-first-Boeing-777-9-during-its-rollout-in-Everett-Washington-on-March-13-2019-1200x800.jpg",
+          "link": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "subject": "GE Aerospace GE9X engine mounted beneath the wing of a Boeing 777X prototype",
+          "sourceCaption": "GE Aerospace GE9X engine mounted beneath the wing of a Boeing 777X prototype. A GE9X turbofan engine mounted on the first Boeing 777-9 during its rollout in Everett, Washington, on March 13, 2019. (Credit: Dan Nevill / Wikimedia Commons)",
+          "credit": "Dan Nevill / Wikimedia Commons",
+          "license": null,
+          "provider": "AeroTime",
+          "kind": "file_photo",
+          "matched": "source:aerotime"
+        }
+      ]
     },
     {
       "id": "a-20261214-1638-reports-boeing-uzbekistan-airways-reach",
