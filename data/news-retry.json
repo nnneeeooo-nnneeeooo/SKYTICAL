@@ -19276,12 +19276,12 @@
         "https://simpleflying.com/airline-company-replacing-aging-widebodies-70-boeing-airbus-jets"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-14T02:47Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-14T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T08:47Z",
+      "nextRetryUtc": "2026-12-15T09:46Z",
       "title": "The Airline Company Replacing Its Aging Widebodies With 70 Boeing & Airbus Jets",
       "items": [
         {
@@ -19712,29 +19712,6 @@
         }
       ]
     },
-    "75e2a9f95e3bf075fd391f9b": {
-      "sourceUrls": [
-        "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-14T04:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-14T10:46Z",
-      "title": "GE Aerospace to revise engine seal design for Boeing 777X, The Air Current reports",
-      "items": [
-        {
-          "url": "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14/",
-          "title": "GE Aerospace to revise engine seal design for Boeing 777X, The Air Current reports",
-          "summary": "",
-          "publishedUtc": "2026-12-14T02:39Z",
-          "source": "Reuters",
-          "sourceKey": "reuters"
-        }
-      ]
-    },
     "b7355e8e457fd72d44fa0a53": {
       "sourceUrls": [
         "https://www.mnd.gov.tw/news/mnd/88445",
@@ -19945,13 +19922,13 @@
         "https://www.cna.com.tw/news/ahel/202612140160.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-14T07:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-14T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T09:46Z",
-      "title": "立榮台北－花蓮航線載客率約24％ 將減班因應"
+      "nextRetryUtc": "2026-12-14T11:46Z",
+      "title": "立榮台北花蓮將減班 華信高雄花蓮明年停飛"
     },
     "a4024c10aef9ee5420933612": {
       "sourceUrls": [
@@ -20064,6 +20041,53 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-14T11:12Z",
       "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
+    },
+    "75e2a9f95e3bf075fd391f9b": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-777x-certification-setback-ge9x-engine-seal-fix-fails",
+        "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-14T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-14T09:46Z",
+      "nextRetryUtc": "2026-12-14T11:46Z",
+      "failureClass": "provider_failure",
+      "title": "Boeing 777X Hits New Certification Setback As Fix For Cracked GE9X Engine Seal Fails Tests"
+    },
+    "a567c6458c0a866039484b42": {
+      "sourceUrls": [
+        "https://www.airbus.com/en/newsroom/stories/2026-12-leading-today-in-comfort-how-does-the-a350-cabin-elevate-the-in-flight-experience"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T11:46Z",
+      "title": "Leading today in comfort: How does the A350 cabin elevate the in-flight experience?"
+    },
+    "3bfe5346a064a17b9fd6bd10": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/chapman-freeborn-aviation-business-middle-east-awards-2026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T11:46Z",
+      "title": "Chapman Freeborn wins two Aviation Business Middle East Awards"
     }
   }
 }
