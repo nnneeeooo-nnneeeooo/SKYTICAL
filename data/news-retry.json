@@ -19109,54 +19109,6 @@
         }
       ]
     },
-    "cfa8b44e86cc04612073fc08": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes",
-        "https://simpleflying.com/iberia-international-cuts",
-        "https://simpleflying.com/wizz-air-cancels-10-uk-routes"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 4,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 5,
-          "updatedUtc": "2026-12-13T15:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-14T11:46Z",
-      "nextRetryUtc": "2026-12-14T17:46Z",
-      "failureClass": "source_insufficient",
-      "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
-      "items": [
-        {
-          "url": "https://simpleflying.com/wizz-air-cancels-10-uk-routes/",
-          "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
-          "summary": "This comes as the low-cost carrier is adding more routes from its two UK hubs.",
-          "publishedUtc": "2026-12-12T14:30Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes/",
-          "title": "Delta Air Lines Cancels 18 Airbus A330 Routes: See Full List Now",
-          "summary": "A closer look at the US legacy carrier's shifting widebody fleet strategy.",
-          "publishedUtc": "2026-12-13T17:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
-        {
-          "url": "https://simpleflying.com/iberia-international-cuts/",
-          "title": "Iberia Cancels All Flights On 7 International Routes: See Full List Now",
-          "summary": "Most of the services in question are short-haul.",
-          "publishedUtc": "2026-12-12T14:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "e17d3ed472ea1ee53c7c2fe5": {
       "sourceUrls": [
         "https://www.reuters.com/world/africa/somali-airlines-resumes-flights-after-35-year-hiatus-2026-12-13"
@@ -19922,12 +19874,12 @@
         "https://www.cna.com.tw/news/ahel/202612140160.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-14T09:46Z",
+      "updatedUtc": "2026-12-14T12:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T11:46Z",
+      "nextRetryUtc": "2026-12-14T18:46Z",
       "title": "立榮台北花蓮將減班 華信高雄花蓮明年停飛"
     },
     "a4024c10aef9ee5420933612": {
@@ -20088,7 +20040,7 @@
         "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -20104,8 +20056,8 @@
           "updatedUtc": "2026-12-14T09:46Z"
         }
       ],
-      "updatedUtc": "2026-12-14T10:46Z",
-      "nextRetryUtc": "2026-12-14T12:46Z",
+      "updatedUtc": "2026-12-14T12:46Z",
+      "nextRetryUtc": "2026-12-14T18:46Z",
       "failureClass": "provider_failure",
       "title": "Boeing 777X faces fresh setback after GE9X engine fix fails testing"
     },
@@ -20176,6 +20128,95 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-14T13:46Z",
       "title": "US Air Force F-15EX directs Fury drone to shoot first missile at live target"
+    },
+    "cfa8b44e86cc04612073fc08": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes",
+        "https://simpleflying.com/iberia-international-cuts",
+        "https://simpleflying.com/qatar-airways-cancels-all-flights-to-3-destinations",
+        "https://simpleflying.com/wizz-air-cancels-10-uk-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 5,
+          "updatedUtc": "2026-12-13T15:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 4,
+          "updatedUtc": "2026-12-14T11:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-14T12:46Z",
+      "nextRetryUtc": "2026-12-14T18:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+      "items": [
+        {
+          "url": "https://simpleflying.com/wizz-air-cancels-10-uk-routes/",
+          "title": "Wizz Air Suddenly Cancels 10 London Routes: See Full List Now",
+          "summary": "This comes as the low-cost carrier is adding more routes from its two UK hubs.",
+          "publishedUtc": "2026-12-12T14:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/delta-air-lines-cancels-18-airbus-a330-routes/",
+          "title": "Delta Air Lines Cancels 18 Airbus A330 Routes: See Full List Now",
+          "summary": "A closer look at the US legacy carrier's shifting widebody fleet strategy.",
+          "publishedUtc": "2026-12-13T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/iberia-international-cuts/",
+          "title": "Iberia Cancels All Flights On 7 International Routes: See Full List Now",
+          "summary": "Most of the services in question are short-haul.",
+          "publishedUtc": "2026-12-12T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        },
+        {
+          "url": "https://simpleflying.com/qatar-airways-cancels-all-flights-to-3-destinations/",
+          "title": "Qatar Airways Cancels All Flights To 3 Destinations: See Full List Now",
+          "summary": "All flights for 2027 have been removed...",
+          "publishedUtc": "2026-12-14T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "381a83d3620cae0742a4d6cc": {
+      "sourceUrls": [
+        "https://simpleflying.com/airbus-a350-formation-flying-could-save-2-tonnes-fuel-per-flight"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-14T12:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T14:46Z",
+      "title": "Why Flying Airbus A350s Like Geese Could Save 2 Tonnes Of Fuel Per Flight"
+    },
+    "623e7407780440c334589606": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/france-power-thermal-battery-drone"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T12:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T14:46Z",
+      "title": "France tests military drone powered by technology borrowed from missiles News"
     }
   }
 }
