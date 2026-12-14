@@ -43,6 +43,9 @@ on:
       - "pipeline/manual_draft.py"
       - "pipeline/airport_codes.py"
       - "config/airport_iata_aliases.json"
+      - "pipeline/news_run_lock.py"
+      - "pipeline/news_backup_*.py"
+      - "pipeline/staging_preview_producer.py"
       - "tests/**"
   push:
     branches: [main]
@@ -89,11 +92,17 @@ jobs:
   update:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.admission.outputs.proceed }}
+      guarded: ${{ steps.admission.outputs.guarded }}
+      slot: ${{ steps.admission.outputs.slot }}
+      artifact_id: ${{ steps.pages.outputs.artifact_id }}
     concurrency:
       group: skytical-paid-api-${{ github.ref }}
       queue: max
       cancel-in-progress: false
     permissions:
+      actions: read # run creation time and immutable Pages artifact metadata
       contents: write # commits data/ back to the repo
       issues: write # create one assigned US$2 daily Terra usage alert
       pages: write # configure-pages enablement
@@ -165,12 +174,52 @@ jobs:
           python tests/test_volcano_images.py
           python tests/test_image_qa.py
 
+      - name: Admit one hourly writer before provider access
+        id: admission
+        env:
+          GUARDED: ${{ github.ref == 'refs/heads/main' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GUARDED" == true ]]; then
+            if python pipeline/news_backup_runner.py --root "$GITHUB_WORKSPACE" --check-activation >/dev/null; then
+              :
+            else
+              rc=$?
+              case "$rc" in
+                2) GUARDED=false ;;
+                *) echo "Activation ref lookup failed; stopping before production work." >&2; exit "$rc" ;;
+              esac
+            fi
+          fi
+          echo "guarded=$GUARDED" >> "$GITHUB_OUTPUT"
+          if [[ "$GUARDED" == true ]]; then
+            created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+            slot=$(python pipeline/news_run_lock.py slot-now --at "$created")
+            echo "slot=$slot" >> "$GITHUB_OUTPUT"
+            if [[ "$slot" != "$(python pipeline/news_run_lock.py slot-now)" ]]; then
+              echo "Skipping a delayed run whose hourly slot has ended."
+              exit 0
+            fi
+            if python pipeline/news_run_lock.py claim --slot "$slot"; then
+              echo "Claimed $slot"
+            else
+              rc=$?
+              case "$rc" in
+                10|11) echo "Another writer owns the slot or the global lease."; exit 0 ;;
+                *) exit "$rc" ;;
+              esac
+            fi
+          fi
+          echo "proceed=true" >> "$GITHUB_OUTPUT"
+
       - name: Refresh shared paid API budget
+        if: steps.admission.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python pipeline/paid_budget_sync.py refresh
 
       - name: Restore published article embeddings
+        if: steps.admission.outputs.proceed == 'true'
         id: article-embeddings
         uses: actions/cache/restore@v4
         with:
@@ -179,7 +228,10 @@ jobs:
           restore-keys: skytical-article-embeddings-v1-
 
       - name: Run pipeline
+        if: steps.admission.outputs.proceed == 'true'
+        timeout-minutes: ${{ steps.admission.outputs.guarded == 'true' && 65 || 360 }}
         env:
+          NEWS_SLOT: ${{ steps.admission.outputs.slot }}
           AVWIRE_PAID_BUDGET_ENABLED: "true"
           GH_TOKEN: ${{ github.token }}
           AVWIRE_LUNA_EDITORIAL: "true"
@@ -222,6 +274,9 @@ jobs:
           # same gate at render time, so hourly rebuilds need the var too
           BRIEFING_INCLUDE_ARTICLES: ${{ vars.BRIEFING_INCLUDE_ARTICLES }}
         run: |
+          if [[ -n "$NEWS_SLOT" ]]; then
+            python pipeline/news_run_lock.py renew --slot "$NEWS_SLOT"
+          fi
           timed() {
             local TIMEFORMAT="hourly-stage $2 elapsed=%3R s"
             time "$@"
@@ -280,14 +335,14 @@ jobs:
           python pipeline/radar_snapshot.py --optional
 
       - name: Save published article embeddings
-        if: ${{ hashFiles('.cache/skytical/article-embeddings.json') != '' && steps.article-embeddings.outputs.cache-matched-key != format('skytical-article-embeddings-v1-{0}', hashFiles('.cache/skytical/article-embeddings.json')) }}
+        if: ${{ steps.admission.outputs.proceed == 'true' && hashFiles('.cache/skytical/article-embeddings.json') != '' && steps.article-embeddings.outputs.cache-matched-key != format('skytical-article-embeddings-v1-{0}', hashFiles('.cache/skytical/article-embeddings.json')) }}
         uses: actions/cache/save@v4
         with:
           path: .cache/skytical/article-embeddings.json
           key: skytical-article-embeddings-v1-${{ hashFiles('.cache/skytical/article-embeddings.json') }}
 
       - name: Save paid API budget recovery snapshot
-        if: always()
+        if: always() && steps.admission.outputs.proceed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: paid-budget-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -296,7 +351,7 @@ jobs:
           retention-days: 30
 
       - name: Persist paid API budget even after failure
-        if: always()
+        if: always() && steps.admission.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python pipeline/paid_budget_sync.py persist
@@ -305,9 +360,11 @@ jobs:
       # stale or misleading cached photos. This still fails closed before any
       # artifact is uploaded or generated data is committed.
       - name: Audit generated image relevance
+        if: steps.admission.outputs.proceed == 'true'
         run: python tests/test_recent_image_quality.py
 
       - name: Scan build output and committed data for secrets/reasoning
+        if: steps.admission.outputs.proceed == 'true'
         run: |
           scan() {
             set +e
@@ -343,13 +400,32 @@ jobs:
 
       # Upload BEFORE the data commit so the deploy never depends on git push.
       - uses: actions/upload-pages-artifact@v5
+        id: pages
+        if: steps.admission.outputs.proceed == 'true'
         with:
           path: site
           # Preserve v3 packaging, including .nojekyll and other site dotfiles.
           include-hidden-files: true
 
+      - name: Mirror built site to Altare backup host
+        if: steps.admission.outputs.proceed == 'true'
+        continue-on-error: true
+        env:
+          SKYTICAL_ALTARE_PUBLISH_URL: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_URL }}
+          SKYTICAL_ALTARE_PUBLISH_TOKEN: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_TOKEN }}
+          SKYTICAL_NEWS_BACKUP_READBACK_URL: ${{ vars.SKYTICAL_ALTARE_READBACK_URL }}
+        run: |
+          if [ -z "${SKYTICAL_ALTARE_PUBLISH_URL:-}" ] || [ -z "${SKYTICAL_ALTARE_PUBLISH_TOKEN:-}" ]; then
+            echo "altare mirror: secrets not configured; skipping"
+            exit 0
+          fi
+          python pipeline/news_backup_altare_publisher.py \
+            --from-site site \
+            --slot "${{ steps.admission.outputs.slot }}"
+
       - name: Commit data
-        continue-on-error: true # a push race must not fail the run or block deploy
+        if: steps.admission.outputs.proceed == 'true'
+        continue-on-error: ${{ steps.admission.outputs.guarded != 'true' }}
         run: |
           git config user.name "skytical-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -387,8 +463,27 @@ jobs:
             exit 1
           fi
 
+      - name: Record the audited Pages artifact after committing news data
+        if: steps.admission.outputs.guarded == 'true' && steps.admission.outputs.proceed == 'true'
+        env:
+          SLOT: ${{ steps.admission.outputs.slot }}
+          ARTIFACT_ID: ${{ steps.pages.outputs.artifact_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          digest=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .digest)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          python pipeline/news_run_lock.py advance --slot "$SLOT" --phase models_complete
+          python pipeline/news_run_lock.py advance --slot "$SLOT" --phase artifact_ready --artifact-sha256 "${digest#sha256:}"
+
+      - name: Release the writer after a confirmed failure
+        if: failure() && !cancelled() && steps.admission.outputs.guarded == 'true' && steps.admission.outputs.proceed == 'true'
+        env:
+          SLOT: ${{ steps.admission.outputs.slot }}
+        run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase failed
+
   deploy:
     needs: update
+    if: needs.update.outputs.publish == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: skytical-pages-publish
@@ -396,10 +491,35 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: read
+      contents: write # persist publication state when external backup is enabled
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+        if: needs.update.outputs.guarded == 'true'
+      - name: Claim publication of the existing artifact
+        if: needs.update.outputs.guarded == 'true'
+        env:
+          SLOT: ${{ needs.update.outputs.slot }}
+          ARTIFACT_ID: ${{ needs.update.outputs.artifact_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          metadata=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID")
+          digest=$(jq -er --arg id "$GITHUB_RUN_ID" 'select(.name == "github-pages" and (.workflow_run.id | tostring) == $id and .expired == false) | .digest' <<< "$metadata")
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          python pipeline/news_run_lock.py begin-publish --slot "$SLOT" --expected-digest "${digest#sha256:}"
       - uses: actions/deploy-pages@v5
         id: deployment
+      - name: Record the successful Pages deployment
+        if: needs.update.outputs.guarded == 'true'
+        env:
+          SLOT: ${{ needs.update.outputs.slot }}
+        run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase published
+      - name: Release publication lock on failed Pages deployment
+        if: failure() && needs.update.outputs.guarded == 'true'
+        env:
+          SLOT: ${{ needs.update.outputs.slot }}
+        run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase publish_failed
 
