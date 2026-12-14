@@ -19045,12 +19045,12 @@
         "https://simpleflying.com/longest-flights-to-nowhere-since-august-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-14T04:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-14T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T10:46Z",
+      "nextRetryUtc": "2026-12-15T10:46Z",
       "title": "Why Would A Plane Fly For 10 Hours And Land Where It Started? We Tracked 37 Flights To Nowhere",
       "items": [
         {
@@ -19358,12 +19358,12 @@
         "https://simpleflying.com/how-much-virgin-atlantic-charges-for-upper-class-from-heathrow-to-new-york-across-4-7-daily-transatlantic-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-14T04:16Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-14T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T10:16Z",
+      "nextRetryUtc": "2026-12-15T10:46Z",
       "title": "How Much Virgin Atlantic Charges For Upper Class From Heathrow To New York Across 4-7 Daily Transatlantic Flights",
       "items": [
         {
@@ -20042,27 +20042,6 @@
       "nextRetryUtc": "2026-12-14T11:12Z",
       "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
     },
-    "75e2a9f95e3bf075fd391f9b": {
-      "sourceUrls": [
-        "https://simpleflying.com/boeing-777x-certification-setback-ge9x-engine-seal-fix-fails",
-        "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-14T04:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-14T09:46Z",
-      "nextRetryUtc": "2026-12-14T11:46Z",
-      "failureClass": "provider_failure",
-      "title": "Boeing 777X Hits New Certification Setback As Fix For Cracked GE9X Engine Seal Fails Tests"
-    },
     "a567c6458c0a866039484b42": {
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/stories/2026-12-leading-today-in-comfort-how-does-the-a350-cabin-elevate-the-in-flight-experience"
@@ -20101,6 +20080,61 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-14T12:04Z",
       "title": "In pictures: ANA’s Blue Pokémon Jet enters service with first flight to Noto Pokémon Airport News"
+    },
+    "75e2a9f95e3bf075fd391f9b": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-777x-certification-setback-ge9x-engine-seal-fix-fails",
+        "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+        "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-14T04:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-14T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-14T10:46Z",
+      "nextRetryUtc": "2026-12-14T12:46Z",
+      "failureClass": "provider_failure",
+      "title": "Boeing 777X faces fresh setback after GE9X engine fix fails testing"
+    },
+    "2c62957afcebbf2991bff365": {
+      "sourceUrls": [
+        "https://boeing.mediaroom.com/2026-12-14-Boeing-and-My-Freighter-Announce-Selection-of-the-777-8-Freighter",
+        "https://www.aerotime.aero/articles/boeing-uzbekistan-my-freighter-777-8f-order"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T12:46Z",
+      "title": "Boeing and Uzbekistan’s My Freighter unveil plans for 777-8F order"
+    },
+    "9023adafb5178b9128002462": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-aircraft-set-to-replace-iconic-boeing-777-300er"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T12:46Z",
+      "title": "The Aircraft Set To Replace The Iconic Boeing 777-300ER"
     }
   }
 }
