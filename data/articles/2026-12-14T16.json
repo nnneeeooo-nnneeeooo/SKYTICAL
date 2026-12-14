@@ -129,6 +129,330 @@
         }
       ],
       "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261214-1638-ge9x-durability-fix-fails-testing-boeing",
+      "publishedUtc": "2026-12-14T16:38Z",
+      "cat": "biz",
+      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/05/K66778-08.jpg",
+        "link": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/",
+        "provider": "Aerospace Global News",
+        "subject": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
+        "sourceCaption": "Boeing 777X WH001 during its first flight at Paine Field in Everett, Washington on January 25, 2020 - K66778-08",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/05/K66778-08.jpg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "GE9X耐久問題改善方案未能通過測試 波音777X交付時程仍有變數",
+        "summary": "GE Aerospace的GE9X改善方案未能通過測試；公司正尋求替代方案",
+        "body": [
+          "GE Aerospace正為GE9X引擎的耐久性問題尋求替代方案；此前測試未能驗證其提出的改善方案。GE9X是波音777X的專屬動力來源。波音表示正在評估測試結果及其對計畫的影響。",
+          "波音777-9的認證飛行測試仍依既有程序進行，包括定期引擎檢查。波音與GE Aerospace尚未說明解決mid-seal問題所需時間，也未說明該問題是否可能將777X首架交付延至2027年之後。"
+        ]
+      },
+      "en": {
+        "title": "GE9X durability fix fails testing; Boeing 777X delivery timing remains uncertain",
+        "summary": "GE Aerospace’s GE9X fix fails testing; the company is pursuing an alternative solution",
+        "body": [
+          "GE Aerospace is pursuing an alternative solution to a durability issue affecting the GE9X engine after testing failed to validate its proposed fix. The GE9X is the exclusive powerplant of the Boeing 777X. Boeing said it was assessing the test results and their implications for the program.",
+          "Certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections. Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X’s first delivery beyond 2027."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — Boeing 777X faces fresh setback after GE9X engine fix fails…",
+          "url": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        },
+        {
+          "name": "Reuters — GE Aerospace to revise approach to fix engine issue for Boe…",
+          "url": "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14/"
+        },
+        {
+          "name": "Aerospace Global News — Boeing 777X hit by fresh setback as engine fix fails testin…",
+          "url": "https://aerospaceglobalnews.com/news/boeing-777x-fresh-setback-engine-fix-fails-testing/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-14T09:44Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Testing failed to validate GE Aerospace’s proposed fix for a durability issue affecting the GE9X engine, the exclusive powerplant of the Boeing 777X.",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "GE Aerospace is pursuing an alternative solution to the durability issue affecting its GE9X engine.",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Boeing said it was assessing the test results and their implications for the program.",
+          "sourceQuote": "Boeing said it was assessing the test results and their implications for the program",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
+          "sourceQuote": "certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue.",
+          "sourceQuote": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Neither Boeing nor GE Aerospace has said whether the mid-seal issue could push the 777X’s first delivery beyond 2027.",
+          "sourceQuote": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X’s first delivery beyond 2027.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "GE Aerospace",
+          "Boeing"
+        ],
+        "aircraft_models": [
+          "Boeing 777X",
+          "777-9"
+        ],
+        "event_dates": [
+          "2027"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "GE Aerospace",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing said it was assessing the test results and their implications for the program",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 777X",
+          "sourceQuote": "GE Aerospace is pursuing an alternative solution to a durability issue affecting its GE9X engine, the exclusive powerplant of the Boeing 777X, after testing failed to validate its proposed fix.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "777-9",
+          "sourceQuote": "certification flight testing of the 777-9 continues under existing protocols, including regular engine inspections.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "2027",
+          "sourceQuote": "Neither Boeing nor GE Aerospace has said how long it will take to resolve the mid-seal issue or whether it could push the 777X’s first delivery beyond 2027.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-777x-ge9x-engine-mid-seal-fix-fails"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261214-1638-reports-boeing-uzbekistan-airways-reach",
+      "publishedUtc": "2026-12-14T16:38Z",
+      "cat": "biz",
+      "primarySource": "AeroTime",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "據報波音與Uzbekistan Airways就25架737 MAX訂購案達成協議",
+        "summary": "Uzbekistan Airways據報就25架737 MAX訂購案達成協議",
+        "body": [
+          "AeroTime援引烏茲別克媒體報導稱，波音與Uzbekistan Airways已就25架737 MAX客機訂購案達成協議。報導並稱，這項協議被認為尚非確定訂單，而是通往近期正式訂單的途徑。",
+          "該報導稱，協議是在2026年G20領袖峯會場邊達成；並指出，波音與烏茲別克總統媒體辦公室均未發布官方新聞稿。",
+          "報導援引KUN.UZ稱，Aziza Kurbanova確認，Boeing Global President Brendan Nelson曾在邁阿密宣佈這項協議。"
+        ]
+      },
+      "en": {
+        "title": "Reports: Boeing, Uzbekistan Airways reach agreement over a potential 25-jet 737 MAX order",
+        "summary": "Uzbekistan Airways reportedly reached an agreement with Boeing regarding a potential order for 25 737 MAX jets.",
+        "body": [
+          "AeroTime reports, citing Uzbek media outlets, that Boeing and Uzbekistan Airways reached an agreement regarding an order for 25 737 MAX jets. The report says the agreement is thought not yet to be a firm order, but rather a path toward one soon.",
+          "The report says the agreement was reached on the sidelines of the 2026 G20 Leaders’ Summit. It also says neither Boeing nor the President of Uzbekistan’s media office had published an official press release.",
+          "It cites KUN.UZ as reporting that Aziza Kurbanova confirmed Boeing Global President Brendan Nelson had announced the deal in Miami."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — Boeing reaches 737 MAX order agreement with Uzbekistan Airw…",
+          "url": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-14T15:55Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Uzbek media outlets reported that Boeing and Uzbekistan Airways had reached an agreement regarding an order for 25 737 MAX jets.",
+          "sourceQuote": "Boeing and Uzbekistan Airways have reached an agreement regarding an order for 25 737 MAX jets, according to Uzbek media outlets.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The report says it is thought not yet to be a firm order, but rather a path to one soon.",
+          "sourceQuote": "It is thought that it is not yet a firm order but rather the path to one soon.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The agreement was reached on the sidelines of the 2026 G20 Leaders’ Summit.",
+          "sourceQuote": "The agreement was reached on the sidelines of the 2026 G20 Leaders’ Summit which the President of Uzbekistan Shavkat Mirziyoyev is attending following an invite from US President Donald Trump.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The report says no official press release had been published by Boeing or the President of Uzbekistan’s media office.",
+          "sourceQuote": "There has been no official press release published by Boeing or the President of Uzbekistan’s media office.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "KUN.UZ was cited as reporting that Aziza Kurbanova confirmed Boeing Global President Brendan Nelson had announced the deal in Miami.",
+          "sourceQuote": "According to KUN.UZ , Aziza Kurbanova, Deputy Head of the Presidential Administration’s Communications Department, confirmed that Boeing Global President Brendan Nelson had announced the deal in Miami",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "preliminary",
+      "entities": {
+        "organizations": [
+          "AeroTime",
+          "Boeing",
+          "KUN.UZ",
+          "President of Uzbekistan’s media office"
+        ],
+        "airlines": [
+          "Uzbekistan Airways"
+        ],
+        "aircraft_models": [
+          "737 MAX"
+        ],
+        "locations": [
+          "Miami"
+        ],
+        "event_dates": [
+          "2026 G20 Leaders’ Summit"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "AeroTime",
+          "sourceQuote": "appeared first on AeroTime",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing and Uzbekistan Airways have reached an agreement regarding an order for 25 737 MAX jets, according to Uzbek media outlets.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "organizations",
+          "value": "KUN.UZ",
+          "sourceQuote": "According to KUN.UZ , Aziza Kurbanova",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "organizations",
+          "value": "President of Uzbekistan’s media office",
+          "sourceQuote": "There has been no official press release published by Boeing or the President of Uzbekistan’s media office.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Uzbekistan Airways",
+          "sourceQuote": "Boeing and Uzbekistan Airways have reached an agreement regarding an order for 25 737 MAX jets, according to Uzbek media outlets.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "737 MAX",
+          "sourceQuote": "Boeing and Uzbekistan Airways have reached an agreement regarding an order for 25 737 MAX jets, according to Uzbek media outlets.",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "locations",
+          "value": "Miami",
+          "sourceQuote": "had announced the deal in Miami",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "2026 G20 Leaders’ Summit",
+          "sourceQuote": "The agreement was reached on the sidelines of the 2026 G20 Leaders’ Summit",
+          "sourceUrl": "https://www.aerotime.aero/articles/boeing-737-max-order-agreement-uzbekistan-airways"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
