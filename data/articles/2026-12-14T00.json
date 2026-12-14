@@ -4,7 +4,7 @@
       "id": "a-20261214-0046-boeing-and-sun-phuquoc-airways-announce",
       "publishedUtc": "2026-12-14T00:46Z",
       "cat": "biz",
-      "primarySource": "Boeing",
+      "primarySource": "Reuters",
       "image": null,
       "sourceImageCandidates": [
         {
@@ -18,34 +18,42 @@
         }
       ],
       "zh": {
-        "title": "波音與太陽富國航空宣佈至多20架777-9訂單 拓展國際長程航線",
-        "summary": "太陽富國航空訂購至多20架波音777-9客機；成越南首家777X客戶",
+        "title": "Sun PhuQuoc Airways訂購至多20架777-9客機",
+        "summary": "Sun PhuQuoc Airways訂購至多20架777-9客機",
         "body": [
-          "波音（Boeing）與越南的太陽富國航空（Sun PhuQuoc Airways）宣佈達成協議，該航空公司訂購至多20架波音777-9客機，成為越南首家波音777X系列客機的客戶。此筆訂單已於2026年11月正式列入波音訂單紀錄。",
-          "太陽富國航空計畫將這批777-9客機投入連接越南與歐洲及亞洲航點的關鍵航線，以拓展長程國際航線網絡。該訂單亦進一步推進將越南西南外海的富國島發展為全球旅遊目的地的規劃，並延續該公司於2月份公佈購買至多40架787夢幻客機的採購基礎。"
+          "波音與 Sun PhuQuoc Airways（SPA）宣佈，這家越南航空公司訂購至多20架777-9客機，成為最新的777X客戶。波音表示，訂單於2026年11月入帳。",
+          "SPA也計畫在連接越南與歐洲及亞洲各地的主要航線上營運777-9，並增加高級客艙與服務選項，以滿足日益增長的國際旅遊需求。",
+          "Sun PhuQuoc Airways 執行長 Nguyen Manh Quan 表示，公司的一項抱負是在未來拓展越南與美國之間的航空連結。"
         ]
       },
       "en": {
-        "title": "Boeing and Sun PhuQuoc Airways Announce Order for up to 20 777-9 Jets",
-        "summary": "Sun PhuQuoc Airways orders up to 20 Boeing 777-9 jets to expand international routes.",
+        "title": "Sun PhuQuoc Airways orders up to 20 777-9 jets",
+        "summary": "Sun PhuQuoc Airways announced an order for up to 20 777-9 airplanes.",
         "body": [
-          "Boeing and Vietnam's Sun PhuQuoc Airways have announced an order for up to 20 777-9 airplanes, making the carrier Vietnam's first 777X customer. The aircraft order was formally booked by Boeing in November 2026.",
-          "Sun PhuQuoc Airways plans to deploy the 777-9 jets on key international routes connecting Vietnam with destinations across Europe and Asia, expanding its long-haul network. The carrier aims to support its vision of developing Phu Quoc, an island off Vietnam's southwestern coast, into a global tourism destination. The purchase builds upon the airline's order for up to 40 787 Dreamliner aircraft announced in February."
+          "Boeing and Sun PhuQuoc Airways (SPA) announced an order for up to 20 777-9 airplanes, making the Vietnamese carrier the newest 777X customer. The order was booked in November 2026, Boeing said.",
+          "SPA also plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel, according to Boeing.",
+          "Sun PhuQuoc Airways CEO Nguyen Manh Quan said the airline's ambition includes expanding air links between Vietnam and the United States in the years ahead."
         ]
       },
       "sources": [
+        {
+          "name": "Reuters — Boeing says Vietnam's Sun PhuQuoc Airways orders up to 20 7…",
+          "url": "https://www.reuters.com/business/aerospace-defense/boeing-signs-deals-with-vietnamese-carriers-bloomberg-news-reports-2026-12-13/"
+        },
         {
           "name": "Boeing — Boeing and Sun PhuQuoc Airways Announce Order for up to 20…",
           "url": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         }
       ],
       "articleFormat": "brief",
-      "sourcePublishedUtc": "2026-12-14T00:08Z",
-      "writer": "gemini:gemini-3.8-flash",
+      "updatedUtc": "2026-12-14T01:46Z",
+      "revision": 2,
+      "sourcePublishedUtc": "2026-12-14T00:49Z",
+      "writer": "openai:gpt-6-luna",
       "facts": [
         {
           "factId": "F1",
-          "claim": "Boeing and Sun PhuQuoc Airways announced an order for up to 20 777-9 airplanes.",
+          "claim": "Boeing and Sun PhuQuoc Airways (SPA) announced an order for up to 20 777-9 airplanes.",
           "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer with an order for up to 20 777-9 airplanes.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
           "evidenceScope": "source",
@@ -54,6 +62,15 @@
         },
         {
           "factId": "F2",
+          "claim": "Boeing's announcement identified Sun PhuQuoc Airways as the newest 777X customer.",
+          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer",
+          "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
           "claim": "The order was booked in November 2026.",
           "sourceQuote": "The order was booked in November 2026.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
@@ -62,18 +79,9 @@
           "archiveContext": false
         },
         {
-          "factId": "F3",
-          "claim": "Sun PhuQuoc Airways is Vietnam's first 777X customer and will expand its long-haul international network.",
-          "sourceQuote": "Vietnam's first 777X customer will expand its long-haul international network",
-          "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
           "factId": "F4",
-          "claim": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia.",
-          "sourceQuote": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia",
+          "claim": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel.",
+          "sourceQuote": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -81,17 +89,8 @@
         },
         {
           "factId": "F5",
-          "claim": "The order will support the airline's vision of developing Phu Quoc into a global tourism destination.",
-          "sourceQuote": "The order will support the airline's international expansion and its vision of developing Phu Quoc, a tropical island off Vietnam's southwestern coast, into a global tourism destination.",
-          "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
-          "evidenceScope": "source",
-          "archiveEventId": null,
-          "archiveContext": false
-        },
-        {
-          "factId": "F6",
-          "claim": "The order builds on SPA's purchase of up to 40 787 Dreamliner jets announced in February.",
-          "sourceQuote": "The order builds on SPA's purchase of up to 40 787 Dreamliner jets announced in February",
+          "claim": "Nguyen Manh Quan, Sun PhuQuoc Airways CEO, said the airline's ambition includes expanding air links between Vietnam and the United States in the years ahead.",
+          "sourceQuote": "particularly our ambition to expand air links between Vietnam and the United States in the years ahead,\" said Nguyen Manh Quan, Sun Group Deputy CEO and Sun PhuQuoc Airways CEO.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -110,86 +109,72 @@
           "Sun PhuQuoc Airways"
         ],
         "aircraft_models": [
-          "777X",
           "777-9",
-          "787 Dreamliner"
+          "777X"
         ],
         "locations": [
           "Vietnam",
           "Europe",
           "Asia",
-          "Phu Quoc"
+          "the United States"
         ],
         "event_dates": [
-          "November 2026",
-          "February"
+          "November 2026"
         ]
       },
       "entityEvidence": [
         {
           "entityType": "organizations",
           "value": "Boeing",
-          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced",
+          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer with an order for up to 20 777-9 airplanes.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "airlines",
           "value": "Sun PhuQuoc Airways",
-          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced",
-          "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
-        },
-        {
-          "entityType": "aircraft_models",
-          "value": "777X",
-          "sourceQuote": "newest 777X customer",
+          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer with an order for up to 20 777-9 airplanes.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "aircraft_models",
           "value": "777-9",
-          "sourceQuote": "order for up to 20 777-9 airplanes.",
+          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer with an order for up to 20 777-9 airplanes.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "aircraft_models",
-          "value": "787 Dreamliner",
-          "sourceQuote": "purchase of up to 40 787 Dreamliner jets",
+          "value": "777X",
+          "sourceQuote": "Boeing and Sun PhuQuoc Airways (SPA) today announced the Vietnamese carrier is the newest 777X customer with an order for up to 20 777-9 airplanes.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "locations",
           "value": "Vietnam",
-          "sourceQuote": "Vietnam's first 777X customer",
+          "sourceQuote": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "locations",
           "value": "Europe",
-          "sourceQuote": "connecting Vietnam with Europe and destinations across Asia",
+          "sourceQuote": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "locations",
           "value": "Asia",
-          "sourceQuote": "connecting Vietnam with Europe and destinations across Asia",
+          "sourceQuote": "SPA plans to operate the 777-9 on key routes connecting Vietnam with Europe and destinations across Asia, adding premium cabin and service options to meet growing demand for international travel.",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "locations",
-          "value": "Phu Quoc",
-          "sourceQuote": "developing Phu Quoc, a tropical island off Vietnam's southwestern coast",
+          "value": "the United States",
+          "sourceQuote": "air links between Vietnam and the United States in the years ahead",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         },
         {
           "entityType": "event_dates",
           "value": "November 2026",
           "sourceQuote": "The order was booked in November 2026.",
-          "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "February",
-          "sourceQuote": "announced in February",
           "sourceUrl": "https://boeing.mediaroom.com/2026-12-13-Boeing-and-Sun-PhuQuoc-Airways-Announce-Order-for-up-to-20-777X-Jets"
         }
       ],
