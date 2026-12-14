@@ -1,6 +1,107 @@
 {
   "lastEdition": "2026-12-14-06",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-14T05:46Z",
+      "routeReason": "routine_route_schedule",
+      "sourceGroupId": "g-20261214-0546-4",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261214-0546-united-airlines-cancels-washington-dulle",
+        "publishedUtc": "2026-12-14T05:46Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "聯合航空取消華盛頓杜勒斯直飛冰島航線",
+          "summary": "聯合航空結束華盛頓杜勒斯至冰島直飛航線，僅營運五個月",
+          "body": [
+            "聯合航空取消華盛頓杜勒斯至冰島的直飛航線，根據Simple Flying報導，該航線營運約五個月後即被終止。",
+            "報導標題顯示「United Airlines Cancels 6-Hour Transatlantic Route」，並說明該6小時跨大西洋航線已結束營運。",
+            "Simple Flying指出該航線為六小時跨大西洋飛行，現已停飛。",
+            "取消行動發生於短暫五個月營運窗口結束之後。"
+          ]
+        },
+        "en": {
+          "title": "United Airlines cancels Washington Dulles (IAD) nonstop to Iceland",
+          "summary": "United Airlines ends Washington Dulles‑Iceland nonstop after five months; route was a six‑hour transatlantic flight",
+          "body": [
+            "United Airlines has cancelled its nonstop Washington Dulles (IAD) to Iceland route after only about five months of operation, according to Simple Flying.",
+            "The report’s headline reads “United Airlines Cancels 6‑Hour Transatlantic Route,” indicating the six‑hour transatlantic service has been terminated.",
+            "Simple Flying states that the carrier ended the nonstop service, marking the end of the route after a brief five‑month period.",
+            "The article notes the route was a six‑hour flight across the Atlantic, and the cancellation follows a short operational window of roughly five months."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Gone After Just 5 Months: United Airlines Cancels 6-Hour Tr…",
+            "url": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-11T15:01Z",
+        "writer": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "United Airlines cancels 6‑hour transatlantic route",
+            "sourceQuote": "United Airlines Cancels 6-Hour Transatlantic Route",
+            "sourceUrl": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "United ends nonstop Washington Dulles to Iceland flights after five months",
+            "sourceQuote": "United ends nonstop Washington Dulles to Iceland flights after five months.",
+            "sourceUrl": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [
+          "unconfirmed_or_developing"
+        ],
+        "eventStatus": "confirmed",
+        "entities": {
+          "airlines": [
+            "United Airlines"
+          ],
+          "airports": [
+            "Washington Dulles"
+          ],
+          "locations": [
+            "Iceland"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "United Airlines",
+            "sourceQuote": "United Airlines Cancels 6-Hour Transatlantic Route",
+            "sourceUrl": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/"
+          },
+          {
+            "entityType": "airports",
+            "value": "Washington Dulles",
+            "sourceQuote": "United ends nonstop Washington Dulles to Iceland flights after five months.",
+            "sourceUrl": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Iceland",
+            "sourceQuote": "United ends nonstop Washington Dulles to Iceland flights after five months.",
+            "sourceUrl": "https://simpleflying.com/gone-after-just-5-months-united-airlines-cancels-6-hour-transatlantic-route/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
