@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T08:46Z",
-      "checkedUtc": "2026-12-13T08:46Z",
+      "untilUtc": "2026-12-15T08:46Z",
+      "checkedUtc": "2026-12-14T08:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -47,13 +47,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-14T07:51Z",
-      "checkedUtc": "2026-12-14T01:51Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "checkedUtc": "2026-12-14T08:46Z",
+      "untilUtc": "2026-12-15T08:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-14T07:46Z",
       "untilUtc": "2026-12-14T08:36Z",
+      "checkedUtc": "2026-12-14T07:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
