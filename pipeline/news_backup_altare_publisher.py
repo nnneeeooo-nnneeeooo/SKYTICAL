@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 import json
 import mimetypes
 import os
@@ -372,7 +373,11 @@ def publish_site_dir_to_altare(
     session: requests.Session | None = None,
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict:
-    resolved_slot = slot.strip() if isinstance(slot, str) and slot.strip() else slot_id_for_time()
+    resolved_slot = (
+        slot.strip()
+        if isinstance(slot, str) and slot.strip()
+        else slot_id_for_time(datetime.now(timezone.utc))
+    )
     with tempfile.TemporaryDirectory(prefix="skytical-altare-mirror-") as tmp:
         archive_path = Path(tmp) / "site.zip"
         digest, _, _ = backup_producer.package_audited_site(

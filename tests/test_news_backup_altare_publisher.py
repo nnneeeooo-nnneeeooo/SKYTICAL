@@ -181,10 +181,10 @@ def test_publish_site_dir_to_altare_packages_and_publishes(tmp_path):
     server, url, state = _start_mock_altare()
     try:
         res = altare_pub.publish_site_dir_to_altare(
-            site, SLOT_1, publish_url=url, publish_token=TOKEN, workers=2
+            site, "", publish_url=url, publish_token=TOKEN, workers=2
         )
         assert res["status"] == "published"
-        assert state["current"]["slot"] == SLOT_1
+        assert state["current"]["slot"].endswith(":45Z")
         assert f"releases/{res['release']}/index.html" in state["objects"]
         assert f"releases/{res['release']}/admin/index.html" not in state["objects"]
     finally:
