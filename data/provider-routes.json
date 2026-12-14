@@ -38,13 +38,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.6-flash": {
-      "status": "verified",
-      "checkedUtc": "2026-12-14T04:16Z",
-      "untilUtc": "2026-12-15T04:16Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-14T04:48Z",
+      "untilUtc": "2026-12-14T10:48Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
@@ -219,26 +219,26 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-13T23:02Z",
-      "checkedUtc": "2026-12-13T22:12Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 408",
-      "probeVersion": 3,
-      "schemaMode": null
-    },
-    "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
-      "status": "waiting",
-      "untilUtc": "2026-12-14T04:46Z",
-      "checkedUtc": "2026-12-13T22:46Z",
+      "untilUtc": "2026-12-14T10:46Z",
+      "checkedUtc": "2026-12-14T04:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
+    "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
+      "status": "waiting",
+      "untilUtc": "2026-12-14T10:46Z",
+      "checkedUtc": "2026-12-14T04:46Z",
+      "failureClass": "quota",
+      "diagnostic": "platform cooldown",
+      "probeVersion": 3,
+      "schemaMode": null
+    },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T04:46Z",
-      "checkedUtc": "2026-12-13T22:46Z",
+      "untilUtc": "2026-12-14T10:46Z",
+      "checkedUtc": "2026-12-14T04:46Z",
       "failureClass": "quota",
       "diagnostic": "platform cooldown",
       "probeVersion": 3,
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-14T02:36Z",
-      "checkedUtc": "2026-12-14T01:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "untilUtc": "2026-12-15T04:46Z",
+      "checkedUtc": "2026-12-14T04:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 4,
       "schemaMode": null
     }
