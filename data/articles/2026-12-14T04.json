@@ -1,0 +1,94 @@
+{
+  "articles": [
+    {
+      "id": "a-20261214-0416-american-airlines-boeing-737-aborts-take",
+      "publishedUtc": "2026-12-14T04:16Z",
+      "cat": "safety",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "跑道上出現車輛 美國航空波音737於歐哈爾機場緊急中斷起飛",
+        "summary": "美國航空波音737客機在歐哈爾機場起飛時，因跑道上出現車輛而緊急中斷起飛。",
+        "body": [
+          "根據媒體 Simple Flying 報導，美國航空（American Airlines）一架波音737客機在芝加哥歐哈爾國際機場準備起飛時，因跑道區域出現車輛，機組人員緊急中斷起飛程序。",
+          "現場擷取的航空管制（ATC）語音資料顯示，管制員在確認跑道上有車輛後，隨即發出指示要求該架美國航空班機立即停止起飛滾轉作業。"
+        ]
+      },
+      "en": {
+        "title": "American Airlines Boeing 737 Aborts Takeoff At O'Hare (ORD) Due To Vehicles On Runway",
+        "summary": "An American Airlines Boeing 737 aborted takeoff at Chicago O'Hare after vehicles were detected on the runway.",
+        "body": [
+          "An American Airlines Boeing 737 passenger jet aborted its takeoff sequence at Chicago O'Hare International Airport (ORD) after ground vehicles were detected on the active runway.",
+          "According to air traffic control (ATC) audio recordings capturing the safety event, air traffic controllers issued urgent commands telling the American Airlines flight crew to halt their takeoff roll immediately due to the presence of vehicles on the runway.",
+          "The audio recording captured controllers shouting instructions to stop the aircraft during its departure on the runway."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — \"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Ta…",
+          "url": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-13T17:27Z",
+      "writer": "gemini:gemini-3.6-flash",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "An American Airlines Boeing 737 aborted its takeoff at Chicago O'Hare airport with vehicles on the runway.",
+          "sourceQuote": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+          "sourceUrl": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Air traffic control audio captured the moment an American Airlines jet was ordered to halt its takeoff at O'Hare.",
+          "sourceQuote": "ATC audio captures the moment an American Airlines jet was ordered to halt its takeoff at O'Hare.",
+          "sourceUrl": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "American Airlines"
+        ],
+        "aircraft_models": [
+          "Boeing 737"
+        ],
+        "airports": [
+          "O'Hare"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "American Airlines",
+          "sourceQuote": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+          "sourceUrl": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737",
+          "sourceQuote": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+          "sourceUrl": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/"
+        },
+        {
+          "entityType": "airports",
+          "value": "O'Hare",
+          "sourceQuote": "\"Stop, Stop\": American Airlines Boeing 737 Aborts O'Hare Takeoff With Vehicles On Runway",
+          "sourceUrl": "https://simpleflying.com/american-airlines-boeing-737-aborted-takeoff-chicago-ohare-vehicles-runway/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
