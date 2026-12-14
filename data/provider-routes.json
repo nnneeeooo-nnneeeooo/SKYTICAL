@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T17:28Z",
-      "checkedUtc": "2026-12-14T16:38Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-14T23:46Z",
+      "untilUtc": "2026-12-15T05:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -93,21 +93,21 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-14T22:46Z",
       "untilUtc": "2026-12-15T22:46Z",
+      "checkedUtc": "2026-12-14T22:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-14T22:02Z",
-      "checkedUtc": "2026-12-14T16:02Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=140 content characters, en=63 words, paragraphs=2/2)",
+      "status": "verified",
+      "untilUtc": "2026-12-15T23:46Z",
+      "checkedUtc": "2026-12-14T23:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -120,10 +120,10 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T16:52Z",
-      "checkedUtc": "2026-12-14T16:02Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-15T00:36Z",
+      "checkedUtc": "2026-12-14T23:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2026-12-14T23:46Z",
-      "checkedUtc": "2026-12-13T23:46Z",
+      "untilUtc": "2026-12-15T23:46Z",
+      "checkedUtc": "2026-12-14T23:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
