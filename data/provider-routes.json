@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-14T08:46Z",
       "untilUtc": "2026-12-15T08:46Z",
+      "checkedUtc": "2026-12-14T08:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -84,19 +84,19 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T08:49Z",
-      "checkedUtc": "2026-12-14T02:49Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-14T10:02Z",
+      "checkedUtc": "2026-12-14T09:12Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-14T08:51Z",
-      "checkedUtc": "2026-12-14T02:51Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-14T10:02Z",
+      "checkedUtc": "2026-12-14T09:12Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -137,11 +137,11 @@
       "schemaMode": "prompt"
     },
     "nvidia:z-ai/glm-5.3-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-14T05:06Z",
-      "checkedUtc": "2026-12-14T04:16Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "checkedUtc": "2026-12-14T09:12Z",
+      "untilUtc": "2026-12-15T09:12Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
