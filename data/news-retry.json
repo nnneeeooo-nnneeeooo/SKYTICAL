@@ -20192,8 +20192,8 @@
         "https://www.fnn.jp/articles/-/1170918"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -20214,8 +20214,10 @@
           "updatedUtc": "2026-12-13T07:46Z"
         }
       ],
-      "updatedUtc": "2026-12-14T16:37Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-14T22:46Z",
+      "nextRetryUtc": "2026-12-15T00:46Z",
+      "failureClass": "provider_failure",
+      "title": "水深66メートル海底の機内で乗員3人を確認 安否は「現時点で確認できず」 大分を離陸し愛媛沖で墜落の小型機"
     },
     "fc0b14659c476d6bc5ad581a": {
       "sourceUrls": [
@@ -20416,12 +20418,12 @@
         "https://www.aerotime.aero/articles/somalia-bell-412-helicopter-crash-baidoa"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-14T20:46Z",
+      "updatedUtc": "2026-12-14T22:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T22:46Z",
+      "nextRetryUtc": "2026-12-15T04:46Z",
       "title": "Somali military helicopter crashes after supply flight, killing all 13 aboard"
     },
     "1875b21f71dce2876a9b2fc8": {
@@ -20429,12 +20431,12 @@
         "https://simpleflying.com/how-long-united-airlines-island-hopper-flights-take-guam-honolulu"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-14T20:46Z",
+      "updatedUtc": "2026-12-14T22:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T22:46Z",
+      "nextRetryUtc": "2026-12-15T04:46Z",
       "title": "How Long United Airlines' Island Hopper Flights Take Between Guam & Honolulu"
     },
     "cfa8b44e86cc04612073fc08": {
@@ -20510,6 +20512,32 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "093f96f0d0cdbaf50c1a2f79": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/congress-approves-legislation-lift-us-ban-supersonic-airplanes-2026-12-14"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T22:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T00:46Z",
+      "title": "Congress approves legislation to lift US ban on supersonic airplanes"
+    },
+    "5670081ada4edf9880a933bc": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/article/mbc_3156727"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T22:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T00:46Z",
+      "title": "九州自動車道で通行止め 横川IC～溝辺鹿児島鹿児島空港ICの間で事故（15日午前7時）"
     }
   }
 }
