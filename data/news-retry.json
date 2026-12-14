@@ -19069,28 +19069,6 @@
         }
       ]
     },
-    "f207147ac37db0029c1c406a": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=549e923c&opt=0",
-        "https://avherald.com/h?article=549e9a39",
-        "https://avherald.com/h?article=549fb767&opt=0"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 1,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-13T12:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-13T18:46Z",
-      "nextRetryUtc": "2026-12-13T20:46Z",
-      "failureClass": "content_validation",
-      "title": "Incident: Delta A21N at Minneapolis on Dec 12th 2026, engine bleed fault in icing conditions"
-    },
     "631fb95f74ff06a5b2e1dbdf": {
       "sourceUrls": [
         "https://simpleflying.com/delta-air-lines-flagship-real-answer-long-haul-transpacific-expansion"
@@ -19583,19 +19561,19 @@
         "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-14T11:46Z",
+      "updatedUtc": "2026-12-14T17:54Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T17:46Z",
+      "nextRetryUtc": "2026-12-14T23:54Z",
       "title": "Microsoft outage hits India's IndiGo, disrupting hundreds of flights",
       "items": [
         {
           "url": "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
           "title": "Microsoft outage hits India's IndiGo, disrupting hundreds of flights",
           "summary": "",
-          "publishedUtc": "2026-12-14T09:54Z",
+          "publishedUtc": "2026-12-14T12:52Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
@@ -20198,13 +20176,23 @@
         "https://simpleflying.com/orange-county-rebrand-airport-legally-capped-12-million-passengers-year"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-14T15:27Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-14T17:54Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-14T17:27Z",
-      "title": "Why Orange County Is Rebranding An Airport That's Legally Capped At 12.2 Million Passengers A Year"
+      "nextRetryUtc": "2026-12-14T23:54Z",
+      "title": "Why Orange County Is Rebranding An Airport That's Legally Capped At 12.2 Million Passengers A Year",
+      "items": [
+        {
+          "url": "https://simpleflying.com/orange-county-rebrand-airport-legally-capped-12-million-passengers-year/",
+          "title": "Why Orange County Is Rebranding An Airport That's Legally Capped At 12.2 Million Passengers A Year",
+          "summary": "Behind the controversy over renaming OC's one and only commercial airfield.",
+          "publishedUtc": "2026-12-14T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "2698eb7dc2130dda2860ae15": {
       "sourceUrls": [
@@ -20430,6 +20418,29 @@
           "publishedUtc": "2026-12-14T17:22Z",
           "source": "Rolls-Royce 官方新聞室",
           "sourceKey": "rollsroyce"
+        }
+      ]
+    },
+    "2747cbbde307d1df3a1e5ad5": {
+      "sourceUrls": [
+        "https://bombardier.com/en/media/news/bombardiers-smart-link-plus-reaches-500-connected-aircraft-worldwide-and-introduces-new"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-14T17:54Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-14T23:54Z",
+      "title": "Bombardier’s Smart Link Plus Reaches 500 Connected Aircraft Worldwide, and Introduces a New Digital Experience",
+      "items": [
+        {
+          "url": "https://bombardier.com/en/media/news/bombardiers-smart-link-plus-reaches-500-connected-aircraft-worldwide-and-introduces-new",
+          "title": "Bombardier’s Smart Link Plus Reaches 500 Connected Aircraft Worldwide, and Introduces a New Digital Experience",
+          "summary": "",
+          "publishedUtc": "2026-12-14T12:30Z",
+          "source": "Bombardier 官方新聞室",
+          "sourceKey": "bombardier"
         }
       ]
     }

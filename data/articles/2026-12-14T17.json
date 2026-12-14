@@ -1,0 +1,279 @@
+{
+  "articles": [
+    {
+      "id": "a-20261214-1754-roundup-of-two-independent-events-americ",
+      "publishedUtc": "2026-12-14T17:54Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "兩起獨立航空事件彙整：American在芝加哥發生拒絕起飛，Delta在明尼阿波利斯發生發動機引氣故障",
+        "summary": "American在芝加哥拒絕起飛；Delta在明尼阿波利斯發生發動機引氣故障",
+        "body": [
+          "本彙整列出兩起彼此獨立的航空事件，資料未指出兩者有關聯。兩起事件涉及不同機型與不同城市，Delta事件日期比American早一天。",
+          "1. American的波音737-800（ICAO機型代碼B738）於2026年12月13日在芝加哥發生拒絕起飛事件。",
+          "2. Delta的空中巴士A321neo（ICAO機型代碼A21N）於2026年12月12日在明尼阿波利斯發生發動機引氣故障，當時處於結冰條件。"
+        ]
+      },
+      "en": {
+        "title": "Roundup of Two Independent Events: American Rejects Takeoff; Delta Has Engine Bleed Fault",
+        "summary": "American’s Boeing 737-800 rejected a takeoff in Chicago; Delta’s Airbus A321neo had an engine bleed fault in Minneapolis",
+        "body": [
+          "This roundup covers two independent aviation incidents, with no stated relationship between them. They involve different aircraft types and cities, and the Delta event is dated one calendar day earlier than American’s.",
+          "1. American’s Boeing 737-800 (ICAO type code B738) had a rejected takeoff in Chicago on Dec. 13, 2026.",
+          "2. Delta’s Airbus A321neo (ICAO type code A21N) had an engine bleed fault in Minneapolis on Dec. 12, 2026, in icing conditions."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: American B738 at Chicago on Dec 13th 2026, reject…",
+          "url": "https://avherald.com/h?article=54a13301&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Delta A21N at Minneapolis on Dec 12th 2026, engin…",
+          "url": "https://avherald.com/h?article=549fb767&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-13T08:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "American B738 had a rejected takeoff in Chicago on Dec. 13, 2026.",
+          "sourceQuote": "Incident: American B738 at Chicago on Dec 13th 2026, rejected takeoff",
+          "sourceUrl": "https://avherald.com/h?article=54a13301&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Delta A21N had an engine bleed fault in Minneapolis on Dec. 12, 2026, in icing conditions.",
+          "sourceQuote": "Incident: Delta A21N at Minneapolis on Dec 12th 2026, engine bleed fault in icing conditions",
+          "sourceUrl": "https://avherald.com/h?article=549fb767&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "American",
+          "Delta"
+        ],
+        "aircraft_models": [
+          "B738",
+          "A21N"
+        ],
+        "locations": [
+          "Chicago",
+          "Minneapolis"
+        ],
+        "event_dates": [
+          "Dec 13th 2026",
+          "Dec 12th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "American",
+          "sourceQuote": "American B738",
+          "sourceUrl": "https://avherald.com/h?article=54a13301&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Delta",
+          "sourceQuote": "Delta A21N",
+          "sourceUrl": "https://avherald.com/h?article=549fb767&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B738",
+          "sourceQuote": "B738",
+          "sourceUrl": "https://avherald.com/h?article=54a13301&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A21N",
+          "sourceQuote": "A21N",
+          "sourceUrl": "https://avherald.com/h?article=549fb767&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Chicago",
+          "sourceQuote": "Chicago",
+          "sourceUrl": "https://avherald.com/h?article=54a13301&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Minneapolis",
+          "sourceQuote": "Minneapolis",
+          "sourceUrl": "https://avherald.com/h?article=549fb767&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 13th 2026",
+          "sourceQuote": "Dec 13th 2026",
+          "sourceUrl": "https://avherald.com/h?article=54a13301&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 12th 2026",
+          "sourceQuote": "Dec 12th 2026",
+          "sourceUrl": "https://avherald.com/h?article=549fb767&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261214-1754-airbus-reports-share-buyback-transaction",
+      "publishedUtc": "2026-12-14T17:54Z",
+      "cat": "biz",
+      "primarySource": "Airbus",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "空中巴士公佈2026年12月7日至11日股票回購交易",
+        "summary": "空中巴士公佈回購交易，並報告自11月9日至12月11日買回2,858,113股",
+        "body": [
+          "空中巴士公佈2026年12月7日至11日的股票回購交易，表示這些交易屬於其多年期股票回購計畫的第一批次。整體計畫將分批執行，最遲於2029年7月31日結束，總額最高為50億歐元。",
+          "第一批次於2026年11月9日啟動，將執行至2026年12月23日，金額上限為8億歐元；回購速度與期間總額視市場狀況而定。截至2026年12月11日，空中巴士自2026年11月9日起已買回2,858,113股，總額為569,790,668歐元。"
+        ]
+      },
+      "en": {
+        "title": "Airbus reports share buyback transactions for 7–11 December 2026",
+        "summary": "Airbus reported 7–11 December buyback transactions and purchases of 2,858,113 shares from 9 November through 11 December.",
+        "body": [
+          "Airbus reported share buyback transactions for 7–11 December 2026, saying they form part of the first tranche of its multi-year share buyback programme. The programme is to be carried out in multiple tranches, ending no later than 31 July 2029, with a total amount of up to €5 billion.",
+          "The first tranche began on 9 November 2026 and will run through 23 December 2026, with a maximum amount of €800 million. The repurchase rate and total amount for the period are subject to market conditions. By 11 December 2026, Airbus had bought 2,858,113 shares since 9 November 2026, for a total of €569,790,668."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Airbus — Airbus reports share buyback transactions 7-11 December 2026",
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-14T16:17Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Airbus reported share buyback transactions for 7–11 December 2026.",
+          "sourceQuote": "Airbus reports share buyback transactions 7-11 December 2026",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The reported transactions are part of the first tranche of the multi-year share buyback programme.",
+          "sourceQuote": "These transactions are part of the first tranche of the multi-year share buyback programme",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The multi-year share buyback programme is to be executed in multiple tranches, ending no later than 31 July 2029, with a total amount of up to €5 billion.",
+          "sourceQuote": "the multi-year share buyback programme that will be executed in multiple tranches over a period ending no later than 31 July 2029, for a total amount of up to € 5 billion",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The first tranche commenced on 9 November 2026 and will be executed through 23 December 2026, with a maximum amount of €800 million.",
+          "sourceQuote": "This first tranche commenced on 9 November 2026 and will be executed through 23 December 2026, up to a maximum amount of € 800 million",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The rate of repurchase and total amount repurchased during the period are subject to market conditions.",
+          "sourceQuote": "with the rate of repurchase and total amount repurchased during the period being subject to market conditions.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Airbus has purchased 2,858,113 shares since 9 November 2026, up to and including 11 December 2026, for a total amount of €569,790,668.",
+          "sourceQuote": "Since 9 November 2026, up to and including 11 December 2026, Airbus has purchased 2,858,113 shares, for a total amount of € 569,790,668.",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Airbus"
+        ],
+        "event_dates": [
+          "7-11 December 2026",
+          "9 November 2026",
+          "23 December 2026",
+          "11 December 2026",
+          "31 July 2029"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Airbus",
+          "sourceQuote": "Airbus reports share buyback transactions 7-11 December 2026",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "7-11 December 2026",
+          "sourceQuote": "Airbus reports share buyback transactions 7-11 December 2026",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "9 November 2026",
+          "sourceQuote": "This first tranche commenced on 9 November 2026",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "23 December 2026",
+          "sourceQuote": "will be executed through 23 December 2026",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "11 December 2026",
+          "sourceQuote": "Since 9 November 2026, up to and including 11 December 2026, Airbus has purchased 2,858,113 shares",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "31 July 2029",
+          "sourceQuote": "ending no later than 31 July 2029",
+          "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-reports-share-buyback-transactions-7-11-december-2026"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
