@@ -1,0 +1,170 @@
+{
+  "articles": [
+    {
+      "id": "a-20261215-2046-southwest-airlines-confirms-boeing-737-m",
+      "publishedUtc": "2026-12-15T20:46Z",
+      "cat": "ops",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/southwest_boeing_737_max_7_1920x1080.jpg",
+        "link": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+        "provider": "Simple Flying",
+        "subject": "Southwest Airlines Boeing 737 MAX 7 on final approach",
+        "sourceCaption": "Southwest Airlines Boeing 737 MAX 7 on final approach",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/southwest_boeing_737_max_7_1920x1080.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "西南航空確認波音737 MAX 7將於3月投入飛航",
+        "summary": "西南航空確認波音737 MAX 7預計3月投入飛航，近2.4萬班航班已排定",
+        "body": [
+          "Simple Flying報導稱，西南航空已確認波音737 MAX 7航班，該機型預計於3月開始飛航；近24,000班航班也已排定。",
+          "較早的Simple Flying報導曾指出，西南航空等待波音737 MAX 7的時間比以往更久。該報導並稱，西南航空的整體商業模式圍繞單一機隊運作，並以此作為等待該機型的相關背景。"
+        ]
+      },
+      "en": {
+        "title": "Southwest Airlines confirms Boeing 737 MAX 7 debut in March",
+        "summary": "Southwest Airlines' Boeing 737 MAX 7 will debut in March; nearly 24,000 flights are already scheduled.",
+        "body": [
+          "Simple Flying reports that Southwest Airlines has confirmed flights for the Boeing 737 MAX 7. The aircraft is due to debut in March, and nearly 24,000 flights are already scheduled.",
+          "An earlier Simple Flying report said Southwest had been waiting longer than ever for the Boeing 737 MAX 7. It also cited the airline's business model, which it said revolved around a single-aircraft fleet, as context for the wait for that model."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Southwest Airlines Confirms World's 1st Boeing 737 MAX 7 Fl…",
+          "url": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "name": "Archive: Simple Flying — Boeing's 737 MAX 7 Is Finally Nearing FAA Approval & Southw... — a-20260726-2246-boeing-737-max-7-nears-faa-approval-as-s",
+          "url": "https://simpleflying.com/boeing-737-max-7-finally-nearing-faa-approval-southwest-airlines-entire-next-decade-depends/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-15T20:35Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Southwest Airlines confirms flights for the Boeing 737 MAX 7.",
+          "sourceQuote": "Southwest Airlines Confirms World's 1st Boeing 737 MAX 7 Flights: Launch Date & Map",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Southwest Airlines' Boeing 737 MAX 7 will debut in March.",
+          "sourceQuote": "Southwest Airlines' long-awaited Boeing 737 MAX 7 will debut in March",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Nearly 24,000 flights are already scheduled.",
+          "sourceQuote": "with nearly 24,000 flights already scheduled",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Southwest Airlines had been waiting longer than ever for the Boeing 737 MAX 7.",
+          "sourceQuote": "Southwest Airlines has been waiting longer than ever for the Boeing 737 MAX 7",
+          "sourceUrl": "https://simpleflying.com/boeing-737-max-7-finally-nearing-faa-approval-southwest-airlines-entire-next-decade-depends/",
+          "evidenceScope": "archive",
+          "archiveEventId": "a-20260726-2246-boeing-737-max-7-nears-faa-approval-as-s",
+          "archiveContext": true
+        },
+        {
+          "factId": "F5",
+          "claim": "The earlier report linked Southwest Airlines' wait for the Boeing 737 MAX 7 to its business model, which it said revolved around a single aircraft fleet.",
+          "sourceQuote": "Southwest Airlines has been waiting longer than ever for the Boeing 737 MAX 7, as its entire business model revolves around a single aircraft fleet.",
+          "sourceUrl": "https://simpleflying.com/boeing-737-max-7-finally-nearing-faa-approval-southwest-airlines-entire-next-decade-depends/",
+          "evidenceScope": "archive",
+          "archiveEventId": "a-20260726-2246-boeing-737-max-7-nears-faa-approval-as-s",
+          "archiveContext": true
+        }
+      ],
+      "archiveContext": {
+        "archive_context_version": 1,
+        "context_id": "ca412086b2830b72",
+        "selected_events": [
+          {
+            "event_id": "a-20260726-2246-boeing-737-max-7-nears-faa-approval-as-s",
+            "relationship_type": "programme_background",
+            "relationship_evidence": [
+              "same aircraft model: BOEING 737",
+              "same named core entity: boeing, southwest airlines",
+              "archive predates source by 142 day(s)"
+            ],
+            "relationship_tier": 2,
+            "confidence_score": 89,
+            "confidence_reason": "tier 2; 3 deterministic evidence item(s); 142 day(s) apart",
+            "event_date": "2026-07-26",
+            "source_name": "Simple Flying — Boeing's 737 MAX 7 Is Finally Nearing FAA Approval & Southw...",
+            "source_url": "https://simpleflying.com/boeing-737-max-7-finally-nearing-faa-approval-southwest-airlines-entire-next-decade-depends/",
+            "facts": [
+              {
+                "claim": "Southwest Airlines has been waiting longer than ever for the Boeing 737 MAX 7, as its entire business model revolves around a single aircraft fleet.",
+                "source_quote": "Southwest Airlines has been waiting longer than ever for the Boeing 737 MAX 7, as its entire business model revolves around a single aircraft fleet.",
+                "source_url": "https://simpleflying.com/boeing-737-max-7-finally-nearing-faa-approval-southwest-airlines-entire-next-decade-depends/",
+                "source_name": "Simple Flying — Boeing's 737 MAX 7 Is Finally Nearing FAA Approval & Southw..."
+              }
+            ]
+          }
+        ]
+      },
+      "riskFlags": [],
+      "eventStatus": "planned",
+      "entities": {
+        "airlines": [
+          "Southwest Airlines"
+        ],
+        "aircraft_models": [
+          "Boeing 737 MAX 7"
+        ],
+        "event_dates": [
+          "March"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Southwest Airlines",
+          "sourceQuote": "Southwest Airlines",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737 MAX 7",
+          "sourceQuote": "Boeing 737 MAX 7",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "March",
+          "sourceQuote": "in March",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
