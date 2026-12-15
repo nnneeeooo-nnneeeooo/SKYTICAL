@@ -102,57 +102,38 @@ def _run_checked(
     return result
 
 
-def recover_outage_backlog(
-    root: Path | str,
-    *,
-    env: dict[str, str] | None = None,
-    runner: Callable[..., subprocess.CompletedProcess] = producer._default_runner,
-    sleep: Callable[[float], None] = time.sleep,
+def _restore_checkout(
+    repo: Path,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+    branch: str | None,
+    head: str,
+) -> None:
+    try:
+        runner(["git", "rebase", "--abort"], cwd=repo, env=env)
+    except Exception:
+        pass
+    checkout = ["git", "checkout", "-f"]
+    if branch:
+        checkout.extend(["-B", branch, head])
+    else:
+        checkout.extend(["--detach", head])
+    try:
+        runner(checkout, cwd=repo, env=env)
+    except Exception:
+        pass
+
+
+def _replay_outage_bundle(
+    repo: Path,
+    head: str,
+    bundle_bytes: bytes,
+    base_url: str,
+    headers: dict[str, str],
+    run_env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+    sleep: Callable[[float], None],
 ) -> str:
-    repo = Path(root).resolve()
-    if not repo.is_dir():
-        raise RecoveryError("repository root does not exist")
-    run_env = dict(os.environ if env is None else env)
-    run_env.setdefault("GITHUB_REPOSITORY", producer.DEFAULT_REPOSITORY)
-    run_env["GITHUB_REF_NAME"] = DEFAULT_BRANCH
-    run_env.setdefault("GIT_TERMINAL_PROMPT", "0")
-    run_env.setdefault("GIT_AUTHOR_NAME", "skytical-bot")
-    run_env.setdefault("GIT_AUTHOR_EMAIL", "bot@users.noreply.github.com")
-    run_env.setdefault("GIT_COMMITTER_NAME", run_env["GIT_AUTHOR_NAME"])
-    run_env.setdefault("GIT_COMMITTER_EMAIL", run_env["GIT_AUTHOR_EMAIL"])
-    base_url, headers = _publisher_config(run_env)
-
-    metadata = _get_json(base_url, headers, "/outage/bundle-meta")
-    if metadata is None:
-        return "no outage backlog"
-    head, _, expected_size, expected_digest = _validate_metadata(metadata)
-    acknowledgement = _get_json(base_url, headers, "/outage/bundle-ack")
-    if acknowledgement is not None:
-        ack_head = acknowledgement.get("head")
-        merged = acknowledgement.get("merged")
-        if (not isinstance(ack_head, str) or not SHA1_RE.fullmatch(ack_head)
-                or not isinstance(merged, str) or not SHA1_RE.fullmatch(merged)):
-            raise RecoveryError("Altare outage acknowledgement is invalid")
-        if ack_head == head:
-            return "no outage backlog"
-
-    response = _request(
-        "get", f"{base_url}/outage/bundle", headers=headers, timeout=60,
-    )
-    if response.status_code != 200:
-        raise RecoveryError(f"Altare outage bundle returned HTTP {response.status_code}")
-    bundle_bytes = response.content
-    if (len(bundle_bytes) != expected_size
-            or hashlib.sha256(bundle_bytes).hexdigest() != expected_digest):
-        raise RecoveryError("Altare outage bundle failed its size or SHA-256 check")
-
-    status = _run_checked(
-        runner, ["git", "status", "--porcelain"],
-        root=repo, env=run_env, label="inspect recovery checkout",
-    )
-    if status.stdout.strip():
-        raise RecoveryError("working tree must be clean before outage recovery")
-
     shallow = _run_checked(
         runner, ["git", "rev-parse", "--is-shallow-repository"],
         root=repo, env=run_env, label="inspect Git history",
@@ -217,6 +198,77 @@ def recover_outage_backlog(
             f"Altare outage acknowledgement returned HTTP {response.status_code}"
         )
     return f"recovered outage backlog head={head} merged={merged}"
+
+
+def recover_outage_backlog(
+    root: Path | str,
+    *,
+    env: dict[str, str] | None = None,
+    runner: Callable[..., subprocess.CompletedProcess] = producer._default_runner,
+    sleep: Callable[[float], None] = time.sleep,
+) -> str:
+    repo = Path(root).resolve()
+    if not repo.is_dir():
+        raise RecoveryError("repository root does not exist")
+    run_env = dict(os.environ if env is None else env)
+    run_env.setdefault("GITHUB_REPOSITORY", producer.DEFAULT_REPOSITORY)
+    run_env["GITHUB_REF_NAME"] = DEFAULT_BRANCH
+    run_env.setdefault("GIT_TERMINAL_PROMPT", "0")
+    run_env.setdefault("GIT_AUTHOR_NAME", "skytical-bot")
+    run_env.setdefault("GIT_AUTHOR_EMAIL", "bot@users.noreply.github.com")
+    run_env.setdefault("GIT_COMMITTER_NAME", run_env["GIT_AUTHOR_NAME"])
+    run_env.setdefault("GIT_COMMITTER_EMAIL", run_env["GIT_AUTHOR_EMAIL"])
+    base_url, headers = _publisher_config(run_env)
+
+    metadata = _get_json(base_url, headers, "/outage/bundle-meta")
+    if metadata is None:
+        return "no outage backlog"
+    head, _, expected_size, expected_digest = _validate_metadata(metadata)
+    acknowledgement = _get_json(base_url, headers, "/outage/bundle-ack")
+    if acknowledgement is not None:
+        ack_head = acknowledgement.get("head")
+        merged = acknowledgement.get("merged")
+        if (not isinstance(ack_head, str) or not SHA1_RE.fullmatch(ack_head)
+                or not isinstance(merged, str) or not SHA1_RE.fullmatch(merged)):
+            raise RecoveryError("Altare outage acknowledgement is invalid")
+        if ack_head == head:
+            return "no outage backlog"
+
+    response = _request(
+        "get", f"{base_url}/outage/bundle", headers=headers, timeout=60,
+    )
+    if response.status_code != 200:
+        raise RecoveryError(f"Altare outage bundle returned HTTP {response.status_code}")
+    bundle_bytes = response.content
+    if (len(bundle_bytes) != expected_size
+            or hashlib.sha256(bundle_bytes).hexdigest() != expected_digest):
+        raise RecoveryError("Altare outage bundle failed its size or SHA-256 check")
+
+    status = _run_checked(
+        runner, ["git", "status", "--porcelain"],
+        root=repo, env=run_env, label="inspect recovery checkout",
+    )
+    if status.stdout.strip():
+        raise RecoveryError("working tree must be clean before outage recovery")
+
+    original_head = _run_checked(
+        runner, ["git", "rev-parse", "HEAD"],
+        root=repo, env=run_env, label="record original checkout",
+    ).stdout.strip()
+    if not SHA1_RE.fullmatch(original_head):
+        raise RecoveryError("original checkout revision is invalid")
+    original_branch = _run_checked(
+        runner, ["git", "branch", "--show-current"],
+        root=repo, env=run_env, label="record original branch",
+    ).stdout.strip() or None
+
+    try:
+        return _replay_outage_bundle(
+            repo, head, bundle_bytes, base_url, headers, run_env, runner, sleep,
+        )
+    except (RecoveryError, producer.BackupProductionError, OSError, AltareUnavailable):
+        _restore_checkout(repo, run_env, runner, original_branch, original_head)
+        raise
 
 
 def main(argv: list[str] | None = None) -> int:

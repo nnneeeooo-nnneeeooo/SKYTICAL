@@ -213,6 +213,51 @@ def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypat
     assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "false"
 
 
+def test_replay_failure_restores_original_checkout_without_ack(tmp_path, monkeypatch):
+    _, _, action, head, base, bundle = _seed_recovery_repos(tmp_path)
+    original_head = _run_git(action, "rev-parse", "HEAD").stdout.strip()
+    original_branch = _run_git(action, "branch", "--show-current").stdout.strip()
+    metadata = {
+        "head": head,
+        "base": base,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(bundle).hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    acknowledgements = []
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    def fail_replay(*args, **kwargs):
+        assert _run_git(action, "branch", "--show-current").stdout.strip() == (
+            f"outage-recovery-{head[:12]}"
+        )
+        raise recover.producer.BackupProductionError("forced replay failure")
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(
+        recover.requests,
+        "put",
+        lambda *args, **kwargs: acknowledgements.append(args),
+    )
+    monkeypatch.setattr(recover.producer, "_push_data_with_retry", fail_replay)
+
+    with pytest.raises(recover.RecoveryError, match="no acknowledgement sent"):
+        recover.recover_outage_backlog(action, env=_env())
+
+    assert acknowledgements == []
+    assert _run_git(action, "rev-parse", "HEAD").stdout.strip() == original_head
+    assert _run_git(action, "branch", "--show-current").stdout.strip() == original_branch
+    assert _run_git(action, "status", "--porcelain").stdout == ""
+
+
 def test_altare_network_error_warns_and_does_not_block_hourly(
     tmp_path, monkeypatch, capsys,
 ):
