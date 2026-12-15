@@ -24,6 +24,14 @@ for(const bad of [
   {...body,dateRanges:[{startDate:'2025-01-01',endDate:'2026-01-02'}]},
   {...body,limit:100000}, {...body,dimensionFilter:{filter:{fieldName:'other'}}}
 ]) assert.throws(()=>ctx.runTrafficReport(bad));
+const extended = {...body,dimensions:[{name:"hostName"}],metrics:[{name:"userEngagementDuration"}],
+  orderBys:[{metric:{metricName:"userEngagementDuration"},desc:true}],limit:100};
+const local = {filter:{fieldName:"hostName",stringFilter:{matchType:"FULL_REGEXP",value:"localhost|127[.]0[.]0[.]1",caseSensitive:false}}};
+assert.equal(ctx.runTrafficReport({...extended,dimensionFilter:{notExpression:local}}).trafficVersion,2);
+assert.throws(()=>ctx.runTrafficReport({...extended,dimensionFilter:{notExpression:{filter:{...local.filter,fieldName:"city"}}}}));
+assert.throws(()=>ctx.runTrafficReport({...extended,dimensions:[{name:"pageLocation"}]}));
+assert.throws(()=>ctx.runTrafficReport({...extended,limit:undefined}));
+assert.throws(()=>ctx.runTrafficReport({...extended,dateRanges:[{...body.dateRanges[0],key:"extra"}]}));
 property='';assert.throws(()=>ctx.runTrafficReport(body),/GA4_PROPERTY_ID/);
 assert.match(ctx.doGet().html,/apps-script/);
 assert.equal(fetched.url,'https://skytical.tech/assets/traffic-dashboard-app.html');

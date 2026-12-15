@@ -88,6 +88,48 @@
         <button id="more-pages" class="text-button" type="button" hidden>顯示更多網頁</button>
       </section>
     </div>
+    <section class="analysis" aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading">深入分析</h2>
+      <div class="analysis-controls">
+        <label>報表
+          <select id="analysis-kind">
+            <option value="quality">讀者互動品質與前期比較</option>
+            <option value="reading">新聞閱讀表現</option>
+            <option value="sessionSourceMedium">來源與媒介</option>
+            <option value="sessionDefaultChannelGroup">管道群組</option>
+            <option value="country">國家</option>
+            <option value="city">城市</option>
+            <option value="deviceCategory">裝置</option>
+            <option value="landingPage">到達網頁</option>
+            <option value="missing">404 與失效網址</option>
+            <option value="recovery">404 返回操作</option>
+            <option value="hostName">異常流量診斷 · 主機</option>
+            <option value="browser">瀏覽器</option>
+            <option value="operatingSystem">作業系統</option>
+            <option value="screenResolution">螢幕解析度</option>
+            <option value="language">語言</option>
+            <option value="newVsReturning">新訪客與回訪者</option>
+            <option value="hour">小時</option>
+            <option value="eventName">事件</option>
+          </select>
+        </label>
+        <label>篩選
+          <select id="analysis-filter">
+            <option value="">全部</option><option value="mobile">手機</option>
+            <option value="desktop">桌機</option><option value="tablet">平板</option>
+            <option value="local">本機主機</option><option value="withoutLocal">排除本機主機</option>
+            <option value="facebook">Facebook</option><option value="organic">Google 自然搜尋</option>
+          </select>
+        </label>
+        <button type="button" id="analysis-load" disabled>查詢</button>
+        <label>搜尋結果 <input type="search" id="analysis-search"></label>
+        <button type="button" id="analysis-sort">反向排序</button>
+      </div>
+      <p role="status" id="analysis-status">連接後按查詢讀取所選報表。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="深入分析結果">
+        <table><caption id="analysis-caption"></caption><thead id="analysis-head"></thead><tbody id="analysis-body"></tbody></table>
+      </div>
+    </section>
     <p class="footnote">日期以臺灣時間選取，GA4 依資源時區彙整。今天的數據尚未完整，處理也可能有延遲。來源占比以全部工作階段計算；網頁占比以全部瀏覽量計算。Facebook 依工作階段來源歸類，無法回溯追蹤程式安裝前的造訪。</p>
   </section>
   <footer class="footer"><span>{% if traffic_server_mode %}由你的 Google 帳號保護，授權由 Google 自動延續。{% else %}資料由瀏覽器直接讀取 GA4，需 Google 帳號授權。{% endif %}</span>{% if not traffic_server_mode %}<a href="draft/">私人補稿臺（備用）</a>{% endif %}</footer>

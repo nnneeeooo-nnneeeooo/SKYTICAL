@@ -95,7 +95,7 @@
       const url = new URL(value, "https://skytical.tech");
       if (url.origin !== "https://skytical.tech") return null;
       const decoded = decodeURIComponent(url.pathname);
-      if (/^\/(?:[a-z]{2}\/)?(?:m|u)(?:\/|$)/i.test(decoded)) return null;
+      if (/^\/(?:[a-z]{2}\/)?(?:m|u|admin)(?:\/|$)/i.test(decoded)) return null;
       return url.pathname;
     } catch (_) { return null; }
   }
@@ -154,11 +154,11 @@
     const y = top + h * (1 - row[key] / max);
     $("trend-plot").querySelectorAll(".chart-marker,.chart-dot").forEach(el => el.remove());
     svgNode("line", {x1:x, x2:x, y1:top, y2:top+h, class:"chart-marker"});
-    svgNode("circle", {cx:x, cy:y, r:4.5, class:"chart-dot"});
+    if (row[key] != null) svgNode("circle", {cx:x, cy:y, r:4.5, class:"chart-dot"});
     const label = fullDateFmt.format(utcDate(row.date));
-    $("chart-readout").replaceChildren(node("span", "muted", label), node("strong", "", fmt.format(row[key])), node("span", "muted", " " + metrics[key]));
+    $("chart-readout").replaceChildren(node("span", "muted", label), node("strong", "", display(row[key])), node("span", "muted", " " + metrics[key]));
     $("chart-day").value = String(chartIndex);
-    $("chart-day").setAttribute("aria-valuetext", label + "，" + metrics[key] + " " + fmt.format(row[key]));
+    $("chart-day").setAttribute("aria-valuetext", label + "，" + metrics[key] + " " + display(row[key]));
     $("chart-day-label").textContent = chartRows.length === 1 ? "當日數據" : "拖曳或用方向鍵逐日查看";
   }
   function drawTrend() {
@@ -168,10 +168,10 @@
     const width = Math.max(260, Math.round(bounds.width));
     const height = Math.max(160, Math.round(bounds.height || 216));
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-    const left = Math.min(76, Math.max(38, fmt.format(Math.max(0, ...chartRows.map(r => r[$("trend-metric").value]))).length * 8 + 12));
+    const left = Math.min(76, Math.max(38, fmt.format(Math.max(0, ...chartRows.map(r => r[$("trend-metric").value] ?? 0))).length * 8 + 12));
     const top = 16, w = width - left - 16, h = height - top - 32;
     const key = $("trend-metric").value;
-    const peak = Math.max(0, ...chartRows.map(r => r[key]));
+    const peak = Math.max(0, ...chartRows.map(r => r[key] ?? 0));
     const rough = (peak || 1) / 4, magnitude = Math.pow(10, Math.floor(Math.log10(rough)));
     const step = Math.max(1, [1, 2, 5, 10].map(n => n * magnitude).find(n => n >= rough));
     const max = (Math.floor(peak / step) + 1) * step;
@@ -184,15 +184,18 @@
     if (!chartRows.length) {
       svg.setAttribute("aria-label", "尚未連接 GA4，沒有流量數據"); return;
     }
+    const available = chartRows.filter(row => row[key] != null);
     const d = chartRows.map(function (r, i) {
+      if (r[key] == null) return "";
       const x = left + (chartRows.length === 1 ? w / 2 : i * w / (chartRows.length - 1));
-      return (i ? "L" : "M") + x.toFixed(2) + " " + (top + h * (1-r[key]/max)).toFixed(2);
+      return (i && chartRows[i-1][key] != null ? "L" : "M") + x.toFixed(2) + " " + (top + h * (1-r[key]/max)).toFixed(2);
     }).join(" ");
     svgNode("path", {d:d, class:"chart-line"});
     if (chartRows.length <= 7) chartRows.forEach(function (row, i) {
+      if (row[key] == null) return;
       const x = left + (chartRows.length === 1 ? w / 2 : i * w / (chartRows.length - 1));
       const y = top + h * (1 - row[key] / max);
-      svgNode("text", {x:x, y:y-9, class:"point-value", "text-anchor":i === 0 ? "start" : i === chartRows.length-1 ? "end" : "middle"}, fmt.format(row[key]));
+      svgNode("text", {x:x, y:y-9, class:"point-value", "text-anchor":i === 0 ? "start" : i === chartRows.length-1 ? "end" : "middle"}, display(row[key]));
     });
     const labels = Math.min(chartRows.length, width < 480 ? 3 : 5);
     for (let n = 0; n < labels; n++) {
@@ -200,8 +203,8 @@
       const x = left + (chartRows.length === 1 ? w / 2 : i * w / (chartRows.length - 1));
       svgNode("text", {x:x, y:height-5, "text-anchor":n === 0 ? "start" : n === labels-1 ? "end" : "middle"}, dateFmt.format(utcDate(chartRows[i].date)));
     }
-    const maxRow = chartRows.reduce((a,b) => b[key] > a[key] ? b : a);
-    svg.setAttribute("aria-label", metrics[key] + "每日趨勢，最高 " + fmt.format(maxRow[key]) + "，" + fullDateFmt.format(utcDate(maxRow.date)) + "。可使用下方日期滑桿或每日明細查看完整數據。");
+    const maxRow = available.reduce((a,b) => !a || b[key] > a[key] ? b : a, null);
+    svg.setAttribute("aria-label", !maxRow ? unavailable : metrics[key] + "每日趨勢，最高 " + fmt.format(maxRow[key]) + "，" + fullDateFmt.format(utcDate(maxRow.date)) + "。可使用下方日期滑桿或每日明細查看完整數據。");
     $("chart-day").disabled = false; $("chart-day").max = String(chartRows.length-1);
     displayPoint(chartIndex);
   }
@@ -209,7 +212,7 @@
     $("daily-rows").replaceChildren();
     chartRows.forEach(function (row) {
       const tr = node("tr");
-      [fullDateFmt.format(utcDate(row.date)), fmt.format(row.sessions), fmt.format(row.screenPageViews), fmt.format(row.activeUsers)].forEach(value => tr.appendChild(node("td", "", value)));
+      [fullDateFmt.format(utcDate(row.date)), display(row.sessions), display(row.screenPageViews), display(row.activeUsers)].forEach(value => tr.appendChild(node("td", "", value)));
       $("daily-rows").appendChild(tr);
     });
   }
@@ -218,13 +221,14 @@
     (report.rows || []).forEach(function (row) {
       const raw = row.dimensionValues[0].value;
       const date = raw.slice(0,4) + "-" + raw.slice(4,6) + "-" + raw.slice(6,8);
-      byDate.set(date, {date:date, sessions:numeric(row.metricValues[0].value), screenPageViews:numeric(row.metricValues[1].value), activeUsers:numeric(row.metricValues[2].value)});
+      const [sessions,screenPageViews,activeUsers] = values(row);
+      byDate.set(date, {date,sessions,screenPageViews,activeUsers});
     });
     const rows = [];
     // GA4 omits dates without events: fill the actual calendar, not categorical gaps.
     for (let time = utcDate(range.start).getTime(); time <= utcDate(range.end).getTime(); time += DAY) {
       const date = isoDate(new Date(time));
-      rows.push(byDate.get(date) || {date:date, sessions:0, screenPageViews:0, activeUsers:0});
+      rows.push(byDate.get(date) || {date:date, sessions:null, screenPageViews:null, activeUsers:null});
     }
     return rows;
   }
@@ -258,6 +262,9 @@
         accessToken = ""; authState("授權逾期", false);
         throw Error("Google 授權已過期，請按「連接 Google」重新登入。");
       }
+      if (response.status === 429 || response.status >= 500) {
+        throw Error("GA4 暫時忙碌或已達配額，請稍後再試。");
+      }
       const result = await response.json().catch(() => ({}));
       throw Error("GA4 讀取失敗：" + (result.error && result.error.message || "HTTP " + response.status) + "。請確認資源 ID、帳戶權限後再按更新。");
     }
@@ -265,6 +272,208 @@
   }
   const metric = name => ({name:name});
   const dimension = name => ({name:name});
+  // Load one breakdown at a time. Both transports use the same report definitions.
+  const totals = ["activeUsers", "newUsers", "sessions", "screenPageViews", "engagedSessions",
+    "engagementRate", "bounceRate", "userEngagementDuration", "eventCount"];
+  const totalLabels = ["活躍使用者", "新使用者", "工作階段", "瀏覽量", "有效互動工作階段",
+    "互動率", "跳出率", "總互動秒數", "事件數", "秒／活躍使用者", "秒／工作階段",
+    "瀏覽量／工作階段", "事件／活躍使用者"];
+  const unavailable = "尚無資料";
+  const decimal = new Intl.NumberFormat("zh-TW", {maximumFractionDigits:2});
+  const divide = (a,b) => a != null && b > 0 ? a / b : null;
+  const display = (value, rate = false) => value == null ? unavailable :
+    (rate ? percent : decimal).format(value);
+  function values(row) {
+    return (row?.metricValues || []).map(item => {
+      const raw = item.value;
+      return raw != null && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : null;
+    });
+  }
+  function indicators(report) {
+    const data = values(report.rows?.[0]);
+    return [...totals.map((_, i) => data[i]), divide(data[7], data[0]), divide(data[7], data[2]),
+      divide(data[3], data[2]), divide(data[8], data[0])];
+  }
+  function fixedFilter(fieldName, value, matchType = "EXACT") {
+    return {filter:{fieldName, stringFilter:{matchType, value, caseSensitive:false}}};
+  }
+  const local = fixedFilter("hostName","localhost|127[.]0[.]0[.]1","FULL_REGEXP");
+  const segments = {
+    local, withoutLocal:{notExpression:local},
+    facebook:fixedFilter("sessionSource", "facebook|(^|[.])fb([./]|$)", "PARTIAL_REGEXP"),
+    organic:fixedFilter("sessionSourceMedium", "google / organic"),
+    missing:fixedFilter("pageTitle", "SKYTICAL — 404"),
+    reading:fixedFilter("pagePath", "^/(en/)?news/[^/]+/$", "FULL_REGEXP")
+  };
+  const breakdownCache = new Map();
+  let analysisRows = [], analysisBusy = false, analysisVersion = 0;
+  function renderAnalysis() {
+    const query = $("analysis-search").value.trim().toLowerCase();
+    const matches = analysisRows.filter(row => row[0].toLowerCase().includes(query));
+    const body = $("analysis-body");
+    body.replaceChildren();
+    for (const row of matches) {
+      const tr = node("tr");
+      row.forEach(value => tr.append(node("td", "", value)));
+      body.append(tr);
+    }
+    if (!matches.length) {
+      const tr = node("tr");
+      tr.append(node("td", "", unavailable));
+      body.append(tr);
+    }
+  }
+  function analysisTable(headers, rows, caption) {
+    const tr = node("tr");
+    headers.forEach(label => tr.append(node("th", "", label)));
+    $("analysis-head").replaceChildren(tr);
+    $("analysis-caption").textContent = caption;
+    analysisRows = rows;
+    renderAnalysis();
+  }
+  function previousRange(range) {
+    const end = utcDate(range.start).getTime() - DAY;
+    const start = end - (utcDate(range.end) - utcDate(range.start));
+    return {start:isoDate(new Date(start)), end:isoDate(new Date(end))};
+  }
+  function eventRows(report, recovery) {
+    const counts = new Map((report.rows || []).map(row => [row.dimensionValues[0].value, values(row)[0]]));
+    const names = recovery ? ["page_not_found","recovery_click"] :
+      ["page_view","article_read_start","article_read_25","article_read_50","article_read_75",
+       "article_read_complete","article_engaged_15s","article_engaged_30s","article_engaged_60s","related_article_click"];
+    return names.map((name,i) => {
+      const base = i > 1 ? "article_read_start" : names[0];
+      return [name, display(counts.get(name)), i ? base : "—",
+        i ? display(divide(counts.get(name), counts.get(base)), true) : "—"];
+    });
+  }
+  function diagnose(group,label,data) {
+    if (group === "hostName" && ["localhost","127.0.0.1"].includes(label)) return "本機主機";
+    const [sessions,,rate,views,duration] = data;
+    if (sessions >= 100 && rate != null && rate < .05 && views != null && duration != null &&
+        Math.abs(views / sessions - 1) <= .1 && duration / sessions < 2) {
+      return "待查，低互動且每次瀏覽接近一頁";
+    }
+    if (group === "hostName" && label !== "skytical.tech") return "待查，非正式主機";
+    return "原始資料";
+  }
+  function analysisConfig() {
+    const kind = $("analysis-kind").value;
+    const fixed = ["reading","missing","recovery"].includes(kind);
+    $("analysis-filter").disabled = fixed;
+    return {kind, segment:fixed ? "" : $("analysis-filter").value};
+  }
+  async function loadAnalysis() {
+    if (!snapshot?.extended || analysisBusy || refreshBusy) return;
+    const {kind,segment} = analysisConfig();
+    const range = snapshot.range;
+    const owner = $("property-id").value.trim();
+    if (owner !== snapshot.owner || (!serverMode && (!accessToken || Date.now() >= tokenExpires))) {
+      $("analysis-status").textContent = "請先更新總覽或重新連接 Google。";
+      return;
+    }
+    const version = ++analysisVersion;
+    const period = revision;
+    const current = () => version === analysisVersion && period === revision &&
+      snapshot?.range === range && owner === $("property-id").value.trim();
+    const filter = segments[kind] || segments[segment] || (segment && fixedFilter("deviceCategory",segment));
+    const warnings = new Set();
+    let asOf = Date.now();
+    async function query(dates, names, group, condition = filter) {
+      const body = {dateRanges:[{startDate:dates.start,endDate:dates.end}], metrics:names.map(metric)};
+      if (group) Object.assign(body,{dimensions:[dimension(group)], limit:100,
+        orderBys:[{metric:{metricName:names[0]},desc:true}]});
+      if (condition) body.dimensionFilter = condition;
+      const cacheKey = JSON.stringify([owner,body]);
+      let item = breakdownCache.get(cacheKey);
+      if (!item || Date.now() - item.at >= 300000) {
+        const result = await runReport(owner,body);
+        if (!current()) throw Error("日期已變更");
+        item = {result,at:Date.now()};
+        if (breakdownCache.size >= 24) breakdownCache.delete(breakdownCache.keys().next().value);
+        breakdownCache.set(cacheKey,item);
+      }
+      asOf = Math.min(asOf,item.at);
+      const {metadata = {},rowCount,rows = []} = item.result;
+      if (dates.end >= today()) warnings.add("當日資料仍在處理中");
+      if (metadata.subjectToThresholding) warnings.add("可能受隱私門檻影響");
+      if (metadata.samplingMetadatas?.length) warnings.add("含抽樣資料");
+      if (metadata.dataLossFromOtherRow) warnings.add("部分維度合併為其他");
+      if (rowCount > rows.length) warnings.add("只顯示前 " + rows.length + " 筆，共 " + rowCount + " 筆");
+      return item.result;
+    }
+    analysisBusy = true;
+    $("analysis-load").disabled = true;
+    $("analysis-status").textContent = "讀取中…";
+    try {
+      let headers, rows;
+      if (kind === "quality") {
+        const prior = previousRange(range);
+        const now = indicators(await query(range,totals));
+        const before = indicators(await query(prior,totals));
+        headers = ["全期指標", "本期", rangeLabel(prior), "前期變化"];
+        rows = totalLabels.map((label,i) => {
+          const rate = i === 5 || i === 6;
+          const ratio = divide(now[i],before[i]);
+          return [label, display(now[i],rate), display(before[i],rate), display(ratio == null ? null : ratio-1,true)];
+        });
+        if (!segment) {
+          for (const [key,label] of [["organic","Google 自然搜尋工作階段"],["missing","404 瀏覽量"]]) {
+            const metricName = key === "organic" ? "sessions" : "screenPageViews";
+            const count = values((await query(range,[metricName],null,segments[key])).rows?.[0])[0];
+            rows.push([label,display(count),"—","—"]);
+            if (key === "missing") rows.push(["404 占瀏覽量", display(divide(count,now[3]),true),"—","—"]);
+          }
+        }
+      } else if (kind === "reading" || kind === "recovery") {
+        const events = await query(range,["eventCount"],"eventName");
+        headers = ["事件", "次數", "分母事件", "次數比"];
+        rows = eventRows(events,kind === "recovery");
+        warnings.add("次數比可超過 100%，無法確認個別工作階段完成閱讀或成功返回");
+      } else {
+        const countOnly = kind === "missing" || kind === "eventName";
+        const names = countOnly ? [kind === "missing" ? "screenPageViews" : "eventCount"] :
+          ["sessions","engagedSessions","engagementRate","screenPageViews","userEngagementDuration"];
+        const group = kind === "missing" ? "pagePath" : kind;
+        const report = await query(range,names,group);
+        const total = values((await query(range,[names[0]])).rows?.[0])[0];
+        headers = [group,names[0],"占篩選總量"];
+        if (!countOnly) headers.push("有效工作階段","互動率","瀏覽量","秒／工作階段","診斷");
+        rows = [];
+        for (const row of report.rows || []) {
+          let label = row.dimensionValues[0].value;
+          if (["pagePath","landingPage"].includes(group)) label = safePath(label);
+          if (!label) continue;
+          const data = values(row);
+          const cells = [label,display(data[0]),display(divide(data[0],total),true)];
+          if (!countOnly) {
+            const seconds = divide(data[4],data[0]);
+            const signal = diagnose(group,label,data);
+            cells.push(display(data[1]),display(data[2],true),display(data[3]),display(seconds),signal);
+          }
+          rows.push(cells);
+        }
+        if (kind === "missing") warnings.add("舊資料依頁名查詢，新資料統一使用 /404.html");
+        if (!countOnly) warnings.add("診斷僅供交叉比對，保留全部原始資料");
+      }
+      if (!current()) return;
+      const caption = [rangeLabel(range),$("analysis-kind").selectedOptions?.[0]?.text || kind,
+        segment && $("analysis-filter").selectedOptions?.[0]?.text,new Date(asOf).toLocaleString("zh-TW")].filter(Boolean).join(" · ");
+      analysisTable(headers,rows,caption);
+      $("analysis-status").textContent = [...warnings].join("。") || "已讀取 GA4 報表";
+    } catch (error) {
+      if (current()) $("analysis-status").textContent = "深入分析讀取失敗，保留上次結果。" + error.message;
+    } finally {
+      analysisBusy = false;
+      $("analysis-load").disabled = !snapshot?.extended;
+    }
+  }
+  $("analysis-kind").addEventListener("change", () => { analysisVersion++; analysisConfig(); });
+  $("analysis-filter").addEventListener("change", () => { analysisVersion++; });
+  $("analysis-load").addEventListener("click", loadAnalysis);
+  $("analysis-search").addEventListener("input", renderAnalysis);
+  $("analysis-sort").addEventListener("click", () => { analysisRows.reverse(); renderAnalysis(); });
+
   async function refresh() {
     if (refreshBusy) { refreshAgain = true; return; }
     if (!accessToken && !serverMode) return;
@@ -290,12 +499,19 @@
       const v = overview.rows && overview.rows[0] ? overview.rows[0].metricValues : [];
       const get = i => v[i] ? numeric(v[i].value) : 0;
       const fb = facebook.rows && facebook.rows[0] ? numeric(facebook.rows[0].metricValues[0].value) : 0;
-      snapshot = {range:range, sessions:get(1), views:get(2),
+      snapshot = {range:range, owner:property, extended:!serverMode || overview.trafficVersion >= 2, sessions:get(1), views:get(2),
         sources:(sources.rows || []).map(r => ({label:r.dimensionValues[0].value, count:numeric(r.metricValues[0].value)})),
         pages:(pages.rows || []).map(r => ({path:safePath(r.dimensionValues[0].value), count:numeric(r.metricValues[0].value)})).filter(r => r.path)};
       $("kpi-users").textContent = fmt.format(get(0)); $("kpi-sessions").textContent = fmt.format(get(1));
       $("kpi-views").textContent = fmt.format(get(2)); $("kpi-engagement").textContent = percent.format(get(3)); $("kpi-facebook").textContent = fmt.format(fb);
-      $("facebook-share").textContent = get(1) ? "占所有到訪 " + percent.format(fb/get(1)) : "所選期間沒有到訪";
+      $("analysis-load").disabled = !snapshot.extended;
+      $("analysis-status").textContent = snapshot.extended ? "按查詢更新深入分析，表格日期以標題為準。" :
+        "目前 Apps Script 僅支援總覽，請更新私人部署至第 2 版。";
+      ["users","sessions","views","engagement"].forEach((id,i) => {
+        if (values(overview.rows?.[0])[i] == null) $("kpi-" + id).textContent = unavailable;
+      });
+      if (values(facebook.rows?.[0])[0] == null) $("kpi-facebook").textContent = unavailable;
+      $("facebook-share").textContent = values(facebook.rows?.[0])[0] == null || values(overview.rows?.[0])[1] == null ? unavailable : get(1) ? "占所有到訪 " + percent.format(fb/get(1)) : "所選期間沒有到訪";
       chartRows = normalizeTrend(trend, range); chartIndex = chartRows.length-1;
       drawTrend(); renderDaily(); renderRankings();
       const top = snapshot.sources[0];

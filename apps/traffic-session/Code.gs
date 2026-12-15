@@ -20,7 +20,8 @@ function runTrafficReport(body) {
   const property = PropertiesService.getScriptProperties().getProperty('GA4_PROPERTY_ID') || '';
   if (!/^[0-9]{5,20}$/.test(property)) throw new Error('請在指令碼屬性設定 GA4_PROPERTY_ID。');
   validateTrafficRequest_(body);
-  return JSON.parse(JSON.stringify(AnalyticsData.Properties.runReport(body, 'properties/' + property)));
+  const result = AnalyticsData.Properties.runReport(body, 'properties/' + property);
+  return Object.assign(JSON.parse(JSON.stringify(result)), {trafficVersion: 2});
 }
 
 function validateTrafficRequest_(body) {
@@ -29,19 +30,31 @@ function validateTrafficRequest_(body) {
   const range = body.dateRanges && body.dateRanges[0];
   if (!range || !Array.isArray(body.dateRanges) || body.dateRanges.length !== 1) throw new Error('請提供一組日期。');
   const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
-  if (!validDate(range.startDate) || !validDate(range.endDate)) throw new Error('日期格式不正確。');
+  if (Object.keys(range).length !== 2 || !validDate(range.startDate) || !validDate(range.endDate)) throw new Error('日期格式不正確。');
   const span = Date.parse(range.endDate) - Date.parse(range.startDate);
   if (span < 0 || span >= 366 * 86400000) throw new Error('每次最多可查看 366 天。');
-  const metrics = new Set(['activeUsers','sessions','screenPageViews','engagementRate']);
-  const dimensions = new Set(['date','sessionSourceMedium','pagePath']);
-  if (!Array.isArray(body.metrics) || !body.metrics.length || body.metrics.length > 4 || body.metrics.some(m => !m || !metrics.has(m.name) || Object.keys(m).length !== 1)) throw new Error('不支援的統計指標。');
-  if (body.dimensions && (!Array.isArray(body.dimensions) || body.dimensions.length > 1 || body.dimensions.some(d => !d || !dimensions.has(d.name) || Object.keys(d).length !== 1))) throw new Error('不支援的統計維度。');
+  const metrics = new Set(['activeUsers','sessions','screenPageViews','engagementRate',
+    'newUsers','engagedSessions','bounceRate','userEngagementDuration','eventCount']);
+  const dimensions = new Set(['date','sessionSourceMedium','pagePath','country','deviceCategory',
+    'landingPage','hostName','eventName','browser','operatingSystem','sessionDefaultChannelGroup',
+    'screenResolution','language','city','newVsReturning','hour']);
+  if (!Array.isArray(body.metrics) || !body.metrics.length || body.metrics.length > 9 || body.metrics.some(m => !m || !metrics.has(m.name) || Object.keys(m).length !== 1)) throw new Error('不支援的統計指標。');
+  if (body.dimensions !== undefined && (!Array.isArray(body.dimensions) || body.dimensions.length > 1 || body.dimensions.some(d => !d || !dimensions.has(d.name) || Object.keys(d).length !== 1))) throw new Error('不支援的統計維度。');
   if (body.limit !== undefined && (!Number.isInteger(body.limit) || body.limit < 1 || body.limit > 366)) throw new Error('資料筆數超出限制。');
-  if (body.dimensionFilter) {
+  if (body.dimensions && body.dimensions.length && !body.limit) throw new Error('請限制資料筆數。');
+  if (body.dimensionFilter !== undefined) {
     const expected = {filter:{fieldName:'sessionSource',stringFilter:{matchType:'PARTIAL_REGEXP',value:'facebook|(^|[.])fb([./]|$)',caseSensitive:false}}};
-    if (trafficShape_(body.dimensionFilter) !== trafficShape_(expected)) throw new Error('不支援的來源篩選。');
+    const fixed = (fieldName, value, matchType = 'EXACT') =>
+      ({filter:{fieldName, stringFilter:{matchType, value, caseSensitive:false}}});
+    const local = fixed('hostName', 'localhost|127[.]0[.]0[.]1', 'FULL_REGEXP');
+    const filters = [expected, local, {notExpression:local}, fixed('pageTitle', 'SKYTICAL — 404'),
+      fixed('sessionSourceMedium', 'google / organic'),
+      fixed('pagePath', '^/(en/)?news/[^/]+/$', 'FULL_REGEXP'),
+      ...['mobile','desktop','tablet'].map(value => fixed('deviceCategory', value))];
+    if (!filters.some(filter => trafficShape_(body.dimensionFilter) === trafficShape_(filter))) throw new Error('不支援的來源篩選。');
   }
-  if (body.orderBys && (!Array.isArray(body.orderBys) || body.orderBys.length > 1 || body.orderBys.some(order => {
+  if (body.orderBys !== undefined && (!Array.isArray(body.orderBys) || body.orderBys.length > 1 || body.orderBys.some(order => {
+    if (!order || (order.dimension && (!body.dimensions || body.dimensions[0]?.name !== 'date'))) return true;
     const expected = order.dimension ? {dimension:{dimensionName:'date'}} : {metric:{metricName:body.metrics[0].name},desc:true};
     return trafficShape_(order) !== trafficShape_(expected);
   }))) throw new Error('不支援的排序。');
