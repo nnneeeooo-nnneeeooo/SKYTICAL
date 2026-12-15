@@ -317,7 +317,15 @@
   }
   sevBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      applyIncidentFilter(b.dataset.filterSev, b);
+      var filter = b.dataset.filterSev;
+      applyIncidentFilter(filter, b);
+      // A shareable filter changes this entry only, without a virtual navigation.
+      var url = new URL(window.location.href);
+      if (filter === "all") url.searchParams.delete("filter");
+      else url.searchParams.set("filter", filter);
+      if (url.href !== window.location.href) {
+        History.prototype.replaceState.call(window.history, window.history.state, "", url.href);
+      }
     });
   });
   if (sevBtns.length) {

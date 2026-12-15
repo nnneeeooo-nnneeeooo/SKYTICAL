@@ -6,7 +6,7 @@ hourly、briefing、manual-article-deploy、radar-snapshot 在 main 正式建站
 
 1. 隔離測試使用 `node tests/test_analytics.js` 和 `python tests/browser/reader_check.py`。檢查佇列、時間與外部請求，測試瀏覽器不傳送 GA 資料。
 2. 正式確認由擁有者在 Google Tag Assistant 接上公開文章，開啟 GA4 管理 → 資料顯示 → DebugView，選本機裝置。記下測試時段。確認單次載入只有一筆初始 page_view，逐字輸入、事故分類、開關公告均無額外 page_view，提交搜尋到結果頁才有新瀏覽。檢查 collect 的 dl、dr、en，確認沒有搜尋詞、私人路徑或權杖。只用無敏感內容的測試詞。
-3. 管理 → 資料串流 → 網站串流 → 加強型評估 → 齒輪。檢視「網頁瀏覽」進階選項的瀏覽器記錄變更與「網站搜尋」參數。站內公開頁已移除搜尋及分類的 replaceState。若仍發生額外瀏覽，先定位標籤再由擁有者關閉歷程變更追蹤，保留網頁載入。若自動網站搜尋仍傳送 q，關閉自動網站搜尋，沿用下列匿名事件。再以 DebugView 複驗。
+3. 管理 → 資料串流 → 網站串流 → 加強型評估 → 齒輪。檢視「網頁瀏覽」進階選項的瀏覽器記錄變更與「網站搜尋」參數。搜尋逐字輸入只更新結果。事故分類按下後才以原生 replaceState 同步目前網址，選全部會移除 filter。若仍發生額外瀏覽，先定位標籤再由擁有者關閉歷程變更追蹤，保留網頁載入。若自動網站搜尋仍傳送 q，關閉自動網站搜尋，沿用下列匿名事件。再以 DebugView 複驗。
 4. 事件名稱和標準指標即可使用。若需依格式、主題、404 語言或返回類型細分，在管理 → 自訂定義建立事件範圍維度 article_format、topic_slug、language_group、destination。無需自訂指標或重要事件。啟用日以首次成功發布本版的 Pages 時間及 DebugView 首筆為準，依資源時區記錄，啟用前顯示尚無資料。
 
 ## 事件字典

@@ -51,6 +51,13 @@ def check(site):
                         page.keyboard.press("Escape")
                         page.locator(".mobile-search-toggle").click()
                         assert page.locator("#news-search-input").is_visible()
+        page.goto(base + "incidents/?filter=week")
+        page.locator('[data-filter-sev="all"]').click()
+        assert page.url == base + "incidents/"
+        page.reload()
+        assert page.locator('[data-filter-sev="all"]').get_attribute("aria-pressed") == "true"
+        page.locator('[data-filter-sev="week"]').click()
+        assert page.url.endswith("/incidents/?filter=week")
         assert not errors, errors
         assert not any("googletagmanager" in url or "google-analytics" in url for url in external)
         browser.close()
