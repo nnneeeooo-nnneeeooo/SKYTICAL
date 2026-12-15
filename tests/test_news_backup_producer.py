@@ -1,4 +1,5 @@
 """Verify backup news producer invariants without calling live models or GitHub."""
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -37,6 +38,35 @@ def _ok(stdout: str = "", stderr: str = "") -> subprocess.CompletedProcess:
 
 def _fail(rc: int = 1, stderr: str = "boom") -> subprocess.CompletedProcess:
     return subprocess.CompletedProcess(args=[], returncode=rc, stdout="", stderr=stderr)
+
+
+def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args],
+        cwd=repo,
+        env=dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null"),
+        check=True,
+        text=True,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+
+
+def _offline_failure_fixture(tmp_path: Path):
+    repo = tmp_path / "offline-repo"
+    (repo / "data").mkdir(parents=True)
+    ledger_path = repo / "data" / "paid-budget.json"
+    ledger_path.write_bytes(
+        b'{"schemaVersion":1,"days":{},"months":{},"reservations":{}}\n',
+    )
+    (repo / "data" / "news.json").write_text('{"existing":true}\n', encoding="utf-8")
+    _git(repo, "init", "--quiet", "--initial-branch=main")
+    _git(repo, "config", "user.name", "Offline recovery test")
+    _git(repo, "config", "user.email", "offline@example.invalid")
+    _git(repo, "add", "data")
+    _git(repo, "commit", "--quiet", "-m", "seed offline recovery")
+    return repo, _git(repo, "rev-parse", "HEAD").stdout.strip()
 
 
 def test_produce_backup_runs_stages_audits_and_packs_publishable_zip(tmp_path, monkeypatch):
@@ -225,3 +255,69 @@ def test_offline_production_commits_data_locally_without_github_or_budget_sync(t
     assert not any("data_merge" in command or "paid_budget_sync" in command for command in joined)
     assert not any("renew" in command for command in joined)
     assert all("GH_TOKEN" not in key for command in commands for key in command)
+
+
+@pytest.mark.parametrize(
+    "failure_stage",
+    ("pipeline/image_qa.py", "tests/test_recent_image_quality.py"),
+    ids=("before-local-commit", "after-local-commit"),
+)
+def test_offline_failure_rolls_back_news_and_keeps_paid_budget(
+    tmp_path, failure_stage,
+):
+    repo, pre_head = _offline_failure_fixture(tmp_path)
+    ledger_path = repo / "data" / "paid-budget.json"
+    spent_ledger = (
+        b'{"schemaVersion":1,"days":{"2026-12-10":{"total":10,"draft":10}},'
+        b'"months":{"2026-12":{"total":10,"draft":10}},"reservations":{}}\n'
+    )
+
+    def runner(cmd, *, cwd, env):
+        args = list(cmd)
+        if args[0] == "git":
+            return producer._default_runner(args, cwd=cwd, env=env)
+        if len(args) > 1 and args[1] == "pipeline/write.py":
+            ledger_path.write_bytes(spent_ledger)
+            (repo / "data" / "news.json").write_text(
+                '{"rejected":true}\n', encoding="utf-8",
+            )
+            (repo / "data" / "rejected-news.json").write_text(
+                '{"rejected":true}\n', encoding="utf-8",
+            )
+        if len(args) > 1 and args[1] == failure_stage:
+            return _fail(1, "forced offline audit failure")
+        return _ok()
+
+    archive_dir = tmp_path / "archives"
+    archive_dir.mkdir()
+    with pytest.raises(producer.BackupProductionError, match="forced offline audit failure"):
+        producer.produce_backup(
+            SLOT,
+            archive_dir / "failed-outage.zip",
+            root=repo,
+            offline=True,
+            env=dict(
+                os.environ,
+                AVWIRE_PAID_BUDGET_ENABLED="true",
+                GIT_CONFIG_GLOBAL="/dev/null",
+            ),
+            python_exe="python",
+            runner=runner,
+            sleep=lambda _: None,
+        )
+
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    assert _git(repo, "rev-parse", "HEAD^").stdout.strip() == pre_head
+    assert _git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").stdout.splitlines() == [
+        "data/paid-budget.json",
+    ]
+    assert _git(repo, "log", "-1", "--format=%s").stdout.strip().startswith(
+        "outage paid budget update ",
+    )
+    assert ledger_path.read_bytes() == spent_ledger
+    assert (repo / "data" / "news.json").read_text(encoding="utf-8") == (
+        '{"existing":true}\n'
+    )
+    assert not (repo / "data" / "rejected-news.json").exists()
+    assert _git(repo, "status", "--porcelain").stdout == ""
+    assert head != pre_head

@@ -393,6 +393,64 @@ def _commit_data_locally(
         raise BackupProductionError("git diff --cached failed while staging data")
 
 
+def _restore_offline_data_after_failure(
+    root: Path,
+    pre_head: str,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+) -> None:
+    ledger_path = root / "data" / "paid-budget.json"
+    ledger_bytes = ledger_path.read_bytes() if ledger_path.is_file() else None
+    _run_checked(
+        runner,
+        ["git", "reset", "--hard", pre_head],
+        cwd=root,
+        env=env,
+        label="git reset offline data",
+    )
+    _run_checked(
+        runner,
+        ["git", "clean", "-fd", "data"],
+        cwd=root,
+        env=env,
+        label="git clean offline data",
+    )
+    if ledger_bytes is None:
+        return
+
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    ledger_path.write_bytes(ledger_bytes)
+    _run_checked(
+        runner,
+        ["git", "add", "--", "data/paid-budget.json"],
+        cwd=root,
+        env=env,
+        label="git add outage paid budget",
+    )
+    diff = runner(
+        [
+            "git", "diff", "--cached", "--quiet", pre_head,
+            "--", "data/paid-budget.json",
+        ],
+        cwd=root,
+        env=env,
+    )
+    if diff.returncode == 1:
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        _run_checked(
+            runner,
+            [
+                "git", "commit", "-q", "-m", f"outage paid budget update {stamp}",
+                "--", "data/paid-budget.json",
+            ],
+            cwd=root,
+            env=env,
+            label="git commit outage paid budget",
+        )
+    elif diff.returncode != 0:
+        raise BackupProductionError("git diff failed while preserving outage paid budget")
+
+
 def produce_backup(
     slot: str,
     archive_path: Path | str,
@@ -438,6 +496,16 @@ def produce_backup(
     )
     if status.stdout.strip():
         raise BackupProductionError("working tree must be clean before backup production")
+
+    pre_head = None
+    if offline:
+        pre_head = _run_checked(
+            runner,
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            env=run_env,
+            label="record offline backup head",
+        ).stdout.strip()
 
     if owner and not offline:
         GitRefRunLock.from_repository(repo_root).renew(slot, owner)
@@ -535,8 +603,15 @@ def produce_backup(
             pushed=pushed,
         )
     except Exception:
-        runner(["git", "checkout", "--", "data"], cwd=repo_root, env=run_env)
-        runner(["git", "clean", "-fd", "data"], cwd=repo_root, env=run_env)
+        if offline:
+            if not pre_head:
+                raise BackupProductionError("could not restore offline data without its original HEAD")
+            _restore_offline_data_after_failure(
+                repo_root, pre_head, run_env, runner,
+            )
+        else:
+            runner(["git", "checkout", "--", "data"], cwd=repo_root, env=run_env)
+            runner(["git", "clean", "-fd", "data"], cwd=repo_root, env=run_env)
         raise
     finally:
         if budget_refreshed:
