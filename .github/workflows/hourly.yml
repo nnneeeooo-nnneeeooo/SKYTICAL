@@ -126,6 +126,17 @@ jobs:
 
       - run: pip install -r requirements.txt pytest
 
+      - name: Recover Altare outage backlog
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          SKYTICAL_ALTARE_PUBLISH_URL: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_URL }}
+          SKYTICAL_ALTARE_PUBLISH_TOKEN: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_TOKEN }}
+        run: |
+          git config user.name "skytical-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python pipeline/news_backup_recover.py --root "$GITHUB_WORKSPACE"
+
       - name: Test public commit summary privacy
         run: python tests/test_changelog.py
 
@@ -524,4 +535,3 @@ jobs:
         env:
           SLOT: ${{ needs.update.outputs.slot }}
         run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase publish_failed
-

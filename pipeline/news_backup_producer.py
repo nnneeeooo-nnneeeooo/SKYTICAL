@@ -373,6 +373,84 @@ def _push_data_with_retry(
     raise BackupProductionError(f"data commit could not be pushed to origin/{branch}")
 
 
+def _commit_data_locally(
+    root: Path,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+) -> None:
+    _run_checked(runner, ["git", "add", "data"], cwd=root, env=env, label="git add data")
+    diff = runner(["git", "diff", "--cached", "--quiet"], cwd=root, env=env)
+    if diff.returncode == 1:
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        _run_checked(
+            runner,
+            ["git", "commit", "-q", "-m", f"outage backup update {stamp}"],
+            cwd=root,
+            env=env,
+            label="git commit data",
+        )
+    elif diff.returncode != 0:
+        raise BackupProductionError("git diff --cached failed while staging data")
+
+
+def _restore_offline_data_after_failure(
+    root: Path,
+    pre_head: str,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+) -> None:
+    ledger_path = root / "data" / "paid-budget.json"
+    ledger_bytes = ledger_path.read_bytes() if ledger_path.is_file() else None
+    _run_checked(
+        runner,
+        ["git", "reset", "--hard", pre_head],
+        cwd=root,
+        env=env,
+        label="git reset offline data",
+    )
+    _run_checked(
+        runner,
+        ["git", "clean", "-fd", "data"],
+        cwd=root,
+        env=env,
+        label="git clean offline data",
+    )
+    if ledger_bytes is None:
+        return
+
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    ledger_path.write_bytes(ledger_bytes)
+    _run_checked(
+        runner,
+        ["git", "add", "--", "data/paid-budget.json"],
+        cwd=root,
+        env=env,
+        label="git add outage paid budget",
+    )
+    diff = runner(
+        [
+            "git", "diff", "--cached", "--quiet", pre_head,
+            "--", "data/paid-budget.json",
+        ],
+        cwd=root,
+        env=env,
+    )
+    if diff.returncode == 1:
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        _run_checked(
+            runner,
+            [
+                "git", "commit", "-q", "-m", f"outage paid budget update {stamp}",
+                "--", "data/paid-budget.json",
+            ],
+            cwd=root,
+            env=env,
+            label="git commit outage paid budget",
+        )
+    elif diff.returncode != 0:
+        raise BackupProductionError("git diff failed while preserving outage paid budget")
+
+
 def produce_backup(
     slot: str,
     archive_path: Path | str,
@@ -383,6 +461,7 @@ def produce_backup(
     staging_noindex: bool = False,
     push_data: bool = True,
     sync_budget: bool = True,
+    offline: bool = False,
     python_exe: str = sys.executable,
     env: dict[str, str] | None = None,
     runner: Callable[..., subprocess.CompletedProcess] = _default_runner,
@@ -404,6 +483,13 @@ def produce_backup(
     run_env.setdefault("AVWIRE_FREE_FIRST", "true")
     run_env.setdefault("NEWS_WEB_SEARCH", "true")
     run_env.setdefault("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS", "true")
+    offline = offline or run_env.get("SKYTICAL_BACKUP_OFFLINE") == "1"
+    if offline:
+        run_env["SKYTICAL_BACKUP_OFFLINE"] = "1"
+        run_env.setdefault("GIT_AUTHOR_NAME", "skytical-bot")
+        run_env.setdefault("GIT_AUTHOR_EMAIL", "bot@users.noreply.github.com")
+        run_env.setdefault("GIT_COMMITTER_NAME", run_env["GIT_AUTHOR_NAME"])
+        run_env.setdefault("GIT_COMMITTER_EMAIL", run_env["GIT_AUTHOR_EMAIL"])
 
     status = _run_checked(
         runner, ["git", "status", "--porcelain"], cwd=repo_root, env=run_env, label="git status"
@@ -411,22 +497,35 @@ def produce_backup(
     if status.stdout.strip():
         raise BackupProductionError("working tree must be clean before backup production")
 
-    if owner:
+    pre_head = None
+    if offline:
+        pre_head = _run_checked(
+            runner,
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            env=run_env,
+            label="record offline backup head",
+        ).stdout.strip()
+
+    if owner and not offline:
         GitRefRunLock.from_repository(repo_root).renew(slot, owner)
 
     budget_active = (
-        sync_budget
+        not offline
+        and sync_budget
         and run_env.get("AVWIRE_PAID_BUDGET_ENABLED") == "true"
         and bool(run_env.get("GH_TOKEN"))
     )
-    if sync_budget and run_env.get("AVWIRE_PAID_BUDGET_ENABLED") == "true" and not run_env.get("GH_TOKEN"):
+    if (not offline and sync_budget
+            and run_env.get("AVWIRE_PAID_BUDGET_ENABLED") == "true"
+            and not run_env.get("GH_TOKEN")):
         raise BackupProductionError(
             "GH_TOKEN is required for shared paid budget sync when AVWIRE_PAID_BUDGET_ENABLED=true"
         )
 
     budget_refreshed = False
     try:
-        if push_data:
+        if push_data and not offline:
             _run_checked(
                 runner,
                 ["git", "pull", "--ff-only", "origin", branch],
@@ -463,7 +562,10 @@ def produce_backup(
                 label="paid_budget_sync persist",
             )
 
-        _commit_and_replay_data(repo_root, branch, python_exe, run_env, runner, sleep)
+        if offline:
+            _commit_data_locally(repo_root, run_env, runner)
+        else:
+            _commit_and_replay_data(repo_root, branch, python_exe, run_env, runner, sleep)
 
         for stage in BUILD_STAGES:
             _run_checked(
@@ -488,7 +590,7 @@ def produce_backup(
             repo_root / "site", archive, staging_noindex=staging_noindex
         )
         pushed = False
-        if push_data:
+        if push_data and not offline:
             pushed = _push_data_with_retry(
                 repo_root, branch, python_exe, run_env, runner, sleep
             )
@@ -501,8 +603,15 @@ def produce_backup(
             pushed=pushed,
         )
     except Exception:
-        runner(["git", "checkout", "--", "data"], cwd=repo_root, env=run_env)
-        runner(["git", "clean", "-fd", "data"], cwd=repo_root, env=run_env)
+        if offline:
+            if not pre_head:
+                raise BackupProductionError("could not restore offline data without its original HEAD")
+            _restore_offline_data_after_failure(
+                repo_root, pre_head, run_env, runner,
+            )
+        else:
+            runner(["git", "checkout", "--", "data"], cwd=repo_root, env=run_env)
+            runner(["git", "clean", "-fd", "data"], cwd=repo_root, env=run_env)
         raise
     finally:
         if budget_refreshed:
@@ -515,8 +624,8 @@ def produce_backup(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slot", help="UTC :45 publication slot, e.g. 2026-12-10T06:45Z")
-    parser.add_argument("archive", type=Path, help="new output ZIP path")
+    parser.add_argument("slot", nargs="?", help="UTC :45 publication slot, e.g. 2026-12-10T06:45Z")
+    parser.add_argument("archive", type=Path, nargs="?", help="new output ZIP path")
     parser.add_argument(
         "--root",
         type=Path,
@@ -540,7 +649,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="skip GitHub API paid_budget_sync (only when paid budget is disabled)",
     )
+    parser.add_argument("--offline", action="store_true", help="produce without GitHub operations")
     options = parser.parse_args(argv)
+    if options.slot is None or options.archive is None:
+        parser.error("slot and archive are required")
     try:
         result = produce_backup(
             options.slot,
@@ -551,6 +663,7 @@ def main(argv: list[str] | None = None) -> int:
             staging_noindex=options.staging_noindex,
             push_data=not options.no_push,
             sync_budget=not options.skip_budget_sync,
+            offline=options.offline,
         )
     except (BackupProductionError, ValueError, OSError) as exc:
         print(f"news backup producer failed: {exc}", file=sys.stderr)

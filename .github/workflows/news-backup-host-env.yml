@@ -1,0 +1,76 @@
+name: Refresh news backup host environment
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check recipient key
+        id: recipient
+        run: |
+          if [ -f config/news-backup-host-key.pub ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Recipient key is not configured; skipping environment refresh."
+          fi
+
+      - uses: actions/setup-python@v6
+        if: steps.recipient.outputs.available == 'true'
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        if: steps.recipient.outputs.available == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Seal and upload host environment
+        if: steps.recipient.outputs.available == 'true'
+        env:
+          SKYTICAL_ALTARE_PUBLISH_URL: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_URL }}
+          SKYTICAL_ALTARE_PUBLISH_TOKEN: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_TOKEN }}
+          SKYTICAL_NEWS_BACKUP_READBACK_URL: ${{ vars.SKYTICAL_ALTARE_READBACK_URL }}
+          AVWIRE_PAID_BUDGET_ENABLED: "true"
+          AVWIRE_LUNA_EDITORIAL: "true"
+          AVWIRE_FREE_FIRST: "true"
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API }}
+          NEWS_WEB_SEARCH: "true"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS: "true"
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY || secrets.API_1_NVIDIA_NEMOTRON_3_ULTRA_550B_A55B }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          WECHAT_API_KEY: ${{ secrets.DeepSeekV4Flash_API }}
+          AEROAPI_KEY: ${{ secrets.AEROAPI_KEY }}
+          ADSBLOL_API_KEY: ${{ secrets.ADSBLOL_API_KEY }}
+          AVWIRE_MODEL: ${{ vars.AVWIRE_MODEL }}
+          AVWIRE_OPENAI_MODEL: ${{ vars.AVWIRE_OPENAI_MODEL }}
+          AVWIRE_GEMINI_MODEL: ${{ vars.AVWIRE_GEMINI_MODEL }}
+          AVWIRE_NVIDIA_MODEL: ${{ vars.AVWIRE_NVIDIA_MODEL }}
+          AVWIRE_WECHAT_MODEL: ${{ vars.AVWIRE_WECHAT_MODEL }}
+          NEWS_MAX_AGE_HOURS: ${{ vars.NEWS_MAX_AGE_HOURS }}
+          PYTHONUNBUFFERED: "1"
+          AVWIRE_USAGE_TOKEN: ${{ secrets.AVWIRE_USAGE_TOKEN }}
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+          AVWIRE_MANUAL_TOKEN: ${{ secrets.AVWIRE_MANUAL_TOKEN }}
+          SKYTICAL_COPILOT_ENABLED: ${{ vars.SKYTICAL_COPILOT_ENABLED || 'false' }}
+          SKYTICAL_GA4_MEASUREMENT_ID: ${{ vars.SKYTICAL_GA4_MEASUREMENT_ID }}
+          SKYTICAL_TRAFFIC_APP_URL: ${{ vars.SKYTICAL_TRAFFIC_APP_URL }}
+          BRIEFING_INCLUDE_ARTICLES: ${{ vars.BRIEFING_INCLUDE_ARTICLES }}
+        run: |
+          python pipeline/news_backup_seal_env.py seal \
+            --recipient config/news-backup-host-key.pub \
+            --names "SKYTICAL_NEWS_BACKUP_READBACK_URL,AVWIRE_PAID_BUDGET_ENABLED,AVWIRE_LUNA_EDITORIAL,AVWIRE_FREE_FIRST,OPENAI_API_KEY,NEWS_WEB_SEARCH,ANTHROPIC_API_KEY,GEMINI_API_KEY,SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS,NVIDIA_API_KEY,OPENROUTER_API_KEY,GROQ_API_KEY,CLOUDFLARE_API_TOKEN,CLOUDFLARE_ACCOUNT_ID,OPENCODE_API_KEY,WECHAT_API_KEY,AEROAPI_KEY,ADSBLOL_API_KEY,AVWIRE_MODEL,AVWIRE_OPENAI_MODEL,AVWIRE_GEMINI_MODEL,AVWIRE_NVIDIA_MODEL,AVWIRE_WECHAT_MODEL,NEWS_MAX_AGE_HOURS,PYTHONUNBUFFERED,AVWIRE_USAGE_TOKEN,ADMIN_KEY,AVWIRE_MANUAL_TOKEN,SKYTICAL_COPILOT_ENABLED,SKYTICAL_GA4_MEASUREMENT_ID,SKYTICAL_TRAFFIC_APP_URL,BRIEFING_INCLUDE_ARTICLES"

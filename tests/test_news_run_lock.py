@@ -333,3 +333,68 @@ def test_git_timeout_is_bounded_and_error_text_hides_transport_output(monkeypatc
         )
     assert "timed out" in str(caught.value)
     assert "private transport diagnostic" not in str(caught.value)
+
+
+def test_outage_lock_persists_publication_retry_without_repeating_models(tmp_path):
+    lock = lockmod.OutageRunLock(tmp_path)
+    slot = lockmod.slot_now(SLOT)
+    digest = hashlib.sha256(b"one offline artifact").hexdigest()
+    lock.claim(slot, "altare", now=SLOT)
+    lock.advance(slot, "altare", "models_complete", now=SLOT)
+    lock.advance(
+        slot, "altare", "artifact_ready", artifact_sha256=digest, now=SLOT,
+    )
+    assert lock.begin_publish(
+        slot, "altare", expected_digest=digest, now=SLOT,
+    ) == digest
+    assert lock.publish_failed(slot, "altare", now=SLOT) == digest
+    assert lock.retryable_publication(slot, "altare")
+    assert lockmod.OutageRunLock(tmp_path).begin_publish(
+        slot, "altare", expected_digest=digest, now=SLOT,
+    ) == digest
+    lock.advance(
+        slot, "altare", "published", artifact_sha256=digest, now=SLOT,
+    )
+    with pytest.raises(lockmod.SlotAlreadyClaimed):
+        lock.claim(slot, "altare", now=SLOT)
+    assert lock.status()["active"] is None
+    assert (tmp_path / "outage-state.json").is_file()
+
+
+def test_outage_lock_can_retire_expired_artifact_ready_slot(tmp_path):
+    lock = lockmod.OutageRunLock(tmp_path)
+    slot = lockmod.slot_now(SLOT)
+    digest = hashlib.sha256(b"stale offline artifact").hexdigest()
+    lock.claim(slot, "altare", now=SLOT)
+    lock.advance(slot, "altare", "models_complete", now=SLOT)
+    lock.advance(
+        slot, "altare", "artifact_ready", artifact_sha256=digest, now=SLOT,
+    )
+
+    result = lock.advance(
+        slot, "altare", "failed", now=SLOT + timedelta(hours=3),
+    )
+
+    assert result["phase"] == "failed"
+    assert lock.status()["active"] is None
+    assert lock._read()["slots"][slot]["phase"] == "failed"
+
+
+def test_outage_lock_serializes_concurrent_claims(tmp_path):
+    lock = lockmod.OutageRunLock(tmp_path)
+    slot = lockmod.slot_now(SLOT)
+
+    def claim(owner):
+        try:
+            return lockmod.OutageRunLock(tmp_path).claim(slot, owner, now=SLOT)
+        except lockmod.LockError as exc:
+            return exc
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(claim, ("altare-a", "altare-b")))
+    winners = [item for item in outcomes if isinstance(item, lockmod.ClaimResult)]
+    failures = [item for item in outcomes if isinstance(item, lockmod.SlotAlreadyClaimed)]
+    assert len(winners) == 1
+    assert len(failures) == 1
+    state = lock.status()
+    assert state["active"]["slot"] == slot
