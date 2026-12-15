@@ -380,18 +380,35 @@ def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path
         return "github unreachable"
     elif not outage_activation_enabled():
         return "disabled"
-    elif outage_release_already_published(slot):
-        return "already published"
     if os.name != "posix":
         raise RuntimeError("the scheduler requires POSIX process groups")
     if not artifacts.is_dir() or not os.access(artifacts, os.W_OK):
         raise ValueError("a writable persistent artifact directory is required")
-    for executable in ([publisher] if retry_slot else [producer, publisher]):
+    lock = OutageRunLock(artifacts) if offline else GitRefRunLock.from_repository(root)
+    run_slot, run_start, run_retry_slot = slot, start, retry_slot
+    if offline and retry_slot is None:
+        active = lock.status().get("active")
+        if isinstance(active, dict):
+            pending_slot = active.get("slot")
+            if (isinstance(pending_slot, str)
+                    and lock.retryable_publication(pending_slot, role)):
+                pending_start = validate_slot(pending_slot)
+                pending_archive = artifacts / (
+                    pending_start.strftime("%Y%m%dT%H%MZ") + ".zip"
+                )
+                if pending_archive.is_file():
+                    run_slot, run_start, run_retry_slot = (
+                        pending_slot, pending_start, pending_slot,
+                    )
+    if (offline and (retry_slot is not None or run_retry_slot is None)
+            and outage_release_already_published(slot)):
+        return "already published"
+    for executable in ([publisher] if run_retry_slot else [producer, publisher]):
         if not executable.is_file() or not os.access(executable, os.X_OK):
             raise ValueError("the installed backup command is unavailable")
-    lock = OutageRunLock(artifacts) if offline else GitRefRunLock.from_repository(root)
     return _claim_produce_publish(
-        role, root, artifacts, producer, publisher, slot, start, lock, retry_slot,
+        role, root, artifacts, producer, publisher, run_slot, run_start, lock,
+        run_retry_slot,
         offline=offline,
     )
 

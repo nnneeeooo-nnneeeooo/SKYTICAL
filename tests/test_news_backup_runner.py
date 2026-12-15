@@ -56,7 +56,7 @@ def setup_run(tmp_path, monkeypatch):
     ))
     monkeypatch.setenv("AVWIRE_NEWS_BACKUP_ENABLED", "true")
     monkeypatch.setattr(runner.GitRefRunLock, "from_repository", lambda _: lock)
-    def run(args, timeout, root):
+    def run(args, timeout, root, env=None):
         calls.append(Path(args[0]).name)
         if args[0] == str(producer):
             Path(args[2]).write_bytes(b"audited fixture news")
@@ -494,3 +494,51 @@ def test_reachable_outage_writer_ack_mismatch_stays_pending(setup_run, monkeypat
     assert calls == []
     assert uploads == []
     assert not any(command[:2] == ["reset", "--hard"] for command in commands)
+
+
+def test_outage_next_tick_retries_failed_publication_before_new_slot(
+    setup_run, monkeypatch,
+):
+    args, calls, slot, _ = setup_run
+    start = _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setattr(runner, "outage_activation_enabled", lambda: True)
+    monkeypatch.setattr(runner, "outage_release_already_published", lambda slot: False)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", "https://publisher.example")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", "t" * 64)
+
+    actual_run = runner.run_program
+    publish_attempts = []
+
+    def fail_first_publish(arguments, timeout, root, env=None):
+        if arguments[0] == str(args[3]):
+            publish_attempts.append((arguments[1], arguments[3]))
+            if len(publish_attempts) == 1:
+                calls.append("publish")
+                raise RuntimeError("publisher unavailable")
+        actual_run(arguments, timeout, root, env)
+
+    monkeypatch.setattr(runner, "run_program", fail_first_publish)
+    with pytest.raises(RuntimeError, match="publisher unavailable"):
+        runner.tick("altare", *args)
+
+    outage_lock = runner.OutageRunLock(args[1])
+    assert outage_lock.status()["active"]["slot"] == slot
+    assert outage_lock.status()["active"]["phase"] == "artifact_ready"
+    archive = args[1] / (start.strftime("%Y%m%dT%H%MZ") + ".zip")
+    saved_digest = runner.archive_digest(archive)
+
+    next_start = start + runner.timedelta(hours=1)
+
+    class NextClock:
+        @staticmethod
+        def now(tz):
+            return next_start + runner.timedelta(minutes=30)
+
+    monkeypatch.setattr(runner, "datetime", NextClock)
+    assert runner.tick("altare", *args) == "published"
+    assert calls == ["produce", "publish", "publish"]
+    assert publish_attempts == [(slot, saved_digest), (slot, saved_digest)]
+    assert outage_lock.status()["active"] is None
+    assert outage_lock._read()["slots"][slot]["phase"] == "published"
