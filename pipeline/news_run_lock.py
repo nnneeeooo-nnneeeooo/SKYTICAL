@@ -385,7 +385,8 @@ class GitRefRunLock:
         return self._mutate(change, moment)
 
     def _active_for(self, state: dict, slot: str, owner: str,
-                    moment: datetime) -> tuple[dict, dict]:
+                    moment: datetime, *,
+                    allow_expired: bool = False) -> tuple[dict, dict]:
         validate_slot(slot)
         active = state.get("active")
         record = state["slots"].get(slot)
@@ -393,9 +394,15 @@ class GitRefRunLock:
                 or active.get("owner") != owner or not record
                 or record.get("owner") != owner):
             raise LeaseLost("slot is not the current owner's active lease")
-        if _parse_iso(active["leaseExpiresUtc"]) <= moment:
+        if not allow_expired and _parse_iso(active["leaseExpiresUtc"]) <= moment:
             raise LeaseLost("slot lease expired; the model stage cannot be resumed")
         return active, record
+
+    def _failed_from_phases(self) -> set[str]:
+        return {"model_started", "models_complete"}
+
+    def _allow_expired_failure(self) -> bool:
+        return False
 
     def advance(self, slot: str, owner: str, phase: str, *,
                 artifact_sha256: str | None = None,
@@ -416,13 +423,19 @@ class GitRefRunLock:
                 if phase != "artifact_ready" or record.get(
                         "artifactSha256") == artifact_sha256:
                     return record.copy()
-            active, record = self._active_for(state, slot, owner, current)
+            active, record = self._active_for(
+                state,
+                slot,
+                owner,
+                current,
+                allow_expired=phase == "failed" and self._allow_expired_failure(),
+            )
             current_phase = active["phase"]
             allowed = {
                 "models_complete": {"model_started"},
                 "artifact_ready": {"models_complete"},
                 "published": {"publishing"},
-                "failed": {"model_started", "models_complete"},
+                "failed": self._failed_from_phases(),
             }
             if current_phase not in allowed[phase]:
                 raise InvalidTransition(
@@ -577,6 +590,12 @@ class OutageRunLock(GitRefRunLock):
         self.state_path = Path(artifacts).resolve() / "outage-state.json"
         self.lock_path = self.state_path.with_suffix(".json.lock")
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def _failed_from_phases(self) -> set[str]:
+        return super()._failed_from_phases() | {"artifact_ready"}
+
+    def _allow_expired_failure(self) -> bool:
+        return True
 
     def _locked_state(self, *, exclusive: bool,
                       mutation: Callable[[dict, datetime], object] | None = None,

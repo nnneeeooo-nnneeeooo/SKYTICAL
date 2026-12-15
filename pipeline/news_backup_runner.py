@@ -352,6 +352,15 @@ def _claim_produce_publish(
     try:
         run_program([str(publisher), slot, str(archive), digest], 10 * 60, root)
     except (RuntimeError, OSError, subprocess.SubprocessError):
+        if offline and retry_slot is not None:
+            try:
+                stale = outage_release_already_published(slot)
+            except LockError:
+                stale = False
+            if stale:
+                lock.publish_failed(slot, role)
+                lock.advance(slot, role, "failed")
+                return "stale publication retired"
         lock.publish_failed(slot, role)
         raise
     lock.advance(slot, role, "published", artifact_sha256=digest)
@@ -397,18 +406,33 @@ def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path
                     pending_start.strftime("%Y%m%dT%H%MZ") + ".zip"
                 )
                 if pending_archive.is_file():
-                    run_slot, run_start, run_retry_slot = (
-                        pending_slot, pending_start, pending_slot,
-                    )
+                    if outage_release_already_published(pending_slot):
+                        if active.get("phase") == "publishing":
+                            lock.publish_failed(pending_slot, role)
+                        lock.advance(pending_slot, role, "failed")
+                    else:
+                        run_slot, run_start, run_retry_slot = (
+                            pending_slot, pending_start, pending_slot,
+                        )
     if (offline and (retry_slot is not None or run_retry_slot is None)
             and outage_release_already_published(slot)):
         return "already published"
     for executable in ([publisher] if run_retry_slot else [producer, publisher]):
         if not executable.is_file() or not os.access(executable, os.X_OK):
             raise ValueError("the installed backup command is unavailable")
-    return _claim_produce_publish(
+    result = _claim_produce_publish(
         role, root, artifacts, producer, publisher, run_slot, run_start, lock,
         run_retry_slot,
+        offline=offline,
+    )
+    if result != "stale publication retired":
+        return result
+    if run_slot == slot or outage_release_already_published(slot):
+        return "already published"
+    if not producer.is_file() or not os.access(producer, os.X_OK):
+        raise ValueError("the installed backup command is unavailable")
+    return _claim_produce_publish(
+        role, root, artifacts, producer, publisher, slot, start, lock, None,
         offline=offline,
     )
 

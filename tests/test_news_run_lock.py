@@ -361,6 +361,25 @@ def test_outage_lock_persists_publication_retry_without_repeating_models(tmp_pat
     assert (tmp_path / "outage-state.json").is_file()
 
 
+def test_outage_lock_can_retire_expired_artifact_ready_slot(tmp_path):
+    lock = lockmod.OutageRunLock(tmp_path)
+    slot = lockmod.slot_now(SLOT)
+    digest = hashlib.sha256(b"stale offline artifact").hexdigest()
+    lock.claim(slot, "altare", now=SLOT)
+    lock.advance(slot, "altare", "models_complete", now=SLOT)
+    lock.advance(
+        slot, "altare", "artifact_ready", artifact_sha256=digest, now=SLOT,
+    )
+
+    result = lock.advance(
+        slot, "altare", "failed", now=SLOT + timedelta(hours=3),
+    )
+
+    assert result["phase"] == "failed"
+    assert lock.status()["active"] is None
+    assert lock._read()["slots"][slot]["phase"] == "failed"
+
+
 def test_outage_lock_serializes_concurrent_claims(tmp_path):
     lock = lockmod.OutageRunLock(tmp_path)
     slot = lockmod.slot_now(SLOT)

@@ -542,3 +542,99 @@ def test_outage_next_tick_retries_failed_publication_before_new_slot(
     assert publish_attempts == [(slot, saved_digest), (slot, saved_digest)]
     assert outage_lock.status()["active"] is None
     assert outage_lock._read()["slots"][slot]["phase"] == "published"
+
+
+def test_outage_retires_already_stale_publication_before_current_slot(
+    setup_run, monkeypatch,
+):
+    args, calls, slot, _ = setup_run
+    start = _after_altare_grace(monkeypatch, slot)
+    next_start = start + runner.timedelta(hours=1)
+    next_slot = runner.slot_id_for_time(next_start)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setattr(runner, "outage_activation_enabled", lambda: True)
+    responses = {slot: [False, True], next_slot: [False]}
+    monkeypatch.setattr(
+        runner,
+        "outage_release_already_published",
+        lambda target: responses[target].pop(0),
+    )
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", "https://publisher.example")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", "t" * 64)
+
+    actual_run = runner.run_program
+    publish_attempts = []
+
+    def fail_first_publish(arguments, timeout, root, env=None):
+        if arguments[0] == str(args[3]):
+            publish_attempts.append(arguments[1])
+            if len(publish_attempts) == 1:
+                calls.append("publish")
+                raise RuntimeError("publisher unavailable")
+        actual_run(arguments, timeout, root, env)
+
+    monkeypatch.setattr(runner, "run_program", fail_first_publish)
+    with pytest.raises(RuntimeError, match="publisher unavailable"):
+        runner.tick("altare", *args)
+
+    class NextClock:
+        @staticmethod
+        def now(tz):
+            return next_start + runner.timedelta(minutes=30)
+
+    monkeypatch.setattr(runner, "datetime", NextClock)
+    assert runner.tick("altare", *args) == "published"
+    outage_lock = runner.OutageRunLock(args[1])
+    assert outage_lock._read()["slots"][slot]["phase"] == "failed"
+    assert outage_lock._read()["slots"][next_slot]["phase"] == "published"
+    assert publish_attempts == [slot, next_slot]
+    assert calls == ["produce", "publish", "produce", "publish"]
+
+
+def test_outage_retires_retry_rejected_as_stale_and_runs_current_slot(
+    setup_run, monkeypatch,
+):
+    args, calls, slot, _ = setup_run
+    start = _after_altare_grace(monkeypatch, slot)
+    next_start = start + runner.timedelta(hours=1)
+    next_slot = runner.slot_id_for_time(next_start)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setattr(runner, "outage_activation_enabled", lambda: True)
+    responses = {slot: [False, False, True], next_slot: [False]}
+    monkeypatch.setattr(
+        runner,
+        "outage_release_already_published",
+        lambda target: responses[target].pop(0),
+    )
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", "https://publisher.example")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", "t" * 64)
+
+    actual_run = runner.run_program
+    publish_attempts = []
+
+    def reject_retry_as_stale(arguments, timeout, root, env=None):
+        if arguments[0] == str(args[3]):
+            publish_attempts.append(arguments[1])
+            if len(publish_attempts) <= 2:
+                calls.append("publish")
+                raise RuntimeError("publisher rejected stale slot")
+        actual_run(arguments, timeout, root, env)
+
+    monkeypatch.setattr(runner, "run_program", reject_retry_as_stale)
+    with pytest.raises(RuntimeError, match="stale slot"):
+        runner.tick("altare", *args)
+
+    class NextClock:
+        @staticmethod
+        def now(tz):
+            return next_start + runner.timedelta(minutes=30)
+
+    monkeypatch.setattr(runner, "datetime", NextClock)
+    assert runner.tick("altare", *args) == "published"
+    outage_lock = runner.OutageRunLock(args[1])
+    assert outage_lock._read()["slots"][slot]["phase"] == "failed"
+    assert outage_lock._read()["slots"][next_slot]["phase"] == "published"
+    assert publish_attempts == [slot, slot, next_slot]
+    assert calls == ["produce", "publish", "publish", "produce", "publish"]
