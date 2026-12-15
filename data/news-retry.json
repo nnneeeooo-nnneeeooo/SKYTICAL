@@ -14,19 +14,6 @@
       "nextRetryUtc": "2026-11-18T00:09Z",
       "title": "FAA halts all US departures, warns airborne flights to expect holding nationwide"
     },
-    "777c8cabacb4e9904f049407": {
-      "sourceUrls": [
-        "https://simpleflying.com/luxury-startup-magnifica-air-10-airbus-a220s-private-suite-54-seats"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-15T17:10Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-15T19:10Z",
-      "title": "Luxury US Startup Bets Big On 10 Airbus A220s With A Private Suite And Just 54 Seats"
-    },
     "e385783e223aef9710764fc6": {
       "sourceUrls": [
         "https://news.aa.com/news/news-details/2026/Update-on-FAAs-nationwide-ground-stop",
@@ -105,19 +92,6 @@
         }
       ]
     },
-    "b739dcf77cc4ca7b690540d1": {
-      "sourceUrls": [
-        "https://simpleflying.com/video/dozens-of-boeing-787s-face-checks-over-fuel-tanks-that-could-ignite-when-hit-by-lightning"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-15T17:26Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-15T19:26Z",
-      "title": "Dozens Of Boeing 787s Face Checks Over Fuel Tanks That Could Ignite When Hit By Lightning"
-    },
     "bc32f258e87dac7e82240e81": {
       "sourceUrls": [
         "https://simpleflying.com/2-hour-rest-rule-ultra-long-haul-airbus-a350-pilots-have-before-landing"
@@ -140,19 +114,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "9e4dd739407431a38453b9d9": {
-      "sourceUrls": [
-        "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-9-13-november-2026"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-15T17:52Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-15T19:52Z",
-      "title": "Airbus reports share buyback transactions 9-13 November 2026"
     },
     "a23a0867bb24ea333c175d7d": {
       "sourceUrls": [
@@ -20046,12 +20007,12 @@
         "https://www.ntsb.gov/news/press-releases/Pages/nr-20261214.aspx"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-15T11:47Z",
+      "updatedUtc": "2026-12-15T18:17Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T17:47Z",
+      "nextRetryUtc": "2026-12-16T00:17Z",
       "title": "NTSB and Families of Flight 5342 to Hold Media Briefing on Need for Final Action by Congress on DCA Midair Collision Safety Recommendations",
       "items": [
         {
@@ -20449,12 +20410,12 @@
         "https://simpleflying.com/congress-ends-53-year-old-supersonic-flight-ban-routes-benefit-first"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-15T11:47Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-15T18:17Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T17:47Z",
+      "nextRetryUtc": "2026-12-16T18:17Z",
       "title": "Congress Officially Ends 53-Year-Old Supersonic Flight Ban: What Routes Could Benefit First?",
       "items": [
         {
@@ -20500,19 +20461,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-15T18:46Z",
       "title": "Austrian Airlines To Serve Australia In 2027 With 16-Hour Nonstop Boeing 787 Flights"
-    },
-    "f5115cddf7580455dad918d1": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/south-korea-embraer-c390-millennium-first-delivery"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-15T15:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-15T21:46Z",
-      "title": "South Korea receives first Embraer C-390, becoming first operator in East Asia"
     },
     "ecf943a366407f1798b2e06a": {
       "sourceUrls": [
@@ -21065,6 +21013,55 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "f5115cddf7580455dad918d1": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/south-korea-first-embraer-c-390-millennium-delivery",
+        "https://www.aerotime.aero/articles/south-korea-embraer-c390-millennium-first-delivery"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-15T15:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-15T18:17Z",
+      "nextRetryUtc": "2026-12-15T20:17Z",
+      "failureClass": "provider_failure",
+      "title": "South Korea receives first Embraer C-390, becoming first operator in East Asia"
+    },
+    "2ca29c2bda8edd789c1da74d": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-delta-united-southwest-automatic-flight-refunds-senators"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:17Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T20:17Z",
+      "title": "American, Delta, United & Southwest Told To Prove They're Paying Automatic Flight Refunds"
+    },
+    "ea18c62544bbfad95dce9d71": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54a13301&opt=0",
+        "https://avherald.com/h?article=54a282c4&opt=0",
+        "https://avherald.com/h?article=54a29ade&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:17Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T20:17Z",
+      "title": "Incident: Lingus A320 near London on Dec 13th 2026, hydraulic failure"
     }
   }
 }

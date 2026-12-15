@@ -240,6 +240,187 @@
         "editorialWriter": "editorial:ChatGPT"
       },
       "publishedExcerptId": "a-delta-atlanta-nantucket-seasonal-riyadh-delayed-march-20261214"
+    },
+    {
+      "enqueuedUtc": "2026-12-15T18:17Z",
+      "routeReason": "published_short_excerpt",
+      "sourceGroupId": "",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261215-1635-united-airlines-set-to-launch-five-inter",
+        "publishedUtc": "2026-12-15T16:35Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/N27266_United_Airlines_Boeing_737-8_MAX.jpg/1280px-N27266_United_Airlines_Boeing_737-8_MAX.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:N27266_United_Airlines_Boeing_737-8_MAX.jpg",
+          "credit": "Tomás Del Coro",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "subject": "資料照：聯合航空波音737 MAX 8（N27266）於拉斯維加斯，非上述航線首航班機。",
+          "subjectEn": "File photo: United Boeing 737 MAX 8 N27266 at Las Vegas, not an inaugural flight for these routes.",
+          "description": "File photo: United Boeing 737 MAX 8 N27266 at Las Vegas, not an inaugural flight for these routes.",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "curated": true
+        },
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "聯合航空12月17日至19日新增或恢復五條國際航線",
+          "summary": "聯合航空將開通兩條全年營運的卡塔赫納航線，另安排三條假期或冬季航線。",
+          "body": [
+            "聯合航空將於12月17日從休士頓喬治布希洲際機場（IAH）及華盛頓杜勒斯國際機場（IAD）開通飛往哥倫比亞卡塔赫納（CTG）的直飛航線。兩條航線均規劃全年營運，冬季起步各為每週四班。",
+            "假期航班方面，據《AeroRoutes》整理的班表，華盛頓杜勒斯至哥斯大黎加利比里亞（LIR）預定12月17日至2027年1月4日每日一班。休士頓機場則表示，聯航飛往多明尼加聖多明哥（SDQ）的航班預定12月18日開始，每週三班至2027年1月3日。",
+            "丹佛國際機場（DEN）公布，聯航預定12月19日起每週六直飛土克斯及開科斯群島的普羅維登西亞萊斯（PLS），本季排班至2027年4月24日。"
+          ]
+        },
+        "en": {
+          "title": "United Adds or Resumes Five International Routes December 17–19",
+          "summary": "United plans two year-round links to Cartagena, alongside three holiday or winter services.",
+          "body": [
+            "United plans to start nonstop service from Houston Intercontinental (IAH) and Washington Dulles (IAD) to Cartagena, Colombia (CTG), on December 17. Both routes are planned year-round, starting with four weekly flights each during the winter season.",
+            "AeroRoutes reports that Dulles–Liberia, Costa Rica (LIR), is scheduled daily from December 17 to January 4, 2027. Houston Airports says United plans three weekly holiday flights from Houston to Santo Domingo, Dominican Republic (SDQ), from December 18 to January 3, 2027.",
+            "Denver International Airport (DEN) says United’s seasonal nonstop to Providenciales, Turks and Caicos (PLS), is scheduled for Saturdays from December 19 through April 24, 2027."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — United Airlines Launches 5 International Routes In Next 4 D…",
+            "url": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          },
+          {
+            "name": "United Airlines",
+            "url": "https://united.mediaroom.com/2026-06-29-United-Announces-New-Nonstop-Flights-from-Houston-and-Washington%2C-D-C-to-Cartagena"
+          },
+          {
+            "name": "Houston Airports",
+            "url": "https://www.fly2houston.com/airport-business/newsroom/press-releases/item/houston-expands-its-gateway-to-latin-america-with-new-nonstop-flights/"
+          },
+          {
+            "name": "Denver International Airport",
+            "url": "https://www.flydenver.com/press-release/united-announces-new-winter-service-to-turks-and-caicos-from-denver-international-airport/"
+          },
+          {
+            "name": "AeroRoutes",
+            "url": "https://www.aeroroutes.com/eng/261105-uanw26lir"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-15T16:25Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "United announced year-round service from IAH and IAD to CTG.",
+            "sourceQuote": "Flights will operate year-round from both hubs, starting with four flights per week",
+            "sourceUrl": "https://united.mediaroom.com/2026-06-29-United-Announces-New-Nonstop-Flights-from-Houston-and-Washington%2C-D-C-to-Cartagena",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
+          },
+          {
+            "factId": "F2",
+            "claim": "Cartagena services are planned to begin December 17.",
+            "sourceQuote": "to Cartagena, Colombia (CTG) starting December 17",
+            "sourceUrl": "https://united.mediaroom.com/2026-06-29-United-Announces-New-Nonstop-Flights-from-Houston-and-Washington%2C-D-C-to-Cartagena",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
+          },
+          {
+            "factId": "F3",
+            "claim": "Houston–Santo Domingo holiday service is scheduled December 18 to January 3.",
+            "sourceQuote": "United begins holiday-season service Dec. 18 with three weekly flights through Jan. 3, 2027",
+            "sourceUrl": "https://www.fly2houston.com/airport-business/newsroom/press-releases/item/houston-expands-its-gateway-to-latin-america-with-new-nonstop-flights/",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
+          },
+          {
+            "factId": "F4",
+            "claim": "AeroRoutes reports IAD–LIR scheduled December 17 to January 4.",
+            "sourceQuote": "scheduled from 17DEC26 to 04JAN27",
+            "sourceUrl": "https://www.aeroroutes.com/eng/261105-uanw26lir",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
+          },
+          {
+            "factId": "F5",
+            "claim": "DEN–PLS is scheduled Saturdays December 19 to April 24.",
+            "sourceQuote": "Flights are scheduled to operate once weekly, on Saturdays, between Dec. 19, 2026 and April 24, 2027",
+            "sourceUrl": "https://www.flydenver.com/press-release/united-announces-new-winter-service-to-turks-and-caicos-from-denver-international-airport/",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "planned",
+        "entities": {
+          "airlines": [
+            "United Airlines"
+          ],
+          "locations": [
+            "Cartagena",
+            "Washington",
+            "Houston",
+            "Liberia"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "United Airlines",
+            "sourceQuote": "United Airlines Launches 5 International Routes In Next 4 Days",
+            "sourceUrl": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Cartagena",
+            "sourceQuote": "Two Cartagena links will run year-round from Washington and Houston",
+            "sourceUrl": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Washington",
+            "sourceQuote": "Two Cartagena links will run year-round from Washington and Houston",
+            "sourceUrl": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Houston",
+            "sourceQuote": "Two Cartagena links will run year-round from Washington and Houston",
+            "sourceUrl": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Liberia",
+            "sourceQuote": "Liberia returns only for the holiday stretch.",
+            "sourceUrl": "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days/"
+          }
+        ],
+        "evidenceVersion": 2,
+        "images": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/N27266_United_Airlines_Boeing_737-8_MAX.jpg/1280px-N27266_United_Airlines_Boeing_737-8_MAX.jpg",
+            "link": "https://commons.wikimedia.org/wiki/File:N27266_United_Airlines_Boeing_737-8_MAX.jpg",
+            "credit": "Tomás Del Coro",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "subject": "資料照：聯合航空波音737 MAX 8（N27266）於拉斯維加斯，非上述航線首航班機。",
+            "subjectEn": "File photo: United Boeing 737 MAX 8 N27266 at Las Vegas, not an inaugural flight for these routes.",
+            "description": "File photo: United Boeing 737 MAX 8 N27266 at Las Vegas, not an inaugural flight for these routes.",
+            "provider": "Wikimedia Commons",
+            "kind": "file_photo",
+            "curated": true
+          }
+        ],
+        "editorialImageLocked": true,
+        "updatedUtc": "2026-12-15T18:05:24Z",
+        "editorialWriter": "editorial:ChatGPT"
+      },
+      "publishedExcerptId": "a-20261215-1635-united-airlines-set-to-launch-five-inter"
     }
   ],
   "history": [
