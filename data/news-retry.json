@@ -20533,12 +20533,12 @@
         "https://www.aerotime.aero/articles/somali-airlines-first-flight-35-years-nairobi"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T12:46Z",
+      "updatedUtc": "2026-12-15T14:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T14:46Z",
+      "nextRetryUtc": "2026-12-15T20:46Z",
       "title": "Somali Airlines flies again after 35 years"
     },
     "d7d70189ee102bd6cfaff5a6": {
@@ -20764,36 +20764,13 @@
         "https://www.iata.org/en/pressroom/2026-releases/12-15-qatar-airways-first-airline-achieve-iata-isp-sustainability-performance-certification"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-15T11:47Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-15T13:47Z",
-      "title": "Qatar Airways Becomes First Airline to Achieve IATA’s ISP – Sustainability Performance Certification"
-    },
-    "19692e0233d1a5b280afe27f": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/9da248b3f997357bdf05451c54c4939ec6e628b9"
-      ],
-      "contentFailures": 0,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-15T12:07Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-15T14:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T18:07Z",
-      "title": "大分空港発の小型機墜落事故 １７日から機体引き揚げへ 愛媛県佐田岬沖の海底から（ＯＡＢ大分朝日放送）",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/9da248b3f997357bdf05451c54c4939ec6e628b9",
-          "title": "大分空港発の小型機墜落事故 １７日から機体引き揚げへ 愛媛県佐田岬沖の海底から（ＯＡＢ大分朝日放送）",
-          "summary": "",
-          "publishedUtc": "2026-12-15T10:15Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
+      "nextRetryUtc": "2026-12-15T16:46Z",
+      "title": "Qatar Airways Becomes First Airline to Achieve IATA’s ISP – Sustainability Performance Certification"
     },
     "868eddbc45f74f8202205e18": {
       "sourceUrls": [
@@ -20948,6 +20925,51 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-15T16:07Z",
       "title": "Pentagon expands Hermeus program to develop high-speed military aircraft"
+    },
+    "19692e0233d1a5b280afe27f": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/9da248b3f997357bdf05451c54c4939ec6e628b9",
+        "https://topics.smt.docomo.ne.jp/article/oab/region/oab-202612155004"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-15T12:07Z"
+        }
+      ],
+      "updatedUtc": "2026-12-15T14:46Z",
+      "nextRetryUtc": null
+    },
+    "27b4d70b0c9ab02df76ff3a1": {
+      "sourceUrls": [
+        "https://simpleflying.com/vietnam-airlines-flight-review-2026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T16:46Z",
+      "title": "Vietnam Airlines Airbus A321 Economy Class Flight Review: Free Meals And Bags, But Bring Your Own Entertainment"
+    },
+    "63fa8a88efe3966847fe94ec": {
+      "sourceUrls": [
+        "https://www.easa.europa.eu/newsroom-and-events/press-releases/first-europes-major-air-traffic-control-system-manufacturers-approved-under-new-eu-atmans-equipment"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T16:46Z",
+      "title": "First of Europe's major air traffic control system manufacturers approved under the new EU ATM/ANS equipment framework"
     }
   }
 }
