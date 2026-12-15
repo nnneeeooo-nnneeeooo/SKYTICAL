@@ -1,34 +1,13 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-14T16:13Z",
-  "targetDateTpe": "2026-12-15",
+  "generatedUtc": "2026-12-15T16:54Z",
+  "targetDateTpe": "2026-12-16",
   "sourceWindow": "month_to_date",
-  "generationMode": "llm",
-  "provider": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-  "sourceArticleIds": [
-    "a-20261214-1602-chapman-freeborn-wins-two-awards-at-avia",
-    "a-20261214-1346-boeing-secures-commitment-for-five-777-8",
-    "a-20261214-0846-united-airlines-pilots-request-gate-supp",
-    "a-20261214-0746-mandarin-airlines-to-suspend-kaohsiunghu",
-    "a-20261214-0416-american-airlines-boeing-737-aborts-take",
-    "a-20261213-2246-faa-orders-airbus-a220-throttle-quadrant"
-  ],
+  "generationMode": "deterministic",
+  "provider": null,
+  "sourceArticleIds": [],
   "prompts": {
-    "zh": [
-      "Chapman Freeborn 2026 中東航空獎獲何獎？",
-      "波音獲亞洲航企承諾購5架777-8F，交易細節為何？",
-      "聯合航空機組員因懷疑乘客非法行為請求登機門支援，航線為何？",
-      "華信航空何時停飛高雄－花蓮航線？",
-      "美國航空波音737在歐哈爾機場因跑道車輛中斷起飛，何時發生？",
-      "美國FAA為何下令部分A220更換油門弧座？"
-    ],
-    "en": [
-      "Which two awards did Chapman Freeborn win at the 2026 Aviation Awards?",
-      "What are details of Boeing's five 777-8F commitment from Asian airline?",
-      "Which United route saw pilots ask gate support over illegal activity?",
-      "When will Mandarin Airlines suspend the Kaohsiung–Hualien route?",
-      "When did a 737 abort takeoff at O'Hare due to runway vehicles?",
-      "Why did the FAA order throttle quadrant replacements on some A220s?"
-    ]
+    "zh": [],
+    "en": []
   }
 }
