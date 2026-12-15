@@ -83,9 +83,9 @@
 
 ### 安裝 outage writer 與密封環境
 
-在 Altare Linux 主機的 SKYTICAL checkout 執行 `sudo scripts/news-backup-host/install.sh`。安裝程式會準備系統依賴、`.venv`、持久化 artifact 目錄與 X25519 主機金鑰。檢查 `/etc/skytical-backup/config`，填入發布 URL、bootstrap Bearer token 與 `altr` 執行檔位置；此設定檔和 `/etc/skytical-backup/host.key` 都應只讓 outage writer 帳號讀取。不要把主機私鑰或解密後的環境檔提交到 Git。
+在 Altare Linux 主機的 SKYTICAL checkout 執行 `sudo scripts/news-backup-host/install.sh`。安裝程式會準備系統依賴、`.venv`、持久化 artifact 目錄與 X25519 主機金鑰。檢查 `/etc/skytical-backup/config`，填入發布 URL、bootstrap Bearer token 與 `altr` 執行檔位置；設定檔維持 root 所有、僅 root 與 backup 群組可讀，主機私鑰 `/var/lib/skytical-backup/host.key` 則由 backup 使用者保管。不要把主機私鑰或解密後的環境檔提交到 Git。
 
-將 `/etc/skytical-backup/host.pub` 安全地放入 repo 的 `config/news-backup-host-key.pub`，再執行 GitHub Actions 的 **Refresh news backup host environment** workflow。它每週及手動觸發時會以該公鑰加密新聞與建站所需的環境變數，透過已認證的 uploader 寫入 `sealed/backup-env`；不會密封 `GH_TOKEN`，因為 Altare 主機不持有 GitHub 寫入憑證。若 repo 尚無公鑰，workflow 會略過。主機每輪檢查環境檔年齡，超過 24 小時就向 uploader 取回密文，解密後以 `0600` 原子寫入私有環境檔。加密檔以外，不應把模型金鑰放入程式碼或 workflow 輸出。
+將 `/var/lib/skytical-backup/host.pub` 安全地放入 repo 的 `config/news-backup-host-key.pub`，再執行 GitHub Actions 的 **Refresh news backup host environment** workflow。它每週及手動觸發時會以該公鑰加密新聞與建站所需的環境變數，透過已認證的 uploader 寫入 `sealed/backup-env`；不會密封 `GH_TOKEN`，因為 Altare 主機不持有 GitHub 寫入憑證。若 repo 尚無公鑰，workflow 會略過。主機每輪檢查 `/var/lib/skytical-backup/backup.env` 的年齡，超過 24 小時就向 uploader 取回密文，解密後以 `0600` 原子寫入。這些執行期檔案位於 backup 使用者擁有的 `/var/lib/skytical-backup`；不要把主機私鑰或解密後的環境檔提交到 Git，也不要把模型金鑰放入程式碼或 workflow 輸出。
 
 安裝後確認 `/etc/skytical-backup/config` 中的路徑與發布端設定正確，再以 `nohup scripts/news-backup-host/loop.sh >/dev/null 2>&1 &` 或 tmux 長期執行 loop。迴圈會呼叫 `altare` runner、DNS failover 與各自的日誌。`scripts/news-backup-host/produce` 和 `publish` 是載入密封環境後呼叫 `.venv/bin/python` 的包裝程式。
 
