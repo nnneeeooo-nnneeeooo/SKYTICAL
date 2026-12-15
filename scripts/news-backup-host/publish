@@ -4,7 +4,23 @@ set -euo pipefail
 CONFIG="${SKYTICAL_BACKUP_CONFIG:-/etc/skytical-backup/config}"
 set -a
 . "$CONFIG"
-. "$ENV_FILE"
 set +a
+
+load_environment_file() {
+  local line name value
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      *=*) name="${line%%=*}"; value="${line#*=}" ;;
+      *) printf 'news backup host: invalid environment line\n' >&2; return 1 ;;
+    esac
+    if [[ ! "$name" =~ ^[A-Z][A-Z0-9_]*$ ]]; then
+      printf 'news backup host: invalid environment name\n' >&2
+      return 1
+    fi
+    export "$name=$value"
+  done < "$1"
+}
+
+load_environment_file "$ENV_FILE"
 cd "$REPO_ROOT"
 exec "$PYTHON" pipeline/news_backup_altare_publisher.py "$@"

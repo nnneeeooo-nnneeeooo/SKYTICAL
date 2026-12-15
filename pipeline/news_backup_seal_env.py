@@ -30,6 +30,40 @@ ENVELOPE_VERSION = 1
 HKDF_INFO = b"SKYTICAL sealed news backup environment v1"
 AAD = b"SKYTICAL sealed news backup environment envelope v1"
 ENV_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+SEALED_ENV_ALLOWLIST = frozenset({
+    "SKYTICAL_NEWS_BACKUP_READBACK_URL",
+    "AVWIRE_PAID_BUDGET_ENABLED",
+    "AVWIRE_LUNA_EDITORIAL",
+    "AVWIRE_FREE_FIRST",
+    "OPENAI_API_KEY",
+    "NEWS_WEB_SEARCH",
+    "ANTHROPIC_API_KEY",
+    "GEMINI_API_KEY",
+    "SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS",
+    "NVIDIA_API_KEY",
+    "OPENROUTER_API_KEY",
+    "GROQ_API_KEY",
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID",
+    "OPENCODE_API_KEY",
+    "WECHAT_API_KEY",
+    "AEROAPI_KEY",
+    "ADSBLOL_API_KEY",
+    "AVWIRE_MODEL",
+    "AVWIRE_OPENAI_MODEL",
+    "AVWIRE_GEMINI_MODEL",
+    "AVWIRE_NVIDIA_MODEL",
+    "AVWIRE_WECHAT_MODEL",
+    "NEWS_MAX_AGE_HOURS",
+    "PYTHONUNBUFFERED",
+    "AVWIRE_USAGE_TOKEN",
+    "ADMIN_KEY",
+    "AVWIRE_MANUAL_TOKEN",
+    "SKYTICAL_COPILOT_ENABLED",
+    "SKYTICAL_GA4_MEASUREMENT_ID",
+    "SKYTICAL_TRAFFIC_APP_URL",
+    "BRIEFING_INCLUDE_ARTICLES",
+})
 
 
 class SealEnvError(RuntimeError):
@@ -122,6 +156,34 @@ def decrypt_environment(
         return plaintext.decode("utf-8")
     except (InvalidTag, ValueError, UnicodeDecodeError) as exc:
         raise SealEnvError("sealed environment authentication failed") from exc
+
+
+def _parse_environment(plaintext: str) -> str:
+    if "\x00" in plaintext or "\r" in plaintext:
+        raise SealEnvError("sealed environment contains an invalid value")
+    lines = plaintext.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    if not lines:
+        raise SealEnvError("sealed environment is empty")
+    names = set()
+    output = []
+    for line in lines:
+        if not line or "=" not in line:
+            raise SealEnvError("sealed environment contains an invalid line")
+        name, encoded_value = line.split("=", 1)
+        if (not ENV_NAME_RE.fullmatch(name) or name not in SEALED_ENV_ALLOWLIST
+                or name in names):
+            raise SealEnvError("sealed environment contains an unsupported name")
+        try:
+            values = shlex.split(encoded_value, comments=False, posix=True)
+        except ValueError as exc:
+            raise SealEnvError("sealed environment contains an invalid or multiline value") from exc
+        if len(values) != 1 or any(char in values[0] for char in "\r\n\x00"):
+            raise SealEnvError("sealed environment contains an invalid or multiline value")
+        names.add(name)
+        output.append(f"{name}={values[0]}")
+    return "\n".join(output) + "\n"
 
 
 def _environment_text(names: list[str], environment: dict[str, str]) -> str:
@@ -218,7 +280,7 @@ def open_environment(
         raise SealEnvError("sealed environment response is invalid") from exc
     if not isinstance(envelope, dict):
         raise SealEnvError("sealed environment response is invalid")
-    plaintext = decrypt_environment(envelope, private_key)
+    plaintext = _parse_environment(decrypt_environment(envelope, private_key))
     _atomic_write(Path(output_path), plaintext.encode("utf-8"), 0o600)
 
 

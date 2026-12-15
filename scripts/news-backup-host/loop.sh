@@ -10,6 +10,21 @@ set -a
 . "$CONFIG"
 set +a
 
+load_environment_file() {
+  local line name value
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      *=*) name="${line%%=*}"; value="${line#*=}" ;;
+      *) printf 'news backup host: invalid environment line\n' >&2; return 1 ;;
+    esac
+    if [[ ! "$name" =~ ^[A-Z][A-Z0-9_]*$ ]]; then
+      printf 'news backup host: invalid environment name\n' >&2
+      return 1
+    fi
+    export "$name=$value"
+  done < "$1"
+}
+
 mkdir -p /var/log/skytical-backup
 exec >> /var/log/skytical-backup/loop.log 2>&1
 
@@ -37,15 +52,17 @@ run_cycle() {
   fi
 
   if [ "$env_ready" -eq 1 ] && [ -r "$ENV_FILE" ]; then
-    set -a
-    . "$ENV_FILE"
-    set +a
-    (cd "$REPO_ROOT" && "$PYTHON" pipeline/news_backup_runner.py altare \
-      --root "$REPO_ROOT" \
-      --artifacts "$ARTIFACTS" \
-      --producer "$PRODUCER" \
-      --publisher "$PUBLISHER") || \
-      printf '[%s] backup runner returned a failure\n' "$(date -u +%FT%TZ)"
+    if load_environment_file "$ENV_FILE"; then
+      (cd "$REPO_ROOT" && "$PYTHON" pipeline/news_backup_runner.py altare \
+        --root "$REPO_ROOT" \
+        --artifacts "$ARTIFACTS" \
+        --producer "$PRODUCER" \
+        --publisher "$PUBLISHER") || \
+        printf '[%s] backup runner returned a failure\n' "$(date -u +%FT%TZ)"
+    else
+      printf '[%s] backup runner skipped because the environment file is invalid\n' \
+        "$(date -u +%FT%TZ)"
+    fi
   else
     printf '[%s] backup runner skipped because no current environment is available\n' \
       "$(date -u +%FT%TZ)"

@@ -1,5 +1,4 @@
 from pathlib import Path
-import shlex
 import stat
 import sys
 from types import SimpleNamespace
@@ -31,10 +30,10 @@ def test_seal_open_round_trip_uses_private_atomic_file(tmp_path, monkeypatch):
     monkeypatch.setattr(seal_env.requests, "put", put)
     envelope = seal_env.seal_environment(
         public_path,
-        ["API_KEY", "EMPTY"],
+        ["OPENAI_API_KEY", "NEWS_WEB_SEARCH"],
         publish_url=PUBLISH_URL,
         publish_token=PUBLISH_TOKEN,
-        environment={"API_KEY": "private value with 'quotes'", "EMPTY": ""},
+        environment={"OPENAI_API_KEY": "private value with 'quotes'", "NEWS_WEB_SEARCH": ""},
     )
     assert uploaded["url"] == f"{PUBLISH_URL}/sealed/backup-env"
     assert uploaded["headers"]["Authorization"] == f"Bearer {PUBLISH_TOKEN}"
@@ -54,9 +53,10 @@ def test_seal_open_round_trip_uses_private_atomic_file(tmp_path, monkeypatch):
         publish_token=PUBLISH_TOKEN,
     )
     assert stat.S_IMODE(output_path.stat().st_mode) == 0o600
-    lines = output_path.read_text(encoding="utf-8").splitlines()
-    assert shlex.split(lines[0].split("=", 1)[1]) == ["private value with 'quotes'"]
-    assert shlex.split(lines[1].split("=", 1)[1]) == [""]
+    assert output_path.read_text(encoding="utf-8").splitlines() == [
+        "OPENAI_API_KEY=private value with 'quotes'",
+        "NEWS_WEB_SEARCH=",
+    ]
 
 
 def test_sealed_environment_rejects_wrong_private_key(tmp_path, monkeypatch):
@@ -67,7 +67,7 @@ def test_sealed_environment_rejects_wrong_private_key(tmp_path, monkeypatch):
     seal_env.keygen(private_path, public_path)
     seal_env.keygen(wrong_private_path, wrong_public_path)
     envelope = seal_env.encrypt_environment(
-        "API_KEY='not printed'\n",
+        "OPENAI_API_KEY='not printed'\n",
         seal_env._read_recipient(public_path),
     )
     monkeypatch.setattr(
@@ -87,6 +87,62 @@ def test_sealed_environment_rejects_wrong_private_key(tmp_path, monkeypatch):
     assert not output.exists()
 
 
+def test_open_rejects_names_outside_allowlist_and_preserves_old_file(
+    tmp_path, monkeypatch,
+):
+    private_path = tmp_path / "host.key"
+    public_path = tmp_path / "host.pub"
+    output = tmp_path / "backup.env"
+    seal_env.keygen(private_path, public_path)
+    output.write_text("OPENAI_API_KEY=old value\n", encoding="utf-8")
+    envelope = seal_env.encrypt_environment(
+        "GH_TOKEN='must not be loaded'\n",
+        seal_env._read_recipient(public_path),
+    )
+    monkeypatch.setattr(
+        seal_env.requests, "get",
+        lambda *args, **kwargs: SimpleNamespace(
+            status_code=200, json=lambda: envelope,
+        ),
+    )
+
+    with pytest.raises(seal_env.SealEnvError, match="unsupported name"):
+        seal_env.open_environment(
+            private_path,
+            output,
+            publish_url=PUBLISH_URL,
+            publish_token=PUBLISH_TOKEN,
+        )
+    assert output.read_text(encoding="utf-8") == "OPENAI_API_KEY=old value\n"
+
+
+def test_open_rejects_multiline_values_and_preserves_old_file(tmp_path, monkeypatch):
+    private_path = tmp_path / "host.key"
+    public_path = tmp_path / "host.pub"
+    output = tmp_path / "backup.env"
+    seal_env.keygen(private_path, public_path)
+    output.write_text("OPENAI_API_KEY=old value\n", encoding="utf-8")
+    envelope = seal_env.encrypt_environment(
+        "OPENAI_API_KEY='first line\nsecond line'\n",
+        seal_env._read_recipient(public_path),
+    )
+    monkeypatch.setattr(
+        seal_env.requests, "get",
+        lambda *args, **kwargs: SimpleNamespace(
+            status_code=200, json=lambda: envelope,
+        ),
+    )
+
+    with pytest.raises(seal_env.SealEnvError, match="multiline"):
+        seal_env.open_environment(
+            private_path,
+            output,
+            publish_url=PUBLISH_URL,
+            publish_token=PUBLISH_TOKEN,
+        )
+    assert output.read_text(encoding="utf-8") == "OPENAI_API_KEY=old value\n"
+
+
 def test_seal_rejects_invalid_environment_names(tmp_path):
     private_path = tmp_path / "host.key"
     public_path = tmp_path / "host.pub"
@@ -99,3 +155,24 @@ def test_seal_rejects_invalid_environment_names(tmp_path):
             publish_token=PUBLISH_TOKEN,
             environment={"BAD=NAME": "value"},
         )
+
+
+def test_host_loaders_parse_environment_without_shell_source():
+    paths = (
+        ROOT / "scripts/news-backup-host/loop.sh",
+        ROOT / "scripts/news-backup-host/produce",
+        ROOT / "scripts/news-backup-host/publish",
+    )
+    for path in paths:
+        content = path.read_text(encoding="utf-8")
+        assert '. "$ENV_FILE"' not in content
+        assert "while IFS= read -r line" in content
+        assert 'export "$name=$value"' in content
+        assert '[[ ! "$name" =~ ^[A-Z][A-Z0-9_]*$ ]]' in content
+
+    workflow = (ROOT / ".github/workflows/news-backup-host-env.yml").read_text(
+        encoding="utf-8",
+    )
+    names = workflow.split("--names ", 1)[1].splitlines()[0]
+    assert "SKYTICAL_ALTARE_PUBLISH_URL" not in names
+    assert "SKYTICAL_ALTARE_PUBLISH_TOKEN" not in names
