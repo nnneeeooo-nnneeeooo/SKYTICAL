@@ -20839,13 +20839,13 @@
         "https://aerospaceglobalnews.com/news/general-atomics-restart-mq9-production",
         "https://www.aerotime.aero/articles/general-atomics-mq-9-reaper-production-restart-iran"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-15T15:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-15T18:28Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T17:46Z",
+      "nextRetryUtc": "2026-12-15T20:28Z",
       "title": "General Atomics revives MQ-9 Reaper production after Iran war losses"
     },
     "3306f531a19630112b1f420a": {
@@ -20853,12 +20853,12 @@
         "https://simpleflying.com/emirates-axes-all-airbus-a380-flights-on-major-us-route"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T15:46Z",
+      "updatedUtc": "2026-12-15T18:28Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T17:46Z",
+      "nextRetryUtc": "2026-12-16T00:28Z",
       "title": "Emirates Axes All Airbus A380 Flights On Major US Route: See Map Now"
     },
     "6de7f7e9ef274ccf264be203": {
@@ -21062,6 +21062,65 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-15T20:17Z",
       "title": "Incident: Lingus A320 near London on Dec 13th 2026, hydraulic failure"
+    },
+    "118d6ba7d82f010a2ffeccd8": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/middle-east/trump-tells-erdogan-f-35s-are-set-go-turkey-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:28Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T00:28Z",
+      "title": "Trump says Turkey qualifies for F-35 jets after S-400 pledge",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/middle-east/trump-tells-erdogan-f-35s-are-set-go-turkey-2026-12-15/",
+          "title": "Trump says Turkey qualifies for F-35 jets after S-400 pledge",
+          "summary": "",
+          "publishedUtc": "2026-12-15T16:49Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "7fd55538fe360639c71f270a": {
+      "sourceUrls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-invest-350-million-new-southwest-ohio-facility"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:28Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T20:28Z",
+      "title": "GE Aerospace to Invest $350 Million in New Southwest Ohio Facility"
+    },
+    "8bc3c1885dfaad6a2d0ed358": {
+      "sourceUrls": [
+        "https://www.icao.int/news/states-must-work-together-protect-civil-aviation-conflict-zones-multiply-and-shift-0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:28Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T00:28Z",
+      "title": "States must work together to protect civil aviation as conflict zones multiply and shift",
+      "items": [
+        {
+          "url": "https://www.icao.int/news/states-must-work-together-protect-civil-aviation-conflict-zones-multiply-and-shift-0",
+          "title": "States must work together to protect civil aviation as conflict zones multiply and shift",
+          "summary": "",
+          "publishedUtc": "2026-12-15T15:45Z",
+          "source": "ICAO",
+          "sourceKey": "icao"
+        }
+      ]
     }
   }
 }
