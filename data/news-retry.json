@@ -17291,12 +17291,12 @@
         "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11"
       ],
       "contentFailures": 0,
-      "serviceFailures": 15,
+      "serviceFailures": 16,
       "history": [],
-      "updatedUtc": "2026-12-15T10:46Z",
+      "updatedUtc": "2026-12-15T17:03Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T16:46Z",
+      "nextRetryUtc": "2026-12-15T23:03Z",
       "title": "Thirteen people die in Somalia after helicopter crash, defence ministry says",
       "items": [
         {
@@ -20833,12 +20833,12 @@
         "https://www.aerotime.aero/articles/pentagon-hermeus-high-speed-military-aircraft"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T14:07Z",
+      "updatedUtc": "2026-12-15T17:03Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T16:07Z",
+      "nextRetryUtc": "2026-12-15T23:03Z",
       "title": "Pentagon expands Hermeus program to develop high-speed military aircraft"
     },
     "19692e0233d1a5b280afe27f": {
@@ -20919,8 +20919,8 @@
         "https://www.airbus.com/en/newsroom/stories/2026-12-a350f-flight-test-campaign-steps-up-with-first-flight-of-second-aircraft"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -20929,8 +20929,10 @@
           "updatedUtc": "2026-12-15T15:46Z"
         }
       ],
-      "updatedUtc": "2026-12-15T16:34Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-15T17:03Z",
+      "nextRetryUtc": "2026-12-15T19:03Z",
+      "failureClass": "provider_failure",
+      "title": "Airbus ramps up A350F trials as second flight test aircraft takes to the skies"
     },
     "de8580d94ff517e73ce2e26f": {
       "sourceUrls": [
@@ -21017,6 +21019,52 @@
       ],
       "updatedUtc": "2026-12-15T16:34Z",
       "nextRetryUtc": null
+    },
+    "3b3b86383acc7fea69593484": {
+      "sourceUrls": [
+        "https://simpleflying.com/both-airbus-boeing-build-jets-replace-757-dont-meet-potential"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T17:03Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T23:03Z",
+      "title": "Both Airbus & Boeing Tried To Build Jets That Could Successfully Replace The 757, But They Don't Quite Meet Its Potential",
+      "items": [
+        {
+          "url": "https://simpleflying.com/both-airbus-boeing-build-jets-replace-757-dont-meet-potential/",
+          "title": "Both Airbus & Boeing Tried To Build Jets That Could Successfully Replace The 757, But They Don't Quite Meet Its Potential",
+          "summary": "Why manufacturers have yet to create a proper replacement for the 757.",
+          "publishedUtc": "2026-12-15T16:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "5b3435881566d27565ab1d07": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-aircraft-set-to-replace-delta-air-lines-boeing-767s"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T17:03Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T23:03Z",
+      "title": "The Aircraft Set To Replace Delta Air Lines’ Boeing 767s",
+      "items": [
+        {
+          "url": "https://simpleflying.com/the-aircraft-set-to-replace-delta-air-lines-boeing-767s/",
+          "title": "The Aircraft Set To Replace Delta Air Lines’ Boeing 767s",
+          "summary": "Fresh jets for Delta's fleet.",
+          "publishedUtc": "2026-12-15T15:58Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
