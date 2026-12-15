@@ -5,6 +5,7 @@ languages use the same major and explicitly standalone minor entries.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -56,6 +57,9 @@ def build_notices(raw, station, *, today=None):
             seen.add(sha)
         rows.append(row)
     rows.sort(key=lambda row: row["date"], reverse=True)
+    # Expiry of older entries, styling and station-note edits are not new updates.
+    latest = [(r["date"], r["zh"], r["en"]) for r in rows if r["date"] == rows[0]["date"]]
+    version = hashlib.sha256(json.dumps(latest).encode()).hexdigest()[:16] if latest else ""
     result = {}
     for lang, labels in UI.items():
         note = None
@@ -82,7 +86,7 @@ def build_notices(raw, station, *, today=None):
             if isinstance(notice.get("link"), dict):
                 item["link"] = notice["link"]
             items.append(item)
-        result[lang] = {"ui": labels, "station": note, "items": items}
+        result[lang] = {"version": version, "ui": labels, "station": note, "items": items}
     return result
 
 

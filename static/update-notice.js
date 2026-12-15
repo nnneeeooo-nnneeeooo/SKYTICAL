@@ -1,12 +1,11 @@
-/* One reminder per origin every three hours; shared by both site languages. */
+/* Readers open the notice themselves. Both languages share one edition. */
 (function () {
   'use strict';
-  const INTERVAL = 3 * 60 * 60 * 1000;
-  const KEY = 'skytical:update-notice:last-shown:v1';
-  function isDue(last, now) {
-    return last === null || !Number.isFinite(last) || last <= 0 || last > now || now - last >= INTERVAL;
+  const KEY = 'skytical:update-notice:read:v1';
+  function unread(version, read) {
+    return Boolean(version) && version !== read;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {isDue, INTERVAL, KEY};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {unread, KEY};
   if (typeof document === 'undefined') return;
   const dialog = document.getElementById('site-update-notice');
   const source = document.getElementById('site-update-data');
@@ -28,27 +27,29 @@
   }
   wing?.addEventListener('click', playWing);
   wing?.addEventListener('pointerenter', event => {if (event.pointerType === 'mouse' && !wing.classList.contains('is-playing')) playWing();});
-  function readLast() {
-    try {const raw = localStorage.getItem(KEY); if (raw !== null) return Number(raw);} catch (_) {}
-    return memory;
+  const buttons = document.querySelectorAll('[data-notice-open]');
+  function syncRead() {
+    let read = memory;
+    try { read = localStorage.getItem(KEY) || memory; } catch (_) {}
+    for (const button of buttons) {
+      const pending = unread(data.version, read);
+      button.toggleAttribute('data-unread', pending);
+      const suffix = document.documentElement.lang.startsWith('zh') ? '（未讀）' : ' (unread)';
+      button.setAttribute('aria-label', button.title + (pending ? suffix : ''));
+    }
   }
-  function openNotice(trigger = document.activeElement) {
-    if (dialog.open || document.querySelector('dialog[open]')) return false;
+  window.addEventListener('storage', syncRead);
+  window.addEventListener('pageshow', syncRead);
+  syncRead();
+  function openNotice(trigger) {
+    if (dialog.open || document.querySelector('dialog[open]')) return;
     opener = trigger;
-    try {dialog.showModal();} catch (_) {return false;}
+    try {dialog.showModal();} catch (_) {return;}
     requestAnimationFrame(playWing);
-    return true;
-  }
-  function showIfDue() {
-    if (!isDue(readLast(), Date.now()) || !openNotice()) return false;
-    memory = Date.now();
-    try {localStorage.setItem(KEY, String(memory));} catch (_) {}
-    return true;
-  }
-  function checkEntry() {
-    // The origin-wide lock prevents simultaneous tabs from both showing it.
-    if (navigator.locks?.request) navigator.locks.request('skytical-update-notice', showIfDue).catch(showIfDue);
-    else showIfDue();
+    memory = data.version;
+    try {localStorage.setItem(KEY, memory);} catch (_) {}
+    syncRead();
+    document.dispatchEvent(new Event('notice-open'));
   }
   for (const item of data.items) {
     if (!item || typeof item.title !== 'string' || typeof item.copy !== 'string') continue;
@@ -99,7 +100,8 @@
   if (!dialog.querySelector('.update') && dialog.querySelector('.station-note').hidden) return;
   document.querySelectorAll('[data-notice-open]').forEach(button => {
     button.hidden = false;
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return;
       const menu = button.closest('details');
       if (menu) menu.open = false;
       openNotice(menu ? menu.querySelector('summary') : button);
@@ -130,12 +132,10 @@
   dialog.addEventListener('pointercancel', () => {backdropPointer = null; dismissOnClick = false;});
   dialog.querySelectorAll('[data-notice-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
   dialog.addEventListener('close', () => {
+    document.dispatchEvent(new Event('notice-close'));
     clearTimeout(wingTimer);
     wing?.classList.remove('is-playing');
     if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) opener.focus({preventScroll: true});
     else document.querySelector('.brand-link')?.focus({preventScroll: true});
   });
-  document.addEventListener('close', event => {if (event.target !== dialog) checkEntry();}, true);
-  window.addEventListener('pageshow', event => {if (event.persisted) checkEntry();});
-  checkEntry();
 }());

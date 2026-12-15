@@ -57,3 +57,16 @@ html:has(#site-update-notice[open]){overflow:hidden}
 [data-theme="8bit"] #site-update-notice .team-name-logo--classic{content:url("skytical-mark-8bit.svg");image-rendering:pixelated}
 [data-theme="8bit"] #site-update-notice .team-logo-trigger{display:inline-flex}
 [data-theme="8bit"] #site-update-notice .team-name-logo--classic{display:block}
+
+[data-notice-open] { position: relative; }
+[data-notice-open][data-unread]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  outline: 2px solid var(--color-bg);
+}
