@@ -188,17 +188,46 @@ def _merge_paid_budget_ledgers(online: dict, base: dict, head: dict) -> dict:
     return _validate_paid_budget_ledger(merged)
 
 
+def _paid_budget_merge_exists(
+    repo: Path,
+    head_sha: str,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+) -> bool:
+    subject = f"Merge outage paid API usage {head_sha}"
+    subjects = _run_checked(
+        runner,
+        ["git", "log", "origin/main", "--format=%s"],
+        root=repo,
+        env=env,
+        label="inspect outage paid budget merge history",
+    ).stdout.splitlines()
+    return subject in subjects
+
+
 def _merge_and_push_paid_budget(
     repo: Path,
     online: dict,
     base: dict,
     head: dict,
+    head_sha: str,
     env: dict[str, str],
     runner: Callable[..., subprocess.CompletedProcess],
     sleep: Callable[[float], None],
 ) -> None:
     if head == base:
         return
+    _run_checked(
+        runner,
+        ["git", "fetch", "origin", DEFAULT_BRANCH],
+        root=repo,
+        env=env,
+        label="refresh main before outage paid budget merge",
+    )
+    merge_subject = f"Merge outage paid API usage {head_sha}"
+    if _paid_budget_merge_exists(repo, head_sha, env, runner):
+        return
+
     merged = _merge_paid_budget_ledgers(online, base, head)
     ledger_path = repo / "data" / "paid-budget.json"
     current = _parse_paid_budget_ledger(ledger_path.read_text(encoding="utf-8"))
@@ -226,7 +255,7 @@ def _merge_and_push_paid_budget(
     _run_checked(
         runner,
         [
-            "git", "commit", "-q", "-m", "Merge outage paid API usage",
+            "git", "commit", "-q", "-m", merge_subject,
             "--", "data/paid-budget.json",
         ],
         root=repo,
@@ -355,28 +384,35 @@ def _replay_outage_bundle(
     ledger_base = _read_paid_budget_tree(repo, base, run_env, runner)
     ledger_head = _read_paid_budget_tree(repo, head, run_env, runner)
 
-    recovery_branch = f"outage-recovery-{head[:12]}"
-    _run_checked(
-        runner, ["git", "checkout", "-B", recovery_branch, head],
-        root=repo, env=run_env, label="checkout outage bundle",
-    )
-    try:
-        producer._push_data_with_retry(
-            repo, DEFAULT_BRANCH, sys.executable, run_env, runner, sleep,
+    if _paid_budget_merge_exists(repo, head, run_env, runner):
+        merged = _run_checked(
+            runner, ["git", "rev-parse", "origin/main"],
+            root=repo, env=run_env, label="resolve already pushed main revision",
+        ).stdout.strip()
+    else:
+        recovery_branch = f"outage-recovery-{head[:12]}"
+        _run_checked(
+            runner, ["git", "checkout", "-B", recovery_branch, head],
+            root=repo, env=run_env, label="checkout outage bundle",
         )
-    except producer.BackupProductionError as exc:
-        raise RecoveryError(
-            f"outage backlog replay failed; no acknowledgement sent: {exc}"
-        ) from exc
+        try:
+            producer._push_data_with_retry(
+                repo, DEFAULT_BRANCH, sys.executable, run_env, runner, sleep,
+            )
+        except producer.BackupProductionError as exc:
+            raise RecoveryError(
+                f"outage backlog replay failed; no acknowledgement sent: {exc}"
+            ) from exc
 
-    _merge_and_push_paid_budget(
-        repo, ledger_online, ledger_base, ledger_head, run_env, runner, sleep,
-    )
+        _merge_and_push_paid_budget(
+            repo, ledger_online, ledger_base, ledger_head, head,
+            run_env, runner, sleep,
+        )
 
-    merged = _run_checked(
-        runner, ["git", "rev-parse", "HEAD"],
-        root=repo, env=run_env, label="resolve pushed main revision",
-    ).stdout.strip()
+        merged = _run_checked(
+            runner, ["git", "rev-parse", "HEAD"],
+            root=repo, env=run_env, label="resolve pushed main revision",
+        ).stdout.strip()
     if not SHA1_RE.fullmatch(merged):
         raise RecoveryError("pushed main revision is invalid")
     _run_checked(

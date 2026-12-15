@@ -423,8 +423,119 @@ def test_recovery_sums_concurrent_online_and_offline_paid_usage(tmp_path, monkey
     assert final_ledger["months"]["2026-12"] == final_ledger["days"]["2026-12-10"]
     assert set(final_ledger["reservations"]) == {"online-held", "offline-held"}
     assert _run_git(action, "log", "-1", "--format=%s").stdout.strip() == (
-        "Merge outage paid API usage"
+        f"Merge outage paid API usage {head}"
     )
+
+
+def test_paid_budget_retry_after_ack_failure_does_not_merge_twice(
+    tmp_path, monkeypatch,
+):
+    base_ledger = _paid_budget_ledger(draft=20)
+    online_ledger = _paid_budget_ledger(draft=120)
+    outage_ledger = _paid_budget_ledger(draft=20, review=30)
+    bare, _, action, head, base, bundle = _seed_recovery_repos(
+        tmp_path,
+        base_ledger=base_ledger,
+        online_ledger=online_ledger,
+        outage_ledger=outage_ledger,
+    )
+    metadata = {
+        "head": head,
+        "base": base,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(bundle).hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    put_calls = 0
+    acknowledgements = []
+    run_env = {**_env(), "PYTHONDONTWRITEBYTECODE": "1"}
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    def put(url, *, headers, timeout, json):
+        nonlocal put_calls
+        put_calls += 1
+        assert url == f"{PUBLISH_URL}/outage/bundle-ack"
+        if put_calls == 1:
+            raise requests.ConnectionError("ack request failed")
+        pushed = _run_git(
+            tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+        ).stdout.strip()
+        assert json["merged"] == pushed
+        acknowledgements.append(json)
+        return Response(200, payload=json)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(recover.requests, "put", put)
+    with pytest.raises(recover.AltareUnavailable):
+        recover.recover_outage_backlog(
+            action,
+            env=run_env,
+            runner=recover.producer._default_runner,
+            sleep=lambda _: None,
+        )
+
+    merged_sha = _run_git(
+        tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+    ).stdout.strip()
+    ledger_after_first = _run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "show",
+        "refs/heads/main:data/paid-budget.json",
+    ).stdout
+    subject = f"Merge outage paid API usage {head}"
+    subjects = _run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "log",
+        "--format=%s",
+        "refs/heads/main",
+    ).stdout.splitlines()
+    assert subjects.count(subject) == 1
+    assert json.loads(ledger_after_first)["days"]["2026-12-10"] == {
+        "total": 150, "draft": 120, "review": 30, "summary": 0,
+        "warned": 0, "warned_usd2": 0,
+    }
+
+    result = recover.recover_outage_backlog(
+        action,
+        env=run_env,
+        runner=recover.producer._default_runner,
+        sleep=lambda _: None,
+    )
+    ledger_after_retry = _run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "show",
+        "refs/heads/main:data/paid-budget.json",
+    ).stdout
+    retry_sha = _run_git(
+        tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+    ).stdout.strip()
+    retry_subjects = _run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "log",
+        "--format=%s",
+        "refs/heads/main",
+    ).stdout.splitlines()
+    assert result == f"recovered outage backlog head={head} merged={merged_sha}"
+    assert retry_sha == merged_sha
+    assert ledger_after_retry == ledger_after_first
+    assert retry_subjects.count(subject) == 1
+    assert acknowledgements == [{"head": head, "merged": merged_sha}]
 
 
 def test_replay_failure_restores_original_checkout_without_ack(tmp_path, monkeypatch):
