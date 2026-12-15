@@ -19151,12 +19151,12 @@
         "https://www.cna.com.tw/news/ahel/202612140050.aspx"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-14T13:46Z",
+      "updatedUtc": "2026-12-15T13:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T13:46Z",
+      "nextRetryUtc": "2026-12-16T13:46Z",
       "title": "華信航空高雄-花蓮航線 116年2/11起停航"
     },
     "693cbf2b72a91a2276c6c934": {
@@ -20582,13 +20582,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/south-korea-embraer-c390-millennium-first-delivery"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-15T10:12Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-15T13:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T12:12Z",
+      "nextRetryUtc": "2026-12-15T15:46Z",
       "title": "South Korea receives first Embraer C-390, becoming first operator in East Asia"
     },
     "ecf943a366407f1798b2e06a": {
@@ -20953,6 +20953,42 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-15T14:46Z",
       "title": "GE Aerospace Foundation's Lifting Futures Invests US$1M in Malaysia Workforce Training"
+    },
+    "d3a5df2ac01f757497a3fb76": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/afi-klm-em-msc-air-boeing-777f-ge90-engine-support"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-15T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T15:46Z",
+      "title": "AFI KLM E&M signs GE90 engine support deal for MSC Air Boeing 777F"
+    },
+    "08c50dc3792286639433db3f": {
+      "sourceUrls": [
+        "https://simpleflying.com/second-airbus-a350f-maiden-flight"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T19:46Z",
+      "title": "3 Hours In The Sky: Airbus's 2nd A350F Prototype Completes Maiden Test Flight",
+      "items": [
+        {
+          "url": "https://simpleflying.com/second-airbus-a350f-maiden-flight/",
+          "title": "3 Hours In The Sky: Airbus's 2nd A350F Prototype Completes Maiden Test Flight",
+          "summary": "The jet was in the air for around three hours.",
+          "publishedUtc": "2026-12-15T13:15Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
