@@ -18650,45 +18650,6 @@
         }
       ]
     },
-    "e6852b1dd0fa33024f8de273": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59457",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59459"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-13T07:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-13T10:46Z",
-      "nextRetryUtc": "2026-12-13T16:46Z",
-      "failureClass": "source_insufficient",
-      "title": "中共解放軍臺海周邊海、空域動態（115年12月13日）",
-      "items": [
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59459",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月13日）",
-          "summary": "",
-          "publishedUtc": "2026-12-13T03:22Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59457",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月12日）",
-          "summary": "",
-          "publishedUtc": "2026-12-12T03:22Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "d1e94aa42ab76ab2b7d81e68": {
       "sourceUrls": [
         "https://simpleflying.com/why-boeing-747-upper-deck-hump-is-nearly-impossible-replicate-modern-jet"
@@ -20262,13 +20223,13 @@
         "https://www.aerotime.aero/articles/indonesian-army-bell-412-helicopter-crash-west-java",
         "https://www.aerotime.aero/articles/somalia-bell-412-helicopter-crash-baidoa"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-14T22:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-15T04:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T04:46Z",
+      "nextRetryUtc": "2026-12-15T06:46Z",
       "title": "Somali military helicopter crashes after supply flight, killing all 13 aboard"
     },
     "1875b21f71dce2876a9b2fc8": {
@@ -20356,29 +20317,6 @@
           "title": "Delta Air Lines Launches 11-Hour Nonstop Route In 5 Days: See Map Now",
           "summary": "When flights return on Saturday, it'll become the US's longest domestic route.",
           "publishedUtc": "2026-12-14T21:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "1c212016c578a1e9a4bc8e61": {
-      "sourceUrls": [
-        "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-14T22:09Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-15T04:09Z",
-      "title": "How Much Boeing's 6,300-Airplane Backlog Depends On Wichita, Kansas",
-      "items": [
-        {
-          "url": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/",
-          "title": "How Much Boeing's 6,300-Airplane Backlog Depends On Wichita, Kansas",
-          "summary": "Boeing's ability to clear its backlog depends on a ramp up of high-quality Wichita-built fuselages, with engines a more critical bottleneck.",
-          "publishedUtc": "2026-12-14T22:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
@@ -20769,6 +20707,60 @@
           "publishedUtc": "2026-12-13T08:00Z",
           "source": "日本橋夢屋",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "e6852b1dd0fa33024f8de273": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59457",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59459",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59465"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-13T07:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-13T10:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-15T04:46Z",
+      "nextRetryUtc": "2026-12-15T10:46Z",
+      "failureClass": "source_insufficient",
+      "title": "中共解放軍臺海周邊海、空域動態（115年12月15日）",
+      "items": [
+        {
+          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59465",
+          "title": "中共解放軍臺海周邊海、空域動態（115年12月15日）",
+          "summary": "",
+          "publishedUtc": "2026-12-15T03:22Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59459",
+          "title": "中共解放軍臺海周邊海、空域動態（115年12月13日）",
+          "summary": "",
+          "publishedUtc": "2026-12-13T03:22Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59457",
+          "title": "中共解放軍臺海周邊海、空域動態（115年12月12日）",
+          "summary": "",
+          "publishedUtc": "2026-12-12T03:22Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }

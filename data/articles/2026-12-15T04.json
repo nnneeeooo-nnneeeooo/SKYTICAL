@@ -157,6 +157,108 @@
         }
       ],
       "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261215-0446-boeing-s-6-300-airplane-backlog-hinges-o",
+      "publishedUtc": "2026-12-15T04:46Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/wichita-fuselage-for-boeing-737.jpg",
+        "link": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/",
+        "provider": "Simple Flying",
+        "subject": "Wichita fuselage for Boeing 737",
+        "sourceCaption": "Wichita fuselage for Boeing 737",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/wichita-fuselage-for-boeing-737.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "波音6,300架訂單積壓取決於堪薩斯州威奇托的機身產能",
+        "summary": "波音清除積壓需提升威奇托機身產量；發動機仍是關鍵瓶頸",
+        "body": [
+          "Simple Flying 報導指出，波音目前的訂單積壓高達 6,300 架，這是公司近期面臨的主要挑戰。",
+          "文章說明，要清除這些積壓，波音必須加速在堪薩斯州威奇托製造的高品質機身產量，因為機身供應是清除積壓的關鍵因素。",
+          "同時，報導強調發動機仍是更嚴重的瓶頸，若無法同步提升發動機產能，僅提升機身產量也難以快速減少積壓。因此，波音的產能提升策略必須同時聚焦於機身與發動機兩大環節。"
+        ]
+      },
+      "en": {
+        "title": "Boeing's 6,300-Airplane Backlog Hinges on Wichita Fuselage Production, Engines Remain Critical Bottleneck",
+        "summary": "Boeing needs more Wichita-built fuselages to clear backlog; engines are the bigger bottleneck",
+        "body": [
+          "Simple Flying reports that Boeing’s backlog stands at 6,300 airplanes, representing a significant challenge for the manufacturer.",
+          "The article explains that clearing this backlog depends on ramping up high‑quality fuselage production in Wichita, Kansas, because fuselage supply is a key factor in reducing the backlog.",
+          "At the same time, the report highlights that engines remain a more critical bottleneck; without a corresponding increase in engine output, accelerating fuselage production alone will not quickly shrink the backlog, so Boeing’s capacity‑boost plan must address both fuselage and engine production. Engine supply constraints therefore dominate the overall production schedule."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — How Much Boeing's 6,300-Airplane Backlog Depends On Wichita…",
+          "url": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-14T22:00Z",
+      "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Boeing has a backlog of 6,300 airplanes.",
+          "sourceQuote": "How Much Boeing's 6,300-Airplane Backlog Depends On Wichita, Kansas",
+          "sourceUrl": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Boeing's ability to clear its backlog depends on ramping up Wichita-built fuselages, with engines a more critical bottleneck.",
+          "sourceQuote": "Boeing's ability to clear its backlog depends on a ramp up of high-quality Wichita-built fuselages, with engines a more critical bottleneck.",
+          "sourceUrl": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "unknown",
+      "entities": {
+        "organizations": [
+          "Boeing"
+        ],
+        "locations": [
+          "Wichita, Kansas"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing",
+          "sourceUrl": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Wichita, Kansas",
+          "sourceQuote": "Wichita, Kansas",
+          "sourceUrl": "https://simpleflying.com/how-much-boeings-6300-airplane-backlog-depends-on-wichita-kansas/"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
