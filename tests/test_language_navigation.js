@@ -18,6 +18,12 @@ function openPage(section, lang, params) {
     })) : [];
   const nodes = { "news-search-input": input, "news-search-app": section === "search" };
   const groups = { ".seg-lang a[href]": links, "[data-filter-sev]": filters };
+  class History {
+    replaceState(state, title, url) {
+      this.state = state;
+      location.href = url;
+    }
+  }
   vm.runInNewContext(app, {
     document: {
       documentElement: { lang, dataset: {} },
@@ -25,7 +31,8 @@ function openPage(section, lang, params) {
       querySelector: () => null,
       querySelectorAll: selector => groups[selector] || []
     },
-    window: { location, history: { replaceState() {} }, addEventListener() {} },
+    History,
+    window: { location, history: new History(), addEventListener() {} },
     setInterval() {}, URL, URLSearchParams
   });
   function expectLinks(expected) {
@@ -35,7 +42,7 @@ function openPage(section, lang, params) {
       assert.deepEqual(Object.fromEntries(url.searchParams), expected);
     }
   }
-  return { input, filters, expectLinks };
+  return { input, filters, expectLinks, location };
 }
 
 for (const lang of ["zh", "en"]) {
@@ -52,8 +59,11 @@ for (const lang of ["zh", "en"]) {
   incidents.expectLinks({ filter: "week" });
   incidents.filters.find(b => b.dataset.filterSev === "ser").dispatchEvent(new Event("click"));
   incidents.expectLinks({ filter: "ser" });
+  assert.equal(incidents.location.searchParams.get("filter"), "ser");
   incidents.filters.find(b => b.dataset.filterSev === "all").dispatchEvent(new Event("click"));
   incidents.expectLinks({});
+  assert.equal(incidents.location.searchParams.has("filter"), false);
+  assert.equal(incidents.location.searchParams.get("q"), "unused");
   openPage("incidents", lang, { filter: "unknown" }).expectLinks({});
   openPage("news", lang, { q: "A350", filter: "week" }).expectLinks({});
 }
