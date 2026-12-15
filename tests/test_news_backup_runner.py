@@ -49,10 +49,12 @@ def setup_run(tmp_path, monkeypatch):
             return start + runner.timedelta(minutes=12)
     monkeypatch.setattr(runner, "datetime", Clock)
     monkeypatch.setattr(runner, "verify_origin", lambda root: None)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: True)
     monkeypatch.setattr(runner, "os", SimpleNamespace(
-        name="posix", environ={"AVWIRE_NEWS_BACKUP_ENABLED": "true"},
+        name="posix", environ=os.environ,
         W_OK=2, X_OK=1, access=lambda path, mode: True,
     ))
+    monkeypatch.setenv("AVWIRE_NEWS_BACKUP_ENABLED", "true")
     monkeypatch.setattr(runner.GitRefRunLock, "from_repository", lambda _: lock)
     def run(args, timeout, root):
         calls.append(Path(args[0]).name)
@@ -62,6 +64,18 @@ def setup_run(tmp_path, monkeypatch):
             assert args[3] == runner.archive_digest(Path(args[2]))
     monkeypatch.setattr(runner, "run_program", run)
     return (root, artifacts, producer, publisher), calls, slot, lock
+
+
+def _after_altare_grace(monkeypatch, slot):
+    start = runner.validate_slot(slot)
+
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return start + runner.timedelta(minutes=30)
+
+    monkeypatch.setattr(runner, "datetime", Clock)
+    return start
 
 
 def test_one_producer_and_publisher_across_roles(setup_run):
@@ -242,3 +256,133 @@ def test_actual_admission_shell_decisions(tmp_path):
     code, lines, result = admit("true", created)
     assert code != 0 and "proceed=true" not in lines
     assert "Activation ref lookup failed" in result.stderr
+
+
+def test_github_partial_reachability_refuses_outage_mode(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        runner.subprocess, "run",
+        lambda *args, **kwargs: subprocess.CompletedProcess(args[0], 128, "", "offline"),
+    )
+    monkeypatch.setattr(
+        runner.requests, "get", lambda *args, **kwargs: SimpleNamespace(status_code=403),
+    )
+    with pytest.raises(runner.LockError, match="GitHub partially reachable"):
+        runner.github_reachable(tmp_path)
+
+
+def test_unreachable_github_without_outage_writer_returns_closed(setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.delenv("SKYTICAL_OUTAGE_WRITER", raising=False)
+    assert runner.tick("altare", *args) == "github unreachable"
+    assert calls == []
+
+
+def test_outage_flag_404_disables_production(setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", "https://publisher.example")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", "t" * 64)
+    requests = []
+    monkeypatch.setattr(
+        runner.requests, "get",
+        lambda url, **kwargs: requests.append(url) or SimpleNamespace(
+            status_code=404, text="",
+        ),
+    )
+    assert runner.tick("altare", *args) == "disabled"
+    assert requests == ["https://publisher.example/flag/news-backup-enabled"]
+    assert calls == []
+
+
+def test_outage_rejects_slot_covered_by_current_release(setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    start = _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", "https://publisher.example")
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", "t" * 64)
+
+    def get(url, **kwargs):
+        if url.endswith("/flag/news-backup-enabled"):
+            return SimpleNamespace(status_code=200, text="true")
+        return SimpleNamespace(
+            status_code=200,
+            json=lambda: {"current": {
+                "release": start.strftime("%Y%m%dT%H%MZ") + "-" + "a" * 64,
+                "slot": slot,
+            }},
+        )
+
+    monkeypatch.setattr(runner.requests, "get", get)
+    assert runner.tick("altare", *args) == "already published"
+    assert calls == []
+
+
+def test_outage_runs_producer_and_publisher_with_local_lock(setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setattr(runner, "outage_activation_enabled", lambda: True)
+    monkeypatch.setattr(runner, "outage_release_already_published", lambda slot: False)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    observed_env = []
+
+    def run(argv, timeout, root, env=None):
+        calls.append(Path(argv[0]).name)
+        if argv[0] == str(args[2]):
+            observed_env.append(env)
+            Path(argv[2]).write_bytes(b"offline audited news")
+        else:
+            assert argv[3] == runner.archive_digest(Path(argv[2]))
+
+    monkeypatch.setattr(runner, "run_program", run)
+    assert runner.tick("altare", *args) == "published"
+    assert calls == ["produce", "publish"]
+    assert observed_env[0]["SKYTICAL_BACKUP_OFFLINE"] == "1"
+    lock = runner.OutageRunLock(args[1])
+    assert lock.status()["active"] is None
+    assert lock.status()["slotCount"] == 1
+
+
+def test_outage_publish_retry_replays_saved_digest_without_producer(
+        setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setattr(runner, "github_reachable", lambda root: False)
+    monkeypatch.setattr(runner, "outage_activation_enabled", lambda: True)
+    monkeypatch.setattr(runner, "outage_release_already_published", lambda slot: False)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    publish_digests = []
+
+    def run(argv, timeout, root, env=None):
+        calls.append(Path(argv[0]).name)
+        if argv[0] == str(args[2]):
+            Path(argv[2]).write_bytes(b"one offline artifact")
+        else:
+            publish_digests.append(argv[3])
+            if len(publish_digests) == 1:
+                raise RuntimeError("publisher unavailable")
+
+    monkeypatch.setattr(runner, "run_program", run)
+    with pytest.raises(RuntimeError, match="publisher unavailable"):
+        runner.tick("altare", *args)
+    assert runner.tick("altare", *args) == "published"
+    assert calls == ["produce", "publish", "publish"]
+    assert publish_digests[0] == publish_digests[1]
+
+
+def test_reachable_outage_writer_flushes_local_backlog_first(setup_run, monkeypatch):
+    args, calls, slot, _ = setup_run
+    _after_altare_grace(monkeypatch, slot)
+    monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
+    flushed = []
+    monkeypatch.setattr(runner, "_local_ahead_count", lambda root: 1)
+    monkeypatch.setattr(runner, "flush_outage_backlog", lambda root: flushed.append(root) or True)
+    monkeypatch.setattr(runner, "activation_ref_enabled", lambda root: True)
+    assert runner.tick("altare", *args) == "published"
+    assert flushed == [args[0]]
+    assert calls == ["produce", "publish"]

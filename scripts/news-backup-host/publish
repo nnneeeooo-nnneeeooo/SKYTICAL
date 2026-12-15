@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CONFIG="${SKYTICAL_BACKUP_CONFIG:-/etc/skytical-backup/config}"
+set -a
+. "$CONFIG"
+. "$ENV_FILE"
+set +a
+cd "$REPO_ROOT"
+exec "$PYTHON" pipeline/news_backup_altare_publisher.py "$@"

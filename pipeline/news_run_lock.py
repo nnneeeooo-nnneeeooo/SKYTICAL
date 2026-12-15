@@ -7,6 +7,7 @@ No code in this module calls a model, publisher, or GitHub API.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -564,6 +565,64 @@ class GitRefRunLock:
             },
             "slotCount": len(state["slots"]),
         }
+
+
+class OutageRunLock(GitRefRunLock):
+    """Host-local lease stored under artifacts and serialized with flock."""
+
+    def __init__(self, artifacts: str | Path,
+                 lease_duration: timedelta = LEASE_DURATION):
+        super().__init__("local-outage-state", branch="automation/outage-lock",
+                         lease_duration=lease_duration)
+        self.state_path = Path(artifacts).resolve() / "outage-state.json"
+        self.lock_path = self.state_path.with_suffix(".json.lock")
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def _locked_state(self, *, exclusive: bool,
+                      mutation: Callable[[dict, datetime], object] | None = None,
+                      now: datetime | None = None):
+        with self.lock_path.open("a+") as lock_file:
+            os.chmod(self.lock_path, 0o600)
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+            try:
+                try:
+                    state = json.loads(self.state_path.read_text(encoding="utf-8"))
+                except FileNotFoundError:
+                    state = _empty_state()
+                except (OSError, json.JSONDecodeError) as exc:
+                    raise LockError("local outage state is invalid") from exc
+                _validate_state(state)
+                if mutation is None:
+                    return state
+                result = mutation(state, _utc(now))
+                _validate_state(state)
+                fd, temp_name = tempfile.mkstemp(
+                    prefix=".outage-state-", dir=self.state_path.parent,
+                )
+                temp_path = Path(temp_name)
+                try:
+                    os.fchmod(fd, 0o600)
+                    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+                        stream.write(json.dumps(
+                            state, ensure_ascii=False, sort_keys=True,
+                            separators=(",", ":"),
+                        ) + "\n")
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    os.replace(temp_path, self.state_path)
+                finally:
+                    if temp_path.exists():
+                        temp_path.unlink()
+                return result
+            finally:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+    def _mutate(self, mutation: Callable[[dict, datetime], object],
+                now: datetime | None = None):
+        return self._locked_state(exclusive=True, mutation=mutation, now=now)
+
+    def _read(self) -> dict:
+        return self._locked_state(exclusive=False)
 
 
 def _owner_from_env() -> str:

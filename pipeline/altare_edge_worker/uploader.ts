@@ -20,6 +20,7 @@ const PRIVATE_COMPONENTS = new Set([
 const RELEASE_RE = /^(?<compact>\d{8}T\d{4}Z)-(?<sha256>[0-9a-f]{64})$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const SLOT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:45Z$/;
+const MAX_SEALED_ENV_BYTES = 64 * 1024;
 
 function timingSafeEqual(a: string, b: string): boolean {
   const enc = new TextEncoder();
@@ -115,6 +116,48 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    if (request.method === "GET" && url.pathname === "/flag/news-backup-enabled") {
+      const value = await env.SITE_STATE.get("news-backup-enabled");
+      return value === null || value === undefined
+        ? new Response("Not Found", { status: 404 })
+        : new Response(String(value), {
+            status: 200,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+          });
+    }
+
+    if (request.method === "PUT" && url.pathname === "/sealed/backup-env") {
+      const contentLength = Number(request.headers.get("Content-Length") || 0);
+      if (Number.isFinite(contentLength) && contentLength > MAX_SEALED_ENV_BYTES) {
+        return new Response("Sealed environment envelope is too large", { status: 413 });
+      }
+      const body = await request.arrayBuffer();
+      if (body.byteLength > MAX_SEALED_ENV_BYTES) {
+        return new Response("Sealed environment envelope is too large", { status: 413 });
+      }
+      let envelope: unknown;
+      try {
+        envelope = JSON.parse(new TextDecoder().decode(body));
+      } catch {
+        return new Response("Invalid sealed environment envelope", { status: 400 });
+      }
+      if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)) {
+        return new Response("Invalid sealed environment envelope", { status: 400 });
+      }
+      await env.SITE_STATE.put("sealed/backup-env", JSON.stringify(envelope));
+      return Response.json({ ok: true, bytes: body.byteLength });
+    }
+
+    if (request.method === "GET" && url.pathname === "/sealed/backup-env") {
+      const envelope = await env.SITE_STATE.get("sealed/backup-env");
+      return envelope === null || envelope === undefined
+        ? new Response("Not Found", { status: 404 })
+        : new Response(String(envelope), {
+            status: 200,
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+          });
+    }
 
     if (request.method === "GET" && url.pathname === "/current") {
       const current = await env.SITE_STATE.get("current", "json");

@@ -69,3 +69,26 @@
 5. **啟用與停用外部備援**：
    - 啟用：在遠端建立 `refs/heads/automation/news-backup-enabled`。
    - 緊急停用：刪除遠端 `refs/heads/automation/news-backup-enabled`（不需登入各台備援機即可立即停止所有新時段接手）。
+
+## 4. GitHub 完全中斷時的 Altare outage writer
+
+`altare` 是獨立的主機端 outage writer，每 5 分鐘執行一次 runner。一般情況下，Muse 與 dot 流程不變；只有設為 `SKYTICAL_OUTAGE_WRITER=true` 的主機可在 GitHub 完全不可達時接手。runner 會先驗證本機 `origin` 指向正式 SKYTICAL repository，再以 Git 查詢 `origin/main`。Git 查詢失敗時會探測 GitHub API：若 API 仍回應 5xx 以下的狀態，代表服務只有部分故障，runner 會拒絕 outage mode；API 連線失敗、逾時或回應 5xx 才視為 GitHub 不可達。
+
+- 啟用 Altare 接手前，請在 `skytical-prod-state` KV namespace 設定 `news-backup-enabled` 為 `true`。主機也必須設定 `AVWIRE_NEWS_BACKUP_ENABLED=true`、`SKYTICAL_OUTAGE_WRITER=true`，以及 `SKYTICAL_ALTARE_PUBLISH_URL` 和 `SKYTICAL_ALTARE_PUBLISH_TOKEN`。缺少 KV 開關時，主機不會製稿。
+- `altare` 有 25 分鐘寬限期，讓 GitHub 與原有備援角色先接手。備援發布端會檢查 `/current`，避免覆蓋已發布的時段。outage writer 使用 `artifacts/outage-state.json` 的本機 `flock` 租約；它不是跨主機鎖，**全系統只能有一台主機設定 `SKYTICAL_OUTAGE_WRITER=true`**。
+- outage mode 不執行 Git pull、鎖續租、GitHub paid-budget 同步、資料 replay 或 push。資料仍會在本機更新並提交，`data/paid-budget.json` 的本機帳本繼續限制付費額度。發布失敗後重試只會重送已記錄的 ZIP digest，不會重跑模型。
+- GitHub 恢復後，設定 outage writer 的主機會先把本機領先 `origin/main` 的資料 backlog 透過既有 rebase、`data_merge` guard 與 push 流程送回 GitHub；沒有 backlog 時則只快轉乾淨的 checkout。DNS 切回 GitHub Pages 前也會 fetch，並確認 `origin/main..HEAD` 的提交數為零。
+
+### 安裝 outage writer 與密封環境
+
+在 Altare Linux 主機的 SKYTICAL checkout 執行 `sudo scripts/news-backup-host/install.sh`。安裝程式會準備系統依賴、`.venv`、持久化 artifact 目錄與 X25519 主機金鑰。檢查 `/etc/skytical-backup/config`，填入發布 URL、bootstrap Bearer token 與 `altr` 執行檔位置；此設定檔和 `/etc/skytical-backup/host.key` 都應只讓 outage writer 帳號讀取。不要把主機私鑰或解密後的環境檔提交到 Git。
+
+將 `/etc/skytical-backup/host.pub` 安全地放入 repo 的 `config/news-backup-host-key.pub`，再執行 GitHub Actions 的 **Refresh news backup host environment** workflow。它每週及手動觸發時會以該公鑰加密新聞與建站所需的環境變數，透過已認證的 uploader 寫入 `sealed/backup-env`；若 repo 尚無公鑰，workflow 會略過。主機每輪檢查環境檔年齡，超過 24 小時就向 uploader 取回密文，解密後以 `0600` 原子寫入私有環境檔。加密檔以外，不應把模型金鑰放入程式碼或 workflow 輸出。
+
+安裝後確認 `/etc/skytical-backup/config` 中的路徑與發布端設定正確，再以 `nohup scripts/news-backup-host/loop.sh >/dev/null 2>&1 &` 或 tmux 長期執行 loop。迴圈會呼叫 `altare` runner、DNS failover 與各自的日誌。`scripts/news-backup-host/produce` 和 `publish` 是載入密封環境後呼叫 `.venv/bin/python` 的包裝程式。
+
+### DNS 自動切換
+
+`pipeline/news_backup_dns_failover.py` 依 `config/news-backup-dns.json` 管理 `@` 與 `www` 的 A、AAAA、CNAME 記錄。它以 `curl --resolve` 分別探測兩個 GitHub Pages IP，並確認 Altare 根網址的發布標頭。兩個 Pages 探測都失敗且 Altare 健康連續 3 次後，才會切換至 Altare；兩個 Pages 探測連續健康 6 次，且 fetch 後沒有 outage backlog，才切回 GitHub Pages。TXT 與其他非管理記錄不會刪除。
+
+正式 DNS 尚未確認 apex CNAME 支援與 Altare custom domain 狀態前，不要讓主機自動執行實際切換。可先用 `--dry-run` 檢視計畫；dry-run 不會執行 `altr dns records rm` 或 `add`。目前文件描述的是操作設計，不代表正式 DNS 已切換。

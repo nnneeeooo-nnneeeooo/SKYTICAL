@@ -1,0 +1,154 @@
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import news_backup_dns_failover as failover
+
+
+CONFIG_PATH = ROOT / "config" / "news-backup-dns.json"
+
+
+def test_failover_and_recovery_thresholds():
+    state = failover.initial_state()
+    for _ in range(2):
+        state, target = failover.update_state(state, (False, False), True)
+        assert target is None
+    state, target = failover.update_state(state, (False, False), True)
+    assert target == "altare"
+    assert state["mode"] == "altare"
+
+    for _ in range(5):
+        state, target = failover.update_state(state, (True, True), True)
+        assert target is None
+    state, target = failover.update_state(state, (True, True), True)
+    assert target is None
+    assert state["github_healthy"] == 6
+    state, target = failover.update_state(
+        state, (True, True), True, backlog_clear=True,
+    )
+    assert target == "github"
+    assert state["mode"] == "github"
+
+
+def test_backlog_blocks_recovery_until_clear():
+    state = {"mode": "altare", "github_failures": 0, "github_healthy": 5}
+    state, target = failover.update_state(
+        state, (True, True), True, backlog_clear=False,
+    )
+    assert target is None
+    assert state["github_healthy"] == 6
+    state, target = failover.update_state(
+        state, (True, True), True, backlog_clear=True,
+    )
+    assert target == "github"
+
+
+def test_probes_require_expected_status_and_headers():
+    responses = [
+        "HTTP/2 200\r\nserver: GitHub.com\r\n\r\n200",
+        "HTTP/2 200\r\nx-skytical-release: 20270101T0045Z\r\n\r\n200",
+        "HTTP/2 200\r\nserver: cloudflare\r\n\r\n200",
+    ]
+
+    def runner(command, **kwargs):
+        return SimpleNamespace(returncode=0, stdout=responses.pop(0), stderr="")
+
+    assert failover.probe_github("185.199.108.153", runner=runner)
+    assert failover.probe_altare(runner=runner)
+    assert not failover.probe_github("185.199.110.153", runner=runner)
+
+
+def test_plan_follows_config_and_preserves_other_record_types():
+    config = failover.load_config(CONFIG_PATH)
+    current = [
+        {
+            "id": "old-a",
+            "name": "@",
+            "fqdn": "skytical.tech",
+            "type": "A",
+            "content": "185.199.108.153",
+            "ttl": 300,
+        },
+        {
+            "id": "verification",
+            "name": "@",
+            "fqdn": "skytical.tech",
+            "type": "TXT",
+            "content": "verification-token",
+            "ttl": 14400,
+        },
+    ]
+    actions = failover.plan_records(current, config, "altare")
+    assert actions[0] == {"action": "remove", "name": "@", "id": "old-a"}
+    assert actions[1] == {
+        "action": "add",
+        "name": "@",
+        "type": config["altare"]["@"][0]["type"],
+        "content": config["altare"]["@"][0]["content"],
+        "ttl": str(config["altare"]["@"][0]["ttl"]),
+    }
+    assert all(action.get("id") != "verification" for action in actions)
+
+
+def test_dry_run_does_not_issue_dns_mutations(capsys):
+    calls = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        return SimpleNamespace(returncode=0, stdout="{}", stderr="")
+
+    actions = [
+        {"action": "remove", "name": "@", "id": "old-record"},
+        {
+            "action": "add",
+            "name": "@",
+            "type": "CNAME",
+            "content": "skytical-prod.go.altare.global",
+            "ttl": "60",
+        },
+    ]
+    failover.apply_plan(
+        actions,
+        altr="altr",
+        domain="skytical.tech",
+        dry_run=True,
+        runner=runner,
+    )
+    assert calls == []
+    assert "DRY RUN altr dns records rm skytical.tech old-record" in capsys.readouterr().out
+
+
+def test_switchback_fetches_before_testing_backlog(monkeypatch, tmp_path):
+    state_file = tmp_path / "state.json"
+    state_file.write_text(
+        json.dumps({"mode": "altare", "github_failures": 0, "github_healthy": 5}),
+        encoding="utf-8",
+    )
+    commands = []
+
+    def runner(command, **kwargs):
+        commands.append(command)
+        if command[:4] == ["git", "-C", str(tmp_path), "fetch"]:
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        if command[:4] == ["git", "-C", str(tmp_path), "rev-list"]:
+            return SimpleNamespace(returncode=0, stdout="0\n", stderr="")
+        if command[1:4] == ["dns", "records", "ls"]:
+            return SimpleNamespace(returncode=0, stdout="[]", stderr="")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    failover.run_check(
+        state_file,
+        tmp_path,
+        CONFIG_PATH,
+        altr="altr",
+        runner=runner,
+        github_probes=lambda ip, **kwargs: True,
+        altare_probe=lambda **kwargs: True,
+    )
+    git_commands = [command for command in commands if command[0] == "git"]
+    assert git_commands[0][-2:] == ["origin", "main"]
+    assert git_commands[1][-1] == "origin/main..HEAD"
+    assert json.loads(state_file.read_text(encoding="utf-8"))["mode"] == "github"

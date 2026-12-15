@@ -19,19 +19,29 @@ import sys
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
-from news_run_lock import GitRefRunLock, LeaseBusy, LockError, SlotAlreadyClaimed
+import requests
+
+from news_run_lock import GitRefRunLock, OutageRunLock, LeaseBusy, LockError, SlotAlreadyClaimed
 from news_run_lock import PublicationBusy, slot_id_for_time, validate_slot
 
 
 REPOSITORY = "nnneeeooo-nnneeeooo/SKYTICAL"
 ENABLE_REF = "refs/heads/automation/news-backup-enabled"
-GRACE = {"muse": timedelta(minutes=5), "dot": timedelta(minutes=10)}
+PUBLISH_URL_ENV = "SKYTICAL_ALTARE_PUBLISH_URL"
+PUBLISH_TOKEN_ENV = "SKYTICAL_ALTARE_PUBLISH_TOKEN"
+OUTAGE_WRITER_ENV = "SKYTICAL_OUTAGE_WRITER"
+GRACE = {
+    "muse": timedelta(minutes=5),
+    "dot": timedelta(minutes=10),
+    "altare": timedelta(minutes=25),
+}
 
 
-def run_program(arguments: list[str], timeout: int, root: Path) -> None:
+def run_program(arguments: list[str], timeout: int, root: Path,
+                env: dict[str, str] | None = None) -> None:
     # Models may be launched by a child of the producer. Bound the whole group
     # well within the 90-minute lease so a later slot cannot overlap it.
-    process = subprocess.Popen(arguments, cwd=root, start_new_session=True)
+    process = subprocess.Popen(arguments, cwd=root, env=env, start_new_session=True)
     try:
         if process.wait(timeout=timeout):
             raise RuntimeError("installed backup command failed")
@@ -100,32 +110,132 @@ def activation_ref_enabled(root: Path) -> bool:
     return True
 
 
-def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path,
-         retry_slot: str | None = None) -> str:
-    if os.environ.get("AVWIRE_NEWS_BACKUP_ENABLED") != "true":
-        return "disabled"
-    now = datetime.now(timezone.utc)
-    slot = retry_slot or slot_id_for_time(now)
-    start = validate_slot(slot)
-    if retry_slot is None and now - start < GRACE[role]:
-        return "waiting"
-    verify_origin(root)
-    # Git is the shared switch for the external tick and GitHub hourly. A
-    # missing ref disables this writer; transport failures stop before claim.
-    if not activation_ref_enabled(root):
-        return "disabled"
-    if os.name != "posix":
-        raise RuntimeError("the scheduler requires POSIX process groups")
-    if not artifacts.is_dir() or not os.access(artifacts, os.W_OK):
-        raise ValueError("a writable persistent artifact directory is required")
-    for executable in ([publisher] if retry_slot else [producer, publisher]):
-        if not executable.is_file() or not os.access(executable, os.X_OK):
-            raise ValueError("the installed backup command is unavailable")
+def github_reachable(root: Path) -> bool:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-remote", "--heads", "origin", "refs/heads/main"],
+            env=env, text=True, timeout=20,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        result = None
+    if result is not None and result.returncode == 0:
+        return True
+    try:
+        response = requests.get("https://api.github.com/", timeout=10)
+    except requests.RequestException:
+        return False
+    if response.status_code < 500:
+        raise LockError("GitHub partially reachable; refusing outage mode")
+    return False
+
+
+def _publish_headers() -> tuple[str, dict[str, str]]:
+    base_url = os.environ.get(PUBLISH_URL_ENV, "").strip().rstrip("/")
+    token = os.environ.get(PUBLISH_TOKEN_ENV, "").strip()
+    parsed = urlsplit(base_url)
+    if (parsed.scheme not in {"https", "http"} or not parsed.netloc
+            or parsed.username or parsed.password or len(token) < 32):
+        raise LockError("Altare publisher URL or token is not configured")
+    return base_url, {"Authorization": f"Bearer {token}"}
+
+
+def outage_activation_enabled() -> bool:
+    base_url, headers = _publish_headers()
+    try:
+        response = requests.get(
+            f"{base_url}/flag/news-backup-enabled", headers=headers, timeout=10,
+        )
+    except requests.RequestException as exc:
+        raise LockError("Altare activation lookup failed") from exc
+    if response.status_code == 404:
+        return False
+    if response.status_code != 200 or response.text.strip() != "true":
+        raise LockError(f"Altare activation lookup returned HTTP {response.status_code}")
+    return True
+
+
+def outage_release_already_published(slot: str) -> bool:
+    base_url, headers = _publish_headers()
+    try:
+        response = requests.get(f"{base_url}/current", headers=headers, timeout=10)
+    except requests.RequestException as exc:
+        raise LockError("Altare current-release lookup failed") from exc
+    if response.status_code != 200:
+        raise LockError(f"Altare current-release lookup returned HTTP {response.status_code}")
+    try:
+        current = response.json().get("current")
+    except (AttributeError, ValueError) as exc:
+        raise LockError("Altare current-release response is invalid") from exc
+    if current is None:
+        return False
+    if not isinstance(current, dict) or not isinstance(current.get("release"), str):
+        raise LockError("Altare current-release response is invalid")
+    match = re.match(r"^(\d{8}T\d{4}Z)-[0-9a-f]{64}$", current["release"])
+    if not match:
+        raise LockError("Altare current-release name is invalid")
+    return match.group(1) >= validate_slot(slot).strftime("%Y%m%dT%H%MZ")
+
+
+def _git_checked(root: Path, arguments: list[str]) -> subprocess.CompletedProcess:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *arguments], env=env, text=True, timeout=60,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise LockError("GitHub checkout synchronization failed") from exc
+    if result.returncode:
+        raise LockError("GitHub checkout synchronization failed")
+    return result
+
+
+def _local_ahead_count(root: Path) -> int:
+    result = _git_checked(root, ["rev-list", "--count", "origin/main..HEAD"])
+    try:
+        return int(result.stdout.strip())
+    except ValueError as exc:
+        raise LockError("local Git backlog count is invalid") from exc
+
+
+def flush_outage_backlog(root: Path) -> bool:
+    from news_backup_producer import flush_outage_backlog as flush
+
+    return flush(root)
+
+
+def _prepare_reachable_outage_checkout(root: Path) -> None:
+    if _local_ahead_count(root):
+        flush_outage_backlog(root)
+        return
+    status = _git_checked(root, ["status", "--porcelain"])
+    if status.stdout.strip():
+        raise LockError("repository checkout must be clean before GitHub fast-forward")
+    _git_checked(root, ["fetch", "origin", "main"])
+    _git_checked(root, ["merge", "--ff-only", "origin/main"])
+
+
+def _claim_produce_publish(
+    role: str,
+    root: Path,
+    artifacts: Path,
+    producer: Path,
+    publisher: Path,
+    slot: str,
+    start: datetime,
+    lock: GitRefRunLock,
+    retry_slot: str | None,
+    *,
+    offline: bool,
+) -> str:
     archive = artifacts / (start.strftime("%Y%m%dT%H%MZ") + ".zip")
-    lock = GitRefRunLock.from_repository(root)
     if retry_slot is None:
         try:
-            lock.claim(slot, role, now=now)
+            lock.claim(slot, role, now=datetime.now(timezone.utc))
         except LeaseBusy:
             return "already claimed"
         except SlotAlreadyClaimed:
@@ -136,15 +246,20 @@ def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path
         try:
             if archive.exists():
                 raise ValueError("archive path already exists")
-            run_program([str(producer), slot, str(archive)], 55 * 60, root)
+            arguments = [str(producer), slot, str(archive)]
+            if offline:
+                run_program(
+                    arguments, 55 * 60, root,
+                    env={**os.environ, "SKYTICAL_BACKUP_OFFLINE": "1"},
+                )
+            else:
+                run_program(arguments, 55 * 60, root)
             digest = archive_digest(archive)
         except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
-            # The child group has ended. Keep this slot spent, free the next one.
             lock.advance(slot, role, "failed")
             raise
         lock.advance(slot, role, "models_complete")
         lock.advance(slot, role, "artifact_ready", artifact_sha256=digest)
-    # A publication-only retry can only send the artifact already recorded.
     digest = archive_digest(archive)
     try:
         lock.begin_publish(slot, role, expected_digest=digest)
@@ -153,11 +268,48 @@ def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path
     try:
         run_program([str(publisher), slot, str(archive), digest], 10 * 60, root)
     except (RuntimeError, OSError, subprocess.SubprocessError):
-        # The child has exited. A later tick may replay this digest only.
         lock.publish_failed(slot, role)
         raise
     lock.advance(slot, role, "published", artifact_sha256=digest)
     return "published"
+
+
+def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path,
+         retry_slot: str | None = None) -> str:
+    if os.environ.get("AVWIRE_NEWS_BACKUP_ENABLED") != "true":
+        return "disabled"
+    now = datetime.now(timezone.utc)
+    slot = retry_slot or slot_id_for_time(now)
+    start = validate_slot(slot)
+    if retry_slot is None and now - start < GRACE[role]:
+        return "waiting"
+    verify_origin(root)
+    outage_writer = os.environ.get(OUTAGE_WRITER_ENV) == "true"
+    reachable = github_reachable(root)
+    offline = not reachable
+    if reachable:
+        if outage_writer:
+            _prepare_reachable_outage_checkout(root)
+        if not activation_ref_enabled(root):
+            return "disabled"
+    elif not outage_writer:
+        return "github unreachable"
+    elif not outage_activation_enabled():
+        return "disabled"
+    elif outage_release_already_published(slot):
+        return "already published"
+    if os.name != "posix":
+        raise RuntimeError("the scheduler requires POSIX process groups")
+    if not artifacts.is_dir() or not os.access(artifacts, os.W_OK):
+        raise ValueError("a writable persistent artifact directory is required")
+    for executable in ([publisher] if retry_slot else [producer, publisher]):
+        if not executable.is_file() or not os.access(executable, os.X_OK):
+            raise ValueError("the installed backup command is unavailable")
+    lock = OutageRunLock(artifacts) if offline else GitRefRunLock.from_repository(root)
+    return _claim_produce_publish(
+        role, root, artifacts, producer, publisher, slot, start, lock, retry_slot,
+        offline=offline,
+    )
 
 
 def main() -> int:

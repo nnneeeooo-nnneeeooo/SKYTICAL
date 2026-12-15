@@ -1,0 +1,33 @@
+{
+  "domain": "skytical.tech",
+  "github": {
+    "@": [
+      {"type": "A", "content": "185.199.108.153", "ttl": 300},
+      {"type": "A", "content": "185.199.109.153", "ttl": 300},
+      {"type": "A", "content": "185.199.110.153", "ttl": 300},
+      {"type": "A", "content": "185.199.111.153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8000::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8001::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8002::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8003::153", "ttl": 300}
+    ],
+    "www": [
+      {"type": "A", "content": "185.199.108.153", "ttl": 300},
+      {"type": "A", "content": "185.199.109.153", "ttl": 300},
+      {"type": "A", "content": "185.199.110.153", "ttl": 300},
+      {"type": "A", "content": "185.199.111.153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8000::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8001::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8002::153", "ttl": 300},
+      {"type": "AAAA", "content": "2606:50c0:8003::153", "ttl": 300}
+    ]
+  },
+  "altare": {
+    "@": [
+      {"type": "CNAME", "content": "skytical-prod.go.altare.global", "ttl": 60}
+    ],
+    "www": [
+      {"type": "CNAME", "content": "skytical-prod.go.altare.global", "ttl": 60}
+    ]
+  }
+}
