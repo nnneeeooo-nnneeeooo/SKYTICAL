@@ -225,28 +225,3 @@ def test_offline_production_commits_data_locally_without_github_or_budget_sync(t
     assert not any("data_merge" in command or "paid_budget_sync" in command for command in joined)
     assert not any("renew" in command for command in joined)
     assert all("GH_TOKEN" not in key for command in commands for key in command)
-
-
-def test_flush_outage_backlog_uses_data_merge_guard_and_push(tmp_path):
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    commands = []
-
-    def fake_runner(cmd, *, cwd, env):
-        args = list(cmd)
-        commands.append(args)
-        if args[:3] == ["git", "diff", "--cached"]:
-            return _ok("")
-        if args[:2] == ["git", "rev-list"]:
-            return _ok("abc123\n")
-        return _ok("")
-
-    assert producer.flush_outage_backlog(
-        repo, env={}, runner=fake_runner, sleep=lambda _: None,
-    )
-    joined = [" ".join(command) for command in commands]
-    assert "python pipeline/data_merge.py install" not in joined
-    assert any("pipeline/data_merge.py install" in command for command in joined)
-    assert any("pipeline/data_merge.py guard origin/main" in command for command in joined)
-    assert any("git pull --rebase -X theirs origin main" in command for command in joined)
-    assert any("git push origin HEAD:refs/heads/main" in command for command in joined)

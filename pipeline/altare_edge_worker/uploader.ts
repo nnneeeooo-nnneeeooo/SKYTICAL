@@ -21,6 +21,8 @@ const RELEASE_RE = /^(?<compact>\d{8}T\d{4}Z)-(?<sha256>[0-9a-f]{64})$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const SLOT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:45Z$/;
 const MAX_SEALED_ENV_BYTES = 64 * 1024;
+const MAX_OUTAGE_BUNDLE_BYTES = 20 * 1024 * 1024;
+const SHA1_RE = /^[0-9a-f]{40}$/;
 
 function timingSafeEqual(a: string, b: string): boolean {
   const enc = new TextEncoder();
@@ -157,6 +159,83 @@ export default {
             status: 200,
             headers: { "Content-Type": "application/json; charset=utf-8" },
           });
+    }
+
+    if (request.method === "PUT" && url.pathname === "/outage/bundle") {
+      const head = request.headers.get("X-Outage-Head") || "";
+      const base = request.headers.get("X-Outage-Base") || "";
+      if (!SHA1_RE.test(head) || !SHA1_RE.test(base)) {
+        return new Response("Invalid outage bundle revisions", { status: 400 });
+      }
+      const contentLength = Number(request.headers.get("Content-Length") || 0);
+      if (Number.isFinite(contentLength) && contentLength > MAX_OUTAGE_BUNDLE_BYTES) {
+        return new Response("Outage bundle is too large", { status: 413 });
+      }
+      const body = await request.arrayBuffer();
+      if (body.byteLength > MAX_OUTAGE_BUNDLE_BYTES) {
+        return new Response("Outage bundle is too large", { status: 413 });
+      }
+      if (body.byteLength === 0) {
+        return new Response("Outage bundle is empty", { status: 400 });
+      }
+      const digest = await crypto.subtle.digest("SHA-256", body);
+      const sha256 = Array.from(new Uint8Array(digest))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+      const metadata = {
+        head,
+        base,
+        bytes: body.byteLength,
+        sha256,
+        uploadedUtc: new Date().toISOString(),
+      };
+      await env.SITE_STATE.put("outage/bundle", body);
+      await env.SITE_STATE.put("outage/bundle-meta", JSON.stringify(metadata));
+      return Response.json(metadata);
+    }
+
+    if (request.method === "GET" && url.pathname === "/outage/bundle") {
+      const bundle = await env.SITE_STATE.get("outage/bundle", "arrayBuffer");
+      return bundle === null || bundle === undefined
+        ? new Response("Not Found", { status: 404 })
+        : new Response(bundle, {
+            status: 200,
+            headers: {
+              "Content-Type": "application/octet-stream",
+              "Content-Length": String(bundle.byteLength),
+            },
+          });
+    }
+
+    if (request.method === "GET" && url.pathname === "/outage/bundle-meta") {
+      const metadata = await env.SITE_STATE.get("outage/bundle-meta", "json");
+      return metadata === null || metadata === undefined
+        ? new Response("Not Found", { status: 404 })
+        : Response.json(metadata);
+    }
+
+    if (request.method === "PUT" && url.pathname === "/outage/bundle-ack") {
+      let payload: any;
+      try {
+        payload = await request.json();
+      } catch {
+        return new Response("Invalid outage bundle acknowledgement", { status: 400 });
+      }
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)
+          || typeof payload.head !== "string" || !SHA1_RE.test(payload.head)
+          || typeof payload.merged !== "string" || !SHA1_RE.test(payload.merged)) {
+        return new Response("Invalid outage bundle acknowledgement", { status: 400 });
+      }
+      const acknowledgement = { head: payload.head, merged: payload.merged };
+      await env.SITE_STATE.put("outage/bundle-ack", JSON.stringify(acknowledgement));
+      return Response.json(acknowledgement);
+    }
+
+    if (request.method === "GET" && url.pathname === "/outage/bundle-ack") {
+      const acknowledgement = await env.SITE_STATE.get("outage/bundle-ack", "json");
+      return acknowledgement === null || acknowledgement === undefined
+        ? new Response("Not Found", { status: 404 })
+        : Response.json(acknowledgement);
     }
 
     if (request.method === "GET" && url.pathname === "/current") {

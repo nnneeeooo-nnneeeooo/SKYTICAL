@@ -30,6 +30,8 @@ ENABLE_REF = "refs/heads/automation/news-backup-enabled"
 PUBLISH_URL_ENV = "SKYTICAL_ALTARE_PUBLISH_URL"
 PUBLISH_TOKEN_ENV = "SKYTICAL_ALTARE_PUBLISH_TOKEN"
 OUTAGE_WRITER_ENV = "SKYTICAL_OUTAGE_WRITER"
+OUTAGE_BUNDLE_MAX_BYTES = 20 * 1024 * 1024
+SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 GRACE = {
     "muse": timedelta(minutes=5),
     "dot": timedelta(minutes=10),
@@ -180,6 +182,13 @@ def outage_release_already_published(slot: str) -> bool:
 
 
 def _git_checked(root: Path, arguments: list[str]) -> subprocess.CompletedProcess:
+    result = _git_result(root, arguments)
+    if result.returncode:
+        raise LockError("GitHub checkout synchronization failed")
+    return result
+
+
+def _git_result(root: Path, arguments: list[str]) -> subprocess.CompletedProcess:
     env = os.environ.copy()
     env["GIT_TERMINAL_PROMPT"] = "0"
     try:
@@ -189,8 +198,6 @@ def _git_checked(root: Path, arguments: list[str]) -> subprocess.CompletedProces
         )
     except (OSError, subprocess.SubprocessError) as exc:
         raise LockError("GitHub checkout synchronization failed") from exc
-    if result.returncode:
-        raise LockError("GitHub checkout synchronization failed")
     return result
 
 
@@ -202,21 +209,98 @@ def _local_ahead_count(root: Path) -> int:
         raise LockError("local Git backlog count is invalid") from exc
 
 
-def flush_outage_backlog(root: Path) -> bool:
-    from news_backup_producer import flush_outage_backlog as flush
+def _outage_json(path: str) -> dict | None:
+    base_url, headers = _publish_headers()
+    try:
+        response = requests.get(f"{base_url}{path}", headers=headers, timeout=20)
+    except requests.RequestException as exc:
+        raise LockError("Altare outage backlog lookup failed") from exc
+    if response.status_code == 404:
+        return None
+    if response.status_code != 200:
+        raise LockError(f"Altare outage backlog lookup returned HTTP {response.status_code}")
+    try:
+        payload = response.json()
+    except (ValueError, requests.RequestException) as exc:
+        raise LockError("Altare outage backlog response is invalid") from exc
+    if not isinstance(payload, dict):
+        raise LockError("Altare outage backlog response is invalid")
+    return payload
 
-    return flush(root)
+
+def _valid_commit_sha(value: object) -> bool:
+    return isinstance(value, str) and SHA1_RE.fullmatch(value) is not None
 
 
-def _prepare_reachable_outage_checkout(root: Path) -> None:
-    if _local_ahead_count(root):
-        flush_outage_backlog(root)
-        return
-    status = _git_checked(root, ["status", "--porcelain"])
-    if status.stdout.strip():
-        raise LockError("repository checkout must be clean before GitHub fast-forward")
+def _sync_reachable_outage_checkout(root: Path, artifacts: Path) -> str:
     _git_checked(root, ["fetch", "origin", "main"])
-    _git_checked(root, ["merge", "--ff-only", "origin/main"])
+    ahead = _local_ahead_count(root)
+    if ahead == 0:
+        status = _git_checked(root, ["status", "--porcelain"])
+        if status.stdout.strip():
+            raise LockError("repository checkout must be clean before GitHub fast-forward")
+        _git_checked(root, ["merge", "--ff-only", "origin/main"])
+        return "github reachable"
+
+    head = _git_checked(root, ["rev-parse", "HEAD"]).stdout.strip()
+    if not _valid_commit_sha(head):
+        raise LockError("local outage backlog head is invalid")
+    ack = _outage_json("/outage/bundle-ack")
+    if ack is not None:
+        ack_head, merged = ack.get("head"), ack.get("merged")
+        if not _valid_commit_sha(ack_head) or not _valid_commit_sha(merged):
+            raise LockError("Altare outage acknowledgement is invalid")
+        if ack_head == head:
+            ancestor = _git_result(
+                root, ["merge-base", "--is-ancestor", merged, "origin/main"],
+            )
+            if ancestor.returncode == 0:
+                status = _git_checked(root, ["status", "--porcelain"])
+                if status.stdout.strip():
+                    raise LockError("repository checkout must be clean before backlog reset")
+                _git_checked(root, ["reset", "--hard", "origin/main"])
+                return "backlog merged"
+            if ancestor.returncode != 1:
+                raise LockError("GitHub checkout synchronization failed")
+
+    meta = _outage_json("/outage/bundle-meta")
+    if meta is not None:
+        meta_head = meta.get("head")
+        if not _valid_commit_sha(meta_head):
+            raise LockError("Altare outage bundle metadata is invalid")
+        if meta_head == head:
+            return "backlog pending"
+
+    artifacts.mkdir(parents=True, exist_ok=True)
+    bundle = artifacts / "outage-backlog.bundle"
+    base = _git_checked(root, ["merge-base", "origin/main", "HEAD"]).stdout.strip()
+    if not _valid_commit_sha(base):
+        raise LockError("local outage backlog base is invalid")
+    _git_checked(
+        root,
+        ["bundle", "create", str(bundle), "origin/main..HEAD"],
+    )
+    if bundle.stat().st_size > OUTAGE_BUNDLE_MAX_BYTES:
+        raise LockError("outage backlog bundle exceeds 20 MiB")
+    base_url, headers = _publish_headers()
+    upload_headers = {
+        **headers,
+        "Content-Type": "application/octet-stream",
+        "X-Outage-Head": head,
+        "X-Outage-Base": base,
+    }
+    try:
+        response = requests.put(
+            f"{base_url}/outage/bundle",
+            headers=upload_headers,
+            data=bundle.read_bytes(),
+            timeout=60,
+        )
+    except requests.RequestException as exc:
+        raise LockError("Altare outage backlog upload failed") from exc
+    if response.status_code != 200:
+        raise LockError(f"Altare outage backlog upload returned HTTP {response.status_code}")
+    return "backlog pending"
 
 
 def _claim_produce_publish(
@@ -289,7 +373,7 @@ def tick(role: str, root: Path, artifacts: Path, producer: Path, publisher: Path
     offline = not reachable
     if reachable:
         if outage_writer:
-            _prepare_reachable_outage_checkout(root)
+            return _sync_reachable_outage_checkout(root, artifacts)
         if not activation_ref_enabled(root):
             return "disabled"
     elif not outage_writer:

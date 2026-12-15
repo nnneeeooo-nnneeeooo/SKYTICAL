@@ -1,0 +1,243 @@
+from __future__ import annotations
+
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import pytest
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import news_backup_recover as recover
+
+
+PUBLISH_URL = "https://publisher.example"
+PUBLISH_TOKEN = "t" * 64
+
+
+class Response:
+    def __init__(self, status_code, *, payload=None, content=b""):
+        self.status_code = status_code
+        self._payload = payload
+        self.content = content
+
+    def json(self):
+        return self._payload
+
+
+def _run_git(root: Path, *args: str, env: dict[str, str] | None = None):
+    return subprocess.run(
+        ["git", *args],
+        cwd=root,
+        env=env or dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null"),
+        check=True,
+        text=True,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+
+
+def _seed_recovery_repos(tmp_path: Path):
+    bare = tmp_path / "origin.git"
+    seed = tmp_path / "seed"
+    _run_git(tmp_path, "init", "--bare", "--initial-branch=main", str(bare))
+    _run_git(tmp_path, "init", "--initial-branch=main", str(seed))
+    _run_git(seed, "config", "user.name", "Recovery test")
+    _run_git(seed, "config", "user.email", "recovery@example.invalid")
+    pipeline = seed / "pipeline"
+    pipeline.mkdir()
+    for name in ("data_merge.py", "common.py", "roundup_images.py"):
+        shutil.copy(ROOT / "pipeline" / name, pipeline / name)
+    data = seed / "data"
+    data.mkdir()
+    (data / "paid-budget.json").write_text('{"version": 1}\n', encoding="utf-8")
+    _run_git(seed, "add", "pipeline", "data")
+    _run_git(seed, "commit", "-m", "seed recovery repository")
+    _run_git(seed, "remote", "add", "origin", str(bare))
+    _run_git(seed, "push", "-u", "origin", "main")
+
+    host = tmp_path / "host"
+    _run_git(tmp_path, "clone", str(bare), str(host))
+    _run_git(host, "config", "user.name", "Altare outage host")
+    _run_git(host, "config", "user.email", "altare@example.invalid")
+    (host / "data" / "paid-budget.json").write_text(
+        '{"version": 1, "outage": true}\n', encoding="utf-8",
+    )
+    _run_git(host, "add", "data/paid-budget.json")
+    _run_git(host, "commit", "-m", "outage backup update")
+    head = _run_git(host, "rev-parse", "HEAD").stdout.strip()
+    base = _run_git(host, "rev-parse", "origin/main").stdout.strip()
+    bundle = tmp_path / "outage.bundle"
+    _run_git(host, "bundle", "create", str(bundle), "origin/main..HEAD")
+
+    _run_git(seed, "commit", "--allow-empty", "-m", "advance main during outage")
+    _run_git(seed, "push", "origin", "main")
+    action = tmp_path / "action"
+    _run_git(
+        tmp_path, "clone", "--depth", "1", f"file://{bare}", str(action),
+    )
+    return bare, host, action, head, base, bundle.read_bytes()
+
+
+def _env():
+    return dict(
+        os.environ,
+        GIT_CONFIG_GLOBAL="/dev/null",
+        SKYTICAL_ALTARE_PUBLISH_URL=PUBLISH_URL,
+        SKYTICAL_ALTARE_PUBLISH_TOKEN=PUBLISH_TOKEN,
+    )
+
+
+def test_missing_bundle_metadata_is_a_noop(tmp_path, monkeypatch):
+    requests_seen = []
+
+    def get(url, **kwargs):
+        requests_seen.append(url)
+        return Response(404)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    assert recover.recover_outage_backlog(tmp_path, env=_env()) == "no outage backlog"
+    assert requests_seen == [f"{PUBLISH_URL}/outage/bundle-meta"]
+
+
+def test_matching_acknowledgement_is_a_noop(tmp_path, monkeypatch):
+    head = "a" * 40
+    requests_seen = []
+
+    def get(url, **kwargs):
+        requests_seen.append(url)
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload={
+                "head": head,
+                "base": "b" * 40,
+                "bytes": 1,
+                "sha256": "c" * 64,
+                "uploadedUtc": "2026-12-15T00:00:00Z",
+            })
+        if url.endswith("/outage/bundle-ack"):
+            return Response(200, payload={"head": head, "merged": "d" * 40})
+        raise AssertionError(url)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    assert recover.recover_outage_backlog(tmp_path, env=_env()) == "no outage backlog"
+    assert requests_seen == [
+        f"{PUBLISH_URL}/outage/bundle-meta",
+        f"{PUBLISH_URL}/outage/bundle-ack",
+    ]
+
+
+def test_bundle_digest_mismatch_fails_without_ack(tmp_path, monkeypatch):
+    bundle = b"corrupt bundle"
+    metadata = {
+        "head": "a" * 40,
+        "base": "b" * 40,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(b"different bytes").hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    acks = []
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(recover.requests, "put", lambda *args, **kwargs: acks.append(args))
+    with pytest.raises(recover.RecoveryError, match="SHA-256"):
+        recover.recover_outage_backlog(tmp_path, env=_env())
+    assert acks == []
+
+
+def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypatch):
+    bare, _, action, head, base, bundle = _seed_recovery_repos(tmp_path)
+    assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    metadata = {
+        "head": head,
+        "base": base,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(bundle).hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    acknowledgement = {}
+
+    def get(url, **kwargs):
+        assert kwargs["headers"]["Authorization"] == f"Bearer {PUBLISH_TOKEN}"
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    def put(url, *, headers, timeout, json):
+        assert url == f"{PUBLISH_URL}/outage/bundle-ack"
+        assert headers["Authorization"] == f"Bearer {PUBLISH_TOKEN}"
+        acknowledgement.update(json)
+        return Response(200, payload=json)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(recover.requests, "put", put)
+    result = recover.recover_outage_backlog(
+        action,
+        env=_env(),
+        runner=recover.producer._default_runner,
+        sleep=lambda _: None,
+    )
+
+    pushed = _run_git(
+        tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+    ).stdout.strip()
+    assert result == f"recovered outage backlog head={head} merged={pushed}"
+    assert acknowledgement == {"head": head, "merged": pushed}
+    assert _run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "show",
+        "refs/heads/main:data/paid-budget.json",
+    ).stdout \
+        == '{"version": 1, "outage": true}\n'
+    assert _run_git(action, "branch", "--show-current").stdout.strip() == "main"
+    assert _run_git(action, "rev-parse", "HEAD").stdout.strip() == pushed
+    assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "false"
+
+
+def test_altare_network_error_warns_and_does_not_block_hourly(
+    tmp_path, monkeypatch, capsys,
+):
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_URL", PUBLISH_URL)
+    monkeypatch.setenv("SKYTICAL_ALTARE_PUBLISH_TOKEN", PUBLISH_TOKEN)
+    monkeypatch.setattr(
+        recover.requests,
+        "get",
+        lambda *args, **kwargs: (_ for _ in ()).throw(requests.ConnectionError("offline")),
+    )
+    assert recover.main(["--root", str(tmp_path)]) == 0
+    assert "warning: outage recovery skipped" in capsys.readouterr().err
+
+
+def test_hourly_recovery_step_precedes_news_pipeline_and_skips_pull_requests():
+    workflow = (ROOT / ".github/workflows/hourly.yml").read_text(encoding="utf-8")
+    update = workflow.split("\n  deploy:\n", 1)[0]
+    step = update.index("name: Recover Altare outage backlog")
+    assert step < update.index("name: Admit one hourly writer before provider access")
+    assert "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'" in update
+    assert update.index("concurrency:") < step
+    assert 'git config user.name "skytical-bot"' in update[step:]
+    assert 'git config user.email "bot@users.noreply.github.com"' in update[step:]
+    assert "python pipeline/news_backup_recover.py" in update[step:]
+    sealed = (ROOT / ".github/workflows/news-backup-host-env.yml").read_text(
+        encoding="utf-8",
+    )
+    assert "GH_TOKEN" not in sealed

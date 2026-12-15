@@ -393,30 +393,6 @@ def _commit_data_locally(
         raise BackupProductionError("git diff --cached failed while staging data")
 
 
-def flush_outage_backlog(
-    root: Path | str,
-    branch: str = DEFAULT_BRANCH,
-    python_exe: str = sys.executable,
-    env: dict[str, str] | None = None,
-    runner: Callable[..., subprocess.CompletedProcess] = _default_runner,
-    sleep: Callable[[float], None] = time.sleep,
-) -> bool:
-    repo_root = Path(root).resolve()
-    if not repo_root.is_dir():
-        raise BackupProductionError("repository root does not exist")
-    run_env = dict(os.environ if env is None else env)
-    run_env.setdefault("GITHUB_REPOSITORY", DEFAULT_REPOSITORY)
-    run_env["GITHUB_REF_NAME"] = branch
-    run_env["PYTHONUNBUFFERED"] = "1"
-    run_env.setdefault("GIT_AUTHOR_NAME", "skytical-bot")
-    run_env.setdefault("GIT_AUTHOR_EMAIL", "bot@users.noreply.github.com")
-    run_env.setdefault("GIT_COMMITTER_NAME", run_env["GIT_AUTHOR_NAME"])
-    run_env.setdefault("GIT_COMMITTER_EMAIL", run_env["GIT_AUTHOR_EMAIL"])
-    return _push_data_with_retry(
-        repo_root, branch, python_exe, run_env, runner, sleep,
-    )
-
-
 def produce_backup(
     slot: str,
     archive_path: Path | str,
@@ -599,25 +575,9 @@ def main(argv: list[str] | None = None) -> int:
         help="skip GitHub API paid_budget_sync (only when paid budget is disabled)",
     )
     parser.add_argument("--offline", action="store_true", help="produce without GitHub operations")
-    parser.add_argument(
-        "--flush-backlog", action="store_true",
-        help="rebase and push committed outage data after GitHub recovers",
-    )
     options = parser.parse_args(argv)
-    if options.flush_backlog:
-        if options.slot is not None or options.archive is not None:
-            parser.error("--flush-backlog does not accept slot or archive arguments")
-        try:
-            flushed = flush_outage_backlog(
-                options.root, branch=options.branch, python_exe=sys.executable,
-            )
-        except (BackupProductionError, ValueError, OSError) as exc:
-            print(f"news backup producer failed: {exc}", file=sys.stderr)
-            return 1
-        print("outage backlog flushed" if flushed else "no outage backlog")
-        return 0
     if options.slot is None or options.archive is None:
-        parser.error("slot and archive are required unless --flush-backlog is used")
+        parser.error("slot and archive are required")
     try:
         result = produce_backup(
             options.slot,

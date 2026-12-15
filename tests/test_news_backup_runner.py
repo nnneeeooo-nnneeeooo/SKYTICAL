@@ -375,14 +375,122 @@ def test_outage_publish_retry_replays_saved_digest_without_producer(
     assert publish_digests[0] == publish_digests[1]
 
 
-def test_reachable_outage_writer_flushes_local_backlog_first(setup_run, monkeypatch):
+def _configure_outage_sync(
+    monkeypatch, setup_run, *, ahead, ack=None, meta=None, ancestor=True,
+):
     args, calls, slot, _ = setup_run
     _after_altare_grace(monkeypatch, slot)
     monkeypatch.setenv("SKYTICAL_OUTAGE_WRITER", "true")
-    flushed = []
-    monkeypatch.setattr(runner, "_local_ahead_count", lambda root: 1)
-    monkeypatch.setattr(runner, "flush_outage_backlog", lambda root: flushed.append(root) or True)
-    monkeypatch.setattr(runner, "activation_ref_enabled", lambda root: True)
-    assert runner.tick("altare", *args) == "published"
-    assert flushed == [args[0]]
-    assert calls == ["produce", "publish"]
+    monkeypatch.setattr(runner, "activation_ref_enabled", lambda *_: pytest.fail(
+        "outage writer must not enter GitRefRunLock activation",
+    ))
+    monkeypatch.setattr(runner.GitRefRunLock, "from_repository", lambda *_: pytest.fail(
+        "outage writer must not create a GitRefRunLock",
+    ))
+    monkeypatch.setattr(runner, "run_program", lambda *_args, **_kwargs: pytest.fail(
+        "reachable outage writer must not produce or publish",
+    ))
+    commands = []
+    head = "a" * 40
+    base = "b" * 40
+    responses = {"ack": ack, "meta": meta}
+
+    def git_checked(root, git_args):
+        commands.append(git_args)
+        if git_args[:2] == ["rev-list", "--count"]:
+            return SimpleNamespace(returncode=0, stdout=f"{ahead}\n")
+        if git_args[:2] == ["rev-parse", "HEAD"]:
+            return SimpleNamespace(returncode=0, stdout=f"{head}\n")
+        if git_args[:3] == ["merge-base", "origin/main", "HEAD"]:
+            return SimpleNamespace(returncode=0, stdout=f"{base}\n")
+        if git_args[:2] == ["bundle", "create"]:
+            Path(git_args[2]).write_bytes(b"test bundle")
+        return SimpleNamespace(returncode=0, stdout="")
+
+    def git_result(root, git_args):
+        commands.append(git_args)
+        return SimpleNamespace(returncode=0 if ancestor else 1, stdout="")
+
+    def response(payload):
+        if payload is None:
+            return SimpleNamespace(status_code=404)
+        return SimpleNamespace(status_code=200, json=lambda: payload)
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-ack"):
+            return response(responses["ack"])
+        if url.endswith("/outage/bundle-meta"):
+            return response(responses["meta"])
+        raise AssertionError(f"unexpected Altare request: {url}")
+
+    uploads = []
+
+    def put(url, *, headers, data, timeout):
+        assert url == "https://publisher.example/outage/bundle"
+        assert data == b"test bundle"
+        uploads.append(headers)
+        responses["meta"] = {"head": headers["X-Outage-Head"]}
+        return SimpleNamespace(status_code=200)
+
+    monkeypatch.setattr(runner, "_git_checked", git_checked)
+    monkeypatch.setattr(runner, "_git_result", git_result)
+    monkeypatch.setattr(runner, "_publish_headers", lambda: (
+        "https://publisher.example", {"Authorization": "Bearer " + "t" * 64},
+    ))
+    monkeypatch.setattr(runner.requests, "get", get)
+    monkeypatch.setattr(runner.requests, "put", put)
+    return args, calls, commands, uploads, head, base
+
+
+def test_reachable_outage_writer_only_syncs_checkout(setup_run, monkeypatch):
+    args, calls, commands, uploads, _, _ = _configure_outage_sync(
+        monkeypatch, setup_run, ahead=0,
+    )
+    assert runner.tick("altare", *args) == "github reachable"
+    assert calls == []
+    assert uploads == []
+    assert commands == [
+        ["fetch", "origin", "main"],
+        ["rev-list", "--count", "origin/main..HEAD"],
+        ["status", "--porcelain"],
+        ["merge", "--ff-only", "origin/main"],
+    ]
+
+
+def test_reachable_outage_writer_uploads_bundle_only_once(setup_run, monkeypatch):
+    args, calls, commands, uploads, head, base = _configure_outage_sync(
+        monkeypatch, setup_run, ahead=2,
+    )
+    assert runner.tick("altare", *args) == "backlog pending"
+    assert runner.tick("altare", *args) == "backlog pending"
+    assert calls == []
+    assert len(uploads) == 1
+    assert uploads[0]["X-Outage-Head"] == head
+    assert uploads[0]["X-Outage-Base"] == base
+    assert sum(command[:2] == ["bundle", "create"] for command in commands) == 1
+
+
+def test_reachable_outage_writer_resets_after_matching_ack(setup_run, monkeypatch):
+    head = "a" * 40
+    merged = "c" * 40
+    args, calls, commands, uploads, _, _ = _configure_outage_sync(
+        monkeypatch, setup_run, ahead=2, ack={"head": head, "merged": merged},
+    )
+    assert runner.tick("altare", *args) == "backlog merged"
+    assert calls == []
+    assert uploads == []
+    assert ["reset", "--hard", "origin/main"] in commands
+
+
+def test_reachable_outage_writer_ack_mismatch_stays_pending(setup_run, monkeypatch):
+    args, calls, commands, uploads, head, _ = _configure_outage_sync(
+        monkeypatch,
+        setup_run,
+        ahead=2,
+        ack={"head": "c" * 40, "merged": "d" * 40},
+        meta={"head": "a" * 40},
+    )
+    assert runner.tick("altare", *args) == "backlog pending"
+    assert calls == []
+    assert uploads == []
+    assert not any(command[:2] == ["reset", "--hard"] for command in commands)
