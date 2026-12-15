@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 import requests
 
+from common import save_json
 import news_backup_producer as producer
 
 
@@ -141,12 +142,18 @@ def _merge_paid_budget_ledgers(online: dict, base: dict, head: dict) -> dict:
     merged = dict(online)
     for period in PAID_BUDGET_PERIODS:
         merged_period = {}
-        keys = set(online[period]) | set(base[period]) | set(head[period])
-        for key in sorted(keys):
+        keys = list(online[period])
+        seen = set(keys)
+        for source in (base[period], head[period]):
+            for key in source:
+                if key not in seen:
+                    keys.append(key)
+                    seen.add(key)
+        for key in keys:
             online_counts = online[period].get(key, {})
             base_counts = base[period].get(key, {})
             head_counts = head[period].get(key, {})
-            counts = {
+            values = {
                 component: max(
                     0,
                     online_counts.get(component, 0)
@@ -155,13 +162,19 @@ def _merge_paid_budget_ledgers(online: dict, base: dict, head: dict) -> dict:
                 )
                 for component in PAID_BUDGET_COMPONENTS
             }
-            counts["total"] = sum(counts.values())
+            values["total"] = sum(values.values())
             for flag in PAID_BUDGET_FLAGS:
                 if any(flag in row for row in (online_counts, base_counts, head_counts)):
-                    counts[flag] = max(
+                    values[flag] = max(
                         row.get(flag, 0)
                         for row in (online_counts, base_counts, head_counts)
                     )
+            counts = {
+                name: values[name] for name in online_counts if name in values
+            }
+            for name in ("total", *PAID_BUDGET_COMPONENTS, *PAID_BUDGET_FLAGS):
+                if name in values and name not in counts:
+                    counts[name] = values[name]
             merged_period[key] = counts
         merged[period] = merged_period
 
@@ -189,47 +202,37 @@ def _merge_and_push_paid_budget(
     merged = _merge_paid_budget_ledgers(online, base, head)
     ledger_path = repo / "data" / "paid-budget.json"
     current = _parse_paid_budget_ledger(ledger_path.read_text(encoding="utf-8"))
-    if merged != current:
-        ledger_path.write_text(
-            json.dumps(merged, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
-            encoding="utf-8",
-        )
-        _run_checked(
-            runner,
-            ["git", "add", "--", "data/paid-budget.json"],
-            root=repo,
-            env=env,
-            label="stage merged outage paid budget",
-        )
-        staged = runner(
-            ["git", "diff", "--cached", "--quiet", "--", "data/paid-budget.json"],
-            cwd=repo,
-            env=env,
-        )
-    else:
-        staged = None
+    if merged == current:
+        return
 
-    if staged is None or staged.returncode == 0:
-        _run_checked(
-            runner,
-            ["git", "commit", "-q", "--allow-empty", "-m", "Merge outage paid API usage"],
-            root=repo,
-            env=env,
-            label="commit merged outage paid budget",
-        )
-    elif staged.returncode == 1:
-        _run_checked(
-            runner,
-            [
-                "git", "commit", "-q", "-m", "Merge outage paid API usage",
-                "--", "data/paid-budget.json",
-            ],
-            root=repo,
-            env=env,
-            label="commit merged outage paid budget",
-        )
-    else:
+    save_json(ledger_path, merged)
+    _run_checked(
+        runner,
+        ["git", "add", "--", "data/paid-budget.json"],
+        root=repo,
+        env=env,
+        label="stage merged outage paid budget",
+    )
+    staged = runner(
+        ["git", "diff", "--cached", "--quiet", "--", "data/paid-budget.json"],
+        cwd=repo,
+        env=env,
+    )
+    if staged.returncode == 0:
+        return
+    if staged.returncode != 1:
         raise RecoveryError("could not inspect merged outage paid budget")
+
+    _run_checked(
+        runner,
+        [
+            "git", "commit", "-q", "-m", "Merge outage paid API usage",
+            "--", "data/paid-budget.json",
+        ],
+        root=repo,
+        env=env,
+        label="commit merged outage paid budget",
+    )
 
     try:
         producer._push_data_with_retry(

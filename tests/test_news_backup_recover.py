@@ -252,6 +252,14 @@ def test_offline_only_paid_usage_replays_when_main_has_no_spend(tmp_path, monkey
         "uploadedUtc": "2026-12-15T00:00:00Z",
     }
     acknowledgement = {}
+    push_calls = []
+    actual_push = recover.producer._push_data_with_retry
+
+    def track_push(*args, **kwargs):
+        push_calls.append(args[0])
+        return actual_push(*args, **kwargs)
+
+    monkeypatch.setattr(recover.producer, "_push_data_with_retry", track_push)
 
     def get(url, **kwargs):
         assert kwargs["headers"]["Authorization"] == f"Bearer {PUBLISH_TOKEN}"
@@ -274,7 +282,16 @@ def test_offline_only_paid_usage_replays_when_main_has_no_spend(tmp_path, monkey
             "-1",
             "--format=%s",
             "refs/heads/main",
-        ).stdout.strip() == "Merge outage paid API usage"
+        ).stdout.strip() == "outage backup update"
+        assert _run_git(
+            tmp_path,
+            "--git-dir",
+            str(bare),
+            "rev-list",
+            "--count",
+            "refs/heads/main",
+        ).stdout.strip() == "3"
+        assert len(push_calls) == 1
         acknowledgement.update(json)
         return Response(200, payload=json)
 
@@ -299,6 +316,7 @@ def test_offline_only_paid_usage_replays_when_main_has_no_spend(tmp_path, monkey
         "show",
         "refs/heads/main:data/paid-budget.json",
     ).stdout) == json.loads(_paid_budget_ledger(review=10))
+    assert len(push_calls) == 1
     assert _run_git(action, "branch", "--show-current").stdout.strip() == "main"
     assert _run_git(action, "rev-parse", "HEAD").stdout.strip() == pushed
     assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "false"
@@ -376,15 +394,21 @@ def test_recovery_sums_concurrent_online_and_offline_paid_usage(tmp_path, monkey
     pushed = _run_git(
         tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
     ).stdout.strip()
-    final_ledger = json.loads(_run_git(
+    final_ledger_text = _run_git(
         tmp_path,
         "--git-dir",
         str(bare),
         "show",
         "refs/heads/main:data/paid-budget.json",
-    ).stdout)
+    ).stdout
+    final_ledger = json.loads(final_ledger_text)
     assert result == f"recovered outage backlog head={head} merged={pushed}"
     assert acknowledgement == {"head": head, "merged": pushed}
+    assert final_ledger_text == json.dumps(
+        final_ledger, ensure_ascii=False, indent=2,
+    ) + "\n"
+    online_row = json.loads(online_ledger)
+    assert list(final_ledger) == list(online_row)
     assert final_ledger["days"]["2026-12-10"] == {
         "total": 150,
         "draft": 120,
@@ -393,6 +417,9 @@ def test_recovery_sums_concurrent_online_and_offline_paid_usage(tmp_path, monkey
         "warned": 1,
         "warned_usd2": 1,
     }
+    assert list(final_ledger["days"]["2026-12-10"]) == list(
+        online_row["days"]["2026-12-10"],
+    )
     assert final_ledger["months"]["2026-12"] == final_ledger["days"]["2026-12-10"]
     assert set(final_ledger["reservations"]) == {"online-held", "offline-held"}
     assert _run_git(action, "log", "-1", "--format=%s").stdout.strip() == (
