@@ -3,6 +3,8 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 import news_backup_dns_failover as failover
@@ -82,7 +84,14 @@ def test_plan_follows_config_and_preserves_other_record_types():
         },
     ]
     actions = failover.plan_records(current, config, "altare")
-    assert actions[0] == {"action": "remove", "name": "@", "id": "old-a"}
+    assert actions[0] == {
+        "action": "remove",
+        "name": "@",
+        "id": "old-a",
+        "type": "A",
+        "content": "185.199.108.153",
+        "ttl": "300",
+    }
     assert actions[1] == {
         "action": "add",
         "name": "@",
@@ -91,6 +100,48 @@ def test_plan_follows_config_and_preserves_other_record_types():
         "ttl": str(config["altare"]["@"][0]["ttl"]),
     }
     assert all(action.get("id") != "verification" for action in actions)
+
+
+def test_add_failure_restores_removed_records_for_that_name():
+    config = failover.load_config(CONFIG_PATH)
+    current = [{
+        "id": "old-a",
+        "name": "@",
+        "fqdn": "skytical.tech",
+        "type": "A",
+        "content": "185.199.108.153",
+        "ttl": 300,
+    }]
+    actions = [
+        action for action in failover.plan_records(current, config, "altare")
+        if action["name"] == "@"
+    ]
+    calls = []
+    add_count = 0
+
+    def runner(command, **kwargs):
+        nonlocal add_count
+        calls.append(command)
+        if command[3] == "add":
+            add_count += 1
+            if add_count == 1:
+                return SimpleNamespace(returncode=1, stdout="", stderr="add failed")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    with pytest.raises(failover.DnsFailoverError, match="add failed"):
+        failover.apply_plan(
+            actions,
+            altr="altr",
+            domain="skytical.tech",
+            runner=runner,
+        )
+
+    assert calls[0] == ["altr", "dns", "records", "rm", "skytical.tech", "old-a"]
+    assert calls[1][3] == "add"
+    assert calls[2] == [
+        "altr", "dns", "records", "add", "skytical.tech",
+        "A", "@", "185.199.108.153", "--ttl", "300",
+    ]
 
 
 def test_dry_run_does_not_issue_dns_mutations(capsys):

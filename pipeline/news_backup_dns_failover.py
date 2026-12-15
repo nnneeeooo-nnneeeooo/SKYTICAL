@@ -211,9 +211,22 @@ def plan_records(
             continue
         for record in existing:
             record_id = record.get("id")
-            if not isinstance(record_id, str) or not record_id:
+            record_type = str(record.get("type", "")).upper()
+            content = record.get("content")
+            ttl = record.get("ttl")
+            if (not isinstance(record_id, str) or not record_id
+                    or record_type not in MANAGED_TYPES
+                    or not isinstance(content, str)
+                    or not isinstance(ttl, (int, str))):
                 raise DnsFailoverError("managed DNS record has no identifier")
-            actions.append({"action": "remove", "name": name, "id": record_id})
+            actions.append({
+                "action": "remove",
+                "name": name,
+                "id": record_id,
+                "type": record_type,
+                "content": content,
+                "ttl": str(ttl),
+            })
         for record in desired:
             actions.append({
                 "action": "add",
@@ -255,6 +268,20 @@ def apply_plan(
     dry_run: bool = False,
     runner: Runner = subprocess.run,
 ) -> None:
+    removed_by_name: dict[str, list[dict[str, str]]] = {}
+
+    def restore_removed(name: str) -> None:
+        for removed in removed_by_name.get(name, []):
+            command = [
+                altr, "dns", "records", "add", domain,
+                removed["type"], name, removed["content"],
+                "--ttl", removed["ttl"],
+            ]
+            try:
+                _run(command, runner=runner, timeout=30)
+            except (OSError, subprocess.SubprocessError):
+                pass
+
     for action in actions:
         if action["action"] == "remove":
             command = [altr, "dns", "records", "rm", domain, action["id"]]
@@ -267,9 +294,18 @@ def apply_plan(
         print(("DRY RUN " if dry_run else "") + " ".join(command))
         if dry_run:
             continue
-        result = _run(command, runner=runner, timeout=30)
+        try:
+            result = _run(command, runner=runner, timeout=30)
+        except (OSError, subprocess.SubprocessError) as exc:
+            if action["action"] == "add":
+                restore_removed(action["name"])
+            raise DnsFailoverError(f"Altare DNS {action['action']} failed") from exc
         if result.returncode != 0:
+            if action["action"] == "add":
+                restore_removed(action["name"])
             raise DnsFailoverError(f"Altare DNS {action['action']} failed")
+        if action["action"] == "remove":
+            removed_by_name.setdefault(action["name"], []).append(action)
 
 
 def _backlog_is_clear(repo_root: Path, *, runner: Runner = subprocess.run) -> bool:
