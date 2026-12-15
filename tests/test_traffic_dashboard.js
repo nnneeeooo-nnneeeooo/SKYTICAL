@@ -92,6 +92,21 @@ context.fetch=async function(url,opts){
   assert.match(element('error').textContent,/保留上次/);
   const before=calls.length;qa.expire();await qa.refresh();assert.equal(calls.length,before);
   assert.match(element('error').textContent,/授權已過期/);assert.equal(element('refresh').disabled,true);
+  // Reconnecting with a different identity must clear even same-property data.
+  element("client-id").value = "123-test.apps.googleusercontent.com";
+  context.window.google = {accounts:{oauth2:{initTokenClient: options => ({
+    requestAccessToken() { options.callback({access_token:"second-fixture"}); }
+  })}}};
+  element("connect").events.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(qa.getSnapshot(),null);
+  assert.equal(element("analysis-body").children.length,0);
+  assert.equal(element("kpi-views").textContent,"");
+  fail=false;
+  await qa.refresh();
+  const reconnected = calls.length;
+  await qa.loadAnalysis();
+  assert.equal(calls.length,reconnected+4,"reconnected account never reuses previous reports");
   // Google-managed sessions restore without browser OAuth, including after the
   // legacy token expiry boundary and when no client/property is saved locally.
   elements.clear(); element('trend-metric').value='sessions';

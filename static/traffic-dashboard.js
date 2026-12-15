@@ -247,6 +247,7 @@
         }).runTrafficReport(body);
       });
     }
+    const requestToken = accessToken;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
     let response;
@@ -257,6 +258,7 @@
     } catch (err) {
       throw Error(err.name === "AbortError" ? "GA4 回應逾時，請稍後按更新重試。" : "無法連接 GA4，請確認網路後按更新重試。");
     } finally { clearTimeout(timeout); }
+    if (requestToken !== accessToken) throw Error("授權已變更");
     if (!response.ok) {
       if (response.status === 401) {
         accessToken = ""; authState("授權逾期", false);
@@ -529,6 +531,27 @@
       if (refreshAgain) { refreshAgain = false; refresh(); }
     }
   }
+  function clearReports() {
+    revision++;
+    analysisVersion++;
+    breakdownCache.clear();
+    snapshot = null;
+    lastGood = "";
+    analysisRows = [];
+    chartRows = [];
+    chartGeometry = null;
+    $("analysis-load").disabled = true;
+    $("analysis-search").value = "";
+    $("chart-day").disabled = true;
+    for (const id of ["analysis-body","analysis-head","sources-list","pages-list","daily-rows","chart-readout"]) {
+      $(id).replaceChildren();
+    }
+    for (const id of ["finding","analysis-caption","analysis-status","pages-summary","report-period",
+                      "last-updated","facebook-share","kpi-users","kpi-sessions","kpi-views","kpi-facebook","kpi-engagement"]) {
+      $(id).textContent = "";
+    }
+    drawTrend();
+  }
   function connect() {
     alertMessage("");
     const clientId = $("client-id").value.trim(), property = $("property-id").value.trim();
@@ -541,8 +564,9 @@
       tokenClient = window.google.accounts.oauth2.initTokenClient({client_id:clientId, scope:SCOPE,
         callback:function (response) {
           if (response.error || !response.access_token) { alertMessage("Google 登入未完成：" + (response.error || "請重試")); return; }
+          clearReports();
           accessToken = response.access_token; tokenExpires = Date.now() + (numeric(response.expires_in) || 3500) * 1000 - 30000;
-          revision++; authState("已連接 GA4", true); $("setup").classList.toggle("configured", true); $("setup").open = false; refresh();
+          authState("已連接 GA4", true); $("setup").classList.toggle("configured", true); $("setup").open = false; refresh();
         },
         error_callback:function () { alertMessage("Google 登入視窗遭到關閉或被阻擋，請按「連接 Google」重試。"); }
       });
