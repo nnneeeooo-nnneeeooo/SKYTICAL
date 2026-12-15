@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-15T11:47Z",
       "untilUtc": "2026-12-16T11:47Z",
+      "checkedUtc": "2026-12-15T11:47Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -120,10 +120,10 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-15T00:36Z",
-      "checkedUtc": "2026-12-14T23:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-15T12:07Z",
+      "untilUtc": "2026-12-15T12:57Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
