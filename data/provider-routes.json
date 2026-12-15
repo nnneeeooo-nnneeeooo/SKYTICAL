@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-15T18:34Z",
       "untilUtc": "2026-12-16T00:34Z",
+      "checkedUtc": "2026-12-15T18:34Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -48,10 +48,10 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-15T17:25Z",
-      "checkedUtc": "2026-12-15T16:35Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "checkedUtc": "2026-12-15T18:39Z",
+      "untilUtc": "2026-12-16T00:39Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-15T17:25Z",
-      "checkedUtc": "2026-12-15T16:35Z",
+      "untilUtc": "2026-12-15T19:29Z",
+      "checkedUtc": "2026-12-15T18:39Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,

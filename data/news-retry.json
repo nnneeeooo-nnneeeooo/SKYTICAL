@@ -20494,12 +20494,12 @@
         "https://simpleflying.com/why-did-ge-have-to-make-the-boeing-777xs-engine-larger-than-the-one-it-replaces"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T10:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-15T18:39Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T16:46Z",
+      "nextRetryUtc": "2026-12-16T00:39Z",
       "title": "Why Did GE Have To Make The Boeing 777X's Engine Larger Than The One It Replaces?",
       "items": [
         {
@@ -20722,12 +20722,12 @@
         "https://www.aerotime.aero/articles/afi-klm-em-msc-air-boeing-777f-ge90-engine-support"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T15:46Z",
+      "updatedUtc": "2026-12-15T18:39Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T17:46Z",
+      "nextRetryUtc": "2026-12-16T00:39Z",
       "title": "AFI KLM E&M signs GE90 engine support deal for MSC Air Boeing 777F"
     },
     "08c50dc3792286639433db3f": {
@@ -21086,19 +21086,6 @@
         }
       ]
     },
-    "7fd55538fe360639c71f270a": {
-      "sourceUrls": [
-        "https://www.geaerospace.com/news/press-releases/ge-aerospace-invest-350-million-new-southwest-ohio-facility"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-15T18:28Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-15T20:28Z",
-      "title": "GE Aerospace to Invest $350 Million in New Southwest Ohio Facility"
-    },
     "8bc3c1885dfaad6a2d0ed358": {
       "sourceUrls": [
         "https://www.icao.int/news/states-must-work-together-protect-civil-aviation-conflict-zones-multiply-and-shift-0"
@@ -21121,6 +21108,33 @@
           "sourceKey": "icao"
         }
       ]
+    },
+    "7cee9bad91230825df626311": {
+      "sourceUrls": [
+        "https://news.aa.com/news/news-details/2026/From-delivery-to-getaway-American-Airlines-and-DoorDash-introduce-new-AAdvantage-miles-benefit-AADV-12/default.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:39Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T20:39Z",
+      "title": "From delivery to getaway: American Airlines and DoorDash introduce new AAdvantage miles benefit"
+    },
+    "11de06eaf20731bdd21c0287": {
+      "sourceUrls": [
+        "https://simpleflying.com/allegiant-air-cancels-25-nonstop-routes-see-full-list-now",
+        "https://simpleflying.com/united-airlines-launches-5-international-routes-next-4-days"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T18:39Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T20:39Z",
+      "title": "United Airlines Launches 5 International Routes In Next 4 Days: See Full List Now"
     }
   }
 }
