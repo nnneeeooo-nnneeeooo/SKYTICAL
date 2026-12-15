@@ -158,6 +158,8 @@ def rank_coverage(articles, semantic):
                 continue
             same_number = any(re.fullmatch(r"[a-z]{2}\d{2,4}", term) for term in specific)
             model = any(re.fullmatch(r"[ab]?[237]\d{2}(-\w+)?", term) for term in common)
+            if other not in matches and not (airlines or same_number or model):
+                continue
             scores.append((same_number, bool(airlines), model, len(specific),
                            -matches.index(other) if other in matches else -1000,
                            peer["news_dt"], other))
