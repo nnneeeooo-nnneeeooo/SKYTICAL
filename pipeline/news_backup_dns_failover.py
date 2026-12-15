@@ -350,13 +350,14 @@ def run_check(
     executable = altr or shutil.which("altr") or str(DEFAULT_ALTR)
     current = list_records(executable, config["domain"], runner=runner)
     actions = plan_records(current, config, selected_mode)
-    apply_plan(
-        actions,
-        altr=executable,
-        domain=config["domain"],
-        dry_run=dry_run,
-        runner=runner,
-    )
+    if target is not None:
+        apply_plan(
+            actions,
+            altr=executable,
+            domain=config["domain"],
+            dry_run=dry_run,
+            runner=runner,
+        )
     if not dry_run:
         write_state(state_path, updated)
     print(

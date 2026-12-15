@@ -48,6 +48,44 @@ def test_backlog_blocks_recovery_until_clear():
     assert target == "github"
 
 
+def test_missing_state_does_not_apply_different_current_records(tmp_path, monkeypatch):
+    state_file = tmp_path / "missing-state.json"
+    config = failover.load_config(CONFIG_PATH)
+    current = [{
+        "id": "unexpected-a",
+        "name": "@",
+        "fqdn": "skytical.tech",
+        "type": "A",
+        "content": "203.0.113.1",
+        "ttl": 60,
+    }]
+    assert failover.plan_records(current, config, "github")
+    applications = []
+    monkeypatch.setattr(
+        failover,
+        "list_records",
+        lambda *args, **kwargs: current,
+    )
+    monkeypatch.setattr(
+        failover,
+        "apply_plan",
+        lambda actions, **kwargs: applications.append(actions),
+    )
+
+    updated = failover.run_check(
+        state_file,
+        tmp_path,
+        CONFIG_PATH,
+        altr="altr",
+        github_probes=lambda ip, **kwargs: True,
+        altare_probe=lambda **kwargs: True,
+    )
+
+    assert updated["mode"] == "github"
+    assert applications == []
+    assert json.loads(state_file.read_text(encoding="utf-8"))["mode"] == "github"
+
+
 def test_probes_require_expected_status_and_headers():
     responses = [
         "HTTP/2 200\r\nserver: GitHub.com\r\n\r\n200",
@@ -203,3 +241,14 @@ def test_switchback_fetches_before_testing_backlog(monkeypatch, tmp_path):
     assert git_commands[0][-2:] == ["origin", "main"]
     assert git_commands[1][-1] == "origin/main..HEAD"
     assert json.loads(state_file.read_text(encoding="utf-8"))["mode"] == "github"
+
+
+def test_host_dns_failover_defaults_to_dry_run():
+    loop = (ROOT / "scripts/news-backup-host/loop.sh").read_text(encoding="utf-8")
+    config = (ROOT / "scripts/news-backup-host/config.example").read_text(
+        encoding="utf-8",
+    )
+    assert 'DNS_FAILOVER_ENABLED="false"' in config
+    assert '[ "${DNS_FAILOVER_ENABLED:-false}" != "true" ]' in loop
+    assert "dns_dry_run=(--dry-run)" in loop
+    assert '"${dns_dry_run[@]}"' in loop

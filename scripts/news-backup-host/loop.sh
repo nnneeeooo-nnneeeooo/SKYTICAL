@@ -68,11 +68,16 @@ run_cycle() {
       "$(date -u +%FT%TZ)"
   fi
 
+  local dns_dry_run=()
+  if [ "${DNS_FAILOVER_ENABLED:-false}" != "true" ]; then
+    dns_dry_run=(--dry-run)
+  fi
   (cd "$REPO_ROOT" && "$PYTHON" pipeline/news_backup_dns_failover.py \
     --state-file "$DNS_STATE_FILE" \
     --repo-root "$REPO_ROOT" \
     --config "$DNS_CONFIG" \
-    --altr "$ALTR_BIN") || \
+    --altr "$ALTR_BIN" \
+    "${dns_dry_run[@]}") || \
     printf '[%s] DNS failover check returned a failure\n' "$(date -u +%FT%TZ)"
   printf '[%s] news backup host cycle finished\n' "$(date -u +%FT%TZ)"
 }
