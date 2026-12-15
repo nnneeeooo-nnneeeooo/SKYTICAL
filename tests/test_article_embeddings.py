@@ -54,3 +54,24 @@ def test_embedding_refresh_resumes_from_cache_and_keeps_out_of_scope_articles_hi
     articles[1]["zh"]["title"] = "Updated story title"
     assert embeddings.related_articles(articles, cache_path=cache) == {}
     assert session.post.call_count == 4
+
+
+def test_headline_overlap_needs_a_shared_entity():
+    from datetime import datetime
+
+    def story(key, title):
+        return {"id": key, "article_format": "full", "cat": "military",
+                "airline_entities": [], "news_dt": datetime(2026, 12, 1),
+                "en": {"title": title}}
+
+    stories = [story("one", "Taiwan buys drone parts for a billion"),
+               story("two", "US reviews billion in F-35 parts"),
+               story("three", "A350 inspection of engine parts"),
+               story("four", "A350 engine parts shortage")]
+    results = embeddings.rank_coverage(stories, {})
+    assert results["one"] == []
+    assert results["three"] == ["four"]
+    for designator in ("E195-E2", "CE-25A", "ATR-72", "777X"):
+        stories = [story("first", f"{designator} delivery scheduled"),
+                   story("second", f"Another {designator} delivery completed")]
+        assert embeddings.rank_coverage(stories, {})["first"] == ["second"]

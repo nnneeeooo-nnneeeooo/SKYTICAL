@@ -29,7 +29,7 @@
 - 活躍使用者：\`activeUsers\`；工作階段：\`sessions\`；頁面瀏覽：\`screenPageViews\`；互動率：\`engagementRate\`
 - Facebook 導流：\`sessionSource\` 來源符合 Facebook／FB 的工作階段，不等於 Facebook 貼文按讚數，也無法追溯安裝 GA4 前的訪客。
 - 每日趨勢依日期統計 \`sessions\`；來源排行依 \`sessionSourceMedium\`；熱門文章依 \`pagePath\` 的瀏覽量。頁面包含當日資料，GA4 可能延遲處理。
-- 所有查詢都是登入使用者的瀏覽器直連 [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) 的 \`runReport\`，資料不會寫成可公開讀取的 JSON。靜態 HTML/CSS/JS 仍然是公開的，僅報表資料由 Google Analytics 權限保護。
+- 瀏覽器 OAuth 模式由登入使用者的瀏覽器直連 [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) 的 \`runReport\`，資料不會寫成可公開讀取的 JSON。靜態 HTML/CSS/JS 仍然是公開的，僅報表資料由 Google Analytics 權限保護。
 
 ## 故障排除
 
@@ -39,3 +39,11 @@
 - 應用程式尚未驗證：Google Cloud 同意畫面設定為測試模式，並將自己加入測試使用者。勿為了繞過限制開放給所有訪客。
 - 完全沒有資料：GA4 追蹤標籤是否已成功安裝、是否有新訪客，以及資料是否仍在處理。歷史流量無法補回。
 - 此頁只用於讀取；**不要**在前端、儲存庫或網址加入 Google API secret、service account JSON、access token。
+
+## 深入分析與版本相容
+
+總覽載入後選報表、篩選條件再按「查詢」。表格標題顯示取樣期間與讀取時間，搜尋與反向排序只作用於已取得的前 100 筆。相同查詢在當頁快取五分鐘，上限 24 組。換日期後先更新總覽，再查詢深入分析。讀取失敗時依表格日期辨認上次成功結果。
+
+Apps Script 以總覽回傳的 `trafficVersion: 2` 宣告能力。舊版可沿用原有五組查詢。擁有者更新時在原專案替換 `apps/traffic-session/Code.gs`，保留原指令碼屬性與 manifest，依序選部署、管理部署作業、編輯、新版本，沿用執行身分「我」、存取權「只有我」與原入口。重新開啟後驗證總覽及「讀者互動品質與前期比較」。需要回退時在相同部署選前版。瀏覽器 OAuth 模式直接使用相同查詢定義。
+
+互動時間、流量區隔、資料門檻與事件比值詳見[量測定義](reader-analytics.md)。

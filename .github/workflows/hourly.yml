@@ -268,7 +268,8 @@ jobs:
           AVWIRE_MANUAL_TOKEN: ${{ secrets.AVWIRE_MANUAL_TOKEN }}
           # private Copilot panel; build-time visibility is not authorization
           SKYTICAL_COPILOT_ENABLED: ${{ vars.SKYTICAL_COPILOT_ENABLED || 'false' }}
-          SKYTICAL_GA4_MEASUREMENT_ID: ${{ vars.SKYTICAL_GA4_MEASUREMENT_ID }}
+          SKYTICAL_DEPLOYMENT: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'production' || 'preview' }}
+          SKYTICAL_GA4_MEASUREMENT_ID: ${{ vars.SKYTICAL_GA4_MEASUREMENT_ID || 'G-J45CLL0ZVY' }}
           SKYTICAL_TRAFFIC_APP_URL: ${{ vars.SKYTICAL_TRAFFIC_APP_URL }}
           # bulletin-only briefing pages by default; build.py applies the
           # same gate at render time, so hourly rebuilds need the var too
@@ -332,6 +333,7 @@ jobs:
           # Locked photos and articles on the tip outrank this run's copy.
           python pipeline/data_merge.py guard "origin/${GITHUB_REF_NAME}"
           timed python pipeline/build.py
+          python pipeline/site_integrity.py --quick
           python pipeline/radar_snapshot.py --optional
 
       - name: Save published article embeddings

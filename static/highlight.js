@@ -69,7 +69,9 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     var nodes = [];
     var current;
-    while ((current = walker.nextNode())) nodes.push(current);
+    while ((current = walker.nextNode())) {
+      if (current.parentElement.closest('.article-paragraph, .roundup-item h2')) nodes.push(current);
+    }
 
     var marks = [];
     nodes.forEach(function (node) {

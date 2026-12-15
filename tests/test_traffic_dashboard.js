@@ -29,7 +29,7 @@ const context=vm.createContext({
 });
 let code=fs.readFileSync(path.join(__dirname,'../static/traffic-dashboard.js'),'utf8');
 // Expose the closure only in this isolated context; deployed code has no test API.
-code=code.replace(/\}\)\(\);\s*$/,`globalThis.qa={today,rangeError,normalizeTrend,safePath,refresh,
+code=code.replace(/\}\)\(\);\s*$/,`globalThis.qa={today,rangeError,normalizeTrend,safePath,refresh,indicators,eventRows,previousRange,diagnose,loadAnalysis,runReport,
   configure(value){days=value;revision++;accessToken='offline-fixture';tokenExpires=Date.now()+60000;},
   expire(){tokenExpires=0;},getSnapshot(){return snapshot;}};})();`);
 vm.runInContext(code,context);
@@ -42,11 +42,22 @@ assert.match(qa.rangeError('2026-11-09','2026-11-09'),/今天/);
 assert.match(qa.rangeError('2026-11-08','2026-11-07'),/晚於/);
 const rows=qa.normalizeTrend({rows:[{dimensionValues:[{value:'20260228'}],metricValues:[{value:'5'},{value:'12'},{value:'4'}]},
   {dimensionValues:[{value:'20260302'}],metricValues:[{value:'2'},{value:'3'},{value:'2'}]}]},{start:'2026-02-28',end:'2026-03-02'});
-assert.equal(rows.length,3);assert.equal(rows[1].date,'2026-03-01');assert.equal(rows[1].sessions,0);
+assert.equal(rows.length,3);assert.equal(rows[1].date,'2026-03-01');assert.equal(rows[1].sessions,null);
 assert.equal(rows.reduce((sum,r)=>sum+r.sessions,0),7);
 for(const unsafe of ['https://evil.test/','//evil.test/','/m/private/','/%6d/private/','/en/u/private/','/%zz']) assert.equal(qa.safePath(unsafe),null,unsafe);
 assert.equal(qa.safePath('/news/example/?secret=omitted#fragment'),'/news/example/');
 function report(values,dimensions){return {rows:[{metricValues:values.map(value=>({value:String(value)})),dimensionValues:(dimensions||[]).map(value=>({value}))}]};}
+const totals = qa.indicators(report([10,8,12,24,8,.66,.34,120,48]));
+assert.deepEqual(Array.from(totals.slice(9)),[12,10,2,4.8]);
+assert.equal(qa.indicators(report([0,0,0]))[10],null);
+assert.equal(qa.indicators({})[9],null);
+assert.equal(qa.previousRange({start:"2024-03-01",end:"2024-03-07"}).end,"2024-02-29");
+assert.equal(qa.eventRows({},false)[1][1],"尚無資料");
+assert.equal(qa.eventRows({rows:[...report([50],["page_not_found"]).rows,...report([5],["recovery_click"]).rows]},true)[1][3],"10.0%");
+assert.equal(qa.diagnose("hostName","localhost",[]),"本機主機");
+assert.equal(qa.diagnose("country","TW",[10,0,0,10,0]),"原始資料");
+assert.equal(qa.diagnose("sessionSourceMedium","direct",[200,150,.75,200,500]),"原始資料");
+assert.match(qa.diagnose("browser","unknown",[200,0,.01,201,200]),/待查/);
 let calls=[],release,blocked=true,fail=false;
 const waitForOld=new Promise(resolve=>{release=resolve;});
 context.fetch=async function(url,opts){
@@ -54,7 +65,7 @@ context.fetch=async function(url,opts){
   if(blocked) await waitForOld;
   if(fail) return {ok:false,status:503,json:async()=>({})};
   const name=body.dimensions&&body.dimensions[0].name;
-  const response=name==='date'?{rows:[]}:name==='sessionSourceMedium'?report([3],['google / organic']):name==='pagePath'?report([8],['/']):body.dimensionFilter?report([1]):report([2,3,8,0.5]);
+  const response=name==='landingPage'?report([3,1,0.33,4,10],['(not set)']):name==='date'?{rows:[]}:name==='sessionSourceMedium'?report([3],['google / organic']):name==='pagePath'?report([8],['/']):body.dimensionFilter?report([1]):report([2,3,8,0.5]);
   return {ok:true,json:async()=>response};
 };
 (async function(){
@@ -69,11 +80,38 @@ context.fetch=async function(url,opts){
   assert.equal(calls[6].metrics.length,3);
   assert.equal(element('kpi-views').textContent,'8');assert.equal(element('kpi-engagement').textContent,'50.0%');
   assert.equal(element('daily-rows').children.length,90);
-  assert.equal(element('trend-plot').attrs['aria-label'].includes('最高 0'),true);
+  assert.equal(element('trend-plot').attrs['aria-label'],'尚無資料');
+  element("analysis-kind").value="quality";
+  await qa.loadAnalysis();
+  assert.equal(calls.length,14);
+  assert.equal(element("analysis-body").children.length,16);
+  assert.equal(calls[13].dimensionFilter.filter.fieldName,"pageTitle");
+  await qa.loadAnalysis();
+  assert.equal(calls.length,14,"five-minute cache");
   fail=true;await qa.refresh();assert.equal(qa.getSnapshot(),snapshot);
   assert.match(element('error').textContent,/保留上次/);
   const before=calls.length;qa.expire();await qa.refresh();assert.equal(calls.length,before);
   assert.match(element('error').textContent,/授權已過期/);assert.equal(element('refresh').disabled,true);
+  // Reconnecting with a different identity must clear even same-property data.
+  element("client-id").value = "123-test.apps.googleusercontent.com";
+  context.window.google = {accounts:{oauth2:{initTokenClient: options => ({
+    requestAccessToken() { options.callback({access_token:"second-fixture"}); }
+  })}}};
+  element("connect").events.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(qa.getSnapshot(),null);
+  assert.equal(element("analysis-body").children.length,0);
+  assert.equal(element("kpi-views").textContent,"");
+  fail=false;
+  await qa.refresh();
+  const reconnected = calls.length;
+  await qa.loadAnalysis();
+  assert.equal(calls.length,reconnected+4,"reconnected account never reuses previous reports");
+  element("analysis-kind").value="landingPage";
+  await qa.loadAnalysis();
+  const landing = element("analysis-body").children[0].children;
+  assert.equal(landing[0].textContent,"未設定 (not set)");
+  assert.equal(landing[1].textContent,"3");
   // Google-managed sessions restore without browser OAuth, including after the
   // legacy token expiry boundary and when no client/property is saved locally.
   elements.clear(); element('trend-metric').value='sessions';
@@ -93,7 +131,13 @@ context.fetch=async function(url,opts){
   assert.equal(element('setup').hidden,true);assert.equal(element('auth-action').hidden,true);
   assert.equal(element('kpi-views').textContent,'8');assert.equal(element('daily-rows').children.length,28);
   assert.equal(element('error').textContent,'');assert.equal(rpcCalls,5);
+  assert.equal(element("analysis-load").disabled,true);
+  assert.match(element("analysis-status").textContent,/更新私人部署/);
   serverContext.qa.expire();await serverContext.qa.refresh();assert.equal(rpcCalls,10);
   assert.equal(element('refresh').disabled,false);
+  context.fetch=async()=>({ok:false,status:429});
+  await assert.rejects(qa.runReport("123456789",{}),/配額/);
+  context.fetch=async()=>{throw Object.assign(new Error(),{name:"AbortError"});};
+  await assert.rejects(qa.runReport("123456789",{}),/逾時/);
   console.log('test_traffic_dashboard.js: dates, gaps, privacy, metrics, request races, errors and expiry OK');
 })().catch(error=>{console.error(error);process.exitCode=1;});

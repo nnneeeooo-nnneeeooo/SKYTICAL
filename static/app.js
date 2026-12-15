@@ -148,7 +148,7 @@
       if (input.placeholder !== display) input.placeholder = display;
     }
 
-    if (typeof ResizeObserver === "function") new ResizeObserver(update).observe(input);
+    if (typeof ResizeObserver === "function") new ResizeObserver(() => window.requestAnimationFrame(update)).observe(input);
     else window.addEventListener("resize", update);
     mobile.addEventListener("change", update);
     new MutationObserver(update).observe(document.documentElement, {
@@ -298,7 +298,7 @@
   /* — incidents: severity filter over rows ([data-sev]) + live record count — */
   var sevBtns = Array.prototype.slice.call(document.querySelectorAll("[data-filter-sev]"));
   var countEl = document.getElementById("inc-count");
-  function applyIncidentFilter(v, button, updateUrl) {
+  function applyIncidentFilter(v, button) {
     var n = 0;
     sevBtns.forEach(function (x) {
       x.classList.toggle("active", x === button);
@@ -314,16 +314,18 @@
     var emptyEl = document.getElementById("inc-empty");
     if (emptyEl) emptyEl.classList.toggle("is-hidden", n > 0);
     updateLanguageLinks("filter", v === "all" ? "" : v);
-    if (updateUrl && window.history && window.history.replaceState) {
-      var url = new URL(window.location.href);
-      if (v === "all") url.searchParams.delete("filter");
-      else url.searchParams.set("filter", v);
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }
   }
   sevBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      applyIncidentFilter(b.dataset.filterSev, b, true);
+      var filter = b.dataset.filterSev;
+      applyIncidentFilter(filter, b);
+      // A shareable filter changes this entry only, without a virtual navigation.
+      var url = new URL(window.location.href);
+      if (filter === "all") url.searchParams.delete("filter");
+      else url.searchParams.set("filter", filter);
+      if (url.href !== window.location.href) {
+        History.prototype.replaceState.call(window.history, window.history.state, "", url.href);
+      }
     });
   });
   if (sevBtns.length) {
@@ -331,7 +333,7 @@
     var initialButton = sevBtns.find(function (b) {
       return b.dataset.filterSev === requestedFilter;
     }) || sevBtns.find(function (b) { return b.dataset.filterSev === "all"; });
-    applyIncidentFilter(initialButton.dataset.filterSev, initialButton, false);
+    applyIncidentFilter(initialButton.dataset.filterSev, initialButton);
   }
   /* — Taiwan-focus hero carousel: timed, controllable and pauseable — */
   var heroCandidatesNode = document.getElementById("hero-candidates");
@@ -535,7 +537,7 @@
             var width = heroCarousel.clientWidth;
             if (width !== heroLayoutWidth) {
               heroLayoutWidth = width;
-              reserveHeroLayout();
+              window.requestAnimationFrame(reserveHeroLayout);
             }
           }).observe(heroCarousel);
         }
@@ -620,4 +622,22 @@
     }
   }
 
+})();
+
+// Retry the credited source once. Preserve its caption and the reserved space.
+(function () {
+  const image = document.querySelector('.article-image');
+  if (!image) return;
+  function failed() {
+    if (image.hasAttribute('srcset') && image.currentSrc !== image.src) {
+      image.removeAttribute('srcset');
+      return;
+    }
+    image.removeEventListener('error', failed);
+    const message = document.documentElement.lang.startsWith('zh') ?
+      '圖片暫時無法載入' : 'Image temporarily unavailable';
+    image.alt = message + ' · ' + image.alt;
+  }
+  image.addEventListener('error', failed);
+  if (image.complete && !image.naturalWidth) failed();
 })();

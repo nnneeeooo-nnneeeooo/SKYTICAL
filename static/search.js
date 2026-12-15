@@ -241,17 +241,6 @@
     }
   }
 
-  function updateQueryUrl(query) {
-    try {
-      var url = new URL(window.location.href);
-      if (query) url.searchParams.set("q", query);
-      else url.searchParams.delete("q");
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch (error) {
-      /* Searching still works if history manipulation is unavailable. */
-    }
-  }
-
   function textNode(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -297,9 +286,10 @@
     return card;
   }
 
+  var submitted = "";
   function runSearch() {
     var query = input.value.trim();
-    updateQueryUrl(query);
+
     results.replaceChildren();
 
     if (!query) {
@@ -322,6 +312,10 @@
     var matches = outcome.matches;
     var highlightQuery = outcome.highlightQuery;
     status.textContent = searchStatus(query, outcome.airlineQuery, matches.length);
+    if (submitted === query) {
+      submitted = "";
+      if (!matches.length) document.dispatchEvent(new Event("search-empty"));
+    }
     if (!matches.length) return;
 
     var fragment = document.createDocumentFragment();
@@ -350,11 +344,8 @@
       .replace("{count}", String(count));
   }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    window.clearTimeout(debounceTimer);
-    runSearch();
-  });
+  // Native GET on explicit submit keeps shareable URLs and normal back/forward.
+  // Live suggestions and category filters do not navigate.
   input.addEventListener("input", function () {
     window.clearTimeout(debounceTimer);
     debounceTimer = window.setTimeout(runSearch, 120);
@@ -395,6 +386,7 @@
     return loading;
   }
 
-  if (input.value.trim()) runSearch();
+  submitted = input.value.trim();
+  if (submitted) runSearch();
   else status.textContent = root.dataset.prompt;
 })();

@@ -40,35 +40,23 @@
 <script type="application/ld+json">{{ structured_data | tojson }}</script>
 {% endif %}
 {% if ga4_measurement_id %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '{{ ga4_measurement_id }}', {
-  allow_google_signals: false,
-  allow_ad_personalization_signals: false
-});
-document.addEventListener('click', function (event) {
-  if (!(event.target instanceof Element)) return;
-  const link = event.target.closest('a[data-article-topic], a[data-rss-subscribe]');
-  if (!link) return;
-  if (link.hasAttribute('data-article-topic')) {
-    gtag('event', 'article_topic_click', {topic_slug: link.dataset.articleTopic});
-  } else {
-    gtag('event', 'rss_link_click');
-  }
-});
-</script>
+<script src="{{ base }}/assets/analytics.js?v={{ asset_version }}" data-stream="{{ ga4_measurement_id }}" defer></script>
 {% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ favicon }}" data-pixel-href="{{ base }}/assets/skytical-mark-8bit.svg?v={{ asset_version }}">
 <script>try{var u=localStorage.getItem("skytical-8bit-unlocked")==="true";if(u){document.documentElement.dataset.pixelUnlocked="true";}var t=localStorage.getItem("avwire-theme");if(t==="light"||t==="dark"||(t==="8bit"&&u)){document.documentElement.dataset.theme=t;}}catch(e){}document.documentElement.classList.add("js");</script>
+{% if a is defined %}
+<script>
+if (matchMedia('(max-width:720px)').matches) {
+  document.documentElement.classList.add('mobile-refresh', 'expanded-mobile-header');
+}
+</script>
+{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ base }}/assets/team.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/update-notice.css?v={{ asset_version }}">
-<link rel="stylesheet" href="{{ base }}/assets/modernist.css">
+<link rel="stylesheet" href="{{ base }}/assets/modernist.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/site.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/pixel.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/mobile.css?v={{ asset_version }}">
@@ -102,7 +90,7 @@ document.addEventListener('click', function (event) {
         </a>
         <a class="pixel-brand" href="{{ home_url }}" aria-label="SKYTICΛL — {{ t.homeLabel }}">
           <img src="{{ base }}/assets/skytical-logo-8bit-dark.svg?v={{ asset_version }}"
-               alt="SKYTICΛL — SKYLINE TO AVIATION NEWS" width="212" height="48">
+               alt="SKYTICΛL — SKYLINE TO AVIATION NEWS" width="212" height="48" loading="lazy">
         </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-icon" aria-hidden="true">☰</span>
@@ -122,7 +110,7 @@ document.addEventListener('click', function (event) {
       <div class="mobile-more-panel"><strong>{% if lang == 'zh' %}顯示與更多{% else %}Display and more{% endif %}</strong></div>
     </details>
       <a class="mobile-search-brand" href="{{ home_url }}" aria-label="SKYTICAL — {{ t.homeLabel }}">
-        <img src="{{ base }}/assets/skytical-mark.svg?v={{ asset_version }}" alt="" width="24" height="24">
+        <img src="{{ base }}/assets/skytical-mark.svg?v={{ asset_version }}" alt="" width="24" height="24" loading="lazy">
       </a>
     <form id="news-search-form" class="header-search-form"
           action="{{ search_url }}" method="get" role="search">
@@ -199,6 +187,7 @@ document.addEventListener('click', function (event) {
       </span>
     </div>
   </div>
+  {% macro live_ticker() %}
   {% if ticker_items %}
   <div class="ticker-shell">
     <div class="ticker-label">{{ t.live }}</div>
@@ -220,7 +209,10 @@ document.addEventListener('click', function (event) {
     </div>
   </div>
   {% endif %}
+  {% endmacro %}
+  {% if a is not defined %}{{ live_ticker() }}{% endif %}
 {% block content %}{% endblock %}
+  {% if a is defined %}{{ live_ticker() }}{% endif %}
   <div class="site-footer">
     <div class="footer-grid">
       <div>
@@ -236,14 +228,14 @@ document.addEventListener('click', function (event) {
         <a class="btn btn-secondary footer-changelog-button" href="{{ feed_url }}" data-rss-subscribe>{{ t.rssSubscribe }} →</a>
       </div>
       <div>
-        <h6 class="footer-heading">{{ t.footerSources }}</h6>
+        <h2 class="footer-heading">{{ t.footerSources }}</h2>
         <div class="footer-tags">
           {% for s in footer_sources %}
           <a href="{{ s.url }}" target="_blank" rel="noopener" class="tag tag-neutral footer-tag">{{ s.name }}</a>
           {% endfor %}
           <button type="button" class="tag tag-neutral pixel-unlock" data-unlock-8bit aria-haspopup="dialog">8-bit</button>
         </div>
-        <h6 class="footer-heading footer-heading--spaced">{{ t.topicNavLabel }}</h6>
+        <h2 class="footer-heading footer-heading--spaced">{{ t.topicNavLabel }}</h2>
         <nav class="footer-tags" aria-label="{{ t.topicNavLabel }}">
           {% for topic_link in topic_links %}
           <a href="{{ topic_link.url }}" class="tag tag-neutral footer-tag">{{ topic_link.label }}</a>

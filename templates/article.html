@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block page_class %} reading{% endblock %}
 {% block head_extra %}
 <meta property="article:published_time" content="{{ a.published_iso }}">
 <meta property="article:modified_time" content="{{ a.modified_iso }}">
@@ -6,8 +7,7 @@
 <meta property="article:author" content="SKYTICAL">
 {% endblock %}
 {% block content %}
-  <div class="article-page">
-    <a href="{{ home_url }}" class="btn btn-ghost article-back">{{ t.back }}</a>
+  <article class="article-page" data-format="{{ a.article_format }}">
     <div>
       <span class="tag {{ a.tag_class }}">{{ a.cat_label }}</span>
       {% if a.late_ingest %}<span class="tag tag-outline">{{ t.lateIngestLabel }}</span>{% endif %}
@@ -29,13 +29,25 @@
         <span class="article-meta-note">{{ t.refreshNote }}</span>
       </div>
     </div>
+    <div id="article-body" class="article-body" data-article-body
+         data-search-aliases-url="{{ search_aliases_url }}">
+      {% set has_intro = a.body_sections and not a.body_sections[0].heading %}
+      {% if has_intro %}
+      {% for paragraph in a.body_sections[0].paragraphs %}
+      <p class="article-paragraph"{% if loop.first %} data-lead{% endif %}>{{ paragraph }}</p>
+      {% endfor %}
+      {% elif not a.body_sections and a.body %}
+      <p class="article-paragraph" data-lead>{{ a.body[0] }}</p>
+      {% endif %}
     {% if a.roundup_slides %}
     {% include '_roundup_images.html' %}
     {% elif a.image_slides %}
     {% include '_article_images.html' %}
     {% elif a.image %}
     <figure class="article-figure">
-      <img src="{{ a.image.url }}" alt="{{ a.image.subject or a.title }}" fetchpriority="high" decoding="async" class="article-image">
+      <img src="{{ a.image.url }}" alt="{{ a.image.subject or a.title }}"
+           {% if a.image_srcset | default('') %}srcset="{{ a.image_srcset }}" sizes="(max-width: 860px) 96vw, 820px" {% endif %}
+           fetchpriority="high" decoding="async" class="article-image">
       <figcaption class="text-muted article-caption article-caption--row">
         <span data-image-description class="article-caption-subject">{{ a.image.subject }}</span>
         {% if a.image.kind in ('file_photo', 'airframe_photo') %}<span data-image-kind>{% if html_lang.startswith('zh') %}資料照片，非本次事件現場{% else %}File photo; not the current event{% endif %}</span>{% endif %}
@@ -51,14 +63,12 @@
     </figure>
     {% else %}
     <figure class="article-figure" data-image-fallback="true">
-      <img src="{{ base }}/assets/skytical-social.png?v={{ asset_version }}" alt="SKYTICAL" fetchpriority="high" decoding="async" class="article-image">
+      <img src="{{ base }}/assets/skytical-social.png?v={{ asset_version }}" alt="SKYTICAL" width="1200" height="630" loading="lazy" decoding="async" class="article-image">
       <figcaption class="text-muted article-caption">{% if html_lang.startswith('zh') %}暫無可驗證的事件或資料照片，先顯示 SKYTICAL 預設圖片。{% else %}No verified event or file photo is available yet; showing the SKYTICAL default image.{% endif %}</figcaption>
     </figure>
     {% endif %}
-    <div id="article-body" class="article-body" data-article-body
-         data-search-aliases-url="{{ search_aliases_url }}">
       {% if a.body_sections %}
-      {% for item in a.body_sections %}
+      {% for item in (a.body_sections[1:] if has_intro else a.body_sections) %}
       {% if item.heading %}<section class="roundup-item" id="roundup-item-{{ item.item_number }}">
         <h2>{{ item.heading }}</h2>{% endif %}
         {% for p in item.paragraphs %}
@@ -67,13 +77,13 @@
       {% if item.heading %}</section>{% endif %}
       {% endfor %}
       {% else %}
-      {% for p in a.body %}
+      {% for p in a.body[1:] %}
       <p class="article-paragraph">{{ p }}</p>
       {% endfor %}
       {% endif %}
     </div>
     <div class="article-sources">
-      <h6 class="article-sources-heading">{{ t.sourcesBox }}</h6>
+      <h2 class="article-sources-heading">{{ t.sourcesBox }}</h2>
       {% for s in a.sources %}
       <div class="article-source-row">
         <span class="text-muted article-source-number">{{ s.n }}</span>
@@ -105,7 +115,11 @@
       </ul>
     </nav>
     {% endif %}
-  </div>
+    <nav class="story-exits">
+      <a href="{{ news_url }}">{% if lang == 'zh' %}全部新聞{% else %}All news{% endif %} →</a>
+      <a href="{{ home_url }}" class="btn btn-ghost article-back">{{ t.back }}</a>
+    </nav>
+  </article>
 {% endblock %}
 {% block body_scripts %}
 <script src="{{ base }}/assets/highlight.js?v={{ asset_version }}" defer></script>

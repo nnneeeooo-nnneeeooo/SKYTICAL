@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-KEY = "skytical:update-notice:last-shown:v1"
+KEY = "skytical:update-notice:read:v1"
 INTERVAL = 10_800_000
 START = 1_794_787_200_000
 
@@ -44,7 +44,7 @@ def main():
             return ctx
         def ready(page, path=""):
             page.goto(url + path, wait_until="load")
-            page.locator('#site-update-notice .update').first.wait_for(state='attached')
+            page.locator('[data-notice-open]').wait_for(state='visible')
         def check(name, value):
             if not value:
                 page.screenshot(path=str(output / 'failure.png'))
@@ -55,36 +55,35 @@ def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         ready(page)
         dialog = page.locator('#site-update-notice')
-        dialog.wait_for(state="visible")
-        check("first visit shows notice", dialog.is_visible())
+        check("first visit unobstructed", not dialog.is_visible())
+        pending = '[data-notice-open][data-unread]'
+        edition = page.locator("#site-update-data").evaluate("el=>JSON.parse(el.textContent).version")
+        check("unread only when an edition exists", page.locator(pending).count() == int(bool(edition)))
+        other = ctx.new_page()
+        ready(other, "en/")
+        page.locator('[data-notice-open]').click()
+        check("manual open", dialog.is_visible())
         check("close button initially focused", page.locator('[data-notice-close]').first.evaluate('(el)=>el===document.activeElement'))
-        shown = page.evaluate(f"Number(localStorage.getItem('{KEY}'))")
+        other.locator(pending).wait_for(state="detached")
+        check("English tab shares read version", not other.locator('#site-update-notice').is_visible())
         page.locator('.notice-primary').click()
         check("continue returns directly to homepage", not dialog.is_visible() and page.url == url)
-        check("closing does not reset timestamp", page.evaluate(f"Number(localStorage.getItem('{KEY}'))") == shown)
-        page.evaluate("value=>localStorage.setItem('__qa_notice_now',String(value))", START + INTERVAL - 1)
-        ready(page, "en/")
-        check("2h59m59.999s suppressed across languages", not dialog.is_visible())
-        page.reload(wait_until="load")
-        check("reload within interval suppressed", not dialog.is_visible())
         page.evaluate("value=>localStorage.setItem('__qa_notice_now',String(value))", START + INTERVAL)
-        page.wait_for_timeout(150)
-        check("time passing does not interrupt reading", not dialog.is_visible())
-        ready(page, "en/news/")
-        dialog.wait_for(state="visible")
-        check("exactly three hours shows again", dialog.is_visible())
-        check("new interval starts at display", page.evaluate(f"Number(localStorage.getItem('{KEY}'))") == START + INTERVAL)
+        for path in ("en/news/", "404.html", "news/a-20261014-2328-sia-7779-firstflight/"):
+            ready(page, path)
+            check(path + " stays closed after three hours", not dialog.is_visible() and not page.locator(pending).count())
+        page.reload(wait_until="load")
+        check("reload stays closed", not dialog.is_visible())
+        page.locator('[data-notice-open]').click()
         page.keyboard.press("Escape")
         check("Escape closes notice", not dialog.is_visible())
-        other = ctx.new_page(); ready(other)
-        check("another tab shares cooldown", not other.locator('#site-update-notice').is_visible())
         check("no uncaught browser errors", not errors)
         ctx.close()
         for lang, path in (("zh", ""), ("en", "en/")):
             for width, height in ((1440, 900), (768, 1024), (390, 844), (320, 740)):
                 ctx = context(width, height)
                 page = ctx.new_page(); ready(page, path)
-                page.locator('#site-update-notice').wait_for(state="visible")
+                page.locator('[data-notice-open]').click()
                 image = page.locator('#site-update-notice .station-portrait img')
                 image.evaluate('(el)=>el.decode()')
                 metrics = page.evaluate("""()=>{const d=document.querySelector('#site-update-notice');const r=d.getBoundingClientRect();const x=d.querySelector('.notice-close').getBoundingClientRect();const f=d.querySelector('.notice-footer').getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth||d.scrollWidth>d.clientWidth,inside:r.left>=0&&r.right<=innerWidth,close:x.top>=0&&x.bottom<=innerHeight,footer:f.bottom<=innerHeight,dates:[...d.querySelectorAll('time')].every(t=>/^\\d{2}\\/\\d{2}$/.test(t.textContent)),oldDate:!!d.querySelector('.edition')};}""")
@@ -106,7 +105,7 @@ def main():
                     phone = width <= 720
                     label = f'{theme}/{lang}/{width}'
                     ctx = context(width, height, is_mobile=phone, has_touch=phone)
-                    ctx.add_init_script(f"localStorage.setItem('skytical-8bit-unlocked','true');localStorage.setItem('avwire-theme','{theme}');localStorage.setItem('{KEY}',String(Date.now()));")
+                    ctx.add_init_script(f"localStorage.setItem('skytical-8bit-unlocked','true');localStorage.setItem('avwire-theme','{theme}');")
                     page = ctx.new_page(); ready(page, path)
                     page.locator('[data-notice-open]').wait_for(state='attached')
                     page.wait_for_timeout(100)
@@ -125,7 +124,7 @@ def main():
                     elif theme == '8bit':
                         check(label + ' single pixel brand', not page.locator('.header-search-row .brand-link').is_visible() and page.locator('.header-search-row .pixel-brand').is_visible())
                     page.screenshot(path=str(output / f'header-{theme}-{lang}-{width}.png'), clip={'x':0,'y':0,'width':width,'height':190})
-                    old_stamp = page.evaluate(f"localStorage.getItem('{KEY}')")
+                    check(label + ' initially unread', page.locator(pending).count() == int(bool(edition)))
                     page.locator('[data-notice-open]').click()
                     dialog = page.locator('#site-update-notice'); dialog.wait_for(state='visible')
                     check(label + ' wing visible', page.locator('[data-notice-wing]').is_visible())
@@ -138,7 +137,8 @@ def main():
                     }""")
                     check(label + ' unchanged note footprint with larger bounded photo', portrait['same'] and portrait['inside'] and portrait['larger'])
 
-                    check(label + ' manual replay preserves cooldown', page.evaluate(f"localStorage.getItem('{KEY}')") == old_stamp)
+                    check(label + ' marks version read', not page.locator(pending).count() and
+                          page.evaluate(f"localStorage.getItem('{KEY}')") == edition)
                     pane = page.locator('.notice-copy')
                     check(label + ' scrollbar hidden with native scrolling', pane.evaluate("el=>getComputedStyle(el).scrollbarWidth==='none'&&getComputedStyle(el).overflowY==='auto'"))
                     pane.locator('p').first.click()
@@ -166,7 +166,7 @@ def main():
                     ctx.close()
         ctx = context(390, 844, reduced_motion="reduce")
         page = ctx.new_page(); ready(page, "team/")
-        page.locator('#site-update-notice').wait_for(state="visible")
+        page.locator('[data-notice-open]').click()
         page.locator('[data-notice-wing]').click()
         check("reduced motion respected on team page", not page.locator('[data-notice-wing]').evaluate("el=>el.classList.contains('is-playing')"))
         page.evaluate("document.documentElement.dataset.theme='dark'")
@@ -175,10 +175,10 @@ def main():
         ctx = context()
         ctx.add_init_script("Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('blocked');}})")
         page = ctx.new_page(); ready(page)
-        page.locator('#site-update-notice').wait_for(state="visible")
+        page.locator('[data-notice-open]').click()
         page.locator('.notice-close').click()
         page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
-        check("blocked storage retains page-level cooldown", not page.locator('#site-update-notice').is_visible())
+        check("blocked storage and pageshow stay closed", not page.locator('#site-update-notice').is_visible())
         ctx.close(); browser.close()
     if server:
         server.shutdown()

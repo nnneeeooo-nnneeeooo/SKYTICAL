@@ -1,12 +1,12 @@
 # SKYTICAL 免費流量追蹤設定
 
-SKYTICAL 支援免費版 Google Analytics 4（GA4），以及不需帳號或付費的 UTM 活動連結。目前已預設使用 SKYTICAL 官方 GA4 資料串流測量 ID `G-J45CLL0ZVY`；每次網站重建都會自動載入 Google 官方追蹤程式。
+SKYTICAL 支援免費版 Google Analytics 4（GA4），以及不需帳號或付費的 UTM 活動連結。正式發布工作流程提供 GA4 測量 ID `G-J45CLL0ZVY`，一般建站預設關閉。詳見[環境隔離、事件字典與驗收](reader-analytics.md)。
 
 ## 驗證 GA4 是否正在記錄
 
 1. 正式網站部署後開啟 https://skytical.tech/，再在 Google Analytics 點選 **Test installation** 或查看即時報表。
 2. GA4 所有權由網站擁有者的 Google 帳號管理；訪客數據從標籤實際上線之後開始累積，歷史 Facebook 點擊**不能補回**。
-3. 若未來更換 GA4 資源，可到儲存庫 Settings → Secrets and variables → Actions → **Variables** 新增或更新 `SKYTICAL_GA4_MEASUREMENT_ID`，其值將覆蓋程式預設值，並適用所有建站 workflow。測量 ID 屬公開識別碼，並非 API 密鑰。
+3. 若未來更換 GA4 資源，可到儲存庫 Settings → Secrets and variables → Actions → **Variables** 新增或更新 `SKYTICAL_GA4_MEASUREMENT_ID`，其值會覆蓋正式發布工作流程的備用值。測量 ID 屬公開識別碼，並非 API 密鑰。
 
 ## Facebook 社團導流
 

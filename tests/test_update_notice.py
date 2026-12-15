@@ -37,6 +37,9 @@ def main():
     data = build_notices({"entries": rows}, station, today=date(2026, 11, 16))
     assert [item["date"] for item in data["zh"]["items"]] == ["2026-11-16", "2026-11-16", "2026-11-15"]
     assert [item["date"] for item in data["en"]["items"]] == ["2026-11-16", "2026-11-16", "2026-11-15"]
+    assert data["zh"]["version"] == data["en"]["version"] != ""
+    assert build_notices({}, {})["zh"]["version"] == ""
+    assert build_notices({"entries": rows}, {}, today=date(2026, 11, 16))["zh"]["version"] == data["zh"]["version"]
     assert data["en"]["items"][0]["title"] == "Drafting has been updated"
     assert "Source checks still apply." in data["en"]["items"][0]["copy"]
     assert data["zh"]["items"][1]["title"] == "修正頁首標誌跑位"
