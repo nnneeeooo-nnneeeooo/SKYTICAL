@@ -20085,12 +20085,12 @@
         "https://simpleflying.com/how-many-aircraft-air-canada-fly-3-main-hubs-toronto-montreal-vancouver"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T00:46Z",
+      "updatedUtc": "2026-12-15T19:02Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T06:46Z",
+      "nextRetryUtc": "2026-12-16T01:02Z",
       "title": "How Many Aircraft Does Air Canada Fly From Its 3 Main Hubs In Toronto, Montreal & Vancouver?",
       "items": [
         {
@@ -20626,13 +20626,13 @@
       "sourceUrls": [
         "https://www.iata.org/en/pressroom/2026-releases/12-15-qatar-airways-first-airline-achieve-iata-isp-sustainability-performance-certification"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-15T14:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-15T19:02Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T16:46Z",
+      "nextRetryUtc": "2026-12-16T01:02Z",
       "title": "Qatar Airways Becomes First Airline to Achieve IATA’s ISP – Sustainability Performance Certification"
     },
     "868eddbc45f74f8202205e18": {
@@ -20795,8 +20795,8 @@
         "https://topics.smt.docomo.ne.jp/article/oab/region/oab-202612155004"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -20805,8 +20805,20 @@
           "updatedUtc": "2026-12-15T12:07Z"
         }
       ],
-      "updatedUtc": "2026-12-15T14:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-15T19:02Z",
+      "nextRetryUtc": "2026-12-16T01:02Z",
+      "failureClass": "source_insufficient",
+      "title": "大分空港発の小型機墜落事故 １７日から機体引き揚げへ 愛媛県佐田岬沖の海底から",
+      "items": [
+        {
+          "url": "https://topics.smt.docomo.ne.jp/article/oab/region/oab-202612155004",
+          "title": "大分空港発の小型機墜落事故 １７日から機体引き揚げへ 愛媛県佐田岬沖の海底から",
+          "summary": "",
+          "publishedUtc": "2026-12-15T10:00Z",
+          "source": "ｄメニューニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "27b4d70b0c9ab02df76ff3a1": {
       "sourceUrls": [
@@ -21179,6 +21191,52 @@
           "publishedUtc": "2026-12-15T10:34Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "9c99075ffbc450343c5f2491": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/334e81225fb7a9d74ee6f574c4ce3f7dcca7e280"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T19:02Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T01:02Z",
+      "title": "米JFK空港で航空機同士が接触、3人負傷 当局（CNN.co.jp）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/334e81225fb7a9d74ee6f574c4ce3f7dcca7e280",
+          "title": "米JFK空港で航空機同士が接触、3人負傷 当局（CNN.co.jp）",
+          "summary": "",
+          "publishedUtc": "2026-12-15T09:12Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "cff8e44d53c4653f2ac71be6": {
+      "sourceUrls": [
+        "https://newsdig.tbs.co.jp/articles/gallery/3142483?ex_position=photo&ex_id=3142483&image=2"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T19:02Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T01:02Z",
+      "title": "米軍ヘリの窓が運動場に落下した事故から9年 航空機事故想定した訓練続く普天間第二小 「ずっと見守ることはできません…」防ぎようのない脅威に教師悲痛",
+      "items": [
+        {
+          "url": "https://newsdig.tbs.co.jp/articles/gallery/3142483?utm_source=news.yahoo.co.jp&utm_medium=referral&utm_campaign=partnerLink&ex_position=photo&ex_id=3142483&image=2",
+          "title": "米軍ヘリの窓が運動場に落下した事故から9年 航空機事故想定した訓練続く普天間第二小 「ずっと見守ることはできません…」防ぎようのない脅威に教師悲痛",
+          "summary": "",
+          "publishedUtc": "2026-12-15T08:00Z",
+          "source": "TBS NEWS DIG",
+          "sourceKey": "japansafety"
         }
       ]
     }
