@@ -12,6 +12,16 @@ on:
       - 'pipeline/update_notice.py'
       - 'pipeline/build.py'
       - 'templates/base.html'
+      - 'templates/article.html'
+      - 'templates/404.html'
+      - 'static/analytics.js'
+      - 'static/app.js'
+      - 'static/search.js'
+      - 'static/site.css'
+      - 'pipeline/site_integrity.py'
+      - 'tests/browser/reader_check.py'
+      - 'tests/test_analytics.*'
+      - 'tests/test_site_integrity.py'
       - 'templates/_update_notice.html'
       - 'static/update-notice.*'
       - 'static/header.css'
@@ -44,7 +54,12 @@ jobs:
         run: sudo apt-get install -y fonts-noto-cjk
       - name: Build committed website
         run: python pipeline/build.py
-      - name: Check desktop, mobile, languages and exact interval
+      - name: Check public links and reading layout offline
+        run: |
+          python pipeline/site_integrity.py
+          node tests/test_analytics.js
+          python tests/browser/reader_check.py
+      - name: Check desktop, mobile, languages and manual announcements
         env:
           LIVE_URL: ${{ inputs.live_url }}
         run: |
@@ -57,6 +72,9 @@ jobs:
           else
             python tests/browser/notice_check.py
           fi
+      - name: Summarize failed checks
+        if: failure()
+        run: echo "回歸失敗，請查閱上方失敗步驟中的網址、測試名稱或版面尺寸。" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
