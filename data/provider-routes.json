@@ -56,11 +56,11 @@
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "verified",
-      "untilUtc": "2026-12-15T21:46Z",
-      "checkedUtc": "2026-12-14T21:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-15T22:46Z",
+      "untilUtc": "2026-12-16T04:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim adds high-risk atom 'H140' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "verified",
-      "checkedUtc": "2026-12-15T22:11Z",
       "untilUtc": "2026-12-16T22:11Z",
+      "checkedUtc": "2026-12-15T22:11Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,

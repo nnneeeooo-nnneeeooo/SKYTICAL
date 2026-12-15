@@ -520,6 +520,410 @@
       "writer": "rules:published-news-roundup",
       "generationMode": "published-news-compilation",
       "sourcePublishedUtc": "2026-12-15T16:25Z"
+    },
+    {
+      "id": "a-20261215-2246-airbus-plans-200m-us-a350-plant-expansio",
+      "publishedUtc": "2026-12-15T22:46Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/airbus-a350-900.jpg",
+        "link": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/",
+        "provider": "Simple Flying",
+        "subject": "Airbus A350-900",
+        "sourceCaption": "Airbus A350-900",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/airbus-a350-900.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "空中巴士擬投資逾2億美元擴建美國A350廠區 月產能將增五成至12架",
+        "summary": "空中巴士擬投資逾2億美元擴建美國A350廠區；目標2028年月產達12架。",
+        "body": [
+          "根據Simple Flying於2026年12月15日報導，空中巴士計畫投資超過2億美元，將位於美國的A350廠區規模擴大50%，使該廠區產能提升至每月12架飛機。",
+          "報導指出，空中巴士位於美國北卡羅萊納州Kinston的廠區將新增超過30萬平方英尺的空間，並增加300個工作機會，以支援A350產能於2028年前逐步提升至每月12架的目標。",
+          "根據Simple Flying於2026年12月10日的過往報導，空中巴士目前正處於逐步提高A350整體產量的階段。"
+        ]
+      },
+      "en": {
+        "title": "Airbus Plans $200M+ US A350 Plant Expansion to Reach 12 Aircraft Monthly",
+        "summary": "Airbus plans a $200M+ expansion at its Kinston, North Carolina A350 site toward rate 12 by 2028.",
+        "body": [
+          "Airbus plans to expand its US A350 plant by 50 percent to 12 aircraft per month with an investment of more than $200 million, according to Simple Flying on December 15, 2026.",
+          "The company's Kinston, North Carolina site will add over 300,000 square feet and 300 jobs in order to feed its A350 production ramp-up toward a rate of 12 aircraft monthly by 2028.",
+          "In earlier background reporting published on December 10, 2026, Simple Flying noted that Airbus is in the process of increasing its A350 production output."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Airbus To Grow US A350 Plant 50% To 12 Aircraft Monthly Wit…",
+          "url": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        },
+        {
+          "name": "Archive: Simple Flying — Why Airbus Is Building A350s Faster Than Airlines Can Actua... — a-20261211-0446-airbus-ramps-up-a350-output-can-airlines",
+          "url": "https://simpleflying.com/airbus-a350-production-deliveries-analysis/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-15T22:41Z",
+      "writer": "gemini:gemini-4-hydrogen",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Airbus plans to grow its US A350 plant by 50% to 12 aircraft monthly with an investment of more than $200 million.",
+          "sourceQuote": "Airbus To Grow US A350 Plant 50% To 12 Aircraft Monthly With $200M+ Investment",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Airbus's Kinston, North Carolina site will add over 300,000 square feet and 300 jobs to support its A350 ramp-up toward rate 12 by 2028.",
+          "sourceQuote": "Airbus's Kinston, North Carolina site will add over 300,000 square feet and 300 jobs to feed its A350 ramp-up toward rate 12 by 2028.",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Airbus is in the process of increasing its A350 production output.",
+          "sourceQuote": "Airbus is in the process of increasing its A350 production output",
+          "sourceUrl": "https://simpleflying.com/airbus-a350-production-deliveries-analysis/",
+          "evidenceScope": "archive",
+          "archiveEventId": "a-20261211-0446-airbus-ramps-up-a350-output-can-airlines",
+          "archiveContext": true
+        }
+      ],
+      "archiveContext": {
+        "archive_context_version": 1,
+        "context_id": "92d6b6f74b1da4e7",
+        "selected_events": [
+          {
+            "event_id": "a-20261211-0446-airbus-ramps-up-a350-output-can-airlines",
+            "relationship_type": "programme_background",
+            "relationship_evidence": [
+              "same aircraft model: A350",
+              "same named core entity: airbus",
+              "archive predates source by 5 day(s)"
+            ],
+            "relationship_tier": 2,
+            "confidence_score": 91,
+            "confidence_reason": "tier 2; 3 deterministic evidence item(s); 5 day(s) apart",
+            "event_date": "2026-12-10",
+            "source_name": "Simple Flying — Why Airbus Is Building A350s Faster Than Airlines Can Actua...",
+            "source_url": "https://simpleflying.com/airbus-a350-production-deliveries-analysis/",
+            "facts": [
+              {
+                "claim": "Airbus is in the process of increasing its A350 production output.",
+                "source_quote": "Airbus is in the process of increasing its A350 production output",
+                "source_url": "https://simpleflying.com/airbus-a350-production-deliveries-analysis/",
+                "source_name": "Simple Flying — Why Airbus Is Building A350s Faster Than Airlines Can Actua..."
+              }
+            ]
+          }
+        ]
+      },
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "planned",
+      "entities": {
+        "organizations": [
+          "Airbus"
+        ],
+        "aircraft_models": [
+          "A350"
+        ],
+        "locations": [
+          "US",
+          "Kinston, North Carolina"
+        ],
+        "event_dates": [
+          "2028"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Airbus",
+          "sourceQuote": "Airbus To Grow US A350 Plant 50% To 12 Aircraft Monthly With $200M+ Investment",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A350",
+          "sourceQuote": "Airbus To Grow US A350 Plant 50% To 12 Aircraft Monthly With $200M+ Investment",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        },
+        {
+          "entityType": "locations",
+          "value": "US",
+          "sourceQuote": "Airbus To Grow US A350 Plant 50% To 12 Aircraft Monthly With $200M+ Investment",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Kinston, North Carolina",
+          "sourceQuote": "Airbus's Kinston, North Carolina site will add over 300,000 square feet",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "2028",
+          "sourceQuote": "to feed its A350 ramp-up toward rate 12 by 2028.",
+          "sourceUrl": "https://simpleflying.com/airbus-growus-a350-plant-50pc-12-aircraft-monthly-200m-investment/"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261215-2246-el-al-boeing-787-9-strikes-delta-connect",
+      "publishedUtc": "2026-12-15T22:46Z",
+      "cat": "safety",
+      "primarySource": "AeroTime",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "以色列航空波音787-9於甘迺迪國際機場（JFK）與Delta Connection客機相撞 3人輕傷",
+        "summary": "以色列航空787-9於JFK與龐巴迪CRJ900相撞；3人輕傷，兩航班取消。",
+        "body": [
+          "根據AeroTime報導，以色列航空（El Al）一架波音787-9客機於2026年12月15日午夜過後不久，在美國紐約甘迺迪國際機場（JFK）進行後推作業期間撞及一架Delta Connection區域客機，造成3人受輕傷。紐約與紐澤西港務局表示，兩架飛機的機尾在機坪上發生碰撞。",
+          "該架以色列航空班機為飛往Tel Aviv的第8號班機；另一架則為達美航空（Delta Air Lines）子公司Endeavor Air營運的龐巴迪CRJ900客機，作為Delta Connection第5264號班機飛往紐約州Buffalo。紐約市消防局指出，兩架飛機當時共載有310名乘客，通報受傷的3人均拒絕接受醫療照護。",
+          "美國聯邦航空總署（FAA）表示，該架波音787客機當時處於拖行狀態並撞及CRJ900，當局將針對這起發生於航管人員未指揮飛機移動區域的機坪碰撞展開調查。事故發生後，兩架航班均已取消，巴士將乘客載回航廈，以色列航空則表示將為乘客改訂其他航班。"
+        ]
+      },
+      "en": {
+        "title": "El Al Boeing 787-9 strikes Delta Connection CRJ900 at JFK, injuring three",
+        "summary": "An El Al Boeing 787-9 struck a Delta Connection CRJ900 at JFK; three injured, both flights canceled.",
+        "body": [
+          "Three people suffered minor injuries when an El Al Boeing 787-9 struck a Delta Connection regional jet during pushback at New York’s John F. Kennedy International Airport (JFK) shortly after midnight on December 15, 2026, according to AeroTime. The Port Authority of New York and New Jersey said the tails of the two airplanes collided on the ramp.",
+          "El Al Flight 8 was bound for Tel Aviv, while Endeavor Air, a Delta Air Lines subsidiary, was operating the Bombardier CRJ900 as Delta Connection Flight 5264 to Buffalo, New York. The two airplanes carried a total of 310 passengers, according to the New York City Fire Department, and all three people who reported injuries declined medical attention.",
+          "The US Federal Aviation Administration (FAA) said the Boeing 787 was under tow when it struck the CRJ900 and that it would investigate the collision, which occurred on a ramp section where air traffic controllers do not direct aircraft movements. Both flights were canceled, buses took passengers back to the terminal, and El Al said it would rebook passengers on other flights."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — El Al Boeing 787 strikes Delta Connection jet at JFK, injur…",
+          "url": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-15T21:52Z",
+      "writer": "gemini:gemini-4-hydrogen",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Three people suffered minor injuries when an El Al Boeing 787-9 struck a Delta Connection regional jet during pushback at New York's John F. Kennedy International Airport (JFK).",
+          "sourceQuote": "Three people suffered minor injuries when an El Al Boeing 787-9 struck a Delta Connection regional jet during pushback at New York’s John F. Kennedy International Airport (JFK).",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The tails of the two airplanes collided on the ramp shortly after midnight on December 15, 2026, according to the Port Authority of New York and New Jersey.",
+          "sourceQuote": "The tails of the two airplanes collided on the ramp shortly after midnight on December 15, 2026, according to the Port Authority of New York and New Jersey.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "El Al Flight 8 was bound for Tel Aviv, while Endeavor Air, a Delta Air Lines subsidiary, operated the Bombardier CRJ900 as Delta Connection Flight 5264 to Buffalo, New York.",
+          "sourceQuote": "El Al Flight 8 was bound for Tel Aviv. Endeavor Air, a Delta Air Lines subsidiary, was operating the Bombardier CRJ900 as Delta Connection Flight 5264 to Buffalo, New York.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The US Federal Aviation Administration (FAA) said the 787 was under tow when it struck the CRJ900 and that it would investigate the collision on a ramp section where air traffic controllers do not direct aircraft movements.",
+          "sourceQuote": "The US Federal Aviation Administration (FAA) said the 787 was under tow when it struck the CRJ900. The agency said it would investigate the collision, which occurred on a section of the ramp where air traffic controllers do not direct aircraft movements.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The two airplanes carried a total of 310 passengers according to the New York City Fire Department, and all three people who reported injuries declined medical attention.",
+          "sourceQuote": "The two airplanes carried a total of 310 passengers, according to the New York City Fire Department. All three people who reported injuries declined medical attention.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Both flights were canceled, buses took passengers back to the terminal, and El Al said it would rebook passengers on other flights.",
+          "sourceQuote": "Both flights were canceled and buses took passengers back to the terminal. El Al said it would rebook passengers on other flights.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident",
+        "casualties_or_injuries",
+        "investigation"
+      ],
+      "eventStatus": "under_investigation",
+      "entities": {
+        "organizations": [
+          "Port Authority of New York and New Jersey",
+          "US Federal Aviation Administration (FAA)",
+          "New York City Fire Department"
+        ],
+        "airlines": [
+          "El Al",
+          "Delta Connection",
+          "Endeavor Air",
+          "Delta Air Lines"
+        ],
+        "aircraft_models": [
+          "Boeing 787-9",
+          "Bombardier CRJ900"
+        ],
+        "airports": [
+          "John F. Kennedy International Airport (JFK)"
+        ],
+        "locations": [
+          "New York",
+          "Tel Aviv",
+          "Buffalo, New York"
+        ],
+        "flight_numbers": [
+          "El Al Flight 8",
+          "Delta Connection Flight 5264"
+        ],
+        "event_dates": [
+          "December 15, 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Port Authority of New York and New Jersey",
+          "sourceQuote": "according to the Port Authority of New York and New Jersey.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "organizations",
+          "value": "US Federal Aviation Administration (FAA)",
+          "sourceQuote": "The US Federal Aviation Administration (FAA) said the 787 was under tow when it struck the CRJ900.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "organizations",
+          "value": "New York City Fire Department",
+          "sourceQuote": "according to the New York City Fire Department.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "airlines",
+          "value": "El Al",
+          "sourceQuote": "when an El Al Boeing 787-9 struck a Delta Connection regional jet",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Delta Connection",
+          "sourceQuote": "when an El Al Boeing 787-9 struck a Delta Connection regional jet",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Endeavor Air",
+          "sourceQuote": "Endeavor Air, a Delta Air Lines subsidiary, was operating the Bombardier CRJ900",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Delta Air Lines",
+          "sourceQuote": "Endeavor Air, a Delta Air Lines subsidiary, was operating the Bombardier CRJ900",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 787-9",
+          "sourceQuote": "when an El Al Boeing 787-9 struck a Delta Connection regional jet",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Bombardier CRJ900",
+          "sourceQuote": "Endeavor Air, a Delta Air Lines subsidiary, was operating the Bombardier CRJ900",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "airports",
+          "value": "John F. Kennedy International Airport (JFK)",
+          "sourceQuote": "during pushback at New York’s John F. Kennedy International Airport (JFK).",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "locations",
+          "value": "New York",
+          "sourceQuote": "during pushback at New York’s John F. Kennedy International Airport (JFK).",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "locations",
+          "value": "Tel Aviv",
+          "sourceQuote": "El Al Flight 8 was bound for Tel Aviv.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "locations",
+          "value": "Buffalo, New York",
+          "sourceQuote": "as Delta Connection Flight 5264 to Buffalo, New York.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "flight_numbers",
+          "value": "El Al Flight 8",
+          "sourceQuote": "El Al Flight 8 was bound for Tel Aviv.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "flight_numbers",
+          "value": "Delta Connection Flight 5264",
+          "sourceQuote": "as Delta Connection Flight 5264 to Buffalo, New York.",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "December 15, 2026",
+          "sourceQuote": "The tails of the two airplanes collided on the ramp shortly after midnight on December 15, 2026",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        }
+      ],
+      "evidenceVersion": 2,
+      "airportCodeEvidence": [
+        {
+          "name": "John F. Kennedy International Airport",
+          "code": "JFK",
+          "sourceQuote": "John F. Kennedy International Airport (JFK)",
+          "sourceUrl": "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision"
+        }
+      ]
     }
   ]
 }
