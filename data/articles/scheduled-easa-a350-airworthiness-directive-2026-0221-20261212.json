@@ -1,21 +1,20 @@
 {
   "articles": [
     {
-      "articleFormat": "full",
+      "articleFormat": "brief",
       "availableLanguages": [
         "zh",
         "en"
       ],
       "cat": "reg",
-      "checkedUtc": "2026-12-15T06:07:56Z",
+      "checkedUtc": "2026-12-15T10:07:47Z",
       "en": {
+        "title": "EASA A350 directive updates safe-life limits for two models",
+        "summary": "EASA’s directive applies to A350-941 and A350-1041 aircraft and took effect Dec. 3.",
         "body": [
-          "The European Union Aviation Safety Agency (EASA) issued Airworthiness Directive (AD) 2026-0221 on November 19, and it took effect on December 3. The directive replaces AD 2024-0189 and covers every Airbus A350-941 and A350-1041. Operators must build Revision 10 of the A350's Airworthiness Limitations Section (ALS) Part 1 into their aircraft maintenance programmes. That revision, dated July 17, 2026, contains new and more restrictive items: certain structural parts must now be retired at set limits, some of them tighter than before. EASA warns that failing to comply with these requirements could result in an unsafe condition, and the directive's scope includes every manufacturer serial number of both A350 variants.",
-          "ALS Part 1 covers Safe Life items, critical structural components with a finite service life that must be replaced or retired before accumulated fatigue could cause them to fail, regardless of their apparent condition. The directive does not order operators to open a wing or swap parts immediately; instead it makes the revised limits part of the maintenance programme that governs every task on the fleet, and operators must retain records showing that every required action has been completed. EASA also updated ALS Parts 2 and 4 in the same series of directives, so several parts of the A350's maintenance documentation changed at once.",
-          "The workload the change creates is a familiar question. In its 2024 directives, the FAA estimated an average of 90 work hours per operator to revise a maintenance programme, which at its assumed labour rate of $85 per hour amounts to $7,650. That estimate covers the administrative revision, not the inspections or replacements the revised limits may eventually require. The FAA does not simply adopt EASA's text: it builds its own directive on EASA's data, with its own wording, deadlines and cost estimates. EASA issued AD 2024-0052 on February 23, 2024, while its FAA counterpart appeared about seven and a half months later, on October 11, 2024; the gap after AD 2024-0189, dated October 1, 2024, was about 13 months, with the FAA rule published on November 25, 2025. A recent FAA proposal would supersede AD 2024-19-03 to incorporate EASA's later Part 2 directives, AD 2025-0204 and AD 2026-0034, so the US rulebook is still catching up with the previous year's changes."
-        ],
-        "summary": "EASA's Airworthiness Directive 2026-0221, effective December 3, requires A350-941 and A350-1041 operators to adopt Revision 10 of the Airworthiness Limitations Section Part 1, with new and tighter Safe Life retirement limits; the FAA estimates 90 work hours per operator to revise a maintenance programme, and its own counterpart rule will follow months later as usual.",
-        "title": "EASA A350 Directive 2026-0221 Tightens Maintenance Limits as FAA Trails Behind"
+          "The European Union Aviation Safety Agency’s airworthiness directive 2026-0221 took effect on Dec. 3. It applies to Airbus A350-941 and A350-1041 aircraft and supersedes directive 2024-0189, issued in October 2024.",
+          "The directive requires operators to incorporate updated safe-life limitations into aircraft maintenance programmes using revision 10 of Part 1 of the A350 Airworthiness Limitations Section. EASA says later approved revisions or variations of that document can also be used to comply."
+        ]
       },
       "entities": {
         "aircraft": [
@@ -33,40 +32,55 @@
         ]
       },
       "id": "a-easa-a350-airworthiness-directive-2026-0221-20261212",
-      "image": null,
-      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Emirates_A350_%28A6-EXA%29.png",
+        "link": "https://commons.wikimedia.org/wiki/File:Emirates_A350_(A6-EXA).png",
+        "credit": "Militia2220",
+        "provider": "Wikimedia Commons",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "subject": "資料照：一架空中巴士 A350-900，非針對照片中單一飛機的指令。",
+        "subjectEn": "File photo: an Airbus A350-900; the directive applies by model, not to this aircraft alone.",
+        "description": "File photo: an Airbus A350-900; the directive applies by model, not to this aircraft alone.",
+        "kind": "file_photo",
+        "curated": true
+      },
+      "primarySource": "EASA｜2026-0221 適航指令",
       "publishedUtc": "2026-12-15T06:07:56Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-15T06:07:56Z",
+        "checkedUtc": "2026-12-15T10:07:47Z",
         "eventKey": "easa-a350-airworthiness-directive-2026-0221-20261212",
         "facts": [
           {
-            "claim": "EASA issued Airworthiness Directive 2026-0221 on November 19, effective December 3, replacing AD 2024-0189 for every Airbus A350-941 and A350-1041, requiring operators to incorporate ALS Part 1 Revision 10, dated July 17, 2026, into their maintenance programmes.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
+            "factId": "F1",
+            "claim": "The effective date was Dec. 3, 2026.",
+            "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+            "sourceQuote": "2026-12-03",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "ALS Part 1 Revision 10 contains new and/or more restrictive items, and EASA warns that failing to comply with these requirements could result in an unsafe condition; its scope includes every manufacturer serial number of both A350 variants.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
+            "factId": "F2",
+            "claim": "The directive applies to the two listed A350 models.",
+            "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+            "sourceQuote": "A350-1041",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "ALS Part 1 covers Safe Life items, critical structural components with a finite service life that must be replaced or retired before accumulated fatigue could cause them to fail, regardless of apparent condition.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
-          },
-          {
-            "claim": "In its 2024 directives the FAA estimated an average of 90 work hours per operator to revise a maintenance programme, at an assumed labour rate of $85 per hour, or $7,650, covering the administrative revision rather than the maintenance tasks that follow.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
-          },
-          {
-            "claim": "EASA issued AD 2024-0052 on February 23, 2024, while its FAA counterpart AD 2024-19-03 appeared on October 11, 2024, about seven and a half months later; after AD 2024-0189, dated October 1, 2024, the FAA rule followed on November 25, 2025, about 13 months later.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
-          },
-          {
-            "claim": "A recent FAA proposal would supersede AD 2024-19-03 to incorporate EASA's later Part 2 directives, AD 2025-0204 and AD 2026-0034.",
-            "sourceUrl": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
+            "factId": "F3",
+            "claim": "The directive references revision 10 of A350 ALS Part 1.",
+            "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+            "sourceQuote": "Airbus A350 ALS Part 1 Revision 10 dated 17 July 2026.",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "verified_editorial_agent",
           "verifiedRuntimeModel": false
         },
         "version": 1
@@ -77,24 +91,82 @@
       "sourcePublishedUtc": "2026-12-12T19:00:00Z",
       "sources": [
         {
-          "name": "Simple Flying",
-          "url": "https://simpleflying.com/how-long-airbus-a350-maintenance-program-update/"
+          "name": "EASA｜2026-0221 適航指令",
+          "url": "https://ad.easa.europa.eu/ad/2026-0221"
+        },
+        {
+          "name": "EASA｜適航指令正文",
+          "url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0221.pdf/AD_2026-0221_2"
         }
       ],
-      "updatedUtc": "2026-12-12T20:24:00Z",
-      "writer": "scheduled:Meta Muse",
+      "updatedUtc": "2026-12-15T10:07:47Z",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
+        "title": "EASA新版適航指令生效 A350須納入修訂維修限制",
+        "summary": "EASA第2026-0221號指令適用A350-941及A350-1041。",
         "body": [
-          "歐洲航空安全局（EASA）於11月19日發布適航指令2026-0221，並於12月3日生效。該指令取代2024-0189號指令，適用於所有空中巴士A350-941與A350-1041。營運商必須將A350適航限制章節（ALS）第1部分第10版納入飛機維修計畫；該版本日期為2026年7月17日，包含新增或更嚴格的項目，部分結構件須在設定的壽限前退役，其中部分限制較以往更緊。EASA警告，未遵守相關要求可能導致不安全狀況，且該指令適用於兩種機型的每一個出廠序號。",
-          "ALS第1部分涵蓋安全壽命件，即具有有限使用壽命的重要結構件，必須在累積疲勞可能導致失效前更換或退役，無論其外觀狀況如何。該指令並未要求營運商立即拆開機翼或更換零件，而是將修訂後的限制納入規範機隊每項維修工作的維修計畫，並要求營運商保留紀錄，證明每項必要工作皆已完成。EASA在同一系列指令中亦更新ALS第2部分與第4部分，A350維修文件的多個部分因此同時變更。",
-          "此次變更帶來的工作量是熟悉的老問題。美國聯邦航空總署（FAA）在2024年的指令中估計，修訂維修計畫平均每家營運商需90個工作小時，以其假設的每小時85美元工資計算，約為7,650美元；該估計僅涵蓋行政修訂，不包括修訂後限制最終可能要求的檢查或更換工作。FAA不會直接沿用EASA的文字，而是依據EASA的資料制定自己的指令，包含各自的措辭、期限與成本估計。EASA於2024年2月23日發布2024-0052號指令，FAA的對應指令則約7個半月後、於2024年10月11日出現；2024年10月1日的2024-0189號指令之後，FAA的規則遲至2025年11月25日才發布，相隔約13個月。FAA近期一項提案將取代2024-19-03號指令，以納入EASA後續的第2部分指令2025-0204與2026-0034號，顯示美國的規則仍在追趕前一年的變更。"
-        ],
-        "summary": "EASA適航指令2026-0221於12月3日生效，要求A350-941與A350-1041營運商採用適航限制章節第1部分第10版，納入新增與更嚴格的安全壽命件退役限制；FAA估計每家營運商修訂維修計畫需90個工作小時，其對應規則一如往常將在數月後才跟進。",
-        "title": "EASA發布A350適航指令 飛機維修限制收緊"
-      }
+          "歐盟航空安全總署（EASA）第2026-0221號適航指令於12月3日生效，適用於空中巴士A350-941及A350-1041，取代2024年10月發布的第2024-0189號指令。",
+          "新版指令要求將A350適航限制章節第1部分第10版所列的限壽項目納入維修計畫。EASA也列明，後續核准的修訂或變體可作為符合要求的依據。"
+        ]
+      },
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The effective date was Dec. 3, 2026.",
+          "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+          "sourceQuote": "2026-12-03",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F2",
+          "claim": "The directive applies to the two listed A350 models.",
+          "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+          "sourceQuote": "A350-1041",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F3",
+          "claim": "The directive references revision 10 of A350 ALS Part 1.",
+          "sourceUrl": "https://ad.easa.europa.eu/ad/2026-0221",
+          "sourceQuote": "Airbus A350 ALS Part 1 Revision 10 dated 17 July 2026.",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        }
+      ],
+      "headlineSupportedBy": [
+        "F1",
+        "F2"
+      ],
+      "summarySupportedBy": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Emirates_A350_%28A6-EXA%29.png",
+          "link": "https://commons.wikimedia.org/wiki/File:Emirates_A350_(A6-EXA).png",
+          "credit": "Militia2220",
+          "provider": "Wikimedia Commons",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "subject": "資料照：一架空中巴士 A350-900，非針對照片中單一飛機的指令。",
+          "subjectEn": "File photo: an Airbus A350-900; the directive applies by model, not to this aircraft alone.",
+          "description": "File photo: an Airbus A350-900; the directive applies by model, not to this aircraft alone.",
+          "kind": "file_photo",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true,
+      "sourceImageCandidates": []
     }
   ]
 }

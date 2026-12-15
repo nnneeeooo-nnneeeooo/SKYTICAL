@@ -1,26 +1,38 @@
 {
   "articles": [
     {
-      "articleFormat": "full",
+      "articleFormat": "brief",
       "availableLanguages": [
         "zh",
         "en"
       ],
-      "checkedUtc": "2026-12-15T06:07:56Z",
+      "checkedUtc": "2026-12-15T10:07:47Z",
       "publishedUtc": "2026-12-15T06:07:56Z",
-      "updatedUtc": "2026-12-11T11:23:25Z",
+      "updatedUtc": "2026-12-15T10:07:47Z",
       "sortDateOnly": false,
-      "image": null,
-      "writer": "scheduled:Meta Muse",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Emirates_A350_%28A6-EXA%29.png",
+        "link": "https://commons.wikimedia.org/wiki/File:Emirates_A350_(A6-EXA).png",
+        "credit": "Militia2220",
+        "provider": "Wikimedia Commons",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "subject": "資料照：阿聯酋航空首架 A350-900，拍攝時使用測試註冊號。",
+        "subjectEn": "File photo: the first Emirates A350-900, shown with its test registration.",
+        "description": "File photo: the first Emirates A350-900, shown with its test registration.",
+        "kind": "file_photo",
+        "curated": true
+      },
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "cat": "biz",
       "sourcePublishedUtc": "2026-12-10T18:01:00Z",
       "sortUtc": "2026-12-10T18:01:00Z",
       "sourceDateOnly": false,
       "id": "a-emirates-a350-900-fleet-73-orders-20261210",
-      "primarySource": "Simple Flying",
+      "primarySource": "Emirates｜杜拜航空展訂單公告",
       "entities": {
         "aircraft": [
           "Airbus A350-900",
@@ -40,73 +52,123 @@
       },
       "sources": [
         {
-          "name": "Simple Flying",
-          "url": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
+          "name": "Emirates｜杜拜航空展訂單公告",
+          "url": "https://www.emirates.com/media-centre/emirates-orders-8-additional-airbus-a350-900-aircraft-worth-us-34-billion-at-dubai-airshow-2025/"
+        },
+        {
+          "name": "Emirates｜2026年9月營運公告",
+          "url": "https://www.emirates.com/media-centre/emirates-enters-winter-season-with-strong-booking-momentum-as-network-and-product-investments-accelerate/"
         }
       ],
       "scheduledNews": {
         "version": 1,
         "eventKey": "emirates-a350-900-fleet-73-orders-20261210",
-        "checkedUtc": "2026-12-15T06:07:56Z",
+        "checkedUtc": "2026-12-15T10:07:47Z",
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "verified_editorial_agent",
           "verifiedRuntimeModel": false
         },
         "facts": [
           {
-            "claim": "Emirates has raised its Airbus A350-900 order to 73 aircraft after ordering eight more at the 2025 Dubai Airshow for $3.4 billion at list price, with deliveries in 2031.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
+            "factId": "F1",
+            "claim": "The additional order will bring the fleet to 73 upon completion of deliveries.",
+            "sourceUrl": "https://www.emirates.com/media-centre/emirates-orders-8-additional-airbus-a350-900-aircraft-worth-us-34-billion-at-dubai-airshow-2025/",
+            "sourceQuote": "a total of 73 units when all deliveries are completed",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "Of the 73 ordered, 13 A350-900s are in service and 60 remain in the backlog; the first aircraft was received on November 27, 2024.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
+            "factId": "F2",
+            "claim": "Emirates announced eight additional A350-900 orders at the 2025 Dubai Airshow.",
+            "sourceUrl": "https://www.emirates.com/media-centre/emirates-orders-8-additional-airbus-a350-900-aircraft-worth-us-34-billion-at-dubai-airshow-2025/",
+            "sourceQuote": "orders for 8 additional Airbus A350-900 aircraft",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "Each A350-900 carries 312 passengers with 32 business class, 21 premium economy and 259 economy seats.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "Emirates ordered 70 A350s in 2007, cancelled the deal in 2014, and pivoted to 50 A350s for $16 billion in November 2019, adding 15 more in 2023.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "Emirates has twice declined the larger A350-1000, with its president citing rapid wear of the Trent XWB-97 engine in desert heat and sand.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "As of November 2025 the airline flew 116 A380-800s, 119 777-300ERs, 10 777-200LRs and 13 A350-900s.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "The A350-900 can fly more than 8,699 miles (14,000 km) and is built from 53% carbon fiber; its Trent XWB-84 engines produce 84,200 pounds of thrust each.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "An inflight engine shutdown in October forced one Emirates A350 to divert to Adelaide, and the FAA and EASA have set unit life limits of 35,000 flight hours for baseline Trent XWB engines and 26,500 for improved units.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
-          },
-          {
-            "claim": "Six more A350-900s are scheduled to arrive before year-end, expanding service to 36 cities, and the final eight aircraft arrive in 2031.",
-            "sourceUrl": "https://simpleflying.com/emirates-adding-65-airbus-a350-900s-1st-mid-size-airbus-widebody/"
+            "factId": "F3",
+            "claim": "Emirates expected six more A350s before the end of December as of September.",
+            "sourceUrl": "https://www.emirates.com/media-centre/emirates-enters-winter-season-with-strong-booking-momentum-as-network-and-product-investments-accelerate/",
+            "sourceQuote": "with another six A350s scheduled to arrive before the end of December",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           }
         ]
       },
       "zh": {
-        "title": "阿聯酋航空A350-900機隊擴至73架中型廣體機扛起次級航線擴張",
-        "summary": "阿聯酋航空在2025年杜拜航展再訂8架A350-900，訂單總數達73架，其中13架已交付、60架待交；兩度婉拒較大的A350-1000，原因在於沙漠高溫與沙塵加速發動機磨耗，777-9交機又延至2027年中。",
+        "title": "阿聯酋航空A350-900訂購總數73架 全數交付後才達規模",
+        "summary": "阿聯酋航空2025年增訂8架A350-900，訂購總數升至73架。",
         "body": [
-          "阿聯酋航空以空中巴士A380與波音777雙發廣體機聞名，16年後首度引進中型廣體機A350-900，並逐步把訂單提高至73架。阿聯酋航空於2025年杜拜航展再訂8架A350-900，牌價34億美元，預定2031年交付，訂單總數達73架，其中13架已投入服務、60架待交。首架A350-900於2024年11月27日交付，每架可載312名乘客，配置32個商務艙、21個豪華經濟艙與259個經濟艙座位。阿聯酋航空2007年曾訂70架A350、2014年取消，2019年11月改訂50架、金額160億美元，2023年再增15架，如今A350已成為疫後航網擴張的關鍵運能。截至2025年11月，阿聯酋航空機隊計有116架A380-800、119架777-300ER、10架777-200LR與13架A350-900。",
-          "阿聯酋航空兩度婉拒較大的A350-1000，原因在於沙漠沙塵與高溫使勞斯萊斯TrentXWB-97發動機零件磨耗加速，維護間隔較常態短2,000至2,500個飛行週次，發動機廠雖投入逾10億美元強化防沙技術，阿聯酋航空仍未點頭，轉而保留270架777-9訂單。A350-900機身53%為碳纖維，航程逾8,699英里，勞斯萊斯TrentXWB-84發動機單具推力84,200磅；機隊分312座與298座兩種布局，後者為超長程布局，2025年12月1日首飛近12小時的阿德萊德航線，2026年1月11日投入6,611英里的蒙特婁航線，接替777-200LR。10月一架阿聯酋航空A350空中發動機關車後備降阿德萊德，美國聯邦航空總署與歐洲航空安全局隨後將TrentXWB發動機使用壽命限制為基本型35,000飛行小時、改良型26,500飛行小時。年底前還有6架A350-900待交，服務城市將擴至36個，最後8架於2031年交付，屆時阿聯酋航空將準備遷往新機場並改組機隊結構。"
+          "阿聯酋航空在2025年11月杜拜航空展宣布增訂8架空中巴士A350-900。航空公司當時表示，全數交付後機隊將達73架；增訂案公布時，已有13架交付。",
+          "阿聯酋航空2026年9月另表示，當年截至該公告已接收11架A350，預計12月底前再接收6架。當時的接收數與交機預計不能用來推算今天的在役機隊。"
         ]
       },
       "en": {
-        "title": "Emirates doubles down on the A350-900 as its 73-jet mid-size fleet opens thinner routes",
-        "summary": "Emirates has raised its Airbus A350-900 order to 73 aircraft after ordering eight more at the 2025 Dubai Airshow, with 13 in service and 60 in the backlog; it has twice declined the larger A350-1000 over desert engine wear while Boeing 777-9 deliveries slip to mid-2027.",
+        "title": "Emirates’ 73 A350-900s are an order total, not its current fleet",
+        "summary": "Emirates announced eight more A350-900 orders in November 2025, taking the total to 73.",
         "body": [
-          "Emirates, famed for its Airbus A380 superjumbos and Boeing 777 twinjets, has diversified its fleet with smaller Airbus A350-900 widebodies, progressively raising its order to 73 aircraft. At the 2025 Dubai Airshow the airline ordered eight additional A350-900s for $3.4 billion at list price, with deliveries in 2031, bringing the total order to 73, of which 13 are in service and 60 remain in the backlog. The first A350-900 was received on November 27, 2024, and each aircraft carries 312 passengers with 32 business class, 21 premium economy and 259 economy seats. The path to the subfleet was indirect: Emirates ordered 70 A350s in 2007, cancelled the deal in 2014, and pivoted to 50 A350s for $16 billion in November 2019, adding 15 more in 2023. As of November 2025 the airline flew 116 A380-800s, 119 777-300ERs, 10 777-200LRs and 13 A350-900s.",
-          "Emirates has twice declined the larger A350-1000, largely because desert heat and sand accelerate wear on the Rolls-Royce Trent XWB-97 engine, shortening maintenance intervals by 2,000-2,500 flight cycles; the engine maker spent more than $1 billion on sand-protection technology, but the airline has kept its 270 orders for the 777-9 instead. The A350-900 is built from 53% carbon fiber, can fly more than 8,699 miles (14,000 km), and its Trent XWB-84 engines produce 84,200 pounds of thrust each. The fleet is split between a 312-seat layout and a 298-seat ultra-long-range layout, which debuted on the nearly 12-hour Adelaide service on December 1, 2025 and then on the 6,611-mile Montreal route on January 11, replacing 777-200LRs. After an inflight engine shutdown in October forced one Emirates A350 to divert to Adelaide, the FAA and EASA set unit life limits of 35,000 flight hours for baseline Trent XWB engines and 26,500 for improved units. Six more A350-900s are scheduled to arrive before year-end, expanding service to 36 cities, and the final eight arrive in 2031 as the airline prepares to move to a new airport and reshape its fleet."
+          "Emirates ordered eight more Airbus A350-900s at the Dubai Airshow in November 2025. The airline said the additional order would bring its A350-900 fleet to 73 once all deliveries were complete. It had taken delivery of 13 aircraft at the time of that announcement.",
+          "In a separate September 2026 update, Emirates said it had received 11 new A350s since January and expected another six before the end of December. That was a dated delivery update and forecast, not a current in-service fleet count."
         ]
-      }
+      },
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The additional order will bring the fleet to 73 upon completion of deliveries.",
+          "sourceUrl": "https://www.emirates.com/media-centre/emirates-orders-8-additional-airbus-a350-900-aircraft-worth-us-34-billion-at-dubai-airshow-2025/",
+          "sourceQuote": "a total of 73 units when all deliveries are completed",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F2",
+          "claim": "Emirates announced eight additional A350-900 orders at the 2025 Dubai Airshow.",
+          "sourceUrl": "https://www.emirates.com/media-centre/emirates-orders-8-additional-airbus-a350-900-aircraft-worth-us-34-billion-at-dubai-airshow-2025/",
+          "sourceQuote": "orders for 8 additional Airbus A350-900 aircraft",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F3",
+          "claim": "Emirates expected six more A350s before the end of December as of September.",
+          "sourceUrl": "https://www.emirates.com/media-centre/emirates-enters-winter-season-with-strong-booking-momentum-as-network-and-product-investments-accelerate/",
+          "sourceQuote": "with another six A350s scheduled to arrive before the end of December",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        }
+      ],
+      "headlineSupportedBy": [
+        "F1",
+        "F2"
+      ],
+      "summarySupportedBy": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Emirates_A350_%28A6-EXA%29.png",
+          "link": "https://commons.wikimedia.org/wiki/File:Emirates_A350_(A6-EXA).png",
+          "credit": "Militia2220",
+          "provider": "Wikimedia Commons",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "subject": "資料照：阿聯酋航空首架 A350-900，拍攝時使用測試註冊號。",
+          "subjectEn": "File photo: the first Emirates A350-900, shown with its test registration.",
+          "description": "File photo: the first Emirates A350-900, shown with its test registration.",
+          "kind": "file_photo",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true,
+      "sourceImageCandidates": []
     }
   ]
 }
