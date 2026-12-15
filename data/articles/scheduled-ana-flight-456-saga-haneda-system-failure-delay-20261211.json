@@ -1,0 +1,87 @@
+{
+  "articles": [
+    {
+      "articleFormat": "full",
+      "availableLanguages": [
+        "zh",
+        "en"
+      ],
+      "cat": "ops",
+      "checkedUtc": "2026-12-15T06:07:56Z",
+      "entities": {
+        "aircraft": [
+          "Airbus A321neo"
+        ],
+        "airports": [
+          "Saga Airport",
+          "Tokyo Haneda Airport"
+        ],
+        "operators": [
+          "All Nippon Airways"
+        ]
+      },
+      "id": "a-ana-flight-456-saga-haneda-system-failure-delay-20261211",
+      "image": null,
+      "primarySource": "佐賀新聞",
+      "publishedUtc": "2026-12-15T06:07:56Z",
+      "scheduledNews": {
+        "checkedUtc": "2026-12-15T06:07:56Z",
+        "eventKey": "ana-flight-456-saga-haneda-system-failure-delay-20261211",
+        "facts": [
+          {
+            "claim": "All Nippon Airways flight 456 from Saga Airport to Tokyo Haneda, scheduled to depart at 3:55 p.m. on December 11, suffered a system failure.",
+            "sourceUrl": "https://www.saga-s.co.jp/articles/-/1849204"
+          },
+          {
+            "claim": "The aircraft had taxied toward the runway for takeoff but returned to the parking stand, and departed about three hours behind schedule.",
+            "sourceUrl": "https://www.saga-s.co.jp/articles/-/1849204"
+          },
+          {
+            "claim": "Flight tracking shows the Airbus A321neo, registered JA150A, took off 186 minutes late and arrived 171 minutes late.",
+            "sourceUrl": "https://www.flightaware.com/live/flight/id/ANA456-1796796077-airline-793p"
+          }
+        ],
+        "modelAttribution": {
+          "kind": "user_requested_label",
+          "verifiedRuntimeModel": false
+        },
+        "version": 1
+      },
+      "sortDateOnly": false,
+      "sortUtc": "2026-12-12T00:34:00Z",
+      "sourceDateOnly": false,
+      "sourcePublishedUtc": "2026-12-12T00:34:00Z",
+      "sources": [
+        {
+          "name": "佐賀新聞",
+          "url": "https://www.saga-s.co.jp/articles/-/1849204"
+        },
+        {
+          "name": "FlightAware",
+          "url": "https://www.flightaware.com/live/flight/id/ANA456-1796796077-airline-793p"
+        }
+      ],
+      "updatedUtc": "2026-12-12T02:25:37Z",
+      "writer": "scheduled:Meta Muse",
+      "writerModels": [
+        "Meta Muse"
+      ],
+      "zh": {
+        "title": "全日空456便佐賀機場飛羽田系統故障滑回停機坪延誤約3小時",
+        "summary": "全日空456便12月11日下午自佐賀機場飛往羽田途中發生系統故障，航機已滑入跑道又折返停機坪，延誤約3小時後起飛。",
+        "body": [
+          "12月11日下午3時55分，全日空456便原定自佐賀機場飛往羽田機場，航機發生系統故障。根據佐賀新聞報導，該班機當時已滑出準備起飛，卻在進入跑道後折返停機坪，旅客行程因此延誤。",
+          "根據航班追蹤資料，該班機為空中巴士A321neo，註冊編號JA150A，原定下午3時55分出發，實際起飛時間為晚間7時，延誤186分鐘；抵達羽田的時間亦較原定延誤171分鐘。佐賀新聞指出，該班機延誤約3小時後出發，未提及故障原因與機上旅客人數。"
+        ]
+      },
+      "en": {
+        "title": "ANA Flight 456 from Saga to Haneda delayed about three hours after system failure forced return to stand",
+        "summary": "All Nippon Airways flight 456 from Saga Airport to Tokyo Haneda was delayed by about three hours on December 11 after a system failure forced the aircraft to return to the stand after taxiing toward the runway.",
+        "body": [
+          "All Nippon Airways flight 456, scheduled to depart Saga Airport for Tokyo Haneda at 3:55 p.m. on December 11, suffered a system failure, according to the Saga Shimbun. The aircraft had taxied out toward the runway for takeoff but returned to the parking stand, delaying the departure by about three hours.",
+          "Flight tracking data shows the aircraft, an Airbus A321neo registered JA150A, actually took off at 7:00 p.m., 186 minutes behind schedule, and landed at Haneda 171 minutes late. The Saga Shimbun report did not state the cause of the system failure or the number of passengers on board."
+        ]
+      }
+    }
+  ]
+}
