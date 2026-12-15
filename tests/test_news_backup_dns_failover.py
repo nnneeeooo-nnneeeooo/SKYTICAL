@@ -210,6 +210,31 @@ def test_dry_run_does_not_issue_dns_mutations(capsys):
     assert "DRY RUN altr dns records rm skytical.tech old-record" in capsys.readouterr().out
 
 
+def test_dry_run_threshold_uses_sidecar_state_and_prints_plan(
+    tmp_path, monkeypatch, capsys,
+):
+    state_file = tmp_path / "state.json"
+    monkeypatch.setattr(failover, "list_records", lambda *args, **kwargs: [])
+
+    for _ in range(failover.GITHUB_FAILURE_THRESHOLD):
+        failover.run_check(
+            state_file,
+            tmp_path,
+            CONFIG_PATH,
+            altr="altr",
+            dry_run=True,
+            github_probes=lambda ip, **kwargs: False,
+            altare_probe=lambda **kwargs: True,
+        )
+
+    output = capsys.readouterr().out
+    dry_run_state = state_file.with_name("state.dry-run.json")
+    assert "mode=github target=altare" in output
+    assert "DRY RUN altr dns records add skytical.tech" in output
+    assert not state_file.exists()
+    assert failover.read_state(dry_run_state)["mode"] == "altare"
+
+
 def test_switchback_fetches_before_testing_backlog(monkeypatch, tmp_path):
     state_file = tmp_path / "state.json"
     state_file.write_text(

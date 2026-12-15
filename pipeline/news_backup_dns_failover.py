@@ -336,7 +336,11 @@ def run_check(
     altare_probe: Callable[..., bool] = probe_altare,
 ) -> dict[str, Any]:
     config = load_config(config_path)
-    state = read_state(state_path)
+    effective_state_path = (
+        state_path.with_name(state_path.stem + ".dry-run.json")
+        if dry_run else state_path
+    )
+    state = read_state(effective_state_path)
     pages = tuple(github_probes(ip, runner=runner) for ip in GITHUB_IPS)
     altare_healthy = altare_probe(runner=runner)
     backlog_clear = False
@@ -358,8 +362,7 @@ def run_check(
             dry_run=dry_run,
             runner=runner,
         )
-    if not dry_run:
-        write_state(state_path, updated)
+    write_state(effective_state_path, updated)
     print(
         f"news backup DNS: mode={state['mode']} target={selected_mode} "
         f"github={pages[0]},{pages[1]} altare={altare_healthy} "
