@@ -279,6 +279,9 @@ def test_roundup_sections_credit_and_sources_render_in_both_languages():
         html = Environment(loader=FileSystemLoader(str(Path(__file__).resolve().parents[1] / "templates")),
                            autoescape=True).get_template("article.html").render(**ctx)
         soup = BeautifulSoup(html, "html.parser")
+        lead = soup.select_one("[data-lead]")
+        assert lead and lead.find_next(id="hero-carousel")
+        assert soup.select_one(".article-body").get_text().count(lead.get_text()) == 1
         assert len(soup.select(".roundup-item h2")) == 2
         assert soup.select_one("#hero-story-image[data-image-fallback]") is not None
         assert len(soup.select("[data-hero-index]")) == 2

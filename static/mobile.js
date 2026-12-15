@@ -43,7 +43,7 @@
       document.querySelectorAll('.site-nav a').forEach(function (link) {
         if (/\/(about|team|sources)\/$/.test(link.pathname)) move(link, panel);
       });
-      move(header.querySelector('.header-social-links'), panel);
+      if (!header.closest('.reading')) move(header.querySelector('.header-social-links'), panel);
       document.querySelectorAll('.utility-row .utility-clock').forEach(function (el) { move(el, timezone); });
       panel.appendChild(timezone);
       if (home) home.textContent = home.dataset.mobileLabel;

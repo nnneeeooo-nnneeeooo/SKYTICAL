@@ -60,7 +60,7 @@ from model_config import (
 from image_captions import clean_description
 from search_prompts import is_search_question
 from article_schema import briefing_article_digest, normalize_article_record
-from article_embeddings import related_articles
+from article_embeddings import rank_coverage, related_articles
 from admin_page import render_admin_page, editorial_article
 from text_spacing import compact_html, compact_text
 from update_notice import notice_data
@@ -99,6 +99,7 @@ def static_asset_version() -> str:
     digest = hashlib.sha256()
     for name in (
         "site.css",
+        "modernist.css",
         "mobile.css",
         "mobile.js",
         "tablet.css",
@@ -106,6 +107,7 @@ def static_asset_version() -> str:
         "pixel.css",
         "fusion-pixel-tw-v2026-10-16.woff2",
         "app.js",
+        "analytics.js",
         "logo-flight.js",
         "text-spacing.js",
         "update-notice.css",
@@ -141,8 +143,9 @@ ASSET_VERSION = static_asset_version()
 
 def ga4_measurement_id() -> str:
     """Accept only a public GA4 web stream ID; an empty value disables tagging."""
-    measurement_id = (os.environ.get("SKYTICAL_GA4_MEASUREMENT_ID", "").strip()
-                      or "G-J45CLL0ZVY")
+    if os.environ.get("SKYTICAL_DEPLOYMENT") != "production":
+        return ""
+    measurement_id = os.environ.get("SKYTICAL_GA4_MEASUREMENT_ID", "").strip()
     if re.fullmatch(r"G-[A-Z0-9]{6,16}", measurement_id):
         return measurement_id
     return ""
@@ -1693,6 +1696,18 @@ def image_model_label(photo):
     return {"gpt-6.1-terra": "Image Powered By GPT 6.1 BETA",
             "gpt-6-luna": "Image Powered By GPT 6 Luna BETA"}.get(
                 (photo or {}).get("selectionModel"), "")
+
+
+def commons_srcset(url):
+    """Use Commons raster thumbnails only for standard, unmodified file paths."""
+    match = re.fullmatch(
+        r"https://upload\.wikimedia\.org/wikipedia/commons/(?:thumb/)?"
+        r"([0-9a-f]/[0-9a-f]{2}/)([^/?#,\s]+\.(?:jpe?g|png))(?:/\d+px-\2)?", url, re.I)
+    if not match:
+        return ""
+    folder, name = match.groups()
+    prefix = f"https://upload.wikimedia.org/wikipedia/commons/thumb/{folder}{name}/"
+    return ", ".join(f"{prefix}{width}px-{name} {width}w" for width in (500, 960, 1280))
 
 
 def art_view(a, lang: str):
@@ -4310,6 +4325,7 @@ def main() -> int:
     articles = collect_articles()
     related_ids = related_articles(
         articles, refresh=os.environ.get("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS") == "true")
+    related_ids = rank_coverage(articles, related_ids)
     published_ids = {a["id"] for a in articles}
     flashes = prep_flashes(
         load_json(DATA_DIR / "flashes.json", None),
@@ -4588,7 +4604,7 @@ def main() -> int:
         ctx = base_ctx(
             lang, "search", "search/",
             title=f"{t['siteName']} — {t['searchTitle']}",
-            description=t["searchSub"], ticker=ticker, build=build)
+            description=t["searchSub"], ticker=ticker, build=build, hreflang=False)
         ctx["robots_meta"] = "noindex,follow"
         ctx["search_index_url"] = (
             f"{BASE_PATH}/search-index.json?v={ASSET_VERSION}")
@@ -4724,6 +4740,8 @@ def main() -> int:
                     ctx["social_image_height"] = None
                     ctx["social_image_type"] = None
                 ctx["structured_data"] = article_structured_data(lang, v)
+                if v.get("image"):
+                    v["image_srcset"] = commons_srcset(v["image"]["url"])
                 ctx["a"] = v
                 ctx["article_topics"] = article_topics.get(a["id"], [])
                 ctx["related_articles"] = [
@@ -4731,6 +4749,7 @@ def main() -> int:
                      "url": page_url(lang, f"news/{article_id}/")}
                     for article_id in related_ids.get(a["id"], ())
                     if lang in article_lookup[article_id]["available_languages"]
+                    and article_lookup[article_id][lang]["title"] != v["title"]
                 ][:3]
                 render(env, "article.html",
                        rel_path(lang, f"news/{a['id']}/index.html"), ctx)
@@ -4863,6 +4882,8 @@ def main() -> int:
                    description=L["zh"]["siteDesc"], ticker="", build=build,
                    hreflang=False)
     ctx["robots_meta"] = "noindex,follow"
+    ctx["latest"] = [art_view(row, "zh") for row in
+                     [a for a in articles if "zh" in a["available_languages"]][:4]]
     render(env, "404.html", "404.html", ctx)
     pages += 1
 
@@ -4870,10 +4891,14 @@ def main() -> int:
                    description=L["en"]["siteDesc"], ticker="", build=build,
                    hreflang=False)
     ctx["robots_meta"] = "noindex,follow"
+    ctx["latest"] = [art_view(row, "en") for row in
+                     [a for a in articles if "en" in a["available_languages"]][:4]]
     render(env, "404.html", "en/404.html", ctx)
     pages += 1
 
-    write_search_discovery_files(articles, briefings, now, commit_records)
+    # Never promote a partial render or publish references to missing stories.
+    if not failed:
+        write_search_discovery_files(articles, briefings, now, commit_records)
 
     catastrophic = render_failures_are_catastrophic(
         failed, expected_guarded_pages)
@@ -4888,6 +4913,9 @@ def main() -> int:
             f"limits: {MAX_TOLERATED_RENDER_FAILURES} pages and "
             f"{MAX_TOLERATED_RENDER_FAILURE_RATIO:.0%})"
         )
+        return 1
+    if failed:
+        print("::error::Incomplete publication manifest. Retaining the last deployed site.")
         return 1
     return 0
 
