@@ -65,7 +65,7 @@ context.fetch=async function(url,opts){
   if(blocked) await waitForOld;
   if(fail) return {ok:false,status:503,json:async()=>({})};
   const name=body.dimensions&&body.dimensions[0].name;
-  const response=name==='date'?{rows:[]}:name==='sessionSourceMedium'?report([3],['google / organic']):name==='pagePath'?report([8],['/']):body.dimensionFilter?report([1]):report([2,3,8,0.5]);
+  const response=name==='landingPage'?report([3,1,0.33,4,10],['(not set)']):name==='date'?{rows:[]}:name==='sessionSourceMedium'?report([3],['google / organic']):name==='pagePath'?report([8],['/']):body.dimensionFilter?report([1]):report([2,3,8,0.5]);
   return {ok:true,json:async()=>response};
 };
 (async function(){
@@ -107,6 +107,11 @@ context.fetch=async function(url,opts){
   const reconnected = calls.length;
   await qa.loadAnalysis();
   assert.equal(calls.length,reconnected+4,"reconnected account never reuses previous reports");
+  element("analysis-kind").value="landingPage";
+  await qa.loadAnalysis();
+  const landing = element("analysis-body").children[0].children;
+  assert.equal(landing[0].textContent,"未設定 (not set)");
+  assert.equal(landing[1].textContent,"3");
   // Google-managed sessions restore without browser OAuth, including after the
   // legacy token expiry boundary and when no client/property is saved locally.
   elements.clear(); element('trend-metric').value='sessions';

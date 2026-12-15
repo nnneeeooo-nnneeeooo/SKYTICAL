@@ -444,7 +444,11 @@
         rows = [];
         for (const row of report.rows || []) {
           let label = row.dimensionValues[0].value;
-          if (["pagePath","landingPage"].includes(group)) label = safePath(label);
+          if (group === "landingPage" && label === "(not set)") {
+            label = "未設定 (not set)";
+          } else if (["pagePath","landingPage"].includes(group)) {
+            label = safePath(label);
+          }
           if (!label) continue;
           const data = values(row);
           const cells = [label,display(data[0]),display(divide(data[0],total),true)];
