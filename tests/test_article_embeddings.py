@@ -71,3 +71,7 @@ def test_headline_overlap_needs_a_shared_entity():
     results = embeddings.rank_coverage(stories, {})
     assert results["one"] == []
     assert results["three"] == ["four"]
+    for designator in ("E195-E2", "CE-25A", "ATR-72", "777X"):
+        stories = [story("first", f"{designator} delivery scheduled"),
+                   story("second", f"Another {designator} delivery completed")]
+        assert embeddings.rank_coverage(stories, {})["first"] == ["second"]
