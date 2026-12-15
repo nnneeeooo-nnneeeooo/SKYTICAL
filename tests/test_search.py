@@ -359,7 +359,10 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
     assert "terms.length - 1" in script
     assert "function loadIndex()" in script
     assert "function recordSearchText" in script
-    assert "if (input.value.trim()) runSearch();" in script
+    assert "submitted = input.value.trim();" in script
+    assert "if (submitted) runSearch();" in script
+    assert "history.replaceState" not in script
+    assert 'method="get" role="search"' in zh
     assert "textContent" in script
     assert "replaceChildren" in script
     assert "innerHTML" not in script
