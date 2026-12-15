@@ -42,7 +42,7 @@ def _run_git(root: Path, *args: str, env: dict[str, str] | None = None):
     )
 
 
-def _seed_recovery_repos(tmp_path: Path):
+def _seed_recovery_repos(tmp_path: Path, *, touch_pipeline: bool = False):
     bare = tmp_path / "origin.git"
     seed = tmp_path / "seed"
     _run_git(tmp_path, "init", "--bare", "--initial-branch=main", str(bare))
@@ -69,6 +69,9 @@ def _seed_recovery_repos(tmp_path: Path):
         '{"version": 1, "outage": true}\n', encoding="utf-8",
     )
     _run_git(host, "add", "data/paid-budget.json")
+    if touch_pipeline:
+        (host / "pipeline" / "x.py").write_text("print('unexpected')\n", encoding="utf-8")
+        _run_git(host, "add", "pipeline/x.py")
     _run_git(host, "commit", "-m", "outage backup update")
     head = _run_git(host, "rev-parse", "HEAD").stdout.strip()
     base = _run_git(host, "rev-parse", "origin/main").stdout.strip()
@@ -156,6 +159,39 @@ def test_bundle_digest_mismatch_fails_without_ack(tmp_path, monkeypatch):
     with pytest.raises(recover.RecoveryError, match="SHA-256"):
         recover.recover_outage_backlog(tmp_path, env=_env())
     assert acks == []
+
+
+def test_bundle_with_non_data_path_is_rejected_without_ack(tmp_path, monkeypatch):
+    _, _, action, head, base, bundle = _seed_recovery_repos(
+        tmp_path, touch_pipeline=True,
+    )
+    metadata = {
+        "head": head,
+        "base": base,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(bundle).hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    acknowledgements = []
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(
+        recover.requests,
+        "put",
+        lambda *args, **kwargs: acknowledgements.append(args),
+    )
+    with pytest.raises(recover.RecoveryError, match="outside data/"):
+        recover.recover_outage_backlog(action, env=_env())
+    assert acknowledgements == []
 
 
 def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypatch):

@@ -127,6 +127,7 @@ def _restore_checkout(
 def _replay_outage_bundle(
     repo: Path,
     head: str,
+    base: str,
     bundle_bytes: bytes,
     base_url: str,
     headers: dict[str, str],
@@ -143,6 +144,10 @@ def _replay_outage_bundle(
             runner, ["git", "fetch", "--unshallow", "origin", DEFAULT_BRANCH],
             root=repo, env=run_env, label="fetch complete main history",
         )
+    _run_checked(
+        runner, ["git", "fetch", "origin", DEFAULT_BRANCH],
+        root=repo, env=run_env, label="fetch current main",
+    )
 
     with tempfile.TemporaryDirectory(prefix="skytical-outage-recovery-") as directory:
         bundle = Path(directory) / "outage-backlog.bundle"
@@ -161,6 +166,29 @@ def _replay_outage_bundle(
         ).stdout.strip()
         if fetched != head:
             raise RecoveryError("fetched outage bundle head does not match its metadata")
+
+    base_on_main = runner(
+        ["git", "merge-base", "--is-ancestor", base, "origin/main"],
+        cwd=repo,
+        env=run_env,
+    )
+    if base_on_main.returncode == 1:
+        raise RecoveryError("outage bundle base is not an ancestor of origin/main")
+    if base_on_main.returncode != 0:
+        raise RecoveryError("could not validate outage bundle base against origin/main")
+    base_on_head = runner(
+        ["git", "merge-base", "--is-ancestor", base, head],
+        cwd=repo,
+        env=run_env,
+    )
+    if base_on_head.returncode != 0:
+        raise RecoveryError("outage bundle base is not an ancestor of its head")
+    changed_paths = _run_checked(
+        runner, ["git", "diff", "--name-only", "-z", base, head],
+        root=repo, env=run_env, label="inspect outage bundle changes",
+    ).stdout.split("\0")
+    if any(path and not path.startswith("data/") for path in changed_paths):
+        raise RecoveryError("outage bundle contains changes outside data/")
 
     recovery_branch = f"outage-recovery-{head[:12]}"
     _run_checked(
@@ -223,7 +251,7 @@ def recover_outage_backlog(
     metadata = _get_json(base_url, headers, "/outage/bundle-meta")
     if metadata is None:
         return "no outage backlog"
-    head, _, expected_size, expected_digest = _validate_metadata(metadata)
+    head, base, expected_size, expected_digest = _validate_metadata(metadata)
     acknowledgement = _get_json(base_url, headers, "/outage/bundle-ack")
     if acknowledgement is not None:
         ack_head = acknowledgement.get("head")
@@ -264,7 +292,7 @@ def recover_outage_backlog(
 
     try:
         return _replay_outage_bundle(
-            repo, head, bundle_bytes, base_url, headers, run_env, runner, sleep,
+            repo, head, base, bundle_bytes, base_url, headers, run_env, runner, sleep,
         )
     except (RecoveryError, producer.BackupProductionError, OSError, AltareUnavailable):
         _restore_checkout(repo, run_env, runner, original_branch, original_head)
