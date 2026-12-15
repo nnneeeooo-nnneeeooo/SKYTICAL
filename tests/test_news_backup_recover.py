@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -42,7 +43,50 @@ def _run_git(root: Path, *args: str, env: dict[str, str] | None = None):
     )
 
 
-def _seed_recovery_repos(tmp_path: Path, *, touch_pipeline: bool = False):
+def _paid_budget_ledger(
+    *,
+    draft: int = 0,
+    review: int = 0,
+    summary: int = 0,
+    warned: int = 0,
+    warned_usd2: int = 0,
+    reservations: dict | None = None,
+) -> str:
+    days = {}
+    months = {}
+    if any((draft, review, summary, warned, warned_usd2)):
+        counts = {
+            "total": draft + review + summary,
+            "draft": draft,
+            "review": review,
+            "summary": summary,
+            "warned": warned,
+            "warned_usd2": warned_usd2,
+        }
+        days["2026-12-10"] = counts
+        months["2026-12"] = counts
+    return json.dumps(
+        {
+            "schemaVersion": 1,
+            "days": days,
+            "months": months,
+            "reservations": reservations or {},
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ) + "\n"
+
+
+def _seed_recovery_repos(
+    tmp_path: Path,
+    *,
+    touch_pipeline: bool = False,
+    base_ledger: str | None = None,
+    outage_ledger: str | None = None,
+    online_ledger: str | None = None,
+):
+    base_ledger = base_ledger or _paid_budget_ledger()
+    outage_ledger = outage_ledger or _paid_budget_ledger(review=10)
     bare = tmp_path / "origin.git"
     seed = tmp_path / "seed"
     _run_git(tmp_path, "init", "--bare", "--initial-branch=main", str(bare))
@@ -55,7 +99,7 @@ def _seed_recovery_repos(tmp_path: Path, *, touch_pipeline: bool = False):
         shutil.copy(ROOT / "pipeline" / name, pipeline / name)
     data = seed / "data"
     data.mkdir()
-    (data / "paid-budget.json").write_text('{"version": 1}\n', encoding="utf-8")
+    (data / "paid-budget.json").write_text(base_ledger, encoding="utf-8")
     _run_git(seed, "add", "pipeline", "data")
     _run_git(seed, "commit", "-m", "seed recovery repository")
     _run_git(seed, "remote", "add", "origin", str(bare))
@@ -65,9 +109,7 @@ def _seed_recovery_repos(tmp_path: Path, *, touch_pipeline: bool = False):
     _run_git(tmp_path, "clone", str(bare), str(host))
     _run_git(host, "config", "user.name", "Altare outage host")
     _run_git(host, "config", "user.email", "altare@example.invalid")
-    (host / "data" / "paid-budget.json").write_text(
-        '{"version": 1, "outage": true}\n', encoding="utf-8",
-    )
+    (host / "data" / "paid-budget.json").write_text(outage_ledger, encoding="utf-8")
     _run_git(host, "add", "data/paid-budget.json")
     if touch_pipeline:
         (host / "pipeline" / "x.py").write_text("print('unexpected')\n", encoding="utf-8")
@@ -78,7 +120,12 @@ def _seed_recovery_repos(tmp_path: Path, *, touch_pipeline: bool = False):
     bundle = tmp_path / "outage.bundle"
     _run_git(host, "bundle", "create", str(bundle), "origin/main..HEAD")
 
-    _run_git(seed, "commit", "--allow-empty", "-m", "advance main during outage")
+    if online_ledger is None:
+        _run_git(seed, "commit", "--allow-empty", "-m", "advance main during outage")
+    else:
+        (seed / "data" / "paid-budget.json").write_text(online_ledger, encoding="utf-8")
+        _run_git(seed, "add", "data/paid-budget.json")
+        _run_git(seed, "commit", "-m", "online paid budget update")
     _run_git(seed, "push", "origin", "main")
     action = tmp_path / "action"
     _run_git(
@@ -194,7 +241,7 @@ def test_bundle_with_non_data_path_is_rejected_without_ack(tmp_path, monkeypatch
     assert acknowledgements == []
 
 
-def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypatch):
+def test_offline_only_paid_usage_replays_when_main_has_no_spend(tmp_path, monkeypatch):
     bare, _, action, head, base, bundle = _seed_recovery_repos(tmp_path)
     assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
     metadata = {
@@ -219,6 +266,15 @@ def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypat
     def put(url, *, headers, timeout, json):
         assert url == f"{PUBLISH_URL}/outage/bundle-ack"
         assert headers["Authorization"] == f"Bearer {PUBLISH_TOKEN}"
+        assert _run_git(
+            tmp_path,
+            "--git-dir",
+            str(bare),
+            "log",
+            "-1",
+            "--format=%s",
+            "refs/heads/main",
+        ).stdout.strip() == "Merge outage paid API usage"
         acknowledgement.update(json)
         return Response(200, payload=json)
 
@@ -236,17 +292,112 @@ def test_bundle_commits_push_to_main_and_acknowledge_success(tmp_path, monkeypat
     ).stdout.strip()
     assert result == f"recovered outage backlog head={head} merged={pushed}"
     assert acknowledgement == {"head": head, "merged": pushed}
-    assert _run_git(
+    assert json.loads(_run_git(
         tmp_path,
         "--git-dir",
         str(bare),
         "show",
         "refs/heads/main:data/paid-budget.json",
-    ).stdout \
-        == '{"version": 1, "outage": true}\n'
+    ).stdout) == json.loads(_paid_budget_ledger(review=10))
     assert _run_git(action, "branch", "--show-current").stdout.strip() == "main"
     assert _run_git(action, "rev-parse", "HEAD").stdout.strip() == pushed
     assert _run_git(action, "rev-parse", "--is-shallow-repository").stdout.strip() == "false"
+
+
+def test_recovery_sums_concurrent_online_and_offline_paid_usage(tmp_path, monkeypatch):
+    base_reservation = {
+        "day": "2026-12-10", "month": "2026-12", "purpose": "draft", "micros": 20,
+    }
+    online_reservation = {
+        "day": "2026-12-10", "month": "2026-12", "purpose": "summary", "micros": 7,
+    }
+    offline_reservation = {
+        "day": "2026-12-10", "month": "2026-12", "purpose": "review", "micros": 9,
+    }
+    base_ledger = _paid_budget_ledger(
+        draft=20,
+        reservations={"base-held": base_reservation},
+    )
+    online_ledger = _paid_budget_ledger(
+        draft=120,
+        warned_usd2=1,
+        reservations={
+            "base-held": base_reservation,
+            "online-held": online_reservation,
+        },
+    )
+    outage_ledger = _paid_budget_ledger(
+        draft=20,
+        review=30,
+        warned=1,
+        reservations={"offline-held": offline_reservation},
+    )
+    bare, _, action, head, base, bundle = _seed_recovery_repos(
+        tmp_path,
+        base_ledger=base_ledger,
+        online_ledger=online_ledger,
+        outage_ledger=outage_ledger,
+    )
+    metadata = {
+        "head": head,
+        "base": base,
+        "bytes": len(bundle),
+        "sha256": hashlib.sha256(bundle).hexdigest(),
+        "uploadedUtc": "2026-12-15T00:00:00Z",
+    }
+    acknowledgement = {}
+
+    def get(url, **kwargs):
+        if url.endswith("/outage/bundle-meta"):
+            return Response(200, payload=metadata)
+        if url.endswith("/outage/bundle-ack"):
+            return Response(404)
+        if url.endswith("/outage/bundle"):
+            return Response(200, content=bundle)
+        raise AssertionError(url)
+
+    def put(url, *, headers, timeout, json):
+        pushed = _run_git(
+            tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+        ).stdout.strip()
+        assert json["merged"] == pushed
+        acknowledgement.update(json)
+        return Response(200, payload=json)
+
+    monkeypatch.setattr(recover.requests, "get", get)
+    monkeypatch.setattr(recover.requests, "put", put)
+    result = recover.recover_outage_backlog(
+        action,
+        env=_env(),
+        runner=recover.producer._default_runner,
+        sleep=lambda _: None,
+    )
+
+    pushed = _run_git(
+        tmp_path, "--git-dir", str(bare), "rev-parse", "refs/heads/main",
+    ).stdout.strip()
+    final_ledger = json.loads(_run_git(
+        tmp_path,
+        "--git-dir",
+        str(bare),
+        "show",
+        "refs/heads/main:data/paid-budget.json",
+    ).stdout)
+    assert result == f"recovered outage backlog head={head} merged={pushed}"
+    assert acknowledgement == {"head": head, "merged": pushed}
+    assert final_ledger["days"]["2026-12-10"] == {
+        "total": 150,
+        "draft": 120,
+        "review": 30,
+        "summary": 0,
+        "warned": 1,
+        "warned_usd2": 1,
+    }
+    assert final_ledger["months"]["2026-12"] == final_ledger["days"]["2026-12-10"]
+    assert set(final_ledger["reservations"]) == {"online-held", "offline-held"}
+    assert _run_git(action, "log", "-1", "--format=%s").stdout.strip() == (
+        "Merge outage paid API usage"
+    )
 
 
 def test_replay_failure_restores_original_checkout_without_ack(tmp_path, monkeypatch):

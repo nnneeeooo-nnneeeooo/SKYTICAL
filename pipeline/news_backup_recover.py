@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -24,6 +25,9 @@ DEFAULT_BRANCH = "main"
 MAX_BUNDLE_BYTES = 20 * 1024 * 1024
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+PAID_BUDGET_COMPONENTS = ("draft", "review", "summary")
+PAID_BUDGET_PERIODS = ("days", "months")
+PAID_BUDGET_FLAGS = ("warned", "warned_usd2")
 
 
 class RecoveryError(RuntimeError):
@@ -81,6 +85,160 @@ def _validate_metadata(metadata: dict) -> tuple[str, str, int, str]:
             or not isinstance(digest, str) or not SHA256_RE.fullmatch(digest)):
         raise RecoveryError("Altare outage bundle metadata is invalid")
     return head, base, size, digest
+
+
+def _validate_paid_budget_ledger(row: object) -> dict:
+    try:
+        if not isinstance(row, dict) or row["schemaVersion"] != 1:
+            raise ValueError
+        for period in PAID_BUDGET_PERIODS:
+            if not isinstance(row[period], dict):
+                raise ValueError
+            for counts in row[period].values():
+                if (not isinstance(counts, dict)
+                        or any(type(value) is not int or value < 0
+                               for value in counts.values())
+                        or set(counts) - {
+                            "total", "draft", "review", "summary",
+                            "warned", "warned_usd2",
+                        }
+                        or counts.get("total", 0) != sum(
+                            counts.get(key, 0) for key in PAID_BUDGET_COMPONENTS
+                        )):
+                    raise ValueError
+        if not isinstance(row["reservations"], dict):
+            raise ValueError
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RecoveryError("paid budget ledger schema is invalid") from exc
+    return row
+
+
+def _parse_paid_budget_ledger(text: str) -> dict:
+    try:
+        row = json.loads(text)
+    except (ValueError, TypeError) as exc:
+        raise RecoveryError("paid budget ledger JSON is invalid") from exc
+    return _validate_paid_budget_ledger(row)
+
+
+def _read_paid_budget_tree(
+    repo: Path,
+    revision: str,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+) -> dict:
+    result = _run_checked(
+        runner,
+        ["git", "show", f"{revision}:data/paid-budget.json"],
+        root=repo,
+        env=env,
+        label=f"read paid budget at {revision}",
+    )
+    return _parse_paid_budget_ledger(result.stdout)
+
+
+def _merge_paid_budget_ledgers(online: dict, base: dict, head: dict) -> dict:
+    merged = dict(online)
+    for period in PAID_BUDGET_PERIODS:
+        merged_period = {}
+        keys = set(online[period]) | set(base[period]) | set(head[period])
+        for key in sorted(keys):
+            online_counts = online[period].get(key, {})
+            base_counts = base[period].get(key, {})
+            head_counts = head[period].get(key, {})
+            counts = {
+                component: max(
+                    0,
+                    online_counts.get(component, 0)
+                    + head_counts.get(component, 0)
+                    - base_counts.get(component, 0),
+                )
+                for component in PAID_BUDGET_COMPONENTS
+            }
+            counts["total"] = sum(counts.values())
+            for flag in PAID_BUDGET_FLAGS:
+                if any(flag in row for row in (online_counts, base_counts, head_counts)):
+                    counts[flag] = max(
+                        row.get(flag, 0)
+                        for row in (online_counts, base_counts, head_counts)
+                    )
+            merged_period[key] = counts
+        merged[period] = merged_period
+
+    reservations = dict(online["reservations"])
+    for token in set(base["reservations"]) - set(head["reservations"]):
+        reservations.pop(token, None)
+    for token, reservation in head["reservations"].items():
+        if token not in base["reservations"]:
+            reservations[token] = reservation
+    merged["reservations"] = reservations
+    return _validate_paid_budget_ledger(merged)
+
+
+def _merge_and_push_paid_budget(
+    repo: Path,
+    online: dict,
+    base: dict,
+    head: dict,
+    env: dict[str, str],
+    runner: Callable[..., subprocess.CompletedProcess],
+    sleep: Callable[[float], None],
+) -> None:
+    if head == base:
+        return
+    merged = _merge_paid_budget_ledgers(online, base, head)
+    ledger_path = repo / "data" / "paid-budget.json"
+    current = _parse_paid_budget_ledger(ledger_path.read_text(encoding="utf-8"))
+    if merged != current:
+        ledger_path.write_text(
+            json.dumps(merged, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        _run_checked(
+            runner,
+            ["git", "add", "--", "data/paid-budget.json"],
+            root=repo,
+            env=env,
+            label="stage merged outage paid budget",
+        )
+        staged = runner(
+            ["git", "diff", "--cached", "--quiet", "--", "data/paid-budget.json"],
+            cwd=repo,
+            env=env,
+        )
+    else:
+        staged = None
+
+    if staged is None or staged.returncode == 0:
+        _run_checked(
+            runner,
+            ["git", "commit", "-q", "--allow-empty", "-m", "Merge outage paid API usage"],
+            root=repo,
+            env=env,
+            label="commit merged outage paid budget",
+        )
+    elif staged.returncode == 1:
+        _run_checked(
+            runner,
+            [
+                "git", "commit", "-q", "-m", "Merge outage paid API usage",
+                "--", "data/paid-budget.json",
+            ],
+            root=repo,
+            env=env,
+            label="commit merged outage paid budget",
+        )
+    else:
+        raise RecoveryError("could not inspect merged outage paid budget")
+
+    try:
+        producer._push_data_with_retry(
+            repo, DEFAULT_BRANCH, sys.executable, env, runner, sleep,
+        )
+    except producer.BackupProductionError as exc:
+        raise RecoveryError(
+            f"outage paid budget merge push failed; no acknowledgement sent: {exc}"
+        ) from exc
 
 
 def _run_checked(
@@ -190,6 +348,10 @@ def _replay_outage_bundle(
     if any(path and not path.startswith("data/") for path in changed_paths):
         raise RecoveryError("outage bundle contains changes outside data/")
 
+    ledger_online = _read_paid_budget_tree(repo, "origin/main", run_env, runner)
+    ledger_base = _read_paid_budget_tree(repo, base, run_env, runner)
+    ledger_head = _read_paid_budget_tree(repo, head, run_env, runner)
+
     recovery_branch = f"outage-recovery-{head[:12]}"
     _run_checked(
         runner, ["git", "checkout", "-B", recovery_branch, head],
@@ -203,6 +365,10 @@ def _replay_outage_bundle(
         raise RecoveryError(
             f"outage backlog replay failed; no acknowledgement sent: {exc}"
         ) from exc
+
+    _merge_and_push_paid_budget(
+        repo, ledger_online, ledger_base, ledger_head, run_env, runner, sleep,
+    )
 
     merged = _run_checked(
         runner, ["git", "rev-parse", "HEAD"],
