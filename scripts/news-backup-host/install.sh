@@ -18,14 +18,31 @@ LOG_DIR="/var/log/skytical-backup"
 apt-get update
 apt-get install -y ca-certificates curl git python3 python3-pip python3-venv util-linux
 
-install -d -o "$BACKUP_USER" -g "$BACKUP_GROUP" -m 0750 "$CONFIG_DIR"
+install -d -o root -g "$BACKUP_GROUP" -m 0750 "$CONFIG_DIR"
 install -d -o "$BACKUP_USER" -g "$BACKUP_GROUP" -m 0750 "$STATE_DIR" "$STATE_DIR/artifacts" "$LOG_DIR"
 
-if [ ! -e "$CONFIG" ]; then
+if [ ! -e "$CONFIG" ] && [ ! -L "$CONFIG" ]; then
   escaped_root="$(printf '%s' "$REPO_ROOT" | sed 's/[&|]/\\&/g')"
   sed "s|@REPO_ROOT@|$escaped_root|g" "$SCRIPT_DIR/config.example" \
-    | install -o "$BACKUP_USER" -g "$BACKUP_GROUP" -m 0600 /dev/stdin "$CONFIG"
+    | install -o root -g "$BACKUP_GROUP" -m 0640 /dev/stdin "$CONFIG"
 fi
+
+if [ -L "$CONFIG" ] || [ ! -f "$CONFIG" ]; then
+  printf 'Backup config must be a regular, non-symlink file.\n' >&2
+  exit 1
+fi
+CONFIG_OWNER="$(stat -c '%u' "$CONFIG")"
+CONFIG_PERMISSIONS="$(stat -c '%A' "$CONFIG")"
+if [ "$CONFIG_OWNER" != "0" ]; then
+  printf 'Backup config must be owned by root; inspect it before continuing.\n' >&2
+  exit 1
+fi
+if [[ "${CONFIG_PERMISSIONS:5:1}" == "w" || "${CONFIG_PERMISSIONS:8:1}" == "w" ]]; then
+  printf 'Backup config must not be group- or world-writable.\n' >&2
+  exit 1
+fi
+chown root:"$BACKUP_GROUP" "$CONFIG"
+chmod 0640 "$CONFIG"
 
 if [ "$BACKUP_USER" = "root" ]; then
   python3 -m venv "$REPO_ROOT/.venv"
