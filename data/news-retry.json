@@ -20550,8 +20550,8 @@
         "https://news.yahoo.co.jp/articles/a74b54825fb76b6838902659b59ab849d70eec7a"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -20560,20 +20560,22 @@
           "updatedUtc": "2026-12-15T05:46Z"
         }
       ],
-      "updatedUtc": "2026-12-15T10:12Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-15T12:46Z",
+      "nextRetryUtc": "2026-12-15T14:46Z",
+      "failureClass": "provider_failure",
+      "title": "【速報】小型機 17日に海底から引き揚げへ 大分空港離陸し墜落 本田航空がサルベージ手配（TOSテレビ大分）"
     },
     "26ee33c7d414a0843e7189e0": {
       "sourceUrls": [
         "https://simpleflying.com/austrian-airlines-reveals-2027-nonstop-perth-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T10:12Z",
+      "updatedUtc": "2026-12-15T12:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T12:12Z",
+      "nextRetryUtc": "2026-12-15T18:46Z",
       "title": "Austrian Airlines To Serve Australia In 2027 With 16-Hour Nonstop Boeing 787 Flights"
     },
     "f5115cddf7580455dad918d1": {
@@ -20608,12 +20610,12 @@
         "https://www.aerotime.aero/articles/somali-airlines-first-flight-35-years-nairobi"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-15T10:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-15T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T12:46Z",
+      "nextRetryUtc": "2026-12-15T14:46Z",
       "title": "Somali Airlines flies again after 35 years"
     },
     "d7d70189ee102bd6cfaff5a6": {
@@ -20915,6 +20917,42 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "70b5fc652f2f3470303b1807": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/us/two-aircraft-collide-taxiway-new-yorks-jfk-airport-cnn-reports-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T18:46Z",
+      "title": "Tails of two planes collide on ground at New York's JFK airport; three people slightly hurt",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/us/two-aircraft-collide-taxiway-new-yorks-jfk-airport-cnn-reports-2026-12-15/",
+          "title": "Tails of two planes collide on ground at New York's JFK airport; three people slightly hurt",
+          "summary": "",
+          "publishedUtc": "2026-12-15T08:25Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "37631a5c5ae751ac657d4fe0": {
+      "sourceUrls": [
+        "https://www.geaerospace.com/news/press-releases/apac/ge-aerospace-foundations-lifting-futures-invests-us1m-malaysia-workforce-training"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-15T12:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-15T14:46Z",
+      "title": "GE Aerospace Foundation's Lifting Futures Invests US$1M in Malaysia Workforce Training"
     }
   }
 }
