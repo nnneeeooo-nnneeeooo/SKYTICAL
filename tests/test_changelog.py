@@ -21,9 +21,10 @@ def main() -> None:
     assert raw["schemaVersion"] == 1
     assert raw["repository"] == "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL"
     assert raw["historyStart"] == "2026-07-26"
-    assert raw["updatedThrough"] == "2026-12-11"
-    assert len(raw["entries"]) == 131
+    assert raw["updatedThrough"] == "2026-12-16"
+    assert len(raw["entries"]) == 132
     notices_by_title = {row["zh"].splitlines()[0]: row for row in raw["entries"]}
+    assert notices_by_title["直接開始閱讀新聞"]["notice"]["title"]["en"] == "Start reading right away"
     image_notice = notices_by_title["改善航空新聞配圖"]
     assert image_notice["notice"] == {
         "importance": "minor",
@@ -107,7 +108,7 @@ def main() -> None:
     assert len(historical) == 118
     assert len(set(historical)) == len(historical)
     assert all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in historical)
-    assert sum(row["commit"] is None for row in raw["entries"]) == 13
+    assert sum(row["commit"] is None for row in raw["entries"]) == 14
     assert next(row for row in raw["entries"] if row["date"] == "2026-10-19" and row["commit"] is None) == {
         "date": "2026-10-19", "kind": "feature", "commit": None,
         "zh": "新增彩蛋。",
@@ -191,11 +192,12 @@ def main() -> None:
     assert [group["date"] for group in zh["groups"]] \
         == sorted(set(dates), reverse=True)
     for lang, view in (("zh", zh), ("en", en)):
-        assert view["groups"][0]["entries"][0]["title"] == image_notice[lang]
-        assert view["groups"][0]["entries"][1]["title"] == mobile_notice[lang]
-    assert zh["groups"][1]["entries"][0]["title"].startswith(
+        assert view["groups"][0]["entries"][0]["title"] == notices_by_title["直接開始閱讀新聞"][lang]
+        assert view["groups"][1]["entries"][0]["title"] == image_notice[lang]
+        assert view["groups"][1]["entries"][1]["title"] == mobile_notice[lang]
+    assert zh["groups"][2]["entries"][0]["title"].startswith(
         "航班雷達與新聞可分開更新")
-    assert en["groups"][1]["entries"][0]["title"].startswith(
+    assert en["groups"][2]["entries"][0]["title"].startswith(
         "Flight radar and news now update independently")
     assert en["groups"][-1]["entries"][-1]["title"].startswith(
         "Created SKYTICAL")
