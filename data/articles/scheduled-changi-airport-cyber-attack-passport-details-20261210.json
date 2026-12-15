@@ -1,21 +1,20 @@
 {
   "articles": [
     {
-      "articleFormat": "full",
+      "articleFormat": "brief",
       "availableLanguages": [
         "zh",
         "en"
       ],
       "cat": "ops",
-      "checkedUtc": "2026-12-15T06:07:56Z",
+      "checkedUtc": "2026-12-15T10:07:47Z",
       "en": {
+        "title": "Changi says stolen passenger data relates to flights completed before Aug. 1",
+        "summary": "Changi says passport information for about 1.7 million passengers was affected in the breach.",
         "body": [
-          "Singapore Changi Airport has warned that a cyber-attack has exposed the passport details and other personal data linked to flight bookings of around 1.7 million passengers. The airport said the cybersecurity incident was detected on December 6, 2026, and that personal data was exfiltrated after unauthorized access to one of its cloud-based computing environments, which hosts support systems.",
-          "The airport said no critical airport systems were affected and no credit card or banking details were compromised. Immediate steps have been taken to contain the incident, flight operations continue as normal, and there is no impact on flight safety or passenger travel. The airport said it has informed the authorities, its internal cybersecurity team is being supported by external specialists, and it apologized for the inconvenience.",
-          "Changi Airport is advising passengers and guests to remain vigilant against potential identity fraud and phishing attempts, and to be cautious of unsolicited emails, telephone calls or messages, especially those purporting to be from airlines, airport operators or government agencies."
-        ],
-        "summary": "Singapore Changi Airport says a cyber-attack detected on December 6 exposed passport details and other booking-linked personal data of around 1.7 million passengers, with no critical airport systems affected and flights operating normally.",
-        "title": "Changi Airport Cyber-Attack Exposes Passport Details of Around 1.7 Million Passengers"
+          "Changi Airport Group said on Dec. 10 that preliminary checks identified stolen booking-related personal data, including passport information for about 1.7 million passengers. The operator detected the incident on Dec. 6 and said critical airport systems were unaffected and flights were operating normally.",
+          "In a Dec. 15 statement reported by CNA, the group said the stolen data related to some flights completed before Aug. 1; flights completed on or after that date were not affected, and the stolen data did not contain image files. The group advised travellers to be cautious of unsolicited messages and calls."
+        ]
       },
       "entities": {
         "aircraft": [],
@@ -25,36 +24,55 @@
         "operators": []
       },
       "id": "a-changi-airport-cyber-attack-passport-details-20261210",
-      "image": null,
-      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Changi_Airport_Terminal_3_entrance_Singapore_May_2026.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Changi_Airport_Terminal_3_entrance_Singapore_May_2026.jpg",
+        "credit": "Heidi Meudt",
+        "provider": "Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "subject": "資料照：新加坡樟宜機場第三航廈入口，與外洩位置無關。",
+        "subjectEn": "File photo: Singapore Changi Airport Terminal 3 entrance; not the site of the intrusion.",
+        "description": "File photo: Singapore Changi Airport Terminal 3 entrance; not the site of the intrusion.",
+        "kind": "file_photo",
+        "curated": true
+      },
+      "primarySource": "樟宜機場集團｜12月10日公告",
       "publishedUtc": "2026-12-15T06:07:56Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-15T06:07:56Z",
+        "checkedUtc": "2026-12-15T10:07:47Z",
         "eventKey": "changi-airport-cyber-attack-passport-details-20261210",
         "facts": [
           {
-            "claim": "A cyber-attack on Singapore Changi Airport exposed passport details and other personal data linked to flight bookings of around 1.7 million passengers.",
-            "sourceUrl": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
+            "factId": "F1",
+            "claim": "The airport group says the stolen data relates to some flights completed before Aug. 1.",
+            "sourceUrl": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+            "sourceQuote": "was linked to a number of flights completed before Aug 1",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "The cybersecurity incident was detected on December 6, 2026, and personal data was exfiltrated after unauthorized access to one of the airport's cloud-based computing environments, which hosts support systems.",
-            "sourceUrl": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
+            "factId": "F2",
+            "claim": "Initial checks found passport information of about 1.7 million passengers was exfiltrated.",
+            "sourceUrl": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+            "sourceQuote": "including passport information of about 1.7 million passengers, has been exfiltrated",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "No critical airport systems were affected by the attack, and no credit card or banking details were compromised.",
-            "sourceUrl": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
-          },
-          {
-            "claim": "Immediate steps have been taken to contain the incident, flight operations continue as normal, there is no impact on flight safety or passenger travel, the authorities have been informed, and the airport's internal cybersecurity team is being supported by external specialists.",
-            "sourceUrl": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
-          },
-          {
-            "claim": "Changi Airport is advising passengers and guests to remain vigilant against identity fraud and phishing attempts and to be cautious of unsolicited messages purporting to be from airlines, airport operators or government agencies.",
-            "sourceUrl": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
+            "factId": "F3",
+            "claim": "The stolen data did not contain image files.",
+            "sourceUrl": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+            "sourceQuote": "the stolen data did not contain image files",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "verified_editorial_agent",
           "verifiedRuntimeModel": false
         },
         "version": 1
@@ -65,23 +83,82 @@
       "sourcePublishedUtc": "2026-12-10T12:33:00Z",
       "sources": [
         {
-          "name": "AeroTime",
-          "url": "https://www.aerotime.aero/articles/changi-airport-cyber-attack-passport-details-passengers"
+          "name": "樟宜機場集團｜12月10日公告",
+          "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+        },
+        {
+          "name": "新加坡亞洲新聞台 CNA｜12月15日集團說明",
+          "url": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
+        "title": "樟宜機場稱外洩旅客資料涉及8月1日前完成的部分航班",
+        "summary": "樟宜機場集團表示，約170萬名旅客的護照資料涉及此次事件。",
         "body": [
-          "新加坡樟宜機場表示，一起網路攻擊導致約170萬名旅客的護照資料及與航班訂位相關的其他個人資料外洩。機場表示，事件於12月6日被發現，攻擊者未經授權進入其雲端運算環境之一，該環境用於託管支援系統；機場強調，關鍵機場系統未受影響，信用卡或銀行資料也未外洩。",
-          "樟宜機場表示，已立即採取措施控制事件，航班運作維持正常，對飛航安全及旅客出行沒有影響。機場已向有關當局通報此事，內部網路安全團隊正獲得外部專家支援，機場亦就事件造成的不便致歉。",
-          "機場提醒旅客及訪客，提防身分盜用與釣魚詐騙，對聲稱來自航空公司、機場營運方或政府機關的不明電郵、電話或訊息保持警惕。"
-        ],
-        "summary": "樟宜機場表示，12月6日發現的網路攻擊導致約170萬名旅客護照資料及訂位相關個人資料外洩，關鍵機場系統未受影響，航班運作正常。",
-        "title": "樟宜機場遭網攻 約170萬旅客護照資料外洩"
-      }
+          "新加坡樟宜機場集團12月10日表示，初步確認約170萬名旅客的護照資料隨訂位相關個資外洩。集團表示，事件於12月6日發現，未波及關鍵機場系統，航班正常運作。",
+          "據新加坡亞洲新聞台報導，集團12月15日說明，外洩資料涉及8月1日前完成的部分航班，未波及當天或之後完成的航班，也不含影像檔。集團提醒旅客留意冒名來電和釣魚訊息。"
+        ]
+      },
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The airport group says the stolen data relates to some flights completed before Aug. 1.",
+          "sourceUrl": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+          "sourceQuote": "was linked to a number of flights completed before Aug 1",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F2",
+          "claim": "Initial checks found passport information of about 1.7 million passengers was exfiltrated.",
+          "sourceUrl": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+          "sourceQuote": "including passport information of about 1.7 million passengers, has been exfiltrated",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F3",
+          "claim": "The stolen data did not contain image files.",
+          "sourceUrl": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+          "sourceQuote": "the stolen data did not contain image files",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        }
+      ],
+      "headlineSupportedBy": [
+        "F1",
+        "F2"
+      ],
+      "summarySupportedBy": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "updatedUtc": "2026-12-15T10:07:47Z",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Changi_Airport_Terminal_3_entrance_Singapore_May_2026.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:Changi_Airport_Terminal_3_entrance_Singapore_May_2026.jpg",
+          "credit": "Heidi Meudt",
+          "provider": "Wikimedia Commons",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "subject": "資料照：新加坡樟宜機場第三航廈入口，與外洩位置無關。",
+          "subjectEn": "File photo: Singapore Changi Airport Terminal 3 entrance; not the site of the intrusion.",
+          "description": "File photo: Singapore Changi Airport Terminal 3 entrance; not the site of the intrusion.",
+          "kind": "file_photo",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true,
+      "sourceImageCandidates": []
     }
   ]
 }

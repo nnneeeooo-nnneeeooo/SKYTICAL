@@ -1,20 +1,20 @@
 {
   "articles": [
     {
-      "articleFormat": "full",
+      "articleFormat": "brief",
       "availableLanguages": [
         "zh",
         "en"
       ],
       "cat": "safety",
-      "checkedUtc": "2026-12-15T06:07:56Z",
+      "checkedUtc": "2026-12-15T10:07:47Z",
       "en": {
+        "title": "Honda Aviation plans Dec. 17 rescue operation for three in Oita training aircraft",
+        "summary": "Honda Aviation plans to begin rescue work Dec. 17; the three occupants’ condition remains unconfirmed.",
         "body": [
-          "The small Honda Aviation aircraft departed Oita Airport on the morning of December 11 for a training flight and crashed off the northern coast of the Sadamisaki Peninsula in Ehime Prefecture. Two instructors and one trainee were on board. Searchers found the aircraft on the seabed at a depth of about 66 metres on December 12, and on December 13 a salvage company hired by Honda Aviation surveyed the wreck with an underwater drone and confirmed all three occupants inside the fuselage.",
-          "Honda Aviation president Hiroyuki Shimizu said the company will continue working with the relevant authorities and do everything it can to rescue the occupants as soon as possible. The Japan Coast Guard's 6th Regional Headquarters is continuing the search for the missing people with patrol vessels and aircraft in the area, and is considering raising the aircraft."
-        ],
-        "summary": "A salvage company hired by Honda Aviation used an underwater drone to confirm all three occupants inside the fuselage of the training aircraft that crashed off Cape Sada on December 11, lying on the seabed about 66 metres deep; the Japan Coast Guard continues the search and is considering raising the aircraft.",
-        "title": "Underwater Drone Confirms Three Occupants Inside Fuselage After Oita Training Aircraft Crash"
+          "Honda Aviation said on Dec. 15 that a contractor it had hired was due to begin rescue operations on Dec. 17 in coordination with the Japan Coast Guard. Three occupants were located inside the submerged aircraft, but the company had not confirmed their condition.",
+          "The twin-engine training aircraft, registered JA13HA, lost contact after leaving Oita Airport on Dec. 11, Honda Aviation said. The aircraft was found on Dec. 12. A contractor using an underwater drone confirmed the three were inside the fuselage the following day."
+        ]
       },
       "entities": {
         "aircraft": [
@@ -31,36 +31,55 @@
         ]
       },
       "id": "a-oita-honda-da42-occupants-found-20261213",
-      "image": null,
-      "primarySource": "南海放送NEWS NNN",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Diamond_DA42_Twin_Star_%28c-n_42099%2C_D-GVCC%29_2026-09-27_Andre_Gerwing_Collection_ID_032299.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Diamond_DA42_Twin_Star_(c-n_42099,_D-GVCC)_2026-09-27_Andre_Gerwing_Collection_ID_032299.jpg",
+        "credit": "André Gerwing",
+        "provider": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "subject": "資料照：在德國拍攝的 Diamond DA42（D-GVCC），不是事故機。",
+        "subjectEn": "File photo: Diamond DA42 D-GVCC in Germany, not the accident aircraft.",
+        "description": "File photo: Diamond DA42 D-GVCC in Germany, not the accident aircraft.",
+        "kind": "file_photo",
+        "curated": true
+      },
+      "primarySource": "本田航空｜12月15日第4報",
       "publishedUtc": "2026-12-15T06:07:56Z",
       "scheduledNews": {
-        "checkedUtc": "2026-12-15T06:07:56Z",
+        "checkedUtc": "2026-12-15T10:07:47Z",
         "eventKey": "oita-honda-da42-occupants-found-20261213",
         "facts": [
           {
-            "claim": "A Honda Aviation small aircraft departed Oita Airport on the morning of December 11 and crashed off the northern coast of the Sadamisaki Peninsula; two instructors and one trainee were on board.",
-            "sourceUrl": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
+            "factId": "F1",
+            "claim": "Honda Aviation plans to begin rescue work on Dec. 17 in coordination with the Japan Coast Guard.",
+            "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+            "sourceQuote": "弊社といたしましては、現在も捜索を続けている海上保安庁と連携し、弊社が手配した民間の専門会社によって17日より救助を開始する予定です。",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "Searchers found the aircraft on the seabed at a depth of about 66 metres on December 12.",
-            "sourceUrl": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
+            "factId": "F2",
+            "claim": "The three occupants’ condition was not confirmed.",
+            "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+            "sourceQuote": "乗員3名の安否については、現時点では確認できておりません。",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           },
           {
-            "claim": "On December 13, a salvage company hired by Honda Aviation surveyed the wreck with an underwater drone and confirmed all three occupants inside the fuselage.",
-            "sourceUrl": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
-          },
-          {
-            "claim": "Honda Aviation president Hiroyuki Shimizu said the company will continue working with the relevant authorities to rescue the occupants as soon as possible.",
-            "sourceUrl": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
-          },
-          {
-            "claim": "The Japan Coast Guard's 6th Regional Headquarters is continuing the search with patrol vessels and aircraft and is considering raising the aircraft.",
-            "sourceUrl": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
+            "factId": "F3",
+            "claim": "Three occupants were found in the aircraft during the underwater survey.",
+            "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+            "sourceQuote": "13日には弊社が手配した民間企業の水中ドローンによる調査の結果、機体内に乗員3名が確認されました。",
+            "evidenceScope": "source",
+            "archiveContext": false,
+            "archiveEventId": null
           }
         ],
         "modelAttribution": {
-          "kind": "user_requested_label",
+          "kind": "verified_editorial_agent",
           "verifiedRuntimeModel": false
         },
         "version": 1
@@ -70,24 +89,83 @@
       "sourcePublishedUtc": "2026-12-13T11:47:00Z",
       "sources": [
         {
-          "name": "南海放送NEWS NNN",
-          "url": "https://news.ntv.co.jp/n/rnb/category/society/rbbb6cf7007ee14542a673f0407ffeafa3"
+          "name": "本田航空｜12月15日第4報",
+          "url": "https://honda-air.co.jp/news/company-news/1022/"
+        },
+        {
+          "name": "南海放送 NEWS NNN｜12月13日報導",
+          "url": "https://honda-air.co.jp/news/company-news/1022/"
         }
       ],
-      "updatedUtc": "2026-12-13T14:22:43Z",
-      "writer": "scheduled:Meta Muse",
+      "updatedUtc": "2026-12-15T10:07:47Z",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "zh": {
+        "title": "本田航空擬17日展開大分訓練機救援 3人安危未明",
+        "summary": "本田航空確認3人在墜海訓練機內，預計17日展開救援。",
         "body": [
-          "11日上午自大分機場起飛的本田航空小型機，在愛媛縣佐田岬半島北側外海墜落，機上載有教官2人與訓練生1人。12日的搜尋在水深約66公尺的海底發現機體。本田航空表示，委託的民間打撈公司13日以水下無人機調查，在海中機體內確認3名乘員。",
-          "本田航空社長清水博之表示，將繼續與相關當局合作，全力爭取盡早救出乘員。第6管區海上保安本部將繼續以巡視船與航空機在現場海域搜尋失蹤者，同時研議打撈機體。"
-        ],
-        "summary": "本田航空小型訓練機11日墜落愛媛縣佐田岬外海後，本田航空委託的民間打撈公司13日以水下無人機調查，在水深約66公尺海底機體內確認3名乘員；海上保安廳持續搜尋並研議打撈機體。",
-        "title": "愛媛沖小型機墜落：水下無人機確認3名乘員在機體內"
+          "本田航空12月15日表示，將與日本海上保安廳合作，由公司委託的專業業者預計17日開始救援。3名乘員已在海中機體內被發現，安危仍未確認。",
+          "依本田航空說明，這架註冊號JA13HA的雙發訓練機11日自大分機場起飛後失聯，12日發現機體。公司委託的業者13日以水下無人機確認3人在機體內。"
+        ]
       },
-      "sortDateOnly": false
+      "sortDateOnly": false,
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Honda Aviation plans to begin rescue work on Dec. 17 in coordination with the Japan Coast Guard.",
+          "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+          "sourceQuote": "弊社といたしましては、現在も捜索を続けている海上保安庁と連携し、弊社が手配した民間の専門会社によって17日より救助を開始する予定です。",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F2",
+          "claim": "The three occupants’ condition was not confirmed.",
+          "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+          "sourceQuote": "乗員3名の安否については、現時点では確認できておりません。",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        },
+        {
+          "factId": "F3",
+          "claim": "Three occupants were found in the aircraft during the underwater survey.",
+          "sourceUrl": "https://honda-air.co.jp/news/company-news/1022/",
+          "sourceQuote": "13日には弊社が手配した民間企業の水中ドローンによる調査の結果、機体内に乗員3名が確認されました。",
+          "evidenceScope": "source",
+          "archiveContext": false,
+          "archiveEventId": null
+        }
+      ],
+      "headlineSupportedBy": [
+        "F1",
+        "F2"
+      ],
+      "summarySupportedBy": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Diamond_DA42_Twin_Star_%28c-n_42099%2C_D-GVCC%29_2026-09-27_Andre_Gerwing_Collection_ID_032299.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:Diamond_DA42_Twin_Star_(c-n_42099,_D-GVCC)_2026-09-27_Andre_Gerwing_Collection_ID_032299.jpg",
+          "credit": "André Gerwing",
+          "provider": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "subject": "資料照：在德國拍攝的 Diamond DA42（D-GVCC），不是事故機。",
+          "subjectEn": "File photo: Diamond DA42 D-GVCC in Germany, not the accident aircraft.",
+          "description": "File photo: Diamond DA42 D-GVCC in Germany, not the accident aircraft.",
+          "kind": "file_photo",
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true,
+      "sourceImageCandidates": []
     }
   ]
 }

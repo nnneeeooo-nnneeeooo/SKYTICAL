@@ -1,0 +1,156 @@
+{
+  "id": "a-20261215-0409-indigo-cancels-287-flights-after-global",
+  "publishedUtc": "2026-12-15T04:09Z",
+  "cat": "ops",
+  "primarySource": "印度民航部｜12月14日營運通報",
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/IndiGo_a320neo.png",
+    "link": "https://commons.wikimedia.org/wiki/File:IndiGo_a320neo.png",
+    "credit": "Krish Aarush",
+    "provider": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "subject": "資料照：印度靛藍航空 Airbus A320neo，非事件現場。",
+    "subjectEn": "File photo: an IndiGo Airbus A320neo, not a photograph of the disruption.",
+    "description": "File photo: an IndiGo Airbus A320neo, not a photograph of the disruption.",
+    "kind": "file_photo",
+    "curated": true
+  },
+  "sourceImageCandidates": [],
+  "zh": {
+    "title": "Azure服務中斷影響IndiGo 印度民航部通報取消287班",
+    "summary": "印度民航部14日通報IndiGo取消287班，值機系統已恢復。",
+    "body": [
+      "印度民航部當地時間12月14日下午1時01分通報，微軟Azure服務中斷影響IndiGo（印度靛藍航空）的訂位與值機系統。當日原訂2,253班中，通報時已有287班取消，約佔13%。",
+      "通報列出51,264名受影響旅客，其中31,134人已改訂其他航班，3,497人選擇退款。民航部表示，系統於當地時間約上午6時恢復，6時30分趨於穩定；航空公司當時預計營運在當晚恢復正常。"
+    ]
+  },
+  "en": {
+    "title": "India reports 287 IndiGo cancellations after Azure outage",
+    "summary": "India’s aviation ministry reported 287 IndiGo cancellations after Azure disrupted booking and check-in.",
+    "body": [
+      "India’s Ministry of Civil Aviation said a Microsoft Azure outage disrupted IndiGo’s reservation and check-in systems on Dec. 14. In its 1:01 p.m. local-time update, the ministry reported 287 cancellations out of 2,253 scheduled flights, about 13%.",
+      "It said 51,264 passengers were affected: 31,134 had been rebooked and 3,497 had opted for refunds. IndiGo’s systems were restored at about 6 a.m. local time and were stable by 6:30 a.m., the ministry said. At the time of the update, the airline expected flight operations to return to normal by late evening."
+    ]
+  },
+  "sources": [
+    {
+      "name": "印度民航部｜12月14日營運通報",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349270&lang=1&reg=48"
+    }
+  ],
+  "articleFormat": "brief",
+  "sourcePublishedUtc": "2026-12-14T11:40Z",
+  "writer": "editorial:ChatGPT",
+  "facts": [
+    {
+      "factId": "F1",
+      "claim": "An Azure outage disrupted IndiGo booking and check-in.",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349270&lang=1&reg=48",
+      "sourceQuote": "A global Microsoft Azure outage disrupted IndiGo’s reservation and check-in systems",
+      "evidenceScope": "source",
+      "archiveContext": false,
+      "archiveEventId": null
+    },
+    {
+      "factId": "F2",
+      "claim": "The ministry reported 287 cancellations out of 2,253 scheduled flights.",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349270&lang=1&reg=48",
+      "sourceQuote": "Of the 2,253 IndiGo flights scheduled for the day, 458 had departed and 287 had been cancelled",
+      "evidenceScope": "source",
+      "archiveContext": false,
+      "archiveEventId": null
+    },
+    {
+      "factId": "F3",
+      "claim": "Check-in systems were restored around 6 a.m. and stable by 6:30 a.m.",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349270&lang=1&reg=48",
+      "sourceQuote": "The systems were restored at around 6.00 a.m. and were stable by 6.30 a.m.",
+      "evidenceScope": "source",
+      "archiveContext": false,
+      "archiveEventId": null
+    }
+  ],
+  "riskFlags": [
+    "investigation",
+    "unconfirmed_or_developing"
+  ],
+  "eventStatus": "confirmed",
+  "entities": {
+    "organizations": [
+      "Microsoft"
+    ],
+    "airlines": [
+      "IndiGo"
+    ],
+    "locations": [
+      "India"
+    ],
+    "event_dates": [
+      "December 14, 2026",
+      "December 13, 2026"
+    ]
+  },
+  "entityEvidence": [
+    {
+      "entityType": "airlines",
+      "value": "IndiGo",
+      "sourceQuote": "IndiGo canceled 287 flights on December 14, 2026, after a global Microsoft Azure outage disrupted the airline’s reservation and check-in systems, affecting more than 51,000 passengers across its domestic and international network.",
+      "sourceUrl": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+    },
+    {
+      "entityType": "organizations",
+      "value": "Microsoft",
+      "sourceQuote": "Microsoft said failures within its storage infrastructure had disrupted several dependent services, including virtual machines and databases.",
+      "sourceUrl": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+    },
+    {
+      "entityType": "locations",
+      "value": "India",
+      "sourceQuote": "India’s Ministry of Civil Aviation said in a statement that the disruption began in the early hours of December 14, 2026.",
+      "sourceUrl": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+    },
+    {
+      "entityType": "event_dates",
+      "value": "December 14, 2026",
+      "sourceQuote": "IndiGo canceled 287 flights on December 14, 2026, after a global Microsoft Azure outage disrupted the airline’s reservation and check-in systems, affecting more than 51,000 passengers across its domestic and international network.",
+      "sourceUrl": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+    },
+    {
+      "entityType": "event_dates",
+      "value": "December 13, 2026",
+      "sourceQuote": "Microsoft’s Azure status history records a disruption to Azure Storage services across multiple regions between approximately 22:50 India Standard Time on December 13, 2026, and 10:00 on December 14.",
+      "sourceUrl": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+    }
+  ],
+  "evidenceVersion": 2,
+  "headlineSupportedBy": [
+    "F1",
+    "F2"
+  ],
+  "summarySupportedBy": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "updatedUtc": "2026-12-15T10:07:47Z",
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/IndiGo_a320neo.png",
+      "link": "https://commons.wikimedia.org/wiki/File:IndiGo_a320neo.png",
+      "credit": "Krish Aarush",
+      "provider": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "subject": "資料照：印度靛藍航空 Airbus A320neo，非事件現場。",
+      "subjectEn": "File photo: an IndiGo Airbus A320neo, not a photograph of the disruption.",
+      "description": "File photo: an IndiGo Airbus A320neo, not a photograph of the disruption.",
+      "kind": "file_photo",
+      "curated": true
+    }
+  ],
+  "editorialImageLocked": true,
+  "writerModels": [
+    "ChatGPT"
+  ]
+}
