@@ -39,21 +39,21 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-16T08:07Z",
       "untilUtc": "2026-12-17T08:07Z",
+      "checkedUtc": "2026-12-16T08:07Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-16T00:39Z",
-      "checkedUtc": "2026-12-15T18:39Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "checkedUtc": "2026-12-16T08:47Z",
+      "untilUtc": "2026-12-17T08:47Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "waiting",
