@@ -20674,13 +20674,13 @@
         "https://aerospaceglobalnews.com/news/general-atomics-restart-mq9-production",
         "https://www.aerotime.aero/articles/general-atomics-mq-9-reaper-production-restart-iran"
       ],
-      "contentFailures": 2,
+      "contentFailures": 3,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T09:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T16:07Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T15:46Z",
+      "nextRetryUtc": "2026-12-17T16:07Z",
       "title": "General Atomics revives MQ-9 Reaper production after Iran war losses"
     },
     "3306f531a19630112b1f420a": {
@@ -21526,12 +21526,12 @@
         "https://www.aerotime.aero/articles/airbus-begins-us-facility-expansion-in-pursuit-of-12-per-month-a350-build-rate"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T13:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T16:07Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T15:46Z",
+      "nextRetryUtc": "2026-12-16T18:07Z",
       "title": "Airbus begins US facility expansion in pursuit of 12-per-month A350 build rate"
     },
     "f915883956161e1f8d5d66b5": {
@@ -21681,6 +21681,29 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-16T17:46Z",
       "title": "Inside Airbus A350F flight testing: The race to certify its new freighter in 2027 News"
+    },
+    "a2b6b87246699a3d082dea60": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/romania-scrambles-fighter-jets-after-two-aerial-targets-breach-national-airspace-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T16:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T22:07Z",
+      "title": "Romanian fighter jet shoots down aerial target after airspace breach",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/romania-scrambles-fighter-jets-after-two-aerial-targets-breach-national-airspace-2026-12-15/",
+          "title": "Romanian fighter jet shoots down aerial target after airspace breach",
+          "summary": "",
+          "publishedUtc": "2026-12-16T11:46Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
