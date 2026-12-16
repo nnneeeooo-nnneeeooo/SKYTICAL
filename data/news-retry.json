@@ -21444,12 +21444,12 @@
         "https://www.aerotime.aero/articles/romanian-f-16-shoots-down-weather-balloon"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T14:46Z",
+      "updatedUtc": "2026-12-16T16:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T16:46Z",
+      "nextRetryUtc": "2026-12-16T22:46Z",
       "title": "Romanian F-16 shoots down weather balloon after it crosses nearly entire country"
     },
     "a42eb29c2a23d522fe1e6e4d": {
@@ -21598,27 +21598,13 @@
         "https://www.aerotime.aero/articles/austrian-airlines-to-launch-seoul-and-perth-first-european-nonstop-to-australia"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T14:46Z",
+      "updatedUtc": "2026-12-16T16:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T16:46Z",
+      "nextRetryUtc": "2026-12-16T22:46Z",
       "title": "Austrian Airlines to launch Seoul and Perth, first European nonstop to Australia"
-    },
-    "2dff0bff364e745b80c97a8c": {
-      "sourceUrls": [
-        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T14:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T16:46Z",
-      "title": "A-82-063 - Accident Data - NTSB"
     },
     "82679e79426293c4ddeef06c": {
       "sourceUrls": [
@@ -21704,6 +21690,65 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "2dff0bff364e745b80c97a8c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T14:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-16T16:46Z",
+      "nextRetryUtc": null
+    },
+    "610a3ac5c75fb4b3dde8018f": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-shakes-up-loyalty-offering-with-silverbird-tier-coming-may-4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T16:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:46Z",
+      "title": "American Airlines Shakes Up Loyalty Offering With 'Silverbird' Tier Coming May 4"
+    },
+    "62d9771328ca742ec98de49f": {
+      "sourceUrls": [
+        "https://www.reuters.com/legal/government/us-airlines-seek-higher-subsidies-small-town-flights-fuel-costs-soar-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T16:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:46Z",
+      "title": "EXCLUSIVE: US airlines seek higher subsidies for small-town flights as fuel costs soar"
+    },
+    "45c10d78ffaa98edc5da4cd4": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/world-at-work/aer-lingus-cabin-crew-head-office-staff-strike-december-23-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T16:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:46Z",
+      "title": "Aer Lingus cabin crew, head office staff to strike on December 23"
     }
   }
 }
