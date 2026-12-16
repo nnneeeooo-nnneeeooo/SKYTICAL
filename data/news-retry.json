@@ -21356,12 +21356,12 @@
         "https://simpleflying.com/worlds-seven-longest-commercial-runways"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T10:46Z",
+      "updatedUtc": "2026-12-16T22:05Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T16:46Z",
+      "nextRetryUtc": "2026-12-17T04:05Z",
       "title": "7 Airports With The World's Longest Commercial Runways In Operation",
       "items": [
         {
@@ -21633,12 +21633,12 @@
         "https://simpleflying.com/airbus-a330-200-flown-28-years-still-serves-over-80-airlines"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T15:46Z",
+      "updatedUtc": "2026-12-16T22:05Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T21:46Z",
+      "nextRetryUtc": "2026-12-17T04:05Z",
       "title": "Impressive: The Airbus A330-200 Has Flown For 28 Years & Still Serves Over 80 Airlines",
       "items": [
         {
@@ -21789,29 +21789,6 @@
           "publishedUtc": "2026-12-16T19:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "59a90d0ce8484382c701ac22": {
-      "sourceUrls": [
-        "https://www.okinawatimes.co.jp/articles/-/1990321"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T19:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-17T01:46Z",
-      "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
-      "items": [
-        {
-          "url": "https://www.okinawatimes.co.jp/articles/-/1990321",
-          "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
-          "summary": "",
-          "publishedUtc": "2026-12-16T18:57Z",
-          "source": "沖縄タイムス社",
-          "sourceKey": "japansafety"
         }
       ]
     },
@@ -21991,6 +21968,45 @@
           "publishedUtc": "2026-12-16T11:39Z",
           "source": "NTSB",
           "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "59a90d0ce8484382c701ac22": {
+      "sourceUrls": [
+        "https://www.okinawatimes.co.jp/articles/-/1990321",
+        "https://www.okinawatimes.co.jp/articles/gallery/1990321"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T19:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-16T22:05Z",
+      "nextRetryUtc": "2026-12-17T04:05Z",
+      "failureClass": "source_insufficient",
+      "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
+      "items": [
+        {
+          "url": "https://www.okinawatimes.co.jp/articles/-/1990321",
+          "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
+          "summary": "",
+          "publishedUtc": "2026-12-16T18:57Z",
+          "source": "沖縄タイムス社",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.okinawatimes.co.jp/articles/gallery/1990321",
+          "title": "写真：F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
+          "summary": "",
+          "publishedUtc": "2026-12-16T18:57Z",
+          "source": "沖縄タイムス社",
+          "sourceKey": "japansafety"
         }
       ]
     }
