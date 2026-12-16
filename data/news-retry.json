@@ -19056,13 +19056,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612140050.aspx"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-15T13:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T13:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T13:46Z",
+      "nextRetryUtc": "2026-12-16T15:46Z",
       "title": "華信航空高雄-花蓮航線 116年2/11起停航"
     },
     "693cbf2b72a91a2276c6c934": {
@@ -21199,13 +21199,13 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612160207.aspx"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T11:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T13:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T13:46Z",
+      "nextRetryUtc": "2026-12-16T19:46Z",
       "title": "安全程序落實日常作業 華航獲飛安最高評等"
     },
     "4ee1961cf93b4fb8630399e5": {
@@ -21492,6 +21492,42 @@
           "sourceKey": "mndnews"
         }
       ]
+    },
+    "089e57a1893dcb29b2030462": {
+      "sourceUrls": [
+        "https://simpleflying.com/asiana-airlines-final-flight-38-years-korean-air-merger"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T19:46Z",
+      "title": "End Of An Era: Asiana Airlines Operates Its Final Flight After 38 Years With An Airbus A330",
+      "items": [
+        {
+          "url": "https://simpleflying.com/asiana-airlines-final-flight-38-years-korean-air-merger/",
+          "title": "End Of An Era: Asiana Airlines Operates Its Final Flight After 38 Years With An Airbus A330",
+          "summary": "A chapter of aviation history that began in 1988 is now coming to an end.",
+          "publishedUtc": "2026-12-16T12:51Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "6b23872ff6465da9c7564d3a": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/airbus-begins-us-facility-expansion-in-pursuit-of-12-per-month-a350-build-rate"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T13:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T15:46Z",
+      "title": "Airbus begins US facility expansion in pursuit of 12-per-month A350 build rate"
     }
   }
 }
