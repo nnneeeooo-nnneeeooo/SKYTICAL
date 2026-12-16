@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T18:22Z",
-      "checkedUtc": "2026-12-16T12:22Z",
+      "untilUtc": "2026-12-17T02:29Z",
+      "checkedUtc": "2026-12-16T20:29Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -48,19 +48,19 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-16T19:51Z",
       "untilUtc": "2026-12-17T01:51Z",
+      "checkedUtc": "2026-12-16T19:51Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-16T18:46Z",
-      "checkedUtc": "2026-12-16T12:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "status": "verified",
+      "untilUtc": "2026-12-17T20:29Z",
+      "checkedUtc": "2026-12-16T20:29Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-16T22:11Z",
-      "checkedUtc": "2026-12-15T22:11Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-16T20:32Z",
+      "untilUtc": "2026-12-17T02:32Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
