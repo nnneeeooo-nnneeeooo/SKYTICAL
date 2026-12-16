@@ -20552,12 +20552,12 @@
         "https://simpleflying.com/american-airlines-17-hour-ultra-long-route-to-australia-is-it-ending"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T14:07Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-16T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T20:07Z",
+      "nextRetryUtc": "2026-12-16T18:46Z",
       "title": "American Airlines' 17-Hour Ultra-Long Route To Australia: Is It Ending?",
       "items": [
         {
@@ -20695,12 +20695,12 @@
         "https://simpleflying.com/the-aircraft-set-to-replace-delta-air-lines-boeing-767s"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T17:03Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-16T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T23:03Z",
+      "nextRetryUtc": "2026-12-16T18:46Z",
       "title": "The Aircraft Set To Replace Delta Air Lines’ Boeing 767s",
       "items": [
         {
@@ -21431,6 +21431,65 @@
           "publishedUtc": "2026-12-16T12:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "496e5b2fea41a0026517b002": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/romanian-f-16-shoots-down-weather-balloon"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T12:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T14:46Z",
+      "title": "Romanian F-16 shoots down weather balloon after it crosses nearly entire country"
+    },
+    "a42eb29c2a23d522fe1e6e4d": {
+      "sourceUrls": [
+        "https://sky-budget.com/2026/12/16/ana-wings-news"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:46Z",
+      "title": "ANAウイングス、大分空港発の本田航空訓練機事故で同社出向の機長と訓練生2名の搭乗を発表",
+      "items": [
+        {
+          "url": "https://sky-budget.com/2026/12/16/ana-wings-news/",
+          "title": "ANAウイングス、大分空港発の本田航空訓練機事故で同社出向の機長と訓練生2名の搭乗を発表",
+          "summary": "",
+          "publishedUtc": "2026-12-16T10:33Z",
+          "source": "sky-budget スカイバジェット",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c7ac588c8180a10ec84c87d2": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/Publication/88493"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:46Z",
+      "title": "「科技新知」【研發進程新頁】升級版「虎式 MkIII」攻擊直升機原型完成首飛",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/en/Publication/88493",
+          "title": "「科技新知」【研發進程新頁】升級版「虎式 MkIII」攻擊直升機原型完成首飛",
+          "summary": "",
+          "publishedUtc": "2026-12-16T10:32Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }
