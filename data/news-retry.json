@@ -21660,12 +21660,12 @@
         "https://aerospaceglobalnews.com/news/airbus-adds-second-a350f-to-flight-test-fleet"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T15:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T17:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T17:46Z",
+      "nextRetryUtc": "2026-12-16T19:46Z",
       "title": "Inside Airbus A350F flight testing: The race to certify its new freighter in 2027 News"
     },
     "a2b6b87246699a3d082dea60": {
@@ -21749,6 +21749,42 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-16T18:46Z",
       "title": "Aer Lingus cabin crew, head office staff to strike on December 23"
+    },
+    "103ea3a178ec8fff86d16670": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-restarts-9-hour-route-after-19-years"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T17:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T19:46Z",
+      "title": "American Airlines Restarts 9-Hour Route After 19 Years: See Map Now"
+    },
+    "da673d4c7fddb5d36f7cae93": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-many-hours-airline-pilots-need-flying-boeing-787-dreamliner"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T23:46Z",
+      "title": "How Many Hours Airline Pilots Need Before Flying A Boeing 787 Dreamliner",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-many-hours-airline-pilots-need-flying-boeing-787-dreamliner/",
+          "title": "How Many Hours Airline Pilots Need Before Flying A Boeing 787 Dreamliner",
+          "summary": "Flying the Boeing 787 takes far more than 1,500 hours. FAA rules, type ratings, line training and seniority determine who gets the Dreamliner cockpit.",
+          "publishedUtc": "2026-12-16T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
