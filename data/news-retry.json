@@ -20545,12 +20545,12 @@
         "https://www.aerotime.aero/articles/afi-klm-em-msc-air-boeing-777f-ge90-engine-support"
       ],
       "contentFailures": 1,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-15T18:39Z",
+      "updatedUtc": "2026-12-16T14:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T00:39Z",
+      "nextRetryUtc": "2026-12-17T14:46Z",
       "title": "AFI KLM E&M signs GE90 engine support deal for MSC Air Boeing 777F"
     },
     "08c50dc3792286639433db3f": {
@@ -21455,12 +21455,12 @@
         "https://www.aerotime.aero/articles/romanian-f-16-shoots-down-weather-balloon"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T12:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T14:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T14:46Z",
+      "nextRetryUtc": "2026-12-16T16:46Z",
       "title": "Romanian F-16 shoots down weather balloon after it crosses nearly entire country"
     },
     "a42eb29c2a23d522fe1e6e4d": {
@@ -21603,6 +21603,46 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-16T16:18Z",
       "title": "Hermeus secures $929m Pentagon contract expansion for high-speed military aircraft News"
+    },
+    "5a0bc4ac0e2ee1f0d26bbe01": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/austrian-airlines-to-launch-seoul-and-perth-first-european-nonstop-to-australia"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T16:46Z",
+      "title": "Austrian Airlines to launch Seoul and Perth, first European nonstop to Australia"
+    },
+    "2dff0bff364e745b80c97a8c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T16:46Z",
+      "title": "A-82-063 - Accident Data - NTSB"
+    },
+    "82679e79426293c4ddeef06c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/7820/pdf"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T14:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T16:46Z",
+      "title": "ATL88MA089 Final Report"
     }
   }
 }

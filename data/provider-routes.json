@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T07:46Z",
-      "checkedUtc": "2026-12-16T01:46Z",
+      "untilUtc": "2026-12-16T20:46Z",
+      "checkedUtc": "2026-12-16T14:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "headlineSupportedBy references a fact that did not verify",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=136 content characters, en=64 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T07:46Z",
-      "checkedUtc": "2026-12-16T01:46Z",
+      "untilUtc": "2026-12-16T20:46Z",
+      "checkedUtc": "2026-12-16T14:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=134 content characters, en=54 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=135 content characters, en=62 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T07:46Z",
-      "checkedUtc": "2026-12-16T01:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim adds high-risk atom '13,000' not present in its own sourceQuote",
+      "untilUtc": "2026-12-16T20:46Z",
+      "checkedUtc": "2026-12-16T14:46Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -237,8 +237,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-16T14:18Z",
       "untilUtc": "2026-12-16T20:18Z",
+      "checkedUtc": "2026-12-16T14:18Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -282,10 +282,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T07:46Z",
-      "checkedUtc": "2026-12-16T01:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "checkedUtc": "2026-12-16T14:46Z",
+      "untilUtc": "2026-12-16T15:36Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
