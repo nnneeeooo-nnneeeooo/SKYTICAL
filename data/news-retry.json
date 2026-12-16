@@ -17197,12 +17197,12 @@
         "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11"
       ],
       "contentFailures": 0,
-      "serviceFailures": 18,
+      "serviceFailures": 19,
       "history": [],
-      "updatedUtc": "2026-12-16T08:47Z",
+      "updatedUtc": "2026-12-16T14:56Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T14:47Z",
+      "nextRetryUtc": "2026-12-16T20:56Z",
       "title": "Thirteen people die in Somalia after helicopter crash, defence ministry says",
       "items": [
         {
@@ -19070,12 +19070,12 @@
         "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14"
       ],
       "contentFailures": 0,
-      "serviceFailures": 8,
+      "serviceFailures": 9,
       "history": [],
-      "updatedUtc": "2026-12-16T08:47Z",
+      "updatedUtc": "2026-12-16T14:56Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T14:47Z",
+      "nextRetryUtc": "2026-12-16T20:56Z",
       "title": "Microsoft outage hits India's IndiGo, disrupting hundreds of flights",
       "items": [
         {
@@ -21187,8 +21187,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "ready",
@@ -21221,8 +21221,20 @@
           "updatedUtc": "2026-12-15T22:11Z"
         }
       ],
-      "updatedUtc": "2026-12-16T08:06Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-16T14:56Z",
+      "nextRetryUtc": "2026-12-16T20:56Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Frelated%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-15T22:16Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "135ed47dd33e27416bfe23ed": {
       "sourceUrls": [
@@ -21264,13 +21276,13 @@
       "sourceUrls": [
         "https://simpleflying.com/boeing-sold-fewer-600-737-900s-despite-seats-up-to-220-passengers"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T08:47Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-16T14:56Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T14:47Z",
+      "nextRetryUtc": "2026-12-16T16:56Z",
       "title": "Boeing Sold Fewer Than 600 737-900s Despite Seats For Up To 220 Passengers",
       "items": [
         {
