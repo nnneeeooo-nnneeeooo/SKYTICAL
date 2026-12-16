@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-16T10:12Z",
-      "checkedUtc": "2026-12-15T10:12Z",
+      "untilUtc": "2026-12-17T10:46Z",
+      "checkedUtc": "2026-12-16T10:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-16T10:03Z",
       "untilUtc": "2026-12-16T10:53Z",
+      "checkedUtc": "2026-12-16T10:03Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-15T21:47Z",
-      "checkedUtc": "2026-12-15T21:46Z",
-      "failureClass": "rate_limit",
-      "diagnostic": "HTTP 429 rate limit",
+      "checkedUtc": "2026-12-16T10:46Z",
+      "untilUtc": "2026-12-16T16:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
