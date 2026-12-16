@@ -1,0 +1,159 @@
+{
+  "articles": [
+    {
+      "id": "a-20261216-0028-southwest-airlines-takes-delivery-of-fir",
+      "publishedUtc": "2026-12-16T00:28Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/southwest_boeing_737_max_7_1920x1080.jpg",
+        "link": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+        "provider": "Simple Flying",
+        "subject": "Southwest Airlines Boeing 737 MAX 7 on final approach",
+        "sourceCaption": "Southwest Airlines Boeing 737 MAX 7 on final approach",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/southwest_boeing_737_max_7_1920x1080.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+              "name": "Simple Flying"
+            }
+          ]
+        },
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/11/simpleflying-boeing-737-max-7-southwest-airlines-1793554794964.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "西南航空接收首架波音737 MAX 7，該機預定3月11日登場",
+        "summary": "西南航空接收首架波音737 MAX 7，該機準備於3月11日登場",
+        "body": [
+          "Simple Flying報導稱，西南航空已接收首架波音737 MAX 7。該機準備於3月11日在西南航空登場，這是西南航空的預定登場日期。",
+          "另一則Simple Flying報導稱，MAX 7將於3月登場，並提到近24,000個航班已排定。交付與登場是不同進度，交付已完成，登場尚待發生；該機的預定登場日期為3月11日。"
+        ]
+      },
+      "en": {
+        "title": "Southwest Airlines Takes Delivery of First Boeing 737 MAX 7; MAX 7 Ready for March 11 Debut",
+        "summary": "Southwest Airlines receives its first Boeing 737 MAX 7, which is ready for a March 11 debut.",
+        "body": [
+          "Simple Flying reports that Southwest Airlines has taken delivery of its first Boeing 737 MAX 7. The aircraft is ready for a March 11 debut at Southwest.",
+          "Another Simple Flying report says the MAX 7 will debut in March and that nearly 24,000 flights are already scheduled. March 11 is the specific date given for the planned debut at Southwest. The delivery is complete, while the planned debut remains upcoming for Southwest Airlines."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Southwest Airlines Confirms World's 1st Boeing 737 MAX 7 Fl…",
+          "url": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "name": "Simple Flying — Southwest Takes Delivery Of First Boeing 737 MAX 7 After 7-…",
+          "url": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-16T00:16Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Southwest took delivery of its first Boeing 737 MAX 7.",
+          "sourceQuote": "Southwest Takes Delivery Of First Boeing 737 MAX 7 After 7-Year Wait",
+          "sourceUrl": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The MAX 7 is ready for its March 11 debut at Southwest.",
+          "sourceQuote": "The MAX 7 is ready for its March 11 debut at Southwest.",
+          "sourceUrl": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Southwest Airlines' Boeing 737 MAX 7 will debut in March.",
+          "sourceQuote": "Southwest Airlines' long-awaited Boeing 737 MAX 7 will debut in March, with nearly 24,000 flights already scheduled.",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Nearly 24,000 flights are already scheduled.",
+          "sourceQuote": "nearly 24,000 flights already scheduled",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Boeing"
+        ],
+        "airlines": [
+          "Southwest Airlines"
+        ],
+        "aircraft_models": [
+          "Boeing 737 MAX 7"
+        ],
+        "event_dates": [
+          "March",
+          "March 11"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Southwest Airlines' long-awaited Boeing 737 MAX 7 will debut in March, with nearly 24,000 flights already scheduled.",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Southwest Airlines",
+          "sourceQuote": "Southwest Airlines' long-awaited Boeing 737 MAX 7 will debut in March, with nearly 24,000 flights already scheduled.",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737 MAX 7",
+          "sourceQuote": "Southwest Takes Delivery Of First Boeing 737 MAX 7 After 7-Year Wait",
+          "sourceUrl": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "March",
+          "sourceQuote": "Southwest Airlines' long-awaited Boeing 737 MAX 7 will debut in March, with nearly 24,000 flights already scheduled.",
+          "sourceUrl": "https://simpleflying.com/southwest-launches-worlds-1st-boeing-737-max-7-flights/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "March 11",
+          "sourceQuote": "The MAX 7 is ready for its March 11 debut at Southwest.",
+          "sourceUrl": "https://simpleflying.com/southwest-delivery-1st-boeing-737-max-7-7-year-wait/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
