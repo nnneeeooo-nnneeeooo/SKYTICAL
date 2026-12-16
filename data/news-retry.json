@@ -20348,6 +20348,7 @@
         "https://news.tv-asahi.co.jp/news_society/articles/000554901.html",
         "https://news.yahoo.co.jp/articles/74e0ca81a6b46afdb6300ed0ccc2f5c5345663e6",
         "https://news.yahoo.co.jp/articles/9dff155af6b992b5140d4296102cf60090985a60",
+        "https://www.asahi.co.jp/webnews/pages/ann_000554901.html",
         "https://www.home-tv.co.jp/news/content?news_id=000554825",
         "https://www.home-tv.co.jp/news/content?news_id=000554901",
         "https://www.kfb.co.jp/news/article/17129233",
@@ -20356,8 +20357,8 @@
         "https://www.qab.co.jp/quebee/video/000554901"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -20390,8 +20391,36 @@
           "updatedUtc": "2026-12-14T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-15T11:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-16T14:18Z",
+      "nextRetryUtc": "2026-12-16T20:18Z",
+      "failureClass": "source_insufficient",
+      "title": "大分空港離陸の小型機墜落事故機内に人のような影",
+      "items": [
+        {
+          "url": "https://www.asahi.co.jp/webnews/pages/ann_000554901.html",
+          "title": "大分空港離陸の小型機墜落事故機内に人のような影",
+          "summary": "",
+          "publishedUtc": "2026-12-16T11:17Z",
+          "source": "ABCテレビ",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/74e0ca81a6b46afdb6300ed0ccc2f5c5345663e6",
+          "title": "大分空港離陸の小型機墜落事故 機内に人のような影（テレビ朝日系（ANN））",
+          "summary": "",
+          "publishedUtc": "2026-12-14T23:02Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/9dff155af6b992b5140d4296102cf60090985a60",
+          "title": "大分空港離陸の小型機墜落事故 愛媛沖の海底から“機体”（テレビ朝日系（ANN））",
+          "summary": "",
+          "publishedUtc": "2026-12-14T23:10Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "e29e47e41c126606999091bd": {
       "sourceUrls": [
@@ -20574,13 +20603,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/pentagon-hermeus-high-speed-military-aircraft"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T17:03Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T14:18Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-15T23:03Z",
+      "nextRetryUtc": "2026-12-16T16:18Z",
       "title": "Pentagon expands Hermeus program to develop high-speed military aircraft"
     },
     "19692e0233d1a5b280afe27f": {
@@ -21398,19 +21427,6 @@
         }
       ]
     },
-    "ae5349ade5dbbeeaf8e2040c": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/air-tahiti-nui-returns-to-sydney-after-17-years-with-nonstop-flight-from-papeete"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T11:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T13:46Z",
-      "title": "Air Tahiti Nui returns to Sydney after 17 years with nonstop flight from Papeete"
-    },
     "b85cdc11081b5f63988098f3": {
       "sourceUrls": [
         "https://simpleflying.com/why-us-air-force-no-choice-keep-replaced-vc-25as-new-vc-25bs-arrive"
@@ -21574,6 +21590,19 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "4a7cd41edee94b8d13836c8b": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/hermeus-diu-contract-expansion"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T14:18Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T16:18Z",
+      "title": "Hermeus secures $929m Pentagon contract expansion for high-speed military aircraft News"
     }
   }
 }
