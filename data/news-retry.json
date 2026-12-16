@@ -19057,12 +19057,12 @@
         "https://www.cna.com.tw/news/ahel/202612140050.aspx"
       ],
       "contentFailures": 1,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-16T13:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T15:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T15:46Z",
+      "nextRetryUtc": "2026-12-17T15:46Z",
       "title": "華信航空高雄-花蓮航線 116年2/11起停航"
     },
     "693cbf2b72a91a2276c6c934": {
@@ -21316,29 +21316,6 @@
       "failureClass": "provider_failure",
       "title": "Austrian Airlines' 16-Hour Nonstop Flights To Australia: Do They Make Sense?"
     },
-    "0acce3bdcafbfdca199e5484": {
-      "sourceUrls": [
-        "https://www.cna.com.tw/news/afe/202612160240.aspx"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T09:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T15:46Z",
-      "title": "中華信評估明年台灣經濟成長4.3% 政策利率維持2%不變",
-      "items": [
-        {
-          "url": "https://www.cna.com.tw/news/afe/202612160240.aspx",
-          "title": "中華信評估明年台灣經濟成長4.3% 政策利率維持2%不變",
-          "summary": "中華信評,標普全球評級,台灣政策利率,AI,新台幣兌美元,貶值,升息,科技股,經濟成長率",
-          "publishedUtc": "2026-12-16T09:01Z",
-          "source": "中央社 CNA 國籍航空",
-          "sourceKey": "cnataiwanairlines"
-        }
-      ]
-    },
     "6592a165636a0fed00d756e9": {
       "sourceUrls": [
         "https://simpleflying.com/airlines-flying-to-rovaniemi-santa-airport-december"
@@ -21655,6 +21632,55 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-16T16:46Z",
       "title": "ATL88MA089 Final Report"
+    },
+    "2a99bd69e093a44802b25630": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-airbus-a321xlr-hits-heathrow-today-3-routes-revealed"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T15:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T17:46Z",
+      "title": "Air Canada Airbus A321XLR Hits Heathrow Today: 3 Routes Revealed"
+    },
+    "c733c2ec924645fa3175fd1e": {
+      "sourceUrls": [
+        "https://simpleflying.com/airbus-a330-200-flown-28-years-still-serves-over-80-airlines"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T21:46Z",
+      "title": "Impressive: The Airbus A330-200 Has Flown For 28 Years & Still Serves Over 80 Airlines",
+      "items": [
+        {
+          "url": "https://simpleflying.com/airbus-a330-200-flown-28-years-still-serves-over-80-airlines/",
+          "title": "Impressive: The Airbus A330-200 Has Flown For 28 Years & Still Serves Over 80 Airlines",
+          "summary": "What made Airbus' unassuming airliner one of the world's top twin-aisles today?",
+          "publishedUtc": "2026-12-16T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "c1a6b42f35eb48eeb70e187a": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/airbus-adds-second-a350f-to-flight-test-fleet"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-16T15:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T17:46Z",
+      "title": "Inside Airbus A350F flight testing: The race to certify its new freighter in 2027 News"
     }
   }
 }
