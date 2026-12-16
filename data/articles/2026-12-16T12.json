@@ -109,50 +109,46 @@
       "publishedUtc": "2026-12-16T12:12Z",
       "cat": "safety",
       "primarySource": "AeroTime",
-      "image": {
-        "url": "https://www.aerotime.aero/images/2026/12/Chino-Police-Departments-Bell-505-helicopter-operating-under-the-call-sign-Air-5-1200x675.jpg",
-        "link": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video",
-        "subject": "Bell 505",
-        "sourceCaption": "Chino Police Department’s Bell 505 helicopter, operating under the call sign Air 5. (Credit: Bell)",
-        "credit": "Bell",
-        "license": null,
-        "provider": "AeroTime",
-        "kind": "event_photo",
-        "matched": "source:aerotime"
-      },
+      "image": null,
       "sourceImageCandidates": [],
       "zh": {
-        "title": "美國加州奇諾警局直升機巡邏遭雷射照射 協助地面警察逮捕嫌犯",
-        "summary": "加州警用直升機遭雷射照射；機組員協助逮捕嫌犯；加州照射數居全美之冠",
+        "title": "加州奇諾警用直升機遭雷射照射　警方逮捕一名嫌疑人",
+        "summary": "奇諾警局公開影片稱，直升機機組協助地面警員找到嫌疑人；警方未公布事發日或具體罪名。",
         "body": [
-          "美國加州奇諾警察局（Chino Police Department）表示，旗下機組呼號「Air 5」的警用直升機在第60號州道與拉蒙納大道（Ramona Avenue）附近執行巡邏任務時，遭地面雷射光束照射。機組人員隨即與地面警員合作，成功定位並逮捕該名涉案嫌犯。",
-          "奇諾警局於2026年12月15日公開相關影片，並指出警局航空單位使用的是貝爾505（Bell 505）直升機。警局特別警告，雷射照射會引發眩光、暫時性失明與方向感迷失，對於夜間飛行中的直升機飛行員而言，即便視力受損僅數秒，都可能造成災難性後果。",
-          "根據美國聯邦航空管理局（FAA）公佈的數據，加州在2026年前七個月共接獲614起雷射照射報告，數量居全美各州之冠。FAA強調，向飛行中的航空器照射雷射屬於違法行為，違者除了面臨最高11,000美元的行政罰鍰，還可能面臨最高五年的聯邦刑事監禁及25萬美元罰金。"
+          "美國加州奇諾警察局於12月15日公開影片，表示一架警用直升機巡邏時遭雷射照射。據 AeroTime 轉述，機組協助地面警員找到並逮捕一名嫌疑人；警方未公布事發日期、嫌疑人身分或具體罪名。",
+          "貝爾（Bell）曾確認奇諾警局使用 505 型直升機。美國聯邦航空管理局（FAA）指出，向航空器照射雷射可能影響飛行員視線，甚至造成暫時性失明。"
         ]
       },
       "en": {
-        "title": "California police helicopter crew targeted by laser beam helps arrest suspect",
-        "summary": "A Chino Police helicopter crew in California assisted ground officers in arresting a laser strike suspect.",
+        "title": "California police arrest suspect after laser strike on Chino helicopter",
+        "summary": "Chino police released video saying the crew helped locate a suspect, without giving the incident date or specifying charges.",
         "body": [
-          "A police helicopter crew with the Chino Police Department in Southern California helped ground officers locate and arrest a suspect accused of aiming a laser beam at their aircraft during a patrol near State Route 60 and Ramona Avenue.",
-          "In a video released on December 15, 2026, the police department stated that its aviation unit operates a Bell 505 helicopter under call sign Air 5. The agency warned that laser strikes can cause glare, temporary blindness, and disorientation, noting that a few seconds of impaired vision during night flights can lead to catastrophic results.",
-          "According to Federal Aviation Administration (FAA) data released on September 17, 2026, California led the United States with 614 reported laser strikes in the first seven months of 2026. Pointing a laser at an aircraft is a federal crime punishable by FAA fines of up to $11,000 per violation and federal penalties of up to five years in prison and a $250,000 fine."
+          "The Chino Police Department in California released video on December 15 saying that a police helicopter was hit by a laser during a patrol. According to AeroTime, the crew helped ground officers locate and arrest a suspect. Police did not disclose the date of the incident, the suspect’s identity or specific charges.",
+          "Bell has confirmed that the department operates a Bell 505 helicopter. The US Federal Aviation Administration (FAA) warns that lasers aimed at aircraft can impair pilots’ vision and cause temporary blindness."
         ]
       },
       "sources": [
         {
           "name": "AeroTime — California police helicopter crew helps catch laser strike…",
           "url": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
+        },
+        {
+          "name": "Bell｜奇諾警局航空單位",
+          "url": "https://news.bellflight.com/en-US/268338-launching-an-aviation-unit-with-chino-police-department/"
+        },
+        {
+          "name": "FAA｜雷射照射風險指引",
+          "url": "https://www.faa.gov/about/initiatives/le-laser-guidance"
         }
       ],
       "articleFormat": "brief",
       "sourcePublishedUtc": "2026-12-16T09:20Z",
-      "writer": "gemini:gemini-3.6-flash",
+      "writer": "chatgpt:editorial-review",
       "facts": [
         {
           "factId": "F1",
-          "claim": "The Chino Police Department's Air 5 crew was struck by a laser beam near State Route 60 and Ramona Avenue, helping ground officers arrest a suspect.",
-          "sourceQuote": "the Chino Police Department said its Air 5 crew was struck by a laser beam while patrolling near State Route 60 and Ramona Avenue.",
+          "claim": "The crew helped locate an arrested suspect.",
+          "sourceQuote": "the crew helped locate the suspect",
           "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -160,8 +156,8 @@
         },
         {
           "factId": "F2",
-          "claim": "Chino's aviation unit operates a Bell 505 helicopter under call sign Air 5, warning that laser strikes cause glare, temporary blindness and disorientation.",
-          "sourceQuote": "Chino’s aviation unit operates a Bell 505 helicopter under the call sign Air 5.",
+          "claim": "Police did not release the incident date or charges.",
+          "sourceQuote": "disclose when the incident occurred, or specify the charges.",
           "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video",
           "evidenceScope": "source",
           "archiveEventId": null,
@@ -169,18 +165,18 @@
         },
         {
           "factId": "F3",
-          "claim": "California recorded 614 laser strikes in the first seven months of 2026, leading all US states according to FAA figures.",
-          "sourceQuote": "California recorded more laser strikes than any other US state in the first seven months of 2026. Pilots reported 614 incidents over the state",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video",
+          "claim": "Chino police use a Bell 505.",
+          "sourceQuote": "their new Bell 505",
+          "sourceUrl": "https://news.bellflight.com/en-US/268338-launching-an-aviation-unit-with-chino-police-department/",
           "evidenceScope": "source",
           "archiveEventId": null,
           "archiveContext": false
         },
         {
           "factId": "F4",
-          "claim": "Nationwide pilots reported 7,152 laser strikes in 2026 according to FAA data updated on November 30, 2026, facing FAA fines and federal prison time.",
-          "sourceQuote": "Nationwide, pilots reported 7,152 laser strikes in 2026, according to FAA data updated on November 30, 2026 .",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video",
+          "claim": "Laser strikes can temporarily blind pilots.",
+          "sourceQuote": "can lead to temporary blindness",
+          "sourceUrl": "https://www.faa.gov/about/initiatives/le-laser-guidance",
           "evidenceScope": "source",
           "archiveEventId": null,
           "archiveContext": false
@@ -191,22 +187,13 @@
       "entities": {
         "organizations": [
           "Chino Police Department",
-          "FAA",
-          "Federal Aviation Administration"
+          "FAA"
         ],
         "aircraft_models": [
           "Bell 505"
         ],
         "locations": [
-          "Southern California",
-          "California",
-          "State Route 60",
-          "Ramona Avenue"
-        ],
-        "event_dates": [
-          "December 15, 2026",
-          "September 17, 2026",
-          "November 30, 2026"
+          "California"
         ]
       },
       "entityEvidence": [
@@ -223,61 +210,22 @@
           "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
         },
         {
-          "entityType": "organizations",
-          "value": "Federal Aviation Administration",
-          "sourceQuote": "according to Federal Aviation Administration (FAA) figures released on September 17, 2026.",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "aircraft_models",
-          "value": "Bell 505",
-          "sourceQuote": "Chino’s aviation unit operates a Bell 505 helicopter under the call sign Air 5.",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "locations",
-          "value": "Southern California",
-          "sourceQuote": "A police helicopter crew in Southern California helped officers on the ground track down and arrest a suspect",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
           "entityType": "locations",
           "value": "California",
           "sourceQuote": "California recorded more laser strikes than any other US state in the first seven months of 2026.",
           "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
         },
         {
-          "entityType": "locations",
-          "value": "State Route 60",
-          "sourceQuote": "while patrolling near State Route 60 and Ramona Avenue.",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "locations",
-          "value": "Ramona Avenue",
-          "sourceQuote": "while patrolling near State Route 60 and Ramona Avenue.",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "December 15, 2026",
-          "sourceQuote": "In a video published on December 15, 2026, the Chino Police Department said",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "September 17, 2026",
-          "sourceQuote": "according to Federal Aviation Administration (FAA) figures released on September 17, 2026.",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-        },
-        {
-          "entityType": "event_dates",
-          "value": "November 30, 2026",
-          "sourceQuote": "according to FAA data updated on November 30, 2026 .",
-          "sourceUrl": "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
+          "entityType": "aircraft_models",
+          "value": "Bell 505",
+          "sourceQuote": "their new Bell 505",
+          "sourceUrl": "https://news.bellflight.com/en-US/268338-launching-an-aviation-unit-with-chino-police-department/"
         }
       ],
-      "evidenceVersion": 2
+      "evidenceVersion": 2,
+      "images": [],
+      "editorialImageLocked": true,
+      "updatedUtc": "2026-12-16T14:05:00Z"
     }
   ]
 }
