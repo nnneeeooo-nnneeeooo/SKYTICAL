@@ -19070,12 +19070,12 @@
         "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14"
       ],
       "contentFailures": 0,
-      "serviceFailures": 9,
+      "serviceFailures": 10,
       "history": [],
-      "updatedUtc": "2026-12-16T14:56Z",
+      "updatedUtc": "2026-12-16T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T20:56Z",
+      "nextRetryUtc": "2026-12-17T03:46Z",
       "title": "Microsoft outage hits India's IndiGo, disrupting hundreds of flights",
       "items": [
         {
@@ -21420,12 +21420,12 @@
         "https://simpleflying.com/why-us-air-force-no-choice-keep-replaced-vc-25as-new-vc-25bs-arrive"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T12:12Z",
+      "updatedUtc": "2026-12-16T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T18:12Z",
+      "nextRetryUtc": "2026-12-17T03:46Z",
       "title": "Why The US Air Force Has No Choice But To Keep Its 'Replaced' VC-25As Until The New VC-25Bs Arrive",
       "items": [
         {
@@ -21746,69 +21746,6 @@
         }
       ]
     },
-    "2dff0bff364e745b80c97a8c": {
-      "sourceUrls": [
-        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-        "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
-        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
-        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T14:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T18:10Z"
-        }
-      ],
-      "updatedUtc": "2026-12-16T18:48Z",
-      "nextRetryUtc": "2026-12-17T00:48Z",
-      "failureClass": "source_insufficient",
-      "title": "A-82-063 - Accident Data - NTSB",
-      "items": [
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-          "title": "A-82-063 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
-          "title": "H-89-027 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
-          "title": "I-99-002 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
-          "title": "M-98-024 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-16T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        }
-      ]
-    },
     "6ef611f613da1a4a57014f4a": {
       "sourceUrls": [
         "https://simpleflying.com/hacker-exposes-742000-frontier-airlines-booking-records-2018-researchers"
@@ -21944,6 +21881,116 @@
           "publishedUtc": "2026-12-16T20:01Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "2dff0bff364e745b80c97a8c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+        "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T18:10Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T18:48Z"
+        }
+      ],
+      "updatedUtc": "2026-12-16T21:46Z",
+      "nextRetryUtc": "2026-12-17T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "A-82-063 - Accident Data - NTSB",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+          "title": "A-82-063 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
+          "title": "R 26-25 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+          "title": "I-99-002 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026",
+          "title": "R-26-26 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:06Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+          "title": "H-89-027 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
+          "title": "M-98-024 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "84f63cdf7e254f909afe76c4": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/31413/pdf"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T03:46Z",
+      "title": "MIA85LA190 Final Report",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/31413/pdf",
+          "title": "MIA85LA190 Final Report",
+          "summary": "",
+          "publishedUtc": "2026-12-16T11:39Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
