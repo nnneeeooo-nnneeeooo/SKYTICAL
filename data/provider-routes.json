@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-16T17:46Z",
       "untilUtc": "2026-12-16T23:46Z",
+      "checkedUtc": "2026-12-16T17:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -47,13 +47,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-16T17:53Z",
-      "checkedUtc": "2026-12-16T11:53Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "checkedUtc": "2026-12-16T18:10Z",
+      "untilUtc": "2026-12-17T18:10Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "waiting",

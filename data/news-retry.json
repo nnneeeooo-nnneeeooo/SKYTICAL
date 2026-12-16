@@ -21624,13 +21624,23 @@
         "https://simpleflying.com/air-canada-airbus-a321xlr-hits-heathrow-today-3-routes-revealed"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-16T15:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T18:10Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T17:46Z",
-      "title": "Air Canada Airbus A321XLR Hits Heathrow Today: 3 Routes Revealed"
+      "nextRetryUtc": "2026-12-17T00:10Z",
+      "title": "Air Canada Airbus A321XLR Hits Heathrow Today: 3 Routes Revealed",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-airbus-a321xlr-hits-heathrow-today-3-routes-revealed/",
+          "title": "Air Canada Airbus A321XLR Hits Heathrow Today: 3 Routes Revealed",
+          "summary": "Three routes to Heathrow will see the equipment through next year,...",
+          "publishedUtc": "2026-12-16T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "c733c2ec924645fa3175fd1e": {
       "sourceUrls": [
@@ -21698,8 +21708,8 @@
         "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -21708,8 +21718,28 @@
           "updatedUtc": "2026-12-16T14:46Z"
         }
       ],
-      "updatedUtc": "2026-12-16T16:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-16T18:10Z",
+      "nextRetryUtc": "2026-12-17T00:10Z",
+      "failureClass": "source_insufficient",
+      "title": "A-82-063 - Accident Data - NTSB",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+          "title": "A-82-063 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
+          "title": "M-98-024 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "610a3ac5c75fb4b3dde8018f": {
       "sourceUrls": [
