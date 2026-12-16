@@ -20646,12 +20646,12 @@
         "https://www.aerotime.aero/articles/general-atomics-mq-9-reaper-production-restart-iran"
       ],
       "contentFailures": 2,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-15T22:11Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-16T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T04:11Z",
+      "nextRetryUtc": "2026-12-16T15:46Z",
       "title": "General Atomics revives MQ-9 Reaper production after Iran war losses"
     },
     "3306f531a19630112b1f420a": {
@@ -20956,12 +20956,12 @@
         "https://simpleflying.com/why-late-generation-emberaer-e175-winglets-completely-different-early-models-e170"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T00:28Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-16T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T06:28Z",
+      "nextRetryUtc": "2026-12-16T15:46Z",
       "title": "Why Late Generation Embraer E175 Winglets Are Completely Different Compared To Early Models & The E170",
       "items": [
         {
@@ -21175,29 +21175,6 @@
       "updatedUtc": "2026-12-16T08:06Z",
       "nextRetryUtc": null
     },
-    "392ed9c40e9e3aba9bef257a": {
-      "sourceUrls": [
-        "https://simpleflying.com/austrian-airlines-16-hour-nonstop-flights-to-australia"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T08:07Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T14:07Z",
-      "title": "Austrian Airlines' 16-Hour Nonstop Flights To Australia: Do They Make Sense?",
-      "items": [
-        {
-          "url": "https://simpleflying.com/austrian-airlines-16-hour-nonstop-flights-to-australia/",
-          "title": "Austrian Airlines' 16-Hour Nonstop Flights To Australia: Do They Make Sense?",
-          "summary": "The existing Vienna-Perth market is absolutely tiny...",
-          "publishedUtc": "2026-12-16T08:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "135ed47dd33e27416bfe23ed": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612160207.aspx"
@@ -21254,6 +21231,50 @@
           "publishedUtc": "2026-12-16T06:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "392ed9c40e9e3aba9bef257a": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/austrian-airlines-vienna-perth-non-stop-flights-qantas",
+        "https://simpleflying.com/austrian-airlines-16-hour-nonstop-flights-to-australia"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T08:07Z"
+        }
+      ],
+      "updatedUtc": "2026-12-16T09:46Z",
+      "nextRetryUtc": "2026-12-16T11:46Z",
+      "failureClass": "provider_failure",
+      "title": "Austrian Airlines' 16-Hour Nonstop Flights To Australia: Do They Make Sense?"
+    },
+    "0acce3bdcafbfdca199e5484": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/afe/202612160240.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T15:46Z",
+      "title": "中華信評估明年台灣經濟成長4.3% 政策利率維持2%不變",
+      "items": [
+        {
+          "url": "https://www.cna.com.tw/news/afe/202612160240.aspx",
+          "title": "中華信評估明年台灣經濟成長4.3% 政策利率維持2%不變",
+          "summary": "中華信評,標普全球評級,台灣政策利率,AI,新台幣兌美元,貶值,升息,科技股,經濟成長率",
+          "publishedUtc": "2026-12-16T09:01Z",
+          "source": "中央社 CNA 國籍航空",
+          "sourceKey": "cnataiwanairlines"
         }
       ]
     }

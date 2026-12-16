@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-16T08:47Z",
       "untilUtc": "2026-12-17T08:47Z",
+      "checkedUtc": "2026-12-16T08:47Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -93,10 +93,10 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T02:21Z",
-      "checkedUtc": "2026-12-15T20:21Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "checkedUtc": "2026-12-16T09:46Z",
+      "untilUtc": "2026-12-16T10:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-16T01:46Z",
-      "checkedUtc": "2026-12-15T19:46Z",
+      "untilUtc": "2026-12-16T15:46Z",
+      "checkedUtc": "2026-12-16T09:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "headlineSupportedBy references a fact that did not verify",
       "probeVersion": 3,
       "schemaMode": null
     },
