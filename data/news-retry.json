@@ -21298,31 +21298,28 @@
         }
       ]
     },
-    "144b1480079cf468574e5625": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/california-police-helicopter-laser-strike-arrest-video"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T10:03Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T12:03Z",
-      "title": "California police helicopter crew helps catch laser strike suspect: video"
-    },
     "6592a165636a0fed00d756e9": {
       "sourceUrls": [
         "https://simpleflying.com/airlines-flying-to-rovaniemi-santa-airport-december"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T10:03Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T12:12Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T12:03Z",
-      "title": "Every Airline Flying To Santa's Home Airport This December: See Full List"
+      "nextRetryUtc": "2026-12-16T18:12Z",
+      "title": "Every Airline Flying To Santa's Home Airport This December: See Full List",
+      "items": [
+        {
+          "url": "https://simpleflying.com/airlines-flying-to-rovaniemi-santa-airport-december/",
+          "title": "Every Airline Flying To Santa's Home Airport This December: See Full List",
+          "summary": "Rovaniemi Airport welcomed 239 arrivals in early December, with Finnair, Ryanair and easyJet leading Santa's seasonal air rush.",
+          "publishedUtc": "2026-12-16T09:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "3a1c58b8c2d0099dc2dde8ba": {
       "sourceUrls": [
@@ -21413,6 +21410,29 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-16T13:46Z",
       "title": "Air Tahiti Nui returns to Sydney after 17 years with nonstop flight from Papeete"
+    },
+    "b85cdc11081b5f63988098f3": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-us-air-force-no-choice-keep-replaced-vc-25as-new-vc-25bs-arrive"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-16T12:12Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-16T18:12Z",
+      "title": "Why The US Air Force Has No Choice But To Keep Its 'Replaced' VC-25As Until The New VC-25Bs Arrive",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-us-air-force-no-choice-keep-replaced-vc-25as-new-vc-25bs-arrive/",
+          "title": "Why The US Air Force Has No Choice But To Keep Its 'Replaced' VC-25As Until The New VC-25Bs Arrive",
+          "summary": "The true replacements for the VC-25As are still years away.",
+          "publishedUtc": "2026-12-16T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
