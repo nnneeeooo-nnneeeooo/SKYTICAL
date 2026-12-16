@@ -21036,8 +21036,8 @@
         "https://www.mnd.gov.tw/news/pressrelease/88430/653"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -21070,8 +21070,20 @@
           "updatedUtc": "2026-12-14T05:46Z"
         }
       ],
-      "updatedUtc": "2026-12-16T01:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-16T18:48Z",
+      "nextRetryUtc": "2026-12-17T00:48Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網 - 新聞與公告 - 區域動態 - 中共解放軍臺海周邊海、空域動態",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/88464",
+          "title": "全球資訊網 - 新聞與公告 - 區域動態 - 中共解放軍臺海周邊海、空域動態",
+          "summary": "",
+          "publishedUtc": "2026-12-15T01:21Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
     },
     "bf10b84a7a9fdba39cd977a8": {
       "sourceUrls": [
@@ -21521,19 +21533,6 @@
         }
       ]
     },
-    "6b23872ff6465da9c7564d3a": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/airbus-begins-us-facility-expansion-in-pursuit-of-12-per-month-a350-build-rate"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T16:07Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T18:07Z",
-      "title": "Airbus begins US facility expansion in pursuit of 12-per-month A350 build rate"
-    },
     "f915883956161e1f8d5d66b5": {
       "sourceUrls": [
         "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12/default.aspx"
@@ -21701,58 +21700,28 @@
         }
       ]
     },
-    "2dff0bff364e745b80c97a8c": {
-      "sourceUrls": [
-        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
-        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T14:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-16T18:10Z",
-      "nextRetryUtc": "2026-12-17T00:10Z",
-      "failureClass": "source_insufficient",
-      "title": "A-82-063 - Accident Data - NTSB",
-      "items": [
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-          "title": "A-82-063 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
-          "title": "M-98-024 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-16T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        }
-      ]
-    },
     "610a3ac5c75fb4b3dde8018f": {
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-shakes-up-loyalty-offering-with-silverbird-tier-coming-may-4"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T16:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-16T18:48Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-16T18:46Z",
-      "title": "American Airlines Shakes Up Loyalty Offering With 'Silverbird' Tier Coming May 4"
+      "nextRetryUtc": "2026-12-17T00:48Z",
+      "title": "American Airlines Shakes Up Loyalty Offering With 'Silverbird' Tier Coming May 4",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-shakes-up-loyalty-offering-with-silverbird-tier-coming-may-4/",
+          "title": "American Airlines Shakes Up Loyalty Offering With 'Silverbird' Tier Coming May 4",
+          "summary": "The carrier says its new tier creates an easy path to status and rewards",
+          "publishedUtc": "2026-12-16T16:29Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "62d9771328ca742ec98de49f": {
       "sourceUrls": [
@@ -21813,6 +21782,69 @@
           "publishedUtc": "2026-12-16T17:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "2dff0bff364e745b80c97a8c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+        "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T18:10Z"
+        }
+      ],
+      "updatedUtc": "2026-12-16T18:48Z",
+      "nextRetryUtc": "2026-12-17T00:48Z",
+      "failureClass": "source_insufficient",
+      "title": "A-82-063 - Accident Data - NTSB",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+          "title": "A-82-063 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+          "title": "H-89-027 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+          "title": "I-99-002 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
+          "title": "M-98-024 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }

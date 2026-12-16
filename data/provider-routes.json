@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-16T18:10Z",
       "untilUtc": "2026-12-17T18:10Z",
+      "checkedUtc": "2026-12-16T18:10Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "verified",
-      "untilUtc": "2026-12-16T18:17Z",
-      "checkedUtc": "2026-12-15T18:17Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-16T18:48Z",
+      "untilUtc": "2026-12-16T19:38Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 4,
       "schemaMode": null
     }
