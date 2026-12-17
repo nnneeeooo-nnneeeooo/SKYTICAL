@@ -21872,7 +21872,7 @@
         "https://topics.smt.docomo.ne.jp/amp/article/tvasahinews/nation/tvasahinews-000555792"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "status": "waiting",
       "history": [
         {
@@ -21882,9 +21882,9 @@
           "updatedUtc": "2026-12-17T01:46Z"
         }
       ],
-      "updatedUtc": "2026-12-17T12:46Z",
-      "nextRetryUtc": "2026-12-17T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-17T20:22Z",
+      "nextRetryUtc": "2026-12-18T02:22Z",
+      "failureClass": "source_insufficient",
       "title": "羽田空港の航空機衝突事故 最終報告書に向けて意見聴取会実施へ 運輸安全委員会（テレビ朝日系（ANN））",
       "items": [
         {
@@ -21893,22 +21893,6 @@
           "summary": "",
           "publishedUtc": "2026-12-17T01:00Z",
           "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://topics.smt.docomo.ne.jp/amp/article/tvasahinews/nation/tvasahinews-000555792",
-          "title": "羽田空港の航空機衝突事故 最終報告書に向けて意見聴取会実施へ 運輸安全委員会",
-          "summary": "",
-          "publishedUtc": "2026-12-17T01:00Z",
-          "source": "ｄメニューニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://news.tv-asahi.co.jp/news_society/articles/000555792.html",
-          "title": "羽田空港の航空機衝突事故 最終報告書に向けて意見聴取会実施へ 運輸安全委員会",
-          "summary": "",
-          "publishedUtc": "2026-12-17T01:00Z",
-          "source": "テレ朝NEWS",
           "sourceKey": "japansafety"
         }
       ]
@@ -22642,27 +22626,6 @@
       "failureClass": "content_validation",
       "title": "Germany orders six Bombardier Global 8000 jets for government fleet"
     },
-    "5fcdb386d2322a60e0eb2a09": {
-      "sourceUrls": [
-        "https://boeing.mediaroom.com/2026-12-17-UPS-Orders-20-Boeing-777-and-777-8-Freighters",
-        "https://simpleflying.com/ups-boeing-777x-order"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-17T14:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-17T18:07Z",
-      "nextRetryUtc": "2026-12-17T20:07Z",
-      "failureClass": "content_validation",
-      "title": "Boeing Secures 2nd US 777X Order As UPS Commits To 12 777-8s"
-    },
     "c0363b2e3b6a825c3b9bc3e3": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/romanian-f16-shoots-down-balloon",
@@ -22808,20 +22771,6 @@
         }
       ]
     },
-    "dc924ebbf875737a097042a1": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54a52f7b&opt=0",
-        "https://avherald.com/h?article=54a53394&opt=0"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-17T19:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-17T21:46Z",
-      "title": "Incident: Easyjet A319 at Palma Mallorca on Dec 15th 2026, flaps problem"
-    },
     "3373db6275b86a49692090a4": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/canadas-westjet-cut-flights-citing-fuel-costs-government-loans-rivals-2026-12-17"
@@ -22844,6 +22793,41 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "dc924ebbf875737a097042a1": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54a52f7b",
+        "https://avherald.com/h?article=54a52f7b&opt=0",
+        "https://avherald.com/h?article=54a53394&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-17T19:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-17T20:22Z",
+      "nextRetryUtc": "2026-12-17T22:22Z",
+      "failureClass": "content_validation",
+      "title": "Incident: Easyjet A319 at Palma Mallorca on Dec 15th 2026, flaps problem"
+    },
+    "e13077304b1ad36979abb1c3": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-airbus-a220-costs-compared-embraer-e195-e2"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-17T20:22Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T22:22Z",
+      "title": "How Much An Airbus A220 Costs Compared With The Embraer E195-E2"
     }
   }
 }
