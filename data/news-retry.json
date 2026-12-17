@@ -21575,45 +21575,6 @@
         }
       ]
     },
-    "59a90d0ce8484382c701ac22": {
-      "sourceUrls": [
-        "https://www.okinawatimes.co.jp/articles/-/1990321",
-        "https://www.okinawatimes.co.jp/articles/gallery/1990321"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T19:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-16T22:05Z",
-      "nextRetryUtc": "2026-12-17T04:05Z",
-      "failureClass": "source_insufficient",
-      "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
-      "items": [
-        {
-          "url": "https://www.okinawatimes.co.jp/articles/-/1990321",
-          "title": "F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
-          "summary": "",
-          "publishedUtc": "2026-12-16T18:57Z",
-          "source": "沖縄タイムス社",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.okinawatimes.co.jp/articles/gallery/1990321",
-          "title": "写真：F22が緊急着陸 滑走路一時閉鎖 嘉手納基地",
-          "summary": "",
-          "publishedUtc": "2026-12-16T18:57Z",
-          "source": "沖縄タイムス社",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "00d6bd472877cc7ad41054d6": {
       "sourceUrls": [
         "https://simpleflying.com/united-bombardier-crj550-emergency-lands-newark-ice-build-up-16000-feet"
@@ -21822,12 +21783,12 @@
         "https://simpleflying.com/ntsb-learjet-crew-warned-extreme-weather-before-50000-feet-per-minute-nosedive"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-17T05:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-17T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T11:46Z",
+      "nextRetryUtc": "2026-12-18T11:46Z",
       "title": "NTSB: Learjet Crew Was Warned Of Extreme Weather Before Fatal 50,000-Feet-Per-Minute Nosedive",
       "items": [
         {
@@ -22479,12 +22440,12 @@
         "https://aerospaceglobalnews.com/news/florida-learjet-plunged-50000ft-per-minute-ntsb-reveals"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-17T09:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-17T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T11:46Z",
+      "nextRetryUtc": "2026-12-17T13:46Z",
       "title": "Florida Learjet plunged at more than 50,000ft per minute before fatal crash, NTSB reveals News"
     },
     "449cb0d8b3fe8b71d835f776": {
@@ -22596,6 +22557,70 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-17T12:46Z",
       "title": "小型機の乗員3人心肺停止で発見 愛媛沖墜落、引き揚げ"
+    },
+    "59a90d0ce8484382c701ac22": {
+      "sourceUrls": [
+        "https://www.okinawatimes.co.jp/articles/-/1990321",
+        "https://www.okinawatimes.co.jp/articles/-/1990982",
+        "https://www.okinawatimes.co.jp/articles/gallery/1990321"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T19:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T22:05Z"
+        }
+      ],
+      "updatedUtc": "2026-12-17T11:46Z",
+      "nextRetryUtc": "2026-12-17T13:46Z",
+      "failureClass": "provider_failure",
+      "title": "F22戦闘機が緊急着陸 米軍嘉手納基地 滑走路一時閉鎖 岩国所属のF35B戦闘機4機も飛来"
+    },
+    "74c21d726aaad1f4b5572dbb": {
+      "sourceUrls": [
+        "https://www.reuters.com/legal/government/boeing-board-meet-families-737-max-crash-victims-wednesday-2026-12-15"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T11:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T17:46Z",
+      "title": "Boeing board to meet families of 737 MAX crash victims on Wednesday",
+      "items": [
+        {
+          "url": "https://www.reuters.com/legal/government/boeing-board-meet-families-737-max-crash-victims-wednesday-2026-12-15/",
+          "title": "Boeing board to meet families of 737 MAX crash victims on Wednesday",
+          "summary": "",
+          "publishedUtc": "2026-12-15T22:58Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "ac7ba28c632a283d8e77212e": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/airlines-airports-warn-eu-border-delays-missed-flights-over-new-entry-system-2026-12-17"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T13:46Z",
+      "title": "Airlines, airports warn EU of border delays, missed flights over new entry system"
     }
   }
 }
