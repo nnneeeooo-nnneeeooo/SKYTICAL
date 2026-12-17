@@ -21657,12 +21657,12 @@
         "https://simpleflying.com/5-reasons-budget-airlines-struggle-fly-across-atlantic"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T20:52Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-17T03:35Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T02:52Z",
+      "nextRetryUtc": "2026-12-17T09:35Z",
       "title": "5 Reasons Why Budget Airlines Struggle To Fly Across The Atlantic",
       "items": [
         {
@@ -21680,12 +21680,12 @@
         "https://simpleflying.com/american-delta-11-others-ditch-23-us-europe-routes-for-summer-2027"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-16T20:52Z",
+      "updatedUtc": "2026-12-17T03:35Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T02:52Z",
+      "nextRetryUtc": "2026-12-17T09:35Z",
       "title": "American, Delta & 11 Others Ditch 23 US-Europe Routes For Summer 2027 [Full List]",
       "items": [
         {
@@ -21695,93 +21695,6 @@
           "publishedUtc": "2026-12-16T20:01Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "2dff0bff364e745b80c97a8c": {
-      "sourceUrls": [
-        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-        "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
-        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
-        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
-        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
-        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T14:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T18:10Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-16T18:48Z"
-        }
-      ],
-      "updatedUtc": "2026-12-16T21:46Z",
-      "nextRetryUtc": "2026-12-17T03:46Z",
-      "failureClass": "source_insufficient",
-      "title": "A-82-063 - Accident Data - NTSB",
-      "items": [
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
-          "title": "A-82-063 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
-          "title": "R 26-25 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-16T19:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
-          "title": "I-99-002 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026",
-          "title": "R-26-26 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-16T19:06Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
-          "title": "H-89-027 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-13T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
-        },
-        {
-          "url": "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
-          "title": "M-98-024 - Accident Data - NTSB",
-          "summary": "",
-          "publishedUtc": "2026-12-16T08:00Z",
-          "source": "NTSB",
-          "sourceKey": "ntsb"
         }
       ]
     },
@@ -22269,6 +22182,113 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "2dff0bff364e745b80c97a8c": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+        "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+        "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+        "https://data.ntsb.gov/carol-main-public/sr-details/M-98-024",
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-023",
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T18:10Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T18:48Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-17T03:35Z",
+      "nextRetryUtc": "2026-12-17T09:35Z",
+      "failureClass": "source_insufficient",
+      "title": "R-26-23 - Accident Data - NTSB",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-023",
+          "title": "R-26-23 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-82-063",
+          "title": "A-82-063 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/I-99-002",
+          "title": "I-99-002 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-025",
+          "title": "R 26-25 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-26-026",
+          "title": "R-26-26 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:06Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-89-027",
+          "title": "H-89-027 - Accident Data - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-13T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "cbeda35f86a1ed9d1c7f077a": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612170081.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-17T03:35Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T05:35Z",
+      "title": "台灣隊長陳傑憲 任星宇航空高雄航線大使"
     }
   }
 }
