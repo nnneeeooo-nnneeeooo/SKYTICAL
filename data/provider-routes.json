@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T04:46Z",
-      "checkedUtc": "2026-12-16T22:46Z",
+      "untilUtc": "2026-12-17T10:47Z",
+      "checkedUtc": "2026-12-17T04:47Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=178 content characters, en=65 words, paragraphs=2/2)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T04:46Z",
-      "checkedUtc": "2026-12-16T22:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=120 content characters, en=54 words, paragraphs=3/3)",
+      "untilUtc": "2026-12-17T10:47Z",
+      "checkedUtc": "2026-12-17T04:47Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "verified",
-      "checkedUtc": "2026-12-17T03:46Z",
       "untilUtc": "2026-12-18T03:46Z",
+      "checkedUtc": "2026-12-17T03:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T04:46Z",
-      "checkedUtc": "2026-12-16T22:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=147 content characters, en=66 words, paragraphs=3/3)",
+      "untilUtc": "2026-12-17T10:47Z",
+      "checkedUtc": "2026-12-17T04:47Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T04:46Z",
-      "checkedUtc": "2026-12-16T22:46Z",
+      "checkedUtc": "2026-12-17T04:47Z",
+      "untilUtc": "2026-12-17T10:47Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
