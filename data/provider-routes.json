@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-17T03:35Z",
       "untilUtc": "2026-12-17T09:35Z",
+      "checkedUtc": "2026-12-17T03:35Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -84,17 +84,17 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T02:32Z",
-      "checkedUtc": "2026-12-16T20:32Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-17T04:36Z",
+      "checkedUtc": "2026-12-17T03:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T00:04Z",
-      "checkedUtc": "2026-12-16T23:14Z",
+      "untilUtc": "2026-12-17T04:36Z",
+      "checkedUtc": "2026-12-17T03:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -119,13 +119,13 @@
       "schemaMode": null
     },
     "gemini:gemma-4-31b-it": {
-      "status": "waiting",
-      "untilUtc": "2026-12-17T00:04Z",
-      "checkedUtc": "2026-12-16T23:14Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-17T03:46Z",
+      "untilUtc": "2026-12-18T03:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "verified",
