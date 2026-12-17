@@ -129,8 +129,8 @@
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-17T21:07Z",
       "untilUtc": "2026-12-18T03:07Z",
+      "checkedUtc": "2026-12-17T21:07Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T19:46Z",
-      "checkedUtc": "2026-12-17T13:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "checkedUtc": "2026-12-17T21:32Z",
+      "untilUtc": "2026-12-17T22:22Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },

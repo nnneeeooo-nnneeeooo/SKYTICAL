@@ -22349,8 +22349,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "ready",
@@ -22383,8 +22383,60 @@
           "updatedUtc": "2026-12-16T23:14Z"
         }
       ],
-      "updatedUtc": "2026-12-17T12:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-17T21:32Z",
+      "nextRetryUtc": "2026-12-18T03:32Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Frelated%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:52Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fevents%2Fea990%2Fdocket%2FEx%5F3A%5FattI%2Epdf",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-14T22:38Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2F%5Flayouts%2F15%2FNTSBPublicWeb%2F%5Fimports%2Fjquery%5Fui%2Fimages%2Fui%2Dicons%5F444444%5F256x240%2Epng",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-15T20:52Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fnews%2Fevents%2FDocuments%2Fminneapolis%5Fmn%2D3%5FConstruction%5FActivity%2Epdf",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:37Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FVacancies%2Flisting%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-14T23:06Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FNewsEvents%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-17T00:09Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "4c021f4b6d9c8e8c007a4c97": {
       "sourceUrls": [
@@ -22611,13 +22663,23 @@
         "https://simpleflying.com/how-many-717s-boeing-build-ending-production-2006"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T18:07Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-17T21:32Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T20:07Z",
-      "title": "How Many 717s Did Boeing Build Before Ending Production In 2006?"
+      "nextRetryUtc": "2026-12-18T03:32Z",
+      "title": "How Many 717s Did Boeing Build Before Ending Production In 2006?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-many-717s-boeing-build-ending-production-2006/",
+          "title": "How Many 717s Did Boeing Build Before Ending Production In 2006?",
+          "summary": "Boeing built 156 717s before ending production in 2006. Discover the jet's MD-95 origins, final deliveries and remaining operators.",
+          "publishedUtc": "2026-12-17T18:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "2b2c304e5bfdb575bd507a91": {
       "sourceUrls": [
@@ -22647,13 +22709,23 @@
         "https://simpleflying.com/air-canada-airbus-a350-1000-unlocks-routes-boeing-777-300er-could-never-fly-nonstop"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T18:19Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-17T21:32Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T20:19Z",
-      "title": "Air Canada's New Airbus A350-1000 Unlocks Routes Its Boeing 777-300ER Could Never Fly Nonstop"
+      "nextRetryUtc": "2026-12-18T03:32Z",
+      "title": "Air Canada's New Airbus A350-1000 Unlocks Routes Its Boeing 777-300ER Could Never Fly Nonstop",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-airbus-a350-1000-unlocks-routes-boeing-777-300er-could-never-fly-nonstop/",
+          "title": "Air Canada's New Airbus A350-1000 Unlocks Routes Its Boeing 777-300ER Could Never Fly Nonstop",
+          "summary": "The jet promises to break the barriers of ultra-long-haul flight, opening up new routes and transforming the passenger experience.",
+          "publishedUtc": "2026-12-17T17:39Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "72b51b201532697e62103b1a": {
       "sourceUrls": [
@@ -22861,6 +22933,52 @@
           "publishedUtc": "2026-12-17T17:05Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "9db6fa083e48fb3b02eb5a20": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/india/indias-adani-talks-with-indigo-co-founder-gangwal-over-airline-venture-sources-2026-12-17"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T21:32Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T03:32Z",
+      "title": "EXCLUSIVE: India's Adani in talks with IndiGo co-founder Gangwal over airline venture, sources say",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/india/indias-adani-talks-with-indigo-co-founder-gangwal-over-airline-venture-sources-2026-12-17/",
+          "title": "EXCLUSIVE: India's Adani in talks with IndiGo co-founder Gangwal over airline venture, sources say",
+          "summary": "",
+          "publishedUtc": "2026-12-17T13:38Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "c4115f5976949020e9cfbbed": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/A-83-013"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T21:32Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T03:32Z",
+      "title": "the ntsb recommends that the federal aviation administration: review all low level wind shear ...",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/A-83-013",
+          "title": "the ntsb recommends that the federal aviation administration: review all low level wind shear ...",
+          "summary": "",
+          "publishedUtc": "2026-12-17T00:37Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
