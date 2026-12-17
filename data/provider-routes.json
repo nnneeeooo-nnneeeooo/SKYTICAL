@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T01:46Z",
-      "checkedUtc": "2026-12-16T19:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "checkedUtc": "2026-12-17T02:12Z",
+      "untilUtc": "2026-12-17T03:02Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-17T01:46Z",
       "untilUtc": "2026-12-17T02:36Z",
+      "checkedUtc": "2026-12-17T01:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 4,
