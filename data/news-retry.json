@@ -22306,12 +22306,12 @@
         "https://www.reuters.com/legal/government/boeing-board-meet-families-737-max-crash-victims-wednesday-2026-12-15"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T11:46Z",
+      "updatedUtc": "2026-12-17T18:07Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T17:46Z",
+      "nextRetryUtc": "2026-12-18T00:07Z",
       "title": "Boeing board to meet families of 737 MAX crash victims on Wednesday",
       "items": [
         {
@@ -22548,12 +22548,12 @@
         "https://www.aerotime.aero/articles/philippine-airlines-returns-to-india-launching-nonstop-delhi-and-mumbai-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T14:46Z",
+      "updatedUtc": "2026-12-17T18:07Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T16:46Z",
+      "nextRetryUtc": "2026-12-18T00:07Z",
       "title": "Philippine Airlines returns to India, launching nonstop Delhi and Mumbai flights"
     },
     "07b4529dc94e81737707e745": {
@@ -22568,19 +22568,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-17T16:46Z",
       "title": "German Armed Forces awards contract to Airbus for space-based missile detection…"
-    },
-    "5fcdb386d2322a60e0eb2a09": {
-      "sourceUrls": [
-        "https://boeing.mediaroom.com/2026-12-17-UPS-Orders-20-Boeing-777-and-777-8-Freighters"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-17T14:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-17T16:46Z",
-      "title": "UPS Orders 20 Boeing 777 and 777-8 Freighters"
     },
     "e92f43b8103121e808368d82": {
       "sourceUrls": [
@@ -22680,6 +22667,54 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-17T18:46Z",
       "title": "Vertical and ITA to explore electric and hybrid-electric eVTOL options in Italy"
+    },
+    "5fcdb386d2322a60e0eb2a09": {
+      "sourceUrls": [
+        "https://boeing.mediaroom.com/2026-12-17-UPS-Orders-20-Boeing-777-and-777-8-Freighters",
+        "https://simpleflying.com/ups-boeing-777x-order"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-17T14:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-17T18:07Z",
+      "nextRetryUtc": "2026-12-17T20:07Z",
+      "failureClass": "content_validation",
+      "title": "Boeing Secures 2nd US 777X Order As UPS Commits To 12 777-8s"
+    },
+    "c0363b2e3b6a825c3b9bc3e3": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/romanian-f16-shoots-down-balloon",
+        "https://www.aerotime.aero/articles/romanian-f-16-shoots-down-weather-balloon"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T18:07Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T20:07Z",
+      "title": "Romanian F-16 shoots down weather balloon after it crosses nearly entire country"
+    },
+    "63565d4cdf76df8228f87085": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-many-717s-boeing-build-ending-production-2006"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T18:07Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T20:07Z",
+      "title": "How Many 717s Did Boeing Build Before Ending Production In 2006?"
     }
   }
 }
