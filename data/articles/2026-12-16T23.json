@@ -156,7 +156,7 @@
       },
       "sourceImageCandidates": [],
       "zh": {
-        "title": "羅馬尼亞國防部：軍方擊落高空氣球裝置",
+        "title": "羅馬尼亞空軍 F-16 擊落高空氣球裝置",
         "summary": "國防部稱飛行員辨識出高空氣球裝置，未確認其是否為氣象用途。",
         "body": [
           "羅馬尼亞國防部 12 月 16 日說明，軍方前一晚在梅赫丁茨縣處置並擊落一具高空氣球裝置。國防部指出，飛行員攔查後將不明物辨識為高空氣球裝置，公告未將它確認為氣象氣球。",
@@ -164,7 +164,7 @@
         ]
       },
       "en": {
-        "title": "Romania says it downed a high-altitude balloon device",
+        "title": "Romanian Air Force F-16 downs high-altitude balloon device",
         "summary": "Romania’s defence ministry identified a high-altitude balloon device but did not establish whether it was used for weather observation.",
         "body": [
           "Romania’s Ministry of National Defence said on December 16 that it had downed a high-altitude balloon device in Mehedinți County the previous evening. The ministry said pilots identified the initially unknown object as a high-altitude aerostatic device and did not confirm it was a weather balloon.",
@@ -202,8 +202,19 @@
       ],
       "riskFlags": [],
       "eventStatus": "confirmed",
-      "entities": {},
-      "entityEvidence": [],
+      "entities": {
+        "aircraft_models": [
+          "F-16"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "aircraft_models",
+          "value": "F-16",
+          "sourceQuote": "Two Romanian Air Force F-16 aircraft",
+          "sourceUrl": "https://english.mapn.ro/cpresa/6928_Press-Release"
+        }
+      ],
       "evidenceVersion": 2,
       "updatedUtc": "2026-12-17T02:05:38Z",
       "images": [
