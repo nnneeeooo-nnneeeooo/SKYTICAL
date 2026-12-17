@@ -22639,7 +22639,7 @@
         "https://bombardier.com/en/media/news/bombardier-defense-announces-order-six-global-8000-aircraft-lufthansa-technik-service",
         "https://www.aerotime.aero/articles/germany-bombardier-global-8000-government-fleet"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "status": "waiting",
       "history": [
@@ -22650,23 +22650,10 @@
           "updatedUtc": "2026-12-17T15:46Z"
         }
       ],
-      "updatedUtc": "2026-12-17T16:46Z",
-      "nextRetryUtc": "2026-12-17T18:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-17T18:46Z",
+      "nextRetryUtc": "2026-12-17T20:46Z",
+      "failureClass": "content_validation",
       "title": "Germany orders six Bombardier Global 8000 jets for government fleet"
-    },
-    "4cd583770be2d5e1687e237b": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/vertical-ita-airways-electric-hybrid-evtol-italy"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-17T16:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-17T18:46Z",
-      "title": "Vertical and ITA to explore electric and hybrid-electric eVTOL options in Italy"
     },
     "5fcdb386d2322a60e0eb2a09": {
       "sourceUrls": [
@@ -22764,6 +22751,52 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-17T20:19Z",
       "title": "UPS places order for 20 B777 and B777-8 freighter aircraft"
+    },
+    "1ea275a7242cf903cacf3072": {
+      "sourceUrls": [
+        "https://news.aa.com/news/news-details/2026/American-Airlines-celebrates-new-AAdvantage-Silverbird-status-with-surprise-flight-from-Dallas-Fort-Worth-to-Miami-AADV-12/default.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T00:46Z",
+      "title": "American Airlines celebrates new AAdvantage Silverbird status with surprise flight from Dallas-Fort Worth to Miami",
+      "items": [
+        {
+          "url": "https://news.aa.com/news/news-details/2026/American-Airlines-celebrates-new-AAdvantage-Silverbird-status-with-surprise-flight-from-Dallas-Fort-Worth-to-Miami-AADV-12/default.aspx",
+          "title": "American Airlines celebrates new AAdvantage Silverbird status with surprise flight from Dallas-Fort Worth to Miami",
+          "summary": "",
+          "publishedUtc": "2026-12-17T14:04Z",
+          "source": "American Airlines",
+          "sourceKey": "americannews"
+        }
+      ]
+    },
+    "fb5d5b99679d79ef5d2fc4ca": {
+      "sourceUrls": [
+        "https://www.ntsb.gov/news/press-releases/Pages/nr-20261217.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T18:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T00:46Z",
+      "title": "Statement from NTSB Chairwoman Jennifer Homendy on the Passage of the ROTOR Act",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/news/press-releases/Pages/nr-20261217.aspx",
+          "title": "Statement from NTSB Chairwoman Jennifer Homendy on the Passage of the ROTOR Act",
+          "summary": "",
+          "publishedUtc": "2026-12-17T13:18Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     }
   }
 }
