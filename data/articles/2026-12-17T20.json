@@ -4,28 +4,35 @@
       "id": "a-20261217-2022-us-congress-passes-rotor-act-which-would",
       "publishedUtc": "2026-12-17T20:22Z",
       "cat": "reg",
-      "primarySource": "AeroTime",
+      "primarySource": "GovInfo：H.R. 7613 參議院修正版",
       "image": null,
-      "sourceImageCandidates": [],
       "zh": {
-        "title": "美國國會通過ROTOR法案，擬要求特定航空器2031年底前配備ADS-B In",
-        "summary": "美國國會通過航空安全法案，擬要求相關航空器2031年底前配備ADS-B In",
+        "title": "美國國會通過ROTOR法案，擬要求適用航空器於2031年底前配備ADS-B In",
+        "summary": "法案通過國會，尚非生效規定；部分已持適航證的航空器可申請延後整合設備。",
         "body": [
-          "美國國會通過ROTOR法案，擬要求在ADS-B Out規定適用的空域運作的航空器，於2031年底前配備ADS-B In。眾議院於2026年12月16日以413票對9票通過該案；法案現送交美國總統 Donald Trump 簽署。",
-          "依該法案，最大認證起飛重量超過12,500磅的渦輪動力民用固定翼航空器，以及須配備交通警示與防撞系統（TCAS）的航空器，均須整合ADS-B In系統。多數輕型航空器所有人可使用符合美國聯邦航空總署（FAA）性能標準的攜帶式ADS-B接收器與顯示器，以符合規定。",
-          "法案若生效，FAA須於生效後一年內提出ADS-B In要求的規則草案，並於28個月內發布最終規則。"
+          "美國眾議院於12月16日以413票對9票同意H.R. 7613的參議院修正案，ROTOR法案完成國會表決，仍須完成總統簽署等成法程序。",
+          "法案要求美國聯邦航空總署（FAA）擬定規則，適用既有ADS-B Out要求的航空器原則上須於2031年底前配備能提供交通提示與聲響警報的ADS-B In。指定機型須使用整合式系統；其他適用機型可使用符合FAA要求的攜帶式接收器與顯示器。部分已持適航證、須加裝整合式設備的航空器可申請延期，最長兩年。",
+          "若法案成法，FAA須於一年內提出規則草案，並於28個月內發布最終規則。"
         ]
       },
       "en": {
-        "title": "US Congress Passes ROTOR Act, Which Would Require Covered Aircraft to Carry ADS-B In by End of 2031",
-        "summary": "US Congress passes ROTOR Act, which would require covered aircraft to carry ADS-B In by year-end 2031.",
+        "title": "US Congress passes ROTOR Act with a proposed 2031 ADS-B In deadline",
+        "summary": "The bill is not yet law. Some existing aircraft subject to the integrated-system requirement could apply for a retrofit extension.",
         "body": [
-          "The US Congress passed the Rotorcraft Operations Transparency and Oversight Reform (ROTOR) Act, which would require aircraft operating in airspace where ADS-B Out is mandatory to carry ADS-B In by the end of 2031. The House approved the bill 413-9 on December 16, 2026. The bill now goes to President Donald Trump for his signature.",
-          "Under the bill, turbine-powered civil fixed-wing aircraft with a maximum certified takeoff weight above 12,500 pounds, as well as aircraft required to carry traffic alert and collision avoidance systems (TCAS), would need integrated ADS-B In systems. Most light aircraft owners could comply using portable ADS-B receivers and displays meeting Federal Aviation Administration (FAA) performance standards.",
-          "The FAA would have one year from enactment to issue a proposed rule on ADS-B In requirements and 28 months to publish a final rule."
+          "The US House voted 413–9 on December 16 to concur in the Senate amendment to H.R. 7613, completing congressional passage of the ROTOR Act. It still awaits enactment.",
+          "The bill directs the Federal Aviation Administration (FAA) to require aircraft subject to existing ADS-B Out rules to carry ADS-B In with traffic advisories and aural alerts generally by the end of 2031. Selected aircraft would need integrated systems; other covered aircraft could use portable receivers and displays meeting FAA standards. Eligible existing aircraft subject to the integrated-system requirement could apply for up to two additional years.",
+          "If enacted, the bill gives the FAA one year to propose the rule and 28 months to publish the final rule."
         ]
       },
       "sources": [
+        {
+          "name": "美國眾議院軍事委員會",
+          "url": "https://armedservices.house.gov/news/documentsingle.aspx?DocumentID=6794"
+        },
+        {
+          "name": "GovInfo：H.R. 7613 參議院修正版",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/xhtml/BILLS-119hr7613eas.html"
+        },
         {
           "name": "AeroTime — US Congress passes landmark safety bill requiring ADS-B In…",
           "url": "https://www.aerotime.aero/articles/us-congress-passes-rotor-act-ads-b-in-mandate"
@@ -88,6 +95,24 @@
           "evidenceScope": "source",
           "archiveEventId": null,
           "archiveContext": false
+        },
+        {
+          "factId": "F7",
+          "claim": "The FAA may approve an eligible retrofit extension of up to two years.",
+          "sourceQuote": "not to exceed a total period of 2 years after the deadline",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/xhtml/BILLS-119hr7613eas.html",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F8",
+          "claim": "The ADS-B In requirement includes aural traffic alerts.",
+          "sourceQuote": "aural traffic alerts not later than December 31, 2031",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/xhtml/BILLS-119hr7613eas.html",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
         }
       ],
       "riskFlags": [
@@ -146,7 +171,15 @@
           "sourceQuote": "Ronald Reagan Washington National Airport (DCA)",
           "sourceUrl": "https://www.aerotime.aero/articles/us-congress-passes-rotor-act-ads-b-in-mandate"
         }
-      ]
+      ],
+      "images": [],
+      "editorialImageLocked": true,
+      "updatedUtc": "2026-12-17T22:00:44Z",
+      "editorialRevision": {
+        "writer": "editorial:Copilot (ChatGPT)",
+        "previousWriter": "openai:gpt-6-luna",
+        "checkedUtc": "2026-12-17T22:00:44Z"
+      }
     },
     {
       "id": "a-20261217-2022-ups-orders-20-boeing-freighters-includin",
