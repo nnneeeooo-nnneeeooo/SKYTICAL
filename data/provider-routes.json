@@ -39,19 +39,19 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T09:35Z",
-      "checkedUtc": "2026-12-17T03:35Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-17T11:27Z",
+      "checkedUtc": "2026-12-17T10:37Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T08:51Z",
-      "checkedUtc": "2026-12-17T02:51Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-17T11:27Z",
+      "checkedUtc": "2026-12-17T10:37Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "waiting",
-      "untilUtc": "2026-12-17T04:36Z",
-      "checkedUtc": "2026-12-17T03:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-17T10:37Z",
+      "untilUtc": "2026-12-18T10:37Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-17T09:46Z",
       "untilUtc": "2026-12-17T15:46Z",
+      "checkedUtc": "2026-12-17T09:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief body does not meet brief contract (zh=275 content characters, en=51 words, paragraphs=2/2)",
       "probeVersion": 3,

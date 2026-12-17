@@ -21247,29 +21247,6 @@
         }
       ]
     },
-    "f915883956161e1f8d5d66b5": {
-      "sourceUrls": [
-        "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12/default.aspx"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-16T14:08Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-16T20:08Z",
-      "title": "American Airlines launches AAdvantage Silverbird tier, creating an easy path to status and rewards",
-      "items": [
-        {
-          "url": "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12/default.aspx",
-          "title": "American Airlines launches AAdvantage Silverbird tier, creating an easy path to status and rewards",
-          "summary": "",
-          "publishedUtc": "2026-12-16T13:34Z",
-          "source": "American Airlines",
-          "sourceKey": "americannews"
-        }
-      ]
-    },
     "95a8abb710c6fdb3e5706ee9": {
       "sourceUrls": [
         "https://www.asahi.co.jp/webnews/pages/ann_000554901.html"
@@ -21511,12 +21488,12 @@
         "https://simpleflying.com/qatar-airways-first-airbus-a321neo-business-class"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-17T02:51Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-17T10:37Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T08:51Z",
+      "nextRetryUtc": "2026-12-18T10:37Z",
       "title": "Qatar Airways Finally Receives Its 1st Airbus A321neo With Lie-Flat Business Class, 6 Years Late",
       "items": [
         {
@@ -21996,12 +21973,12 @@
         "https://simpleflying.com/6-airlines-with-the-worlds-most-superior-business-class-dining-in-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T02:51Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-17T10:37Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T08:51Z",
+      "nextRetryUtc": "2026-12-17T16:37Z",
       "title": "6 Airlines With The World's Most Superior Business Class Dining In 2026",
       "items": [
         {
@@ -22522,6 +22499,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-17T11:46Z",
       "title": "France explains why US spy plane was turned away from its airspace"
+    },
+    "f915883956161e1f8d5d66b5": {
+      "sourceUrls": [
+        "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12",
+        "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12/default.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-16T14:08Z"
+        }
+      ],
+      "updatedUtc": "2026-12-17T10:37Z",
+      "nextRetryUtc": null
+    },
+    "65140f9a90dfa173326e8dde": {
+      "sourceUrls": [
+        "https://simpleflying.com/15-years-boeing-787-dreamliner-has-completely-changed-long-haul-flight"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T10:37Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T12:37Z",
+      "title": "After 15 Years, The Boeing 787 Dreamliner Has Completely Changed Long-Haul Travel"
+    },
+    "2a1fe970cca5ce4d97de6b43": {
+      "sourceUrls": [
+        "https://simpleflying.com/big-apple-largest-airport-nearly-20-billion-price-tag-rebuild-almost-every-terminal"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T10:37Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T12:37Z",
+      "title": "The Big Apple's Largest Airport's Nearly $20 Billion Price Tag To Rebuild Almost Every Terminal"
+    },
+    "e77948f89905d3728a5c9754": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/world-at-work/kenya-aviation-workers-threaten-strike-december-23-2026-12-17"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T10:37Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-17T12:37Z",
+      "title": "Kenya aviation workers threaten strike from December 23"
     }
   }
 }
