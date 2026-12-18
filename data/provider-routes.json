@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-18T01:02Z",
       "untilUtc": "2026-12-18T07:02Z",
+      "checkedUtc": "2026-12-18T01:02Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T22:22Z",
-      "checkedUtc": "2026-12-17T21:32Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-18T01:56Z",
+      "untilUtc": "2026-12-18T07:56Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
