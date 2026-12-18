@@ -21881,8 +21881,8 @@
         "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -21897,8 +21897,20 @@
           "updatedUtc": "2026-12-15T02:46Z"
         }
       ],
-      "updatedUtc": "2026-12-17T06:45Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-18T00:13Z",
+      "nextRetryUtc": "2026-12-18T06:13Z",
+      "failureClass": "source_insufficient",
+      "title": "大分空港離陸の小型機墜落、愛媛・伊方町沖で引き揚げ作業開始 乗員3人のうち2人は全日空グループ（OBS大分放送）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/e6ae20e4a80cfb3d46032561a8407c12fd2f1939",
+          "title": "大分空港離陸の小型機墜落、愛媛・伊方町沖で引き揚げ作業開始 乗員3人のうち2人は全日空グループ（OBS大分放送）",
+          "summary": "",
+          "publishedUtc": "2026-12-17T02:38Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "26c0ce0b26d15cccd193708c": {
       "sourceUrls": [
@@ -22241,12 +22253,12 @@
         "https://www.reuters.com/legal/government/boeing-board-meet-families-737-max-crash-victims-wednesday-2026-12-15"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-17T18:07Z",
+      "updatedUtc": "2026-12-18T00:13Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-18T00:07Z",
+      "nextRetryUtc": "2026-12-18T06:13Z",
       "title": "Boeing board to meet families of 737 MAX crash victims on Wednesday",
       "items": [
         {
@@ -22977,12 +22989,12 @@
         "https://www.aerotime.aero/articles/ntsb-florida-learjet-crash-50000-fpm-descent"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-17T21:47Z",
+      "updatedUtc": "2026-12-18T00:13Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T23:47Z",
+      "nextRetryUtc": "2026-12-18T06:13Z",
       "title": "NTSB: Learjet 60 descended at more than 50,000 fpm before fatal Florida crash"
     },
     "c58c43481b0c034b3170a24f": {
@@ -23120,6 +23132,29 @@
           "publishedUtc": "2026-12-17T03:45Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "f7528e3baf3f4ba39be16270": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/5d7453ae78a2d759b19933d20b37de53fb3717a8"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-18T00:13Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T06:13Z",
+      "title": "墜落小型航空機の引き揚げ作業開始 伊方町の佐田岬沖の海底６６メートル 機体に乗員３人【愛媛】（テレビ愛媛）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/5d7453ae78a2d759b19933d20b37de53fb3717a8",
+          "title": "墜落小型航空機の引き揚げ作業開始 伊方町の佐田岬沖の海底６６メートル 機体に乗員３人【愛媛】（テレビ愛媛）",
+          "summary": "",
+          "publishedUtc": "2026-12-17T01:36Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
