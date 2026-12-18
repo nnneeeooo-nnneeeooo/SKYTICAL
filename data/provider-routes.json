@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T13:46Z",
-      "checkedUtc": "2026-12-18T07:46Z",
+      "untilUtc": "2026-12-18T21:46Z",
+      "checkedUtc": "2026-12-18T15:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T13:46Z",
-      "checkedUtc": "2026-12-18T07:46Z",
+      "untilUtc": "2026-12-18T21:46Z",
+      "checkedUtc": "2026-12-18T15:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=135 content characters, en=54 words, paragraphs=3/3)",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=137 content characters, en=62 words, paragraphs=3/3)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,10 +84,10 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T09:37Z",
-      "checkedUtc": "2026-12-18T08:47Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-18T15:46Z",
+      "untilUtc": "2026-12-18T16:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T13:46Z",
-      "checkedUtc": "2026-12-18T07:46Z",
+      "untilUtc": "2026-12-18T21:46Z",
+      "checkedUtc": "2026-12-18T15:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "diagnostic": "F2 claim adds high-risk atom '2026' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T13:46Z",
-      "checkedUtc": "2026-12-18T07:46Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-18T21:46Z",
+      "checkedUtc": "2026-12-18T15:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "entity lacks verified evidence: event_dates='2026-10-08'",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-18T14:46Z",
       "untilUtc": "2026-12-18T15:36Z",
+      "checkedUtc": "2026-12-18T14:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
