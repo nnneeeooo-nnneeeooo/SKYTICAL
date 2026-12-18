@@ -23976,12 +23976,12 @@
         "https://www.aerotime.aero/articles/faa-laguardia-air-traffic-controllers-suspended"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-18T18:12Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-18T22:14Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-18T20:12Z",
+      "nextRetryUtc": "2026-12-19T00:14Z",
       "title": "FAA’s bid to fire LaGuardia controllers ends in 30-day suspensions instead"
     },
     "b2c673bd4b9e9bcc6d73c466": {
@@ -24058,13 +24058,23 @@
         "https://simpleflying.com/american-airlines-wont-fly-these-9-international-routes-2027"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-18T19:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-18T22:14Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-18T21:46Z",
-      "title": "All Gone: American Airlines Won't Fly These 9 International Routes in 2027"
+      "nextRetryUtc": "2026-12-19T04:14Z",
+      "title": "All Gone: American Airlines Won't Fly These 9 International Routes in 2027",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-wont-fly-these-9-international-routes-2027/",
+          "title": "All Gone: American Airlines Won't Fly These 9 International Routes in 2027",
+          "summary": "Aircraft are shifting to higher-yield routes, as seasonal demand and rival capacity factor into several network decisions.",
+          "publishedUtc": "2026-12-18T18:54Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "b8e4b93db20d5298c6500e55": {
       "sourceUrls": [
@@ -24168,8 +24178,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -24202,8 +24212,52 @@
           "updatedUtc": "2026-12-18T04:08Z"
         }
       ],
-      "updatedUtc": "2026-12-18T21:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-18T22:14Z",
+      "nextRetryUtc": "2026-12-19T04:14Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Frelated%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:52Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Finvestigations%2FDocuments%2FDCA26MA024%20Investigative%20Update%2Epdf%2F",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T22:34Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Faviationquery%2Fbrief%2Easpx%3Fev%25255Fid%3D38466%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-18T18:38Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D34507%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-17T22:30Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Fnews%2Fevents%2FDocuments%2Fminneapolis%5Fmn%2D3%5FConstruction%5FActivity%2Epdf",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T19:37Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "4a0b53f638f200874fd7cd16": {
       "sourceUrls": [
