@@ -21447,29 +21447,6 @@
         }
       ]
     },
-    "00d6bd472877cc7ad41054d6": {
-      "sourceUrls": [
-        "https://simpleflying.com/united-bombardier-crj550-emergency-lands-newark-ice-build-up-16000-feet"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-17T04:47Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-17T10:47Z",
-      "title": "United Express Bombardier CRJ550 Emergency Lands In Newark Due To Ice Build-Up At 16,000 Feet",
-      "items": [
-        {
-          "url": "https://simpleflying.com/united-bombardier-crj550-emergency-lands-newark-ice-build-up-16000-feet/",
-          "title": "United Express Bombardier CRJ550 Emergency Lands In Newark Due To Ice Build-Up At 16,000 Feet",
-          "summary": "The Washington-bound regional jet returned to Newark after its pilots reported heavy icing and a wing anti-icing system malfunction.",
-          "publishedUtc": "2026-12-16T22:04Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "be1e954a57ef5e5cb47c9525": {
       "sourceUrls": [
         "https://data.ntsb.gov/carol-main-public/sr-details/A-90-143"
@@ -22585,8 +22562,8 @@
         "https://news.yahoo.co.jp/articles/ab84da0fb123664dc52093567f2abe9af11fbc64"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -22595,8 +22572,20 @@
           "updatedUtc": "2026-12-17T07:46Z"
         }
       ],
-      "updatedUtc": "2026-12-17T15:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-17T23:46Z",
+      "nextRetryUtc": "2026-12-18T05:46Z",
+      "failureClass": "source_insufficient",
+      "title": "愛媛県沖で墜落した小型機 機体内から乗員3人救出 心肺停止の状態 18日機体引き揚げへ 大分（TOSテレビ大分）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/ab84da0fb123664dc52093567f2abe9af11fbc64",
+          "title": "愛媛県沖で墜落した小型機 機体内から乗員3人救出 心肺停止の状態 18日機体引き揚げへ 大分（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-17T04:26Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "d4a958937c2eb39ad06b4c56": {
       "sourceUrls": [
@@ -22859,12 +22848,12 @@
         "https://simpleflying.com/how-much-airbus-a220-costs-compared-embraer-e195-e2"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-17T20:22Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-17T23:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T22:22Z",
+      "nextRetryUtc": "2026-12-18T01:46Z",
       "title": "How Much An Airbus A220 Costs Compared With The Embraer E195-E2"
     },
     "8ba6e6b33a2ee01a67be8f23": {
@@ -23085,6 +23074,52 @@
           "publishedUtc": "2026-12-17T21:55Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "f7501b09e9c0906a02ffdecd": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/china/taiwan-says-it-reached-agreement-with-china-new-airport-ensure-flight-safety-2026-12-17"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T05:46Z",
+      "title": "Taiwan says it reached agreement with China on new airport to ensure flight safety",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/china/taiwan-says-it-reached-agreement-with-china-new-airport-ensure-flight-safety-2026-12-17/",
+          "title": "Taiwan says it reached agreement with China on new airport to ensure flight safety",
+          "summary": "",
+          "publishedUtc": "2026-12-17T08:37Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "59398fb0f1ea51405a53ffc3": {
+      "sourceUrls": [
+        "https://www.reuters.com/sustainability/sustainable-finance-reporting/canadas-porter-airlines-reaches-tentative-deal-with-pilots-after-strike-notice-2026-12-17"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-17T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T05:46Z",
+      "title": "Canada's Porter Airlines reaches tentative deal with pilots after strike notice",
+      "items": [
+        {
+          "url": "https://www.reuters.com/sustainability/sustainable-finance-reporting/canadas-porter-airlines-reaches-tentative-deal-with-pilots-after-strike-notice-2026-12-17/",
+          "title": "Canada's Porter Airlines reaches tentative deal with pilots after strike notice",
+          "summary": "",
+          "publishedUtc": "2026-12-17T03:45Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
