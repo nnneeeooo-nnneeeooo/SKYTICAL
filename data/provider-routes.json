@@ -48,10 +48,10 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T23:15Z",
-      "checkedUtc": "2026-12-18T17:15Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "checkedUtc": "2026-12-18T23:22Z",
+      "untilUtc": "2026-12-19T00:12Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-18T23:14Z",
       "untilUtc": "2026-12-19T23:14Z",
+      "checkedUtc": "2026-12-18T23:14Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
