@@ -136,6 +136,141 @@
         }
       ],
       "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261218-0059-ups-orders-20-cargo-aircraft-including-e",
+      "publishedUtc": "2026-12-18T00:59Z",
+      "cat": "biz",
+      "primarySource": "AeroTime",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/b777-ups-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+        "subject": "B777",
+        "sourceCaption": "Boeing",
+        "credit": "Boeing",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "UPS訂購20架貨機，含8架B777及12架B777-8F",
+        "summary": "UPS訂購20架貨機，訂單包括8架B777及12架B777-8F。",
+        "body": [
+          "據製造商2026年12月17日的聲明，UPS已訂購20架貨機。訂單包括8架現行世代B777貨機，以及12架B777-8F貨機。",
+          "報導稱，這批飛機將協助更新UPS的貨機機隊。B777-8F是雙發動機長程飛機家族的新一代機型，預計於本十年末左右取得認證並投入服務。",
+          "B777-8F可在類似距離下承載118噸載荷。兩種機型設計上可共用貨櫃、裝載與地面支援設備及停機坪程序，這些共通性將有助於混合機隊運作。"
+        ]
+      },
+      "en": {
+        "title": "UPS orders 20 cargo aircraft, including eight B777 freighters and 12 B777-8F cargo aircraft",
+        "summary": "UPS orders 20 cargo aircraft, including eight current-generation B777s and 12 B777-8Fs.",
+        "body": [
+          "The planemaker said in a statement on December 17, 2026, that UPS had placed an order for 20 cargo aircraft. The order includes eight current-generation B777 freighters and 12 B777-8F cargo aircraft.",
+          "The report says the aircraft will help renew UPS' freighter fleet. The B777-8F is the new generation of the twin-engined, long-range aircraft family and is expected to be certified and enter service toward the end of this decade.",
+          "The B777-8F can carry a payload of 118 tons over similar distances. Both aircraft types are designed to share cargo containers, loading and ground-support equipment, and ramp procedures, which will facilitate mixed-fleet operations."
+        ]
+      },
+      "sources": [
+        {
+          "name": "AeroTime — UPS places order for 20 B777 and B777-8 freighter aircraft",
+          "url": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-17T16:09Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A planemaker statement on December 17, 2026, said UPS had placed an order for 20 cargo aircraft.",
+          "sourceQuote": "UPS has placed an order for 20 B777 – family cargo aircraft, the planemaker said in a statement on December 17, 2026.",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The order includes eight current generation B777 freighters and 12 B777-8F cargo aircraft.",
+          "sourceQuote": "The order includes eight current generation B777 freighters, as well as 12 B777-8F cargo aircraft",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "These aircraft will help renew UPS’ freighter fleet.",
+          "sourceQuote": "These aircraft will help renew UPS’ freighter fleet",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The B777-8F is expected to be certified and enter service towards the end of this decade.",
+          "sourceQuote": "12 B777-8F cargo aircraft, the new generation of the popular twin-engined long-range aircraft family, which is expected to be certified and enter service towards the end of this decade.",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "The B777-8F can carry a payload of 118 tons over similar distances.",
+          "sourceQuote": "The B777-8F can fly an even larger payload, of 118 tons over similar distances.",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Both aircraft types are designed to share cargo containers, loading and ground support equipment, and ramp procedures, which will facilitate mixed-fleet operations.",
+          "sourceQuote": "Both aircraft types have been designed to share many commonalities, such as cargo containers, loading and ground support equipment and ramp procedures, which will facilitate the operation of mixed fleets.",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "UPS"
+        ],
+        "aircraft_models": [
+          "B777",
+          "B777-8F"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "UPS",
+          "sourceQuote": "Logistics giant UPS",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B777",
+          "sourceQuote": "eight current generation B777 freighters",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B777-8F",
+          "sourceQuote": "12 B777-8F cargo aircraft",
+          "sourceUrl": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
