@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-18T03:46Z",
       "untilUtc": "2026-12-18T09:46Z",
+      "checkedUtc": "2026-12-18T03:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
@@ -237,10 +237,10 @@
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-17T12:46Z",
-      "checkedUtc": "2026-12-17T06:46Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "checkedUtc": "2026-12-18T04:08Z",
+      "untilUtc": "2026-12-18T10:08Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
