@@ -22502,29 +22502,6 @@
         }
       ]
     },
-    "dc5474cc3f74607a5124fc51": {
-      "sourceUrls": [
-        "https://simpleflying.com/air-canada-airbus-a350-1000-unlocks-routes-boeing-777-300er-could-never-fly-nonstop"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-17T21:32Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-18T03:32Z",
-      "title": "Air Canada's New Airbus A350-1000 Unlocks Routes Its Boeing 777-300ER Could Never Fly Nonstop",
-      "items": [
-        {
-          "url": "https://simpleflying.com/air-canada-airbus-a350-1000-unlocks-routes-boeing-777-300er-could-never-fly-nonstop/",
-          "title": "Air Canada's New Airbus A350-1000 Unlocks Routes Its Boeing 777-300ER Could Never Fly Nonstop",
-          "summary": "The jet promises to break the barriers of ultra-long-haul flight, opening up new routes and transforming the passenger experience.",
-          "publishedUtc": "2026-12-17T17:39Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "1ea275a7242cf903cacf3072": {
       "sourceUrls": [
         "https://news.aa.com/news/news-details/2026/American-Airlines-celebrates-new-AAdvantage-Silverbird-status-with-surprise-flight-from-Dallas-Fort-Worth-to-Miami-AADV-12/default.aspx"
@@ -23506,8 +23483,8 @@
         "https://news.yahoo.co.jp/articles/cf63379e2c81869584de4983f8be1173918180db"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -23522,8 +23499,28 @@
           "updatedUtc": "2026-12-17T23:46Z"
         }
       ],
-      "updatedUtc": "2026-12-18T05:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-18T06:03Z",
+      "nextRetryUtc": "2026-12-18T12:03Z",
+      "failureClass": "source_insufficient",
+      "title": "【速報】愛媛県沖で墜落した小型機 機体内から救出の乗員3人全員の死亡確認 大分（TOSテレビ大分）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/cf63379e2c81869584de4983f8be1173918180db",
+          "title": "【速報】愛媛県沖で墜落した小型機 機体内から救出の乗員3人全員の死亡確認 大分（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-17T11:04Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/ab84da0fb123664dc52093567f2abe9af11fbc64",
+          "title": "愛媛県沖で墜落した小型機 機体内から乗員3人救出 心肺停止の状態 18日機体引き揚げへ 大分（TOSテレビ大分）",
+          "summary": "",
+          "publishedUtc": "2026-12-17T04:26Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "be058deae912810957ebeab9": {
       "sourceUrls": [
@@ -23593,6 +23590,34 @@
           "sourceKey": "mndnews"
         }
       ]
+    },
+    "343b3dcf3e7913360db4384c": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59470",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59472",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2613&lang=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-18T06:03Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T08:03Z",
+      "title": "因應廈門翔安機場啟用，為確保飛航安全，我方業與中方就航管協調工作機制達成協議"
+    },
+    "ee53c4d5a4237c062f07d9b4": {
+      "sourceUrls": [
+        "https://simpleflying.com/8-year-long-secret-laguardia-transformed-most-hated-one-of-americas-best-airports"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-18T06:03Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T08:03Z",
+      "title": "The 8-Year-Long Secret To How LaGuardia Transformed From The Most Hated To One Of America's Best Airports"
     }
   }
 }
