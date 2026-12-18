@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-18T08:47Z",
       "untilUtc": "2026-12-18T09:37Z",
+      "checkedUtc": "2026-12-18T08:47Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -120,10 +120,10 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T09:46Z",
-      "checkedUtc": "2026-12-18T03:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "checkedUtc": "2026-12-18T09:46Z",
+      "untilUtc": "2026-12-18T10:36Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
