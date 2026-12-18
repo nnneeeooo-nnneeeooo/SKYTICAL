@@ -22542,30 +22542,17 @@
       "nextRetryUtc": "2026-12-17T16:07Z",
       "title": "Leonardo and Babcock pitch M-346 to replace RAF and Red Arrows Hawk jets"
     },
-    "55f05c998a809ecb1ec14122": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/philippine-airlines-returns-to-india-launching-nonstop-delhi-and-mumbai-flights"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-17T18:07Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-18T00:07Z",
-      "title": "Philippine Airlines returns to India, launching nonstop Delhi and Mumbai flights"
-    },
     "07b4529dc94e81737707e745": {
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/press-releases/2026-12-german-armed-forces-awards-contract-to-airbus-for-space-based-missile-detection-satellites"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-17T14:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-18T02:08Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-17T16:46Z",
+      "nextRetryUtc": "2026-12-18T04:08Z",
       "title": "German Armed Forces awards contract to Airbus for space-based missile detection…"
     },
     "e92f43b8103121e808368d82": {
@@ -23238,6 +23225,55 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-18T03:56Z",
       "title": "正しく復唱した海保機なぜ滑走路へ 特集・羽田衝突事故JTSB報告書案"
+    },
+    "1ea3d41033f840d80e90a27a": {
+      "sourceUrls": [
+        "https://chemicaldaily.com/archives/893947"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-18T02:08Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T08:08Z",
+      "title": "ＮＲＳエアロジスティクス、羽田空港営業所を閉鎖",
+      "items": [
+        {
+          "url": "https://chemicaldaily.com/archives/893947",
+          "title": "ＮＲＳエアロジスティクス、羽田空港営業所を閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-17T20:00Z",
+          "source": "化学工業日報 電子版",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "a956e06e1117a7656e87bad0": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/lockheed-martin-begins-production-first-raaf-c130j"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-18T02:08Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T04:08Z",
+      "title": "Lockheed Martin begins production of Australia’s new 20-strong C-130J Hercules fleet News"
+    },
+    "54cb07d4a2938fcc8f82238a": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/asiana-airlines-airbus-a380s-korean-air-merger"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-18T02:08Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-18T04:08Z",
+      "title": "Asiana Airlines disappears after 38 years: What will KoreaN Air do with its Airbus A380s?"
     }
   }
 }
