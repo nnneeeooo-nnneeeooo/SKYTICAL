@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "waiting",
-      "untilUtc": "2026-12-19T13:46Z",
-      "checkedUtc": "2026-12-19T07:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "status": "verified",
+      "untilUtc": "2026-12-20T14:44Z",
+      "checkedUtc": "2026-12-19T14:44Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
-      "status": "verified",
-      "untilUtc": "2026-12-20T13:46Z",
-      "checkedUtc": "2026-12-19T13:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-19T14:53Z",
+      "untilUtc": "2026-12-19T20:53Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T14:09Z",
       "untilUtc": "2026-12-19T14:59Z",
+      "checkedUtc": "2026-12-19T14:09Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T08:36Z",
-      "checkedUtc": "2026-12-19T07:46Z",
+      "untilUtc": "2026-12-19T15:34Z",
+      "checkedUtc": "2026-12-19T14:44Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
