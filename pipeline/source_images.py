@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 
 from common import USER_AGENT, load_json
 from image_captions import clean_description, source_description, image_identity
+from image_requests import fetch
 
 
 PARSER_VERSION = 6
@@ -341,8 +342,7 @@ def lookup_source_photo(article):
     url = supported_source(article)
     if not url:
         return None
-    response = requests.get(url, timeout=(5, 15),
-                            headers={"User-Agent": USER_AGENT})
+    response = fetch(requests.get, url, timeout=(5, 15), headers={"User-Agent": USER_AGENT})
     response.raise_for_status()
     # Do not accept a redirect to a different article or publisher.
     if response.url.rstrip("/") != url.rstrip("/"):
@@ -372,7 +372,7 @@ def lookup_source_photos(article):
         if supported_source({"sources": [{"url": url}]}) != url or not url:
             continue
         try:
-            response = requests.get(url, timeout=(5, 15), headers={"User-Agent": USER_AGENT})
+            response = fetch(requests.get, url, timeout=(5, 15), headers={"User-Agent": USER_AGENT})
             response.raise_for_status()
             if response.url.rstrip("/") != url.rstrip("/"):
                 continue

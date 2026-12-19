@@ -13,6 +13,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from admin_page import editorial_article
 from common import (ARTICLES_DIR, DATA_DIR, load_json, now_utc, parse_iso,
                     save_json)
 
@@ -39,6 +40,7 @@ def _article_rows(articles_dir: Path, now):
         if not isinstance(batch, dict):
             continue
         for article in batch.get("articles") or []:
+            article = editorial_article(article, articles_dir.parent)
             if (not isinstance(article, dict) or not article.get("id") or
                     article.get("archived") is True):
                 continue

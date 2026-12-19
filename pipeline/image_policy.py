@@ -51,6 +51,8 @@ BAD_AIRCRAFT_TITLE_RE = re.compile(
 )
 
 AIRPORT_OPERATIONS_RE = re.compile(
+    r"\bairport\b.{0,65}\b(?:passengers?|traffic|controllers?|disruptions?|travelers?)\b|"
+    r"機場.{0,22}(?:客流|旅客|航管員|航班大亂)|"
     r"terminal|airport (?:rebuild|expansion|barrier|fence|security|robot)|"
     r"airport closed|airport closure|check[- ]?in|queue|queue[- ]?jump|"
     r"runway|taxiway|apron|gate|"

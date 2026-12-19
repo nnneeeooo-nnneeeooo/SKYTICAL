@@ -54,7 +54,6 @@ def verified(article, candidates, captions=None):
 def collect(article, usage=None):
     import images
     from source_images import lookup_source_photos
-    from image_policy import article_is_airport_operations, article_is_incident
     candidates = [article.get("image"), *(article.get("images") or [])]
     try:
         candidates.extend(lookup_source_photos(article))
@@ -65,15 +64,16 @@ def collect(article, usage=None):
     airport = images.find_airport(article)
     queries = []
     generic_exterior = False
-    if airport and article_is_airport_operations(article) and not (article_is_incident(article) and model):
+    if images.prefer_airport(article, airport, model):
         query, tokens, subject = airport
         queries.append((query, tokens, dict(subject=subject, require_all=True,
                                             reject_title_re=images.BAD_AIRPORT_TITLE_RE)))
     elif model:
-        query = f"{airline} {model}" if airline else f"{model} aircraft"
+        query = images.aircraft_query(article, airline, model)
         queries.append((query, [airline] if airline else [],
                         dict(subject=query.removesuffix(" aircraft"), require_all=True,
-                             prefer_landscape=True, reject_title_re=images.BAD_AIRCRAFT_TITLE_RE)))
+                             prefer_landscape=True, reject_title_re=(
+                                 images.BAD_AIRCRAFT_TITLE_RE if airline else images._BAD_AIRLINE_IMAGE_RE))))
     elif airline:
         models = images.preferred_airline_models(article, airline)
         for representative in models[:images.MAX_PROFILE_MODEL_QUERIES]:
@@ -115,9 +115,10 @@ def main():
     from roundup_images import expand_batches
     batches = expand_batches(list(images._recent_batches()))
     cache = load_json(CACHE_PATH, {})
+    covers = load_json(images.CACHE_PATH, {}).get("articles", {})
     now = now_utc()
     usage = stock_usage([a for _, _, adapter in batches for a in adapter.articles])
-    attempted = 0
+    attempted = filled = 0
     changed_batches = [False] * len(batches)
     # Schedule empty slots first across every recent batch, preserving the
     # adapter/article order within each priority class.
@@ -134,6 +135,13 @@ def main():
         try:
             if entry.get("version") == VERSION and parse_iso(entry["retryUtc"]) > now:
                 continue
+            # A negative cover lookup has already tried stock. Only a cited
+            # publisher can still expose additional captioned body pictures.
+            cover = covers.get(art_id) or {}
+            if (not article.get("image") and not article.get("images")
+                    and cover.get("status") == "none" and not images.supported_source(article)
+                    and parse_iso(cover["next_retry_utc"]) > now):
+                continue
         except (KeyError, TypeError, ValueError):
             pass
         if attempted >= JOBS_PER_RUN:
@@ -143,6 +151,7 @@ def main():
         cache[art_id] = {"version": VERSION, "checkedUtc": now.isoformat(),
                          "retryUtc": (now + timedelta(hours=24 if photos else 6)).isoformat()}
         if photos and (article.get("images") != photos or article.get("image") != photos[0]):
+            filled += not article.get("image")
             previous_usage = stock_usage([article])
             article["images"], article["image"] = photos, photos[0]
             article.pop("imageSelection", None)
@@ -154,5 +163,5 @@ def main():
             save_json(path, batch)
     if attempted:
         save_json(CACHE_PATH, cache)
-    print(f"gallery: checked {attempted} image jobs")
+    print(f"gallery: checked {attempted} image jobs; {filled} empty slot(s) filled")
     return 0

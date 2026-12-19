@@ -19,6 +19,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from admin_page import editorial_article
 from common import ARTICLES_DIR, DATA_DIR, USER_AGENT, load_json, now_utc, parse_iso, save_json
 
 CACHE_PATH = DATA_DIR / "image-captions.json"
@@ -138,6 +139,9 @@ def main(*, all_articles=False, max_lookups=MAX_LOOKUPS) -> int:
                         continue
                 except (TypeError, ValueError):
                     continue
+            if (article.get("archived") or article.get("editorialImageLocked")
+                    or editorial_article(article, ARTICLES_DIR.parent) is not article):
+                continue
             raw = article.get("image")
             pending = list(article.get("sourceImageCandidates") or [])
             if not (isinstance(raw, dict) and clean_description(raw.get("subject"))):

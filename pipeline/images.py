@@ -2,7 +2,7 @@
 
 Runs after write.py. Official airline/airport photos and captioned publisher
 photos from cited sources are checked before provisional Commons fallbacks.
-Source lookups have a separate six-request budget and retry failures after
+Source lookups have a separate bounded budget and retry failures after
 six hours within the same seven-day freshness window.
 For each remaining recent article without an image it tries,
 in order:
@@ -42,6 +42,8 @@ from urllib.parse import urljoin, urlsplit
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from admin_page import editorial_article
+from image_requests import fetch, lookup_session
 from common import (  # noqa: E402
     ARTICLES_DIR,
     DATA_DIR,
@@ -96,6 +98,9 @@ PLANESPOTTERS_URL = "https://api.planespotters.net/pub/photos/reg/{reg}"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
 _FREE_LICENSE_RE = re.compile(r"\b(cc[ -]|cc0|public domain|pd-)", re.I)
+_DOCUMENTED_LICENSE = re.compile(
+    r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/[1-4]\.0|publicdomain/zero/1\.0)"
+    r"(?:/deed(?:\.[a-zA-Z-]+)?)?/?")
 # never attach maps, logos, seals etc. as a news photo
 _BAD_TITLE_RE = re.compile(
     r"map|logo|diagram|schematic|seal|icon|flag|emblem|coat of arms|"
@@ -109,7 +114,9 @@ _BAD_TITLE_RE = re.compile(
 _BAD_AIRLINE_INTERIOR_RE = BAD_AIRLINE_INTERIOR_RE
 _BAD_AIRLINE_IMAGE_RE = re.compile(
     rf"(?:{_BAD_AIRLINE_INTERIOR_RE.pattern})|"
-    rf"(?:{BAD_AIRCRAFT_TITLE_RE.pattern})",
+    rf"(?:{BAD_AIRCRAFT_TITLE_RE.pattern})|"
+    r"\b(?:landing gear|refueling pod|warning system|wingtip|close[- ]?up|"
+    r"antenna|air deflector|drogue|loading ramp|cargo door|ceiling|tail bottom)\b",
     re.I,
 )
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -168,6 +175,15 @@ _ORG_QUERIES = (
     ("民用航空局", "交通部民用航空局", ("民用航空局", "Civil Aeronautics"),
      "交通部民用航空局"),
 )
+
+# Only explicit commercial subjects, not passing mentions of a manufacturer.
+_COMPANY_NAMES = ("Airbus", "Boeing", "Embraer", "Bombardier", "GE Aerospace",
+                  "Chapman Freeborn", "Lockheed Martin", "Rolls-Royce")
+_CARRIER_ALIASES = {
+    "Ryanair": ("瑞安航空",),
+    "UPS Airlines": ("UPS",),
+    "All Nippon Airways": ("ANA", "全日空"),
+}
 
 _airlines = [
     a for a in (load_json(ROOT / "config" / "airline_icao_codes.json", {})
@@ -295,8 +311,10 @@ def find_registration(article: dict) -> str | None:
 def _is_airline_operator(name: object) -> bool:
     """Exclude military, manufacturer and agency names from operator entities."""
     value = str(name or "").strip()
-    if not value or re.search(r"\bair\s+force\b|空軍|海軍|陸軍", value, re.I):
+    if not value or re.search(r"\bair\s+force\b|空軍|海軍|陸軍|航空自衛隊", value, re.I):
         return False
+    if value in _CARRIER_ALIASES:
+        return True
     if re.search(r"\bair(?:lines?|ways)?\b|\baviation\b|航空", value, re.I):
         return True
     if airline_visual_profile(value):
@@ -332,6 +350,9 @@ def find_airline(article: dict) -> str | None:
     def canonical(entity) -> str:
         raw = str(entity or "").strip()
         raw_low = raw.casefold()
+        for name, aliases in _CARRIER_ALIASES.items():
+            if raw in aliases:
+                return name
         for airline in _airlines:
             en = str(airline.get("airline_name_en") or "").strip()
             zh = str(airline.get("airline_name_zh_tw") or "").strip()
@@ -393,10 +414,14 @@ def find_airline(article: dict) -> str | None:
     for text in (headline, summary):
         ranked = []
         text_low = text.casefold()
+        if match := re.search(r"\bRyanair\b|瑞安航空", text, re.I):
+            ranked.append((match.start(), -7, 0, "Ryanair"))
         for index, airline in enumerate(_airlines):
             names = [str(airline.get(key) or "").strip()
                      for key in ("airline_name_en", "airline_name_zh_tw")]
             zh = names[1]
+            if zh == "日本航空" and "日本航空自衛隊" in text:
+                names.remove(zh)
             if zh in {"星宇航空", "長榮航空", "立榮航空", "華信航空"}:
                 names.append(zh[:-2])
             positions = [
@@ -414,6 +439,8 @@ def find_airline(article: dict) -> str | None:
 def _aircraft_types_in_text(text: str, models=()) -> list[str]:
     """Return distinct aircraft types in textual order, preserving variants."""
     candidates = []
+    for hit in re.finditer(r"(?<![A-Za-z0-9])(?:C-390|KC-130H|DA42(?:NG)?)(?![A-Za-z0-9])", text, re.I):
+        candidates.append((hit.start(), -len(hit.group()), hit.group().upper()))
     for value in list(models) + list(_types.values()) + list(_types):
         value = str(value or "").strip()
         if not value or value.lower() in {"aircraft", "airplane", "unknown"}:
@@ -424,7 +451,7 @@ def _aircraft_types_in_text(text: str, models=()) -> list[str]:
             candidates.append((hit.start(), -len(value), _types.get(value, value)))
     # Preserve the entire suffix (including MAX numbers and neo/XLR).
     for hit in re.finditer(
-            r"(?<![A-Za-z0-9])(?:A\d{3}(?:-\d{3,4}|neo|XLR)?|"
+            r"(?<![A-Za-z0-9])(?:A\d{3}(?:-\d{3,4}|neo|ceo|XLR)?|"
             r"7\d7(?:-\d{1,3}(?:ER|F)?|\s+MAX(?:\s+\d{1,2})?)?)"
             r"(?![A-Za-z0-9])", text, re.I):
         value = hit.group()
@@ -489,12 +516,15 @@ def find_airport(article: dict):
     generic = {"airport", "international", "intl", "terminal", "airfield"}
     for value in (article.get("entities") or {}).get("airports") or []:
         name = str(value or "").strip()
+        aliases = [name]
+        code = re.fullmatch(r"([A-Z]{3})(?: Airport|機場)?", name)
+        row = resolve_airport(code[1] if code else name)
+        if code and row and row.get("name"):
+            name = row["name"]
         words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+", name)
         tokens = [w for w in words if len(w) >= 4 and w.casefold() not in generic][:3]
         if not tokens and not re.search(r"[一-鿿]", name):
             continue
-        aliases = [name]
-        row = resolve_airport(name)
         if row:
             aliases.extend([row.get("name", ""), row.get("code", "")])
         # Distinctive name tokens help locate translated/shortened headlines;
@@ -517,6 +547,12 @@ def find_org(article: dict):
     """(commons_query, required_title_tokens, subject_zh) for an agency."""
     text = article_context_text(article)
     low = text.casefold()
+    headline = article_headline_text(article)
+    if re.search(r"\b(?:buyback|shares?|earnings|headquarters|profits?|factory|plant|awards?)\b"
+                 r"|股票回購|總部|財報|獲獎|工廠", headline, re.I):
+        for name in _COMPANY_NAMES:
+            if re.search(rf"\b{re.escape(name)}\b", headline, re.I):
+                return f"{name} headquarters", [name], f"{name} 總部"
     for marker, query, tokens, subject in _ORG_QUERIES:
         if re.search(r"[一-鿿]", marker):
             hit = marker in text
@@ -565,7 +601,7 @@ def _image_named_airlines(image: dict) -> list[str]:
 
 def _airline_aliases(name: str) -> list[str]:
     normalized = name.casefold()
-    values = [name]
+    values = [name, *_CARRIER_ALIASES.get(name, ())]
     canonical_name = name
     for airline in _airlines:
         en = str(airline.get("airline_name_en") or "").strip()
@@ -706,7 +742,8 @@ def lookup_commons(query: str, require_tokens: list[str],
                    required_model: str | None = None,
                    reject_title_re=None, article=None, usage=None,
                    all_matches=False, require_documented_aircraft=False,
-                   require_documented_license=False, required_title_re=None):
+                   require_documented_license=False, required_title_re=None,
+                   diagnostics=None):
     """First freely-licensed Commons bitmap matching the query.
 
     require_tokens: title tokens used to reject unrelated search results.
@@ -714,7 +751,7 @@ def lookup_commons(query: str, require_tokens: list[str],
     queries use this stricter mode so matching only ``A350`` can never attach
     another carrier's aircraft.
     """
-    resp = requests.get(COMMONS_API, headers=HEADERS, timeout=TIMEOUT,
+    resp = fetch(requests.get, COMMONS_API, headers=HEADERS, timeout=TIMEOUT,
                         params={
                             "action": "query", "format": "json",
                             "generator": "search", "gsrnamespace": 6,
@@ -725,8 +762,14 @@ def lookup_commons(query: str, require_tokens: list[str],
                             "iiurlwidth": 1280,
                         })
     if resp.status_code != 200:
+        if diagnostics is not None:
+            diagnostics.append(f"commons:http-{resp.status_code}")
         return None
-    pages = ((resp.json() or {}).get("query") or {}).get("pages") or {}
+    payload = resp.json() or {}
+    pages = (payload.get("query") or {}).get("pages") or {}
+    if diagnostics is not None and not pages:
+        error = payload.get("error") or {}
+        diagnostics.append(f"commons:api-error:{error.get('code', 'unknown')}" if error else "commons:empty")
     tokens = [t.casefold() for t in require_tokens if t]
     candidates = []
     for page in sorted(pages.values(), key=lambda p: p.get("index", 99)):
@@ -750,7 +793,9 @@ def lookup_commons(query: str, require_tokens: list[str],
             meta = info.get("extmetadata") or {}
             license_name = _strip_html(
                 str((meta.get("LicenseShortName") or {}).get("value") or ""))
-            if not _FREE_LICENSE_RE.search(license_name):
+            if not _FREE_LICENSE_RE.search(license_name) or re.search(r"\b(?:NC|ND)\b", license_name, re.I):
+                if diagnostics is not None:
+                    diagnostics.append("commons:license")
                 continue
             photo_year = _commons_photo_year(meta)
             if min_year is not None and (
@@ -772,10 +817,9 @@ def lookup_commons(query: str, require_tokens: list[str],
                     or urlsplit(str(info.get("descriptionurl") or
                                     info.get("descriptionshorturl") or "")).hostname
                     != "commons.wikimedia.org"
-                    or not re.fullmatch(
-                        r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/[1-4]\.0|publicdomain/zero/1\.0)"
-                        r"(?:/deed(?:\.[a-zA-Z-]+)?)?/?",
-                        license_url)):
+                    or not _DOCUMENTED_LICENSE.fullmatch(license_url)):
+                if diagnostics is not None:
+                    diagnostics.append("commons:missing-attribution")
                 continue
             candidate = {
                 "url": str(thumb),
@@ -790,12 +834,18 @@ def lookup_commons(query: str, require_tokens: list[str],
                 "description": title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " "),
                 "photoYear": photo_year,
             }
-            if documented:
+            if _DOCUMENTED_LICENSE.fullmatch(license_url):
                 candidate["licenseUrl"] = license_url
-            if article is not None and not existing_image_matches(article, candidate):
-                continue
+            if article is not None:
+                reason = rejection_reason(article, candidate)
+                if reason:
+                    if diagnostics is not None:
+                        diagnostics.append(f"commons:{reason}")
+                    continue
             count = (usage or {}).get(image_key(candidate), 0)
             if count >= MAX_STOCK_REUSE:
+                if diagnostics is not None:
+                    diagnostics.append("commons:stock-reuse-limit")
                 continue
             if not all_matches and not prefer_recent and not prefer_landscape and not usage:
                 return candidate
@@ -810,6 +860,8 @@ def lookup_commons(query: str, require_tokens: list[str],
             candidates.append((-count, landscape, resolution,
                                photo_year or 0 if prefer_recent else 0,
                                -int(page.get("index", 99)), candidate))
+    if pages and not candidates and diagnostics is not None:
+        diagnostics.append("commons:all-filtered")
     if all_matches:
         return [row[-1] for row in sorted(candidates, key=lambda row: row[:-1], reverse=True)]
     return max(candidates, key=lambda row: row[:-1])[-1] if candidates else None
@@ -829,7 +881,7 @@ def lookup_commons_airline_exterior(article, airline, *, usage=None, all_matches
 
 def _search_commons_category(subject):
     try:
-        response = requests.get(COMMONS_API, headers=HEADERS, timeout=TIMEOUT,
+        response = fetch(requests.get, COMMONS_API, headers=HEADERS, timeout=TIMEOUT,
                                 params={"action": "query", "format": "json",
                                         "list": "search", "srnamespace": 14,
                                         "srlimit": 1, "srsearch": subject})
@@ -844,7 +896,16 @@ def _search_commons_category(subject):
     return None
 
 
-def commons_stock_candidates(article, *, usage=None, include_text=False):
+def prefer_airport(article, airport, model):
+    if not airport or not article_is_airport_operations(article):
+        return False
+    # A runway mentioned in the narrative is not the subject of a flight incident.
+    return not (model and (article_is_incident(article) or
+                           re.search(r"\bflight\s+\d+|航班.{0,8}\d+|\d+便",
+                                     article_headline_text(article), re.I)))
+
+
+def commons_stock_candidates(article, *, usage=None, include_text=False, diagnostics=None):
     """Find category candidates; category membership is not subject evidence."""
     if article.get("cat") == "mil" or article.get("articleFormat") == "roundup":
         return
@@ -863,8 +924,7 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
             headline, re.I):
         return
     options = {}
-    airport_story = airport and article_is_airport_operations(article) and not (
-        article_is_incident(article) and model)
+    airport_story = prefer_airport(article, airport, model)
     if airport_story:
         subject, tokens, label = airport
         options.update(
@@ -883,7 +943,8 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
             required_model=model, reject_title_re=_BAD_AIRLINE_IMAGE_RE,
             required_title_re=re.compile(
                 r"\b(?:aircraft|airliner|airbus|boeing|beechcraft|bombardier|cessna|"
-                r"embraer|gulfstream|piper|de havilland|atr|comac|dassault|pilatus)\b|"
+                r"embraer|gulfstream|piper|de havilland|atr|comac|dassault|pilatus|"
+                r"lockheed|JASDF|ROKAF)\b|"
                 + _REG_RE.pattern, re.I))
     elif airline and airline_visual_role(article) != "cargo":
         if not carrier_in_headline:
@@ -906,7 +967,7 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
             required_title_re=re.compile(r"headquarters?|entrance|總部", re.I))
     category = subject.replace('"', " ").strip()
     queries = [f'deepcat:"{category}"'] if subject != registration else []
-    if include_text:
+    if include_text and (model or airport_story or not airline):
         queries.insert(0, f'intitle:"{category}"')
     if registration:
         queries = list(dict.fromkeys([f'intitle:"{registration}"', *queries]))
@@ -918,7 +979,7 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
         yield from lookup_commons(
             query, tokens, subject=label, require_all=True, prefer_recent=True,
             prefer_landscape=True, article=article, usage=usage, all_matches=True,
-            require_documented_license=True, **options) or []
+            require_documented_license=True, diagnostics=diagnostics, **options) or []
 
     found = False
     for query in queries:
@@ -931,11 +992,87 @@ def commons_stock_candidates(article, *, usage=None, include_text=False):
             yield from search(f'deepcat:"{resolved}"')
 
 
-def lookup_commons_category(article, *, usage=None):
-    return next(commons_stock_candidates(article, usage=usage), None)
+def lookup_commons_category(article, *, usage=None, include_text=False, diagnostics=None):
+    return next(commons_stock_candidates(article, usage=usage, include_text=include_text,
+                                         diagnostics=diagnostics), None)
 
 
-def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None:
+def aircraft_query(article, airline, model):
+    headline = article_headline_text(article)
+    if not airline and re.search(r"JASDF|航空自衛隊", headline, re.I):
+        return f"JASDF {model}"
+    if not airline and model == "C-390" and re.search(r"South Korea|南韓|韓國", headline, re.I):
+        return f"ROKAF {model}"
+    return f"{airline} {model}" if airline else f"{model} aircraft"
+
+
+def alternate_aircraft_query(airline, model):
+    """Use subtype spellings in Commons filenames, without relaxing verification."""
+    short = re.sub(r"^(?:Boeing|Airbus|Diamond)\s+", "", model, flags=re.I)
+    term = {"A320ceo": "A320-232", "A321neo": "A321-272N",
+            "737-7": "737 MAX 7", "737 MAX 7": "737-7"}.get(short, short)
+    carrier = {"All Nippon Airways": "ANA", "FedEx Express": "FedEx"}.get(airline, airline)
+    return f'{carrier} {term}'
+
+
+def approved_stock_bank(directory):
+    """Index reviewed Commons file photos, not event photos or editorial labels."""
+    found = {}
+    for path in sorted(directory.glob("*.json"), reverse=True):
+        for raw in (load_json(path, {}) or {}).get("articles") or []:
+            article = editorial_article(raw, directory.parent)
+            if article.get("archived"):
+                continue
+            for image in [article.get("image"), *(article.get("images") or [])]:
+                if not (isinstance(image, dict) and image.get("curated") is True
+                        and image.get("provider") == "Wikimedia Commons"
+                        and image.get("kind") == "file_photo"
+                        and str(image.get("credit") or "").strip()
+                        and re.fullmatch(r"CC (?:BY(?:-SA)? [1-4]\.0|0)|CC0", image.get("license") or "", re.I)
+                        and _DOCUMENTED_LICENSE.fullmatch(image.get("licenseUrl") or "")
+                        and re.match(r"https://commons\.wikimedia\.org/wiki/", image.get("link") or "")
+                        and re.match(r"https://(?:upload|thumb)\.wikimedia\.org/wikipedia/commons/",
+                                     image.get("url") or "")):
+                    continue
+                terms = image["license"].casefold().removeprefix("cc ").replace(" ", "/")
+                expected = "publicdomain/zero/1.0" if terms in {"0", "cc0"} else "licenses/" + terms
+                if not urlsplit(image["licenseUrl"]).path.startswith("/" + expected):
+                    continue
+                key = image_key(image)
+                filename = key.split("/")[-1].replace("_", " ")
+                if (key in found or not re.search(r"\.jpe?g$", filename, re.I)
+                        or _BAD_TITLE_RE.search(filename) or _BAD_AIRLINE_IMAGE_RE.search(filename)
+                        or not _aircraft_types_in_text(filename)):
+                    continue
+                # A previous caption or curated flag must never certify a new use.
+                candidate = {k: image[k] for k in ("url", "link", "provider", "credit", "license",
+                                                    "licenseUrl", "kind", "photoYear") if k in image}
+                found[key] = dict(candidate, description=filename.rsplit(".", 1)[0],
+                                  matched="archive:commons")
+    return list(found.values())
+
+
+def find_bank_photo(article, airline, bank, usage):
+    from image_selection import phrase
+    aliases = _airline_aliases(airline)
+    if not any(phrase(alias, article_headline_text(article)) for alias in aliases):
+        return None
+    for image in bank:
+        if (not any(phrase(alias, image["description"]) for alias in aliases)
+                or (usage or {}).get(image_key(image), 0) >= MAX_STOCK_REUSE):
+            continue
+        try:
+            if not _article_year(article) - 10 <= int(image.get("photoYear")) <= _article_year(article):
+                continue
+        except (ValueError, TypeError):
+            continue
+        if existing_image_matches(article, image):
+            return dict(image, subject=f"資料照：{image['description']}",
+                        subjectEn=f"File photo: {image['description']}")
+    return None
+
+
+def resolve_image(article: dict, *, usage=None, diagnostics=None, attempts=0, bank=()) -> dict | None:
     """Try independently failing providers; never relax subject constraints."""
     if article.get("articleFormat") == "roundup":
         return None
@@ -972,20 +1109,34 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None
         if photo:
             return photo
     airline, actype, airport = find_airline(article), find_aircraft_type(article), find_airport(article)
+    org = None
+    airport_story = prefer_airport(article, airport, actype)
+    if attempts and airline and bank and not airport_story:
+        photo = find_bank_photo(article, airline, bank, usage)
+        if photo:
+            return photo
+
     def commons(query, tokens, **kwargs):
-        return attempt(lookup_commons, query, tokens, article=article, usage=usage, **kwargs)
+        return attempt(lookup_commons, query, tokens, article=article, usage=usage,
+                       diagnostics=diagnostics, **kwargs)
     photo = None
-    if airport and article_is_airport_operations(article) and not (article_is_incident(article) and actype):
+    if airport_story:
         query, tokens, subject = airport
         photo = commons(query, tokens, subject=subject, require_all=True, reject_title_re=BAD_AIRPORT_TITLE_RE)
     elif actype:
-        query = f"{airline} {actype}" if airline else f"{actype} aircraft"
+        query = aircraft_query(article, airline, actype)
         # The shared model gate handles manufacturer subtypes (A350-941 is
         # within A350-900); an exact phrase prefilter would discard them first.
         photo = commons(query, [airline] if airline else [],
                         subject=query.removesuffix(" aircraft"), require_all=True,
                         prefer_landscape=True,
-                        reject_title_re=BAD_AIRCRAFT_TITLE_RE)
+                        reject_title_re=BAD_AIRCRAFT_TITLE_RE if airline else _BAD_AIRLINE_IMAGE_RE)
+        if not photo and airline:
+            alternate = alternate_aircraft_query(airline, actype)
+            if alternate != query:
+                photo = commons(alternate, [], subject=query, required_model=actype,
+                                require_documented_license=True, prefer_landscape=True,
+                                reject_title_re=BAD_AIRCRAFT_TITLE_RE)
     elif airline:
         profile = airline_visual_profile(airline)
         role = airline_visual_role(article)
@@ -1022,10 +1173,18 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None
                             prefer_recent=True)
     if photo:
         return photo
-    if airline or actype or airport or reg or org:
-        photo = attempt(lookup_commons_category, article, usage=usage)
+    if not attempts and airline and bank and not airport_story:
+        photo = find_bank_photo(article, airline, bank, usage)
         if photo:
             return photo
+    if airline or actype or airport_story or reg or org:
+        photo = attempt(lookup_commons_category, article, usage=usage,
+                        include_text=bool(attempts % 2 or (actype and not airline)),
+                        diagnostics=diagnostics)
+        if photo:
+            return photo
+    elif diagnostics is not None:
+        diagnostics.append("commons:no-search-subject")
     # Vetted topic candidates are subject to the identical evidence/reuse gate.
     from image_fallbacks import topic_image
     return attempt(topic_image, article, allow_airport_lookup=False)
@@ -1033,22 +1192,28 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None) -> dict | None
 
 # ── batch update ─────────────────────────────────────────────────────────────
 
-def _recent_batches():
+def _recent_batches(articles_dir=None):
+    """Only originals that can actually reach the site are writable here."""
+    directory = articles_dir or ARTICLES_DIR
     cutoff = now_utc() - timedelta(days=MAX_ARTICLE_AGE_DAYS)
-    for path in sorted(ARTICLES_DIR.glob("*.json"), reverse=True):
+    for path in sorted(directory.glob("*.json"), reverse=True):
         batch = load_json(path, None)
         if not isinstance(batch, dict):
             continue
-        articles = [a for a in batch.get("articles") or []
-                    if isinstance(a, dict) and a.get("archived") is not True]
-        fresh = False
-        for a in articles:
+        articles = []
+        for a in batch.get("articles") or []:
+            if not isinstance(a, dict) or a.get("archived") is True:
+                continue
             try:
-                if parse_iso(str(a.get("publishedUtc"))) >= cutoff:
-                    fresh = True
+                if parse_iso(str(a.get("publishedUtc"))) < cutoff:
+                    continue
             except (ValueError, TypeError):
                 continue
-        if fresh:
+            # build.collect_articles replaces the entire row, including all
+            # roundup slots. Never mutate the shadowed row or the editor's copy.
+            if editorial_article(a, directory.parent) is a:
+                articles.append(a)
+        if articles:
             yield path, batch, articles
 
 
@@ -1056,7 +1221,8 @@ def _lookup_budget(articles, entries, now) -> int:
     """Scale lookups with due no-image backlog without becoming unbounded."""
     due = 0
     for article in articles:
-        if article.get("articleFormat") == "roundup" or article.get("image"):
+        if (article.get("articleFormat") == "roundup" or article.get("image")
+                or article.get("editorialImageLocked")):
             continue
         entry = entries.get(str(article.get("id") or "")) or {}
         try:
@@ -1090,10 +1256,12 @@ def main() -> int:
     cutoff = now - timedelta(days=MAX_ARTICLE_AGE_DAYS)
     lookup_budget = _lookup_budget(
         [a for _, _, aa, _ in recent_batches for a in aa], entries, now)
-    lookups = attached = source_lookups = 0
+    lookups = source_lookups = filled = replaced = 0
+    bank = None
 
     for path, batch, articles, adapter in recent_batches:
         changed = False
+        before = [image_key(a["image"]) if a.get("image") else None for a in articles]
         for article in articles:
             if article.get("editorialImageLocked") is True:
                 continue
@@ -1169,12 +1337,13 @@ def main() -> int:
                     if source_reason:
                         rejection_reasons.append(f"source-photo:{source_reason}")
                 if source_image and existing_image_matches(article, source_image):
+                    if source_image == article.get("image"):
+                        continue
                     article["image"] = source_image
                     article.pop("imageSelection", None)
                     entries[art_id] = {"status": "matched", "image": source_image,
                                        "checked_utc": now.isoformat()}
                     changed = True
-                    attached += 1
                     continue
             if article.get("image"):
                 if existing_image_matches(article, article["image"]):
@@ -1199,7 +1368,6 @@ def main() -> int:
                     if entry["image"].get("kind") == "file_photo":
                         usage[image_key(entry["image"])] += 1
                     changed = True
-                    attached += 1
                     continue
                 entries.pop(art_id, None)
                 entry = {}
@@ -1207,7 +1375,10 @@ def main() -> int:
                 continue
             lookups += 1
             try:
+                if bank is None and find_airline(article):
+                    bank = approved_stock_bank(ARTICLES_DIR)
                 image = resolve_image(article, usage=usage,
+                                      attempts=entry.get("attempts", 0), bank=bank,
                                       diagnostics=rejection_reasons)
             except Exception as exc:  # enhancement only: never fail the run
                 print(f"images: lookup failed for {art_id}: "
@@ -1219,34 +1390,50 @@ def main() -> int:
                 article.pop("imageSelection", None)
                 article["image"] = image
                 changed = True
-                attached += 1
                 entries[art_id] = {"status": "matched", "image": image,
                                    "checked_utc": now.isoformat()}
             else:
-                attempts = entry.get("attempts", 0) + 1
+                temporary = any(reason.startswith(("commons:api-error:", "commons:http-429",
+                                                   "commons:http-5", "lookup_commons:lookup-error:"))
+                                for reason in rejection_reasons)
+                attempts = entry.get("attempts", 0) + (0 if temporary else 1)
+                wait_hours = 1 if temporary else _retry_after_hours(attempts)
                 entries[art_id] = {
                     "status": "none", "attempts": attempts,
                     "rejection_reasons": list(dict.fromkeys(
                         rejection_reasons or ["no-suitable-image"])),
                     "checked_utc": now.isoformat(),
                     "next_retry_utc":
-                        (now + timedelta(hours=_retry_after_hours(attempts)))
+                        (now + timedelta(hours=wait_hours))
                         .isoformat(),
                 }
+        for article, previous in zip(articles, before):
+            if not article.get("image") or previous == image_key(article["image"]):
+                continue
+            from image_galleries import verified
+            photos = verified(article, [article["image"], *(article.get("images") or [])])
+            if photos:
+                article["images"], article["image"] = photos, photos[0]
+                if previous is None:
+                    filled += 1
+                elif previous != image_key(photos[0]):
+                    replaced += 1
         if adapter.sync() or changed:
             save_json(path, batch)
 
-    if cache != load_json(CACHE_PATH, {}):
+    if cache != load_json(CACHE_PATH, {"articles": {}, "sources": {}}):
         save_json(CACHE_PATH, cache)
     print(f"images: budget {lookup_budget}; {lookups} stock lookup(s), "
           f"{source_lookups} source lookup(s), "
-          f"{attached} article(s) got a photo")
+          f"{filled} empty slot(s) filled, {replaced} cover(s) replaced")
     return 0
 
 
 if __name__ == "__main__":
-    result = main()
-    if result == 0:
-        from image_galleries import main as gallery_main
-        result = gallery_main()
+    from image_galleries import main as gallery_main
+    with lookup_session() as responses:
+        result = main()
+        if result == 0:
+            result = gallery_main()
+        print(f"images: {len(responses)} distinct Commons/source request(s)")
     sys.exit(result)

@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import re
 import sys
-from datetime import timedelta
 from html import unescape
 from pathlib import Path
 
@@ -30,9 +29,6 @@ from airport_codes import resolve_airport  # noqa: E402
 from common import (
     ARTICLES_DIR,
     USER_AGENT,
-    load_json,
-    now_utc,
-    parse_iso,
     save_json,
 )
 from image_policy import (  # noqa: E402
@@ -42,7 +38,6 @@ from image_policy import (  # noqa: E402
     article_is_airport_operations,
 )
 
-MAX_ARTICLE_AGE_DAYS = 7
 TIMEOUT = (10, 30)
 HEADERS = {"User-Agent": USER_AGENT}
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
@@ -63,6 +58,24 @@ _GENERIC_AIRPORT_WORDS = {
 # Every deterministic entry must be manually vetted for relevance and reuse.
 # They are file photos, never represented as photos from the current event.
 _TOPIC_IMAGES = (
+    {
+        "name": "taiwan-mnd",
+        "patterns": (re.compile(r"國防部|國軍|Taiwan(?:'s)? (?:MND|military)", re.I),),
+        "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/ROC-MND_Dazhi_Boai_Camp_20230529.jpg/960px-ROC-MND_Dazhi_Boai_Camp_20230529.jpg",
+            "link": "https://commons.wikimedia.org/wiki/File:ROC-MND_Dazhi_Boai_Camp_20230529.jpg",
+            "credit": "Yu tptw",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "provider": "Wikimedia Commons",
+            "kind": "file_photo",
+            "matched": "topic:taiwan-mnd",
+            "subject": "資料照：臺北大直國防部博愛營區，攝於 2023 年。",
+            "subjectEn": "File photo: Taiwan's Ministry of National Defense in Dazhi, Taipei, in 2023.",
+            "description": "Taiwan Ministry of National Defense, Dazhi Boai Camp, 29 May 2023.",
+            "photoYear": 2023,
+        },
+    },
     {
         "name": "anak-krakatau",
         "patterns": (ANAK_KRAKATAU_RE,),
@@ -243,36 +256,25 @@ def topic_image(article: dict, *, allow_airport_lookup=True) -> dict | None:
 
 def main() -> int:
     # No second unbudgeted airport network search. Only vetted local candidates.
+    import images
     from image_selection import enforce_recent, stock_usage, image_key, MAX_STOCK_REUSE
+    from roundup_images import expand_batches
     enforce_recent(ARTICLES_DIR, ARTICLES_DIR.parent / "images.json")
-    cutoff = now_utc() - timedelta(days=MAX_ARTICLE_AGE_DAYS)
-    batches = [(p, load_json(p, {})) for p in sorted(ARTICLES_DIR.glob("*.json"), reverse=True)]
-    recent = []
-    for _, batch in batches:
-        for article in batch.get("articles", []):
-            try:
-                if parse_iso(article["publishedUtc"]) >= cutoff:
-                    recent.append(article)
-            except (KeyError, TypeError, ValueError):
-                continue
-    usage = stock_usage(recent)
-    for path, batch in batches:
+    batches = expand_batches(images._recent_batches(ARTICLES_DIR))
+    usage = stock_usage(a for _, _, adapter in batches for a in adapter.articles)
+    for path, batch, adapter in batches:
         changed = False
-        for article in batch.get("articles", []):
-            try:
-                if (article.get("editorialImageLocked") is True
-                        or article.get("image")
-                        or parse_iso(article["publishedUtc"]) < cutoff):
-                    continue
-            except (KeyError, TypeError, ValueError):
+        for article in adapter.articles:
+            if article.get("editorialImageLocked") or article.get("image"):
                 continue
             photo = topic_image(article, allow_airport_lookup=False)
             if photo and usage[image_key(photo)] < MAX_STOCK_REUSE:
                 article["image"] = photo
+                article["images"] = [photo]
                 article.pop("imageSelection", None)
                 usage[image_key(photo)] += 1
                 changed = True
-        if changed:
+        if adapter.sync() or changed:
             save_json(path, batch)
     return 0
 
