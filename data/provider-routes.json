@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-19T23:49Z",
-      "checkedUtc": "2026-12-18T23:49Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-19T22:09Z",
+      "untilUtc": "2026-12-20T04:09Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T19:49Z",
-      "checkedUtc": "2026-12-19T18:59Z",
+      "untilUtc": "2026-12-19T22:56Z",
+      "checkedUtc": "2026-12-19T22:06Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T21:46Z",
       "untilUtc": "2026-12-20T03:46Z",
+      "checkedUtc": "2026-12-19T21:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
