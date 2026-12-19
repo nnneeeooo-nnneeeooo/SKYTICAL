@@ -24438,12 +24438,12 @@
         "https://simpleflying.com/top-5-items-flight-attendants-say-passengers-take-out-checked-bags-why"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-19T09:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-19T18:59Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T15:46Z",
+      "nextRetryUtc": "2026-12-20T00:59Z",
       "title": "The Top 5 Items Flight Attendants Say Passengers Should Take Out Of Their Checked Bags & Why",
       "items": [
         {
@@ -24507,12 +24507,12 @@
         "https://simpleflying.com/delta-one-basic-is-same-seat-fewer-perks"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-19T10:47Z",
+      "updatedUtc": "2026-12-19T18:59Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T16:47Z",
+      "nextRetryUtc": "2026-12-20T00:59Z",
       "title": "Delta One \"Basic\": It's the Same Seat With Fewer Perks",
       "items": [
         {
@@ -25032,17 +25032,33 @@
     },
     "13c15f71bcd8586891af9d14": {
       "sourceUrls": [
+        "https://www.fukuishimbun.co.jp/articles/gallery/2751777",
         "https://www.fukuishimbun.co.jp/articles/gallery/2751777?ph=1"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-19T18:46Z",
-      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T00:46Z",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-19T18:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-19T18:59Z",
+      "nextRetryUtc": "2026-12-20T00:59Z",
+      "failureClass": "source_insufficient",
       "title": "新千歳空港で除雪訓練",
       "items": [
+        {
+          "url": "https://www.fukuishimbun.co.jp/articles/gallery/2751777",
+          "title": "新千歳空港で除雪訓練",
+          "summary": "",
+          "publishedUtc": "2026-12-19T16:19Z",
+          "source": "福井新聞社",
+          "sourceKey": "japansafety"
+        },
         {
           "url": "https://www.fukuishimbun.co.jp/articles/gallery/2751777?ph=1",
           "title": "新千歳空港で除雪訓練",
