@@ -48,10 +48,10 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T00:12Z",
-      "checkedUtc": "2026-12-18T23:22Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "checkedUtc": "2026-12-19T02:59Z",
+      "untilUtc": "2026-12-19T08:59Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T02:44Z",
       "untilUtc": "2026-12-19T03:34Z",
+      "checkedUtc": "2026-12-19T02:44Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T23:15Z",
-      "checkedUtc": "2026-12-18T23:14Z",
+      "untilUtc": "2026-12-19T03:00Z",
+      "checkedUtc": "2026-12-19T02:59Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-18T23:15Z",
-      "checkedUtc": "2026-12-18T23:14Z",
+      "untilUtc": "2026-12-19T03:00Z",
+      "checkedUtc": "2026-12-19T02:59Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
