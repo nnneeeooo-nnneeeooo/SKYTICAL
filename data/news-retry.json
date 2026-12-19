@@ -21683,60 +21683,6 @@
         }
       ]
     },
-    "46f74b99ea723671e126cb67": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1995002?kw=%C3%A5%E2%80%B0+2",
-        "https://www.sanyonews.jp/article/1995002?kw=%E5%80%A4",
-        "https://www.sanyonews.jp/article/1995002?kw=43",
-        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=%EF%BC%91",
-        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-10T01:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-13T22:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-14T21:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-17T05:46Z",
-      "nextRetryUtc": "2026-12-17T11:46Z",
-      "failureClass": "source_insufficient",
-      "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=%EF%BC%91",
-          "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-16T20:04Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/1995002?kw=43",
-          "title": "日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖、けが人なし",
-          "summary": "",
-          "publishedUtc": "2026-12-14T03:21Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "e27ac1893ad9b893a83dffd4": {
       "sourceUrls": [
         "https://www.saga-s.co.jp/articles/gallery/1833948?ph=1"
@@ -23888,12 +23834,12 @@
         "https://simpleflying.com/true-airbus-bought-bombardier-cseries-1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-18T23:22Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-19T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T05:22Z",
+      "nextRetryUtc": "2026-12-20T09:46Z",
       "title": "Is It True That Airbus Bought The Bombardier CSeries For Just $1?",
       "items": [
         {
@@ -23947,12 +23893,12 @@
         "https://simpleflying.com/frontier-airlines-airbus-a320neo-flies-low-pass-let-atc-inspect-gear-system-failure"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-19T02:05Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-19T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T08:05Z",
+      "nextRetryUtc": "2026-12-20T09:46Z",
       "title": "Frontier Airlines Airbus A320neo Files Low Pass To Let ATC Inspect Gear After System Failure",
       "items": [
         {
@@ -24608,6 +24554,116 @@
           "title": "Vertical Aerospace partners with ITA Airways to explore Italian air taxi market",
           "summary": "",
           "publishedUtc": "2026-12-17T14:48Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "46f74b99ea723671e126cb67": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1995002?kw=%C3%A5%E2%80%B0+2",
+        "https://www.sanyonews.jp/article/1995002?kw=%E5%80%A4",
+        "https://www.sanyonews.jp/article/1995002?kw=43",
+        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=%EF%BC%91",
+        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=234",
+        "https://www.sanyonews.jp/article/1995002?rct=global_syakai_c&kw=4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-10T01:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-13T22:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-14T21:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-17T05:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-19T09:46Z",
+      "nextRetryUtc": null
+    },
+    "053707201ee249c9dcf275f0": {
+      "sourceUrls": [
+        "https://simpleflying.com/top-5-items-flight-attendants-say-passengers-take-out-checked-bags-why"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-19T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-19T15:46Z",
+      "title": "The Top 5 Items Flight Attendants Say Passengers Should Take Out Of Their Checked Bags & Why",
+      "items": [
+        {
+          "url": "https://simpleflying.com/top-5-items-flight-attendants-say-passengers-take-out-checked-bags-why/",
+          "title": "The Top 5 Items Flight Attendants Say Passengers Should Take Out Of Their Checked Bags & Why",
+          "summary": "Good advice when plans change last minute.",
+          "publishedUtc": "2026-12-19T09:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "68e929b897af58a64d53dd7b": {
+      "sourceUrls": [
+        "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-19T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-19T15:46Z",
+      "title": "【写真・画像】高知空港に米軍機緊急着陸 けが人なしか、理由不明 | | 全国のニュース",
+      "items": [
+        {
+          "url": "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
+          "title": "【写真・画像】高知空港に米軍機緊急着陸 けが人なしか、理由不明 | | 全国のニュース",
+          "summary": "",
+          "publishedUtc": "2026-12-18T20:06Z",
+          "source": "佐賀新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "2b12d235cf2708bfdcd2740b": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/defence-aerospace-chiefs-urge-eu-not-reduce-tech-research-funding-ambitions-2026-12-18"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-19T09:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-19T15:46Z",
+      "title": "Defence, aerospace chiefs urge EU not to reduce tech, research funding ambitions",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/defence-aerospace-chiefs-urge-eu-not-reduce-tech-research-funding-ambitions-2026-12-18/",
+          "title": "Defence, aerospace chiefs urge EU not to reduce tech, research funding ambitions",
+          "summary": "",
+          "publishedUtc": "2026-12-18T17:59Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
