@@ -24074,29 +24074,6 @@
         }
       ]
     },
-    "02c53da7e3362cb454f675b3": {
-      "sourceUrls": [
-        "https://www.reuters.com/business/aerospace-defense/ryanair-due-receive-first-boeing-max-10-aircraft-january-ceo-says-2026-12-18"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-18T23:22Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T05:22Z",
-      "title": "Ryanair due to receive first Boeing MAX 10 aircraft in January, CEO says",
-      "items": [
-        {
-          "url": "https://www.reuters.com/business/aerospace-defense/ryanair-due-receive-first-boeing-max-10-aircraft-january-ceo-says-2026-12-18/",
-          "title": "Ryanair due to receive first Boeing MAX 10 aircraft in January, CEO says",
-          "summary": "",
-          "publishedUtc": "2026-12-18T10:17Z",
-          "source": "Reuters",
-          "sourceKey": "reuters"
-        }
-      ]
-    },
     "4fa1b885470e15231c3f4fa8": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/united-airlines-crj450-premium-makeover-replaces-crj200"
@@ -24166,29 +24143,6 @@
           "publishedUtc": "2026-12-18T19:47Z",
           "source": "Reuters",
           "sourceKey": "reuters"
-        }
-      ]
-    },
-    "5ada0bee6dcb1b675b28bb08": {
-      "sourceUrls": [
-        "https://simpleflying.com/aeromexico-cfo-boeing-737-max-too-big-some-markets-despite-28-percent-cost-edge"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 3,
-      "history": [],
-      "updatedUtc": "2026-12-19T14:44Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T20:44Z",
-      "title": "Why Aeromexico's CFO Says The Boeing 737 MAX Is Too Big For Some Markets Despite A 28% Cost Edge",
-      "items": [
-        {
-          "url": "https://simpleflying.com/aeromexico-cfo-boeing-737-max-too-big-some-markets-despite-28-percent-cost-edge/",
-          "title": "Why Aeromexico's CFO Says The Boeing 737 MAX Is Too Big For Some Markets Despite A 28% Cost Edge",
-          "summary": "Smaller jets are still integral to Aeromexico's vision",
-          "publishedUtc": "2026-12-19T02:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
         }
       ]
     },
@@ -24281,13 +24235,13 @@
       "sourceUrls": [
         "https://simpleflying.com/emirates-zero-boeing-777x-deliveries-2027-ge-engine-fix-fails"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-19T12:02Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-19T20:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T18:02Z",
+      "nextRetryUtc": "2026-12-19T22:46Z",
       "title": "Emirates Now Expects Zero Boeing 777X Deliveries In 2027 After GE's Engine Fix Fails",
       "items": [
         {
@@ -25091,6 +25045,28 @@
           "sourceKey": "asiaairlinefleet"
         }
       ]
+    },
+    "02c53da7e3362cb454f675b3": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference",
+        "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo",
+        "https://www.reuters.com/business/aerospace-defense/ryanair-due-receive-first-boeing-max-10-aircraft-january-ceo-says-2026-12-18"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-18T23:22Z"
+        }
+      ],
+      "updatedUtc": "2026-12-19T20:46Z",
+      "nextRetryUtc": "2026-12-19T22:46Z",
+      "failureClass": "content_validation",
+      "title": "Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January, CEO Says"
     }
   }
 }
