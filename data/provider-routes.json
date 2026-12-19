@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T14:58Z",
       "untilUtc": "2026-12-19T15:48Z",
+      "checkedUtc": "2026-12-19T14:58Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -228,10 +228,10 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T10:36Z",
-      "checkedUtc": "2026-12-19T09:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "checkedUtc": "2026-12-19T15:47Z",
+      "untilUtc": "2026-12-19T21:47Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
