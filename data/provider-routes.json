@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "checkedUtc": "2026-12-19T08:42Z",
       "untilUtc": "2026-12-20T08:42Z",
+      "checkedUtc": "2026-12-19T08:42Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -219,10 +219,10 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T01:46Z",
-      "checkedUtc": "2026-12-18T19:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "checkedUtc": "2026-12-19T08:52Z",
+      "untilUtc": "2026-12-19T09:42Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },
