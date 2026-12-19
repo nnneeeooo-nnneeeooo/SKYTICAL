@@ -212,6 +212,433 @@
         }
       ],
       "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261218-2349-one-person-airplane-company-challenge-of",
+      "publishedUtc": "2026-12-18T23:49Z",
+      "cat": "biz",
+      "primarySource": "Aerospace Global News",
+      "image": null,
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/12/Boeing-robotics-in-aircraft-manufacturing.jpeg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "1PAC航空創業挑戰提供10名AI工程師服務及100萬美元資金",
+        "summary": "1PAC航空創業挑戰向單一創辦人提供10名AI工程師服務與100萬美元資金。",
+        "body": [
+          "One-Person Airplane Company（1PAC）挑戰於12月17日啟動，方案向單一創辦人提供P-1 AI開發的10名AI工程師服務，另有創投公司Village Global提供的100萬美元pre-seed資金。",
+          "參賽者最遲須於2027年1月21日提交提案，說明預計開發的飛機、技術、潛在市場及商業論證；入圍者將獲邀親自介紹構想。",
+          "AI工程團隊能否在無須持續人類監督下自行解決問題，仍未獲證實。"
+        ]
+      },
+      "en": {
+        "title": "One-Person Airplane Company challenge offers a solo founder 10 AI engineers and $1m in funding",
+        "summary": "The One-Person Airplane Company challenge offers a solo founder 10 AI engineers and $1 million.",
+        "body": [
+          "The One-Person Airplane Company (1PAC) challenge launched on 17 December. It offers a solo founder the services of 10 AI engineers developed by P-1 AI, along with $1 million in pre-seed funding from venture capital firm Village Global.",
+          "Entrepreneurs have until 21 January 2027 to submit proposals that set out the aircraft they intend to develop, its technology, potential market and business case. Candidates who make the shortlist will then be invited to present their ideas in person.",
+          "Whether a team of AI engineers can resolve issues among themselves without constant human supervision remains unproven."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Aerospace Global News — Can 10 AI engineers and $1m build a one-person aircraft com…",
+          "url": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-18T00:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The One-Person Airplane Company (1PAC) challenge was launched on 17 December.",
+          "sourceQuote": "Called the One-Person Airplane Company (1PAC) challenge, the competition was launched on 17 December",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The initiative offers a solo founder the services of 10 AI engineers developed by P-1 AI.",
+          "sourceQuote": "The initiative, first reported by Aviation Week, offers a solo founder the services of 10 AI engineers developed by Eremenko’s company, P-1 AI",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The offer includes $1 million in pre-seed funding from venture capital firm Village Global.",
+          "sourceQuote": "offers a solo founder the services of 10 AI engineers developed by Eremenko’s company, P-1 AI, and $1 million in pre-seed funding from venture capital firm Village Global.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "Entrepreneurs have until 21 January 2027 to submit proposals outlining the aircraft they intend to develop, its technology, potential market and business case.",
+          "sourceQuote": "Entrepreneurs have until 21 January 2027 to submit their proposals, outlining the aircraft they intend to develop, its technology, potential market and business case.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "Shortlisted candidates will be invited to present their ideas in person.",
+          "sourceQuote": "Shortlisted candidates will be invited to present their ideas in person.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "It remains unproven whether a team of AI engineers can resolve the issues among themselves without constant human supervision.",
+          "sourceQuote": "Whether a team of AI engineers can resolve these issues among themselves, without constant human supervision, remains unproven.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim",
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "P-1 AI",
+          "Village Global"
+        ],
+        "event_dates": [
+          "17 December",
+          "21 January 2027"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "P-1 AI",
+          "sourceQuote": "Eremenko’s company, P-1 AI",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Village Global",
+          "sourceQuote": "venture capital firm Village Global",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "17 December",
+          "sourceQuote": "the competition was launched on 17 December",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "21 January 2027",
+          "sourceQuote": "Entrepreneurs have until 21 January 2027 to submit their proposals",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/one-person-airplane-company-1pac-ai-aircraft-design/"
+        }
+      ],
+      "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261218-2349-adani-group-reportedly-in-talks-with-ind",
+      "publishedUtc": "2026-12-18T23:49Z",
+      "cat": "biz",
+      "primarySource": "Aerospace Global News",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Touchdown_Indigo_A320_VT-ISY_Chennai_Aug22_A7C_02308.jpg/1280px-Touchdown_Indigo_A320_VT-ISY_Chennai_Aug22_A7C_02308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121602186",
+        "credit": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "intitle:\"IndiGo\"",
+        "subject": "IndiGo",
+        "description": "Touchdown Indigo A320 VT-ISY Chennai Aug22 A7C 02308",
+        "photoYear": 2022,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/07/ADANI-AIRPORT-HOLDING-LIMITED.webp",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "Adani 傳與 IndiGo（印度靛藍航空）共同創辦人洽談合組印度新航企",
+        "summary": "Adani 據報與 Rakesh Gangwal 洽談合組印度新航企；磋商仍處初步階段",
+        "body": [
+          "根據《路透社》於12月17日引述三名知情人士報導，印度億萬富豪 Gautam Adani 旗下的 Adani Group 正評估與 IndiGo（印度靛藍航空）共同創辦人 Rakesh Gangwal 合作，在印度成立一家新的航空公司。Rakesh Gangwal 曾協助將 IndiGo（印度靛藍航空）打造成印度最大的航空公司，而這項擬議中的合作計畫正值 IndiGo（印度靛藍航空）與印度航空合計掌握印度約90%國內客運量之際。",
+          "《路透社》報導指出，相關磋商目前仍處於初步探索階段，但 Rakesh Gangwal 可能取得這家擬議航空公司的股份，並由 Adani Group 保留多數股權。一名聽取磋商簡報的印度政府官員向《路透社》表示，Rakesh Gangwal 與 Adani Group 高層已開始就該項計畫展開合作。對於上述報導，Adani Group 與 Rakesh Gangwal 均未立即回應《路透社》的置評請求。",
+          "據《India Today》報導，Bombay Stock Exchange（BSE）已於週五就相關磋商報導向 Adani Group 旗艦企業 Adani Enterprises 要求說明，目前仍在等待回應。雖然 Adani Group 曾於今年7月否認考慮進軍航空業的報導，但該集團財務長於11月透露，公司已向印度政府申請投資航空業的許可。",
+          "不過，Adani Group 的航空計畫也面臨法規限制。由於該集團擁有印度最繁忙航空門戶之一的孟買國際機場，目前依規定不得投資航空公司。這項限制涉及機場營運商同時擁有使用其設施的航空公司時可能產生的利益衝突，因為競爭對手航空公司須仰賴機場營運商提供停機坪、登機門及航廈設施等資源。",
+          "Rakesh Gangwal 的參與可望為 Adani Group 帶來在印度創辦並經營航空公司的經驗。他於約二十年前與印度商人 Rahul Bhatia 共同創立 IndiGo（印度靛藍航空），但隨後在與 Rahul Bhatia 發生公開爭議後大幅減持股份。此外，他曾於1998年至2001年擔任 US Airways 執行長，也曾任職於聯合航空與法國航空，目前亦為美國低成本航空公司西南航空的董事會成員。不過，目前尚無跡象顯示他可能在 Adani Group 支持的航空公司中擔任何種營運或管理職務。"
+        ]
+      },
+      "en": {
+        "title": "Adani Group reportedly in talks with IndiGo co-founder on new Indian airline",
+        "summary": "Adani Group is reportedly exploring a new Indian airline with Rakesh Gangwal; talks remain exploratory.",
+        "body": [
+          "The Adani Group is reportedly exploring a partnership with IndiGo co-founder Rakesh Gangwal to establish a new airline in India. According to a Reuters report published on 17 December citing three people familiar with the discussions, Indian billionaire Gautam Adani’s plans to enter the airline business could see him join forces with Gangwal, who helped build IndiGo into India’s largest carrier. The proposed venture would enter a domestic market where IndiGo and Air India together account for around 90% of domestic passenger traffic.",
+          "According to the Reuters report, the talks remain at an exploratory stage, although Gangwal could acquire a stake in the proposed airline while the Adani Group retains majority ownership. An Indian government official briefed on the discussions told Reuters that Gangwal and Adani executives were already working together on plans for the venture. Neither the Adani Group nor Gangwal immediately responded to Reuters’ requests for comment.",
+          "Following the report, the Bombay Stock Exchange (BSE) on Friday sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported discussions, with a response awaited according to India Today. While the Adani Group initially denied reports in July that it was considering entering the airline business, its chief financial officer revealed in November that the company had approached the Indian government for permission to invest in the sector.",
+          "Adani’s airline ambitions also face a regulatory hurdle because its ownership of Mumbai’s international airport, one of India’s busiest aviation gateways, currently restricts the group from investing in an airline. The restriction raises questions over potential conflicts of interest when an airport operator also owns a carrier using its facilities, as competing airlines depend on airport operators for access to aircraft parking stands, boarding gates, and terminal facilities.",
+          "Gangwal’s involvement could provide the Adani Group with experience in building an airline in India. He co-founded IndiGo with Indian businessman Rahul Bhatia around two decades ago, though he has substantially reduced his shareholding following a public dispute with Bhatia. Beyond India, Gangwal served as chief executive of US Airways between 1998 and 2001, previously worked with United Airlines and Air France, and sits on the board of US low-cost carrier Southwest Airlines. There is no indication yet of what operational or management role he might assume in an Adani-backed carrier."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Aerospace Global News — Adani in talks with IndiGo co-founder Rakesh Gangwal to lau…",
+          "url": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        }
+      ],
+      "articleFormat": "full",
+      "sourcePublishedUtc": "2026-12-18T00:00Z",
+      "writer": "gemini:gemini-4-hydrogen",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Gautam Adani's plans to enter the airline business could see him join forces with Rakesh Gangwal, who helped build IndiGo into India's largest carrier.",
+          "sourceQuote": "Indian billionaire Gautam Adani’s plans to enter the airline business could see him join forces with Rakesh Gangwal, the man who helped build IndiGo into India ‘s largest carrier.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The Adani Group is exploring a partnership with Gangwal to establish a new airline in a market where IndiGo and Air India account for around 90% of domestic passenger traffic.",
+          "sourceQuote": "The Adani Group is exploring a partnership with Gangwal to establish a new airline in a market where IndiGo and Air India together account for around 90% of domestic passenger traffic.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The discussions were first reported by Reuters on 17 December, citing three people familiar with the talks.",
+          "sourceQuote": "The development was first reported by Reuters on 17 December, citing three people familiar with the discussions.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "The talks remain at an exploratory stage, although Gangwal could acquire a stake in the proposed airline with the Adani Group retaining majority ownership, according to the report.",
+          "sourceQuote": "The talks are still at an exploratory stage, although Gangwal could acquire a stake in the proposed airline, with the Adani Group retaining majority ownership, according to the report.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises over the reported talks, and a response was awaited according to India Today.",
+          "sourceQuote": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported talks. A response was awaited, according to India Today.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F6",
+          "claim": "Adani's ownership of Mumbai's international airport currently restricts the group from investing in an airline.",
+          "sourceQuote": "Adani’s ownership of Mumbai’s international airport , one of India’s busiest aviation gateways, currently restricts the group from investing in an airline.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "preliminary",
+      "entities": {
+        "organizations": [
+          "Adani Group",
+          "Reuters",
+          "Bombay Stock Exchange",
+          "BSE",
+          "Adani Enterprises",
+          "India Today"
+        ],
+        "airlines": [
+          "IndiGo",
+          "Air India",
+          "US Airways",
+          "United Airlines",
+          "Air France",
+          "Southwest Airlines"
+        ],
+        "airports": [
+          "Mumbai’s international airport"
+        ],
+        "locations": [
+          "India",
+          "US"
+        ],
+        "event_dates": [
+          "17 December",
+          "Friday",
+          "July",
+          "November"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Adani Group",
+          "sourceQuote": "The Adani Group is exploring a partnership with Gangwal to establish a new airline",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Reuters",
+          "sourceQuote": "The development was first reported by Reuters on 17 December, citing three people familiar with the discussions.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Bombay Stock Exchange",
+          "sourceQuote": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported talks.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "BSE",
+          "sourceQuote": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported talks.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "Adani Enterprises",
+          "sourceQuote": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported talks.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "India Today",
+          "sourceQuote": "A response was awaited, according to India Today.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "IndiGo",
+          "sourceQuote": "The Adani Group is exploring a partnership with Gangwal to establish a new airline in a market where IndiGo and Air India together account for around 90% of domestic passenger traffic.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Air India",
+          "sourceQuote": "The Adani Group is exploring a partnership with Gangwal to establish a new airline in a market where IndiGo and Air India together account for around 90% of domestic passenger traffic.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "US Airways",
+          "sourceQuote": "He served as chief executive of US Airways between 1998 and 2001 and previously worked with United Airlines and Air France.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "United Airlines",
+          "sourceQuote": "He served as chief executive of US Airways between 1998 and 2001 and previously worked with United Airlines and Air France.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Air France",
+          "sourceQuote": "He served as chief executive of US Airways between 1998 and 2001 and previously worked with United Airlines and Air France.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Southwest Airlines",
+          "sourceQuote": "He also sits on the board of US low-cost carrier Southwest Airlines.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "airports",
+          "value": "Mumbai’s international airport",
+          "sourceQuote": "Adani’s ownership of Mumbai’s international airport , one of India’s busiest aviation gateways, currently restricts the group from investing in an airline.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "locations",
+          "value": "India",
+          "sourceQuote": "As previously reported by Aerospace Global News (AGN), the Adani Group has been looking at the possibility of launching an airline in India , the world’s third-largest aviation market.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "locations",
+          "value": "US",
+          "sourceQuote": "He also sits on the board of US low-cost carrier Southwest Airlines.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "17 December",
+          "sourceQuote": "The development was first reported by Reuters on 17 December, citing three people familiar with the discussions.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Friday",
+          "sourceQuote": "On Friday, the Bombay Stock Exchange (BSE) sought clarification from Adani Enterprises, the conglomerate’s flagship company, over the reported talks.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "July",
+          "sourceQuote": "While the conglomerate initially denied reports in July that it was considering entering the airline business, its chief financial officer revealed in November that the company had approached the Indian government for permission to invest in the sector.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "November",
+          "sourceQuote": "While the conglomerate initially denied reports in July that it was considering entering the airline business, its chief financial officer revealed in November that the company had approached the Indian government for permission to invest in the sector.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/adani-rakesh-gangwal-new-india-airline/"
+        }
+      ],
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Touchdown_Indigo_A320_VT-ISY_Chennai_Aug22_A7C_02308.jpg/1280px-Touchdown_Indigo_A320_VT-ISY_Chennai_Aug22_A7C_02308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121602186",
+          "credit": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
+          "license": "CC BY-SA 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "intitle:\"IndiGo\"",
+          "subject": "IndiGo",
+          "description": "Touchdown Indigo A320 VT-ISY Chennai Aug22 A7C 02308",
+          "photoYear": 2022,
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   ]
 }
