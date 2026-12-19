@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T20:53Z",
-      "checkedUtc": "2026-12-19T14:53Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-20T03:46Z",
+      "checkedUtc": "2026-12-19T21:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T20:48Z",
       "untilUtc": "2026-12-20T02:48Z",
+      "checkedUtc": "2026-12-19T20:48Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T18:36Z",
-      "checkedUtc": "2026-12-19T17:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "checkedUtc": "2026-12-19T21:46Z",
+      "untilUtc": "2026-12-20T03:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
