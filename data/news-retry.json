@@ -23693,19 +23693,6 @@
       "nextRetryUtc": "2026-12-18T16:27Z",
       "title": "Why A Boeing 747-8 Burns 4-5 Times As Much Fuel At Takeoff As In Cruise"
     },
-    "3ca45e494c6d45a0f4fbcb5d": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/latam-receives-400th-aircraft-becomes-one-of-worlds-15-largest-airlines"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-18T14:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-18T20:46Z",
-      "title": "LATAM receives 400th aircraft, becomes one of world’s 15 largest airlines"
-    },
     "6f7fa196fb547e0f2808382d": {
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/stories/2026-12-a-big-part-of-the-party-the-airbus-h225-in-iceland"
@@ -23780,19 +23767,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "4369211a265612e039ccc755": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/united-to-debut-coast-to-coast-coastliner-a321-with-lie-flat-seats-and-snack-bar"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-19T00:11Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T02:11Z",
-      "title": "United to debut coast-to-coast Coastliner A321 with lie-flat seats and snack bar"
     },
     "d63f329640adacf5d48fe762": {
       "sourceUrls": [
@@ -24060,29 +24034,6 @@
           "publishedUtc": "2026-12-18T18:54Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "b8e4b93db20d5298c6500e55": {
-      "sourceUrls": [
-        "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12/default.aspx"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-18T19:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T01:46Z",
-      "title": "American Airlines warms up winter travel with new lounge menus",
-      "items": [
-        {
-          "url": "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12/default.aspx",
-          "title": "American Airlines warms up winter travel with new lounge menus",
-          "summary": "",
-          "publishedUtc": "2026-12-18T17:00Z",
-          "source": "American Airlines",
-          "sourceKey": "americannews"
         }
       ]
     },
@@ -24476,6 +24427,68 @@
           "publishedUtc": "2026-12-19T02:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "b8e4b93db20d5298c6500e55": {
+      "sourceUrls": [
+        "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12",
+        "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12/default.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-18T19:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-19T02:44Z",
+      "nextRetryUtc": "2026-12-19T08:44Z",
+      "failureClass": "source_insufficient",
+      "title": "American Airlines warms up winter travel with new lounge menus",
+      "items": [
+        {
+          "url": "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12/",
+          "title": "American Airlines warms up winter travel with new lounge menus",
+          "summary": "",
+          "publishedUtc": "2026-12-18T17:00Z",
+          "source": "American Airlines",
+          "sourceKey": "americannews"
+        },
+        {
+          "url": "https://news.aa.com/news/news-details/2026/American-Airlines-warms-up-winter-travel-with-new-lounge-menus-MKG-LNGE-12/default.aspx",
+          "title": "American Airlines warms up winter travel with new lounge menus",
+          "summary": "",
+          "publishedUtc": "2026-12-18T17:00Z",
+          "source": "American Airlines",
+          "sourceKey": "americannews"
+        }
+      ]
+    },
+    "82cd8f712a47cc6bb5f42b22": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/vietnams-vietjet-take-delivery-14-new-airbus-boeing-aircraft-over-2-weeks-2026-12-19"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-19T02:44Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-19T08:44Z",
+      "title": "Vietnam's Vietjet to take delivery of 14 new Airbus, Boeing aircraft over 2 weeks",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/vietnams-vietjet-take-delivery-14-new-airbus-boeing-aircraft-over-2-weeks-2026-12-19/",
+          "title": "Vietnam's Vietjet to take delivery of 14 new Airbus, Boeing aircraft over 2 weeks",
+          "summary": "",
+          "publishedUtc": "2026-12-19T01:13Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
