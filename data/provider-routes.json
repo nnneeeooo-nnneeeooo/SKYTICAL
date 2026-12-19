@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T00:12Z",
-      "checkedUtc": "2026-12-18T18:12Z",
+      "checkedUtc": "2026-12-19T00:47Z",
+      "untilUtc": "2026-12-19T06:47Z",
       "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T00:11Z",
       "untilUtc": "2026-12-19T06:11Z",
+      "checkedUtc": "2026-12-19T00:11Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,

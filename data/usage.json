@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-19T00:17Z",
+  "updatedUtc": "2026-12-19T00:52Z",
   "trackingSinceUtc": "2026-09-12T01:05Z",
   "models": {
     "gemini:gemini-3.6-flash": {
@@ -9,10 +9,10 @@
       "unknownCalls": 1046
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "calls": 3108,
+      "calls": 3109,
       "inputTokens": 14534260,
       "outputTokens": 7854365,
-      "unknownCalls": 1062
+      "unknownCalls": 1063
     },
     "wechat:Deepseek-v4-flash": {
       "calls": 2735,
@@ -21,9 +21,9 @@
       "unknownCalls": 152
     },
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "calls": 1524,
-      "inputTokens": 6466129,
-      "outputTokens": 5208567,
+      "calls": 1525,
+      "inputTokens": 6473251,
+      "outputTokens": 5213577,
       "unknownCalls": 585
     },
     "nvidia:nvidia/nemotron-3-super-120b-a12b": {
@@ -99,21 +99,21 @@
       "unknownCalls": 6
     },
     "gemini:gemini-4-hydrogen": {
-      "calls": 532,
+      "calls": 533,
       "inputTokens": 1536453,
       "outputTokens": 1243791,
-      "unknownCalls": 324
+      "unknownCalls": 325
     },
     "gemini:gemini-3.8-flash": {
-      "calls": 356,
+      "calls": 357,
       "inputTokens": 463840,
       "outputTokens": 553200,
-      "unknownCalls": 282
+      "unknownCalls": 283
     },
     "gemini:gemini-3.5-flash-lite": {
-      "calls": 902,
-      "inputTokens": 4611255,
-      "outputTokens": 1220505,
+      "calls": 903,
+      "inputTokens": 4618761,
+      "outputTokens": 1221509,
       "unknownCalls": 227
     },
     "gemini:gemini-3.1-flash-lite": {
@@ -129,10 +129,10 @@
       "unknownCalls": 219
     },
     "gemini:gemma-4-26b-a4b-it": {
-      "calls": 546,
+      "calls": 547,
       "inputTokens": 1238982,
       "outputTokens": 471581,
-      "unknownCalls": 367
+      "unknownCalls": 368
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "calls": 157,
@@ -195,10 +195,10 @@
       "unknownCalls": 1
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
-      "calls": 170,
+      "calls": 171,
       "inputTokens": 598370,
       "outputTokens": 1231317,
-      "unknownCalls": 81
+      "unknownCalls": 82
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "calls": 133,
@@ -753,12 +753,281 @@
       "outputTokens": 2682230
     },
     "2026-12-19": {
-      "calls": 22,
-      "inputTokens": 83639,
-      "outputTokens": 130534
+      "calls": 29,
+      "inputTokens": 98267,
+      "outputTokens": 136548
     }
   },
   "recentRuns": [
+    {
+      "startedUtc": "2026-12-19T00:47Z",
+      "finishedUtc": "2026-12-19T00:48Z",
+      "workflow": "provider_probe",
+      "taskType": "article_probe",
+      "editorialTier": "niche",
+      "routeReason": "routine_development_or_military_test",
+      "paidFallbackAllowed": true,
+      "groupId": "free-provider-probe-h140-v1",
+      "eventId": null,
+      "sourceCount": 1,
+      "primarySource": "Aerospace Global News",
+      "result": "probe_failed",
+      "articleId": null,
+      "finalStatus": "retry_pending",
+      "finalModel": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "fallbackUsed": false,
+      "attemptCount": 1,
+      "httpCallCount": 1,
+      "repairCallCount": 0,
+      "durationsMs": {
+        "companionRetrieval": null,
+        "fulltextEnrichment": null,
+        "plaEnrichment": null,
+        "archiveRetrieval": null,
+        "promptAssembly": 347,
+        "drafting": 80779,
+        "validation": 1,
+        "factVerification": null,
+        "evidenceBinding": null,
+        "glossaryCheck": null,
+        "fabricationCheck": null,
+        "articleBuild": null,
+        "total": 80783
+      },
+      "attempts": [
+        {
+          "sequence": 1,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "startedUtc": "2026-12-19T00:47Z",
+          "durationMs": 80782,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 80430,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "invalid_schema",
+          "failureStage": "validation",
+          "failureMessage": "publish_brief must have an empty decisionReason",
+          "retryPlanned": false,
+          "disabledForRun": false
+        }
+      ],
+      "resourceUsage": {
+        "actualUsd": 0.0,
+        "models": []
+      }
+    },
+    {
+      "startedUtc": "2026-12-19T00:47Z",
+      "finishedUtc": "2026-12-19T00:48Z",
+      "workflow": "hourly",
+      "taskType": "article",
+      "editorialTier": "urgent",
+      "routeReason": "safety_or_major_operational_event",
+      "paidFallbackAllowed": true,
+      "groupId": "g-20261219-0046-1",
+      "eventId": null,
+      "sourceCount": 1,
+      "primarySource": "Reuters",
+      "result": "retry_pending",
+      "articleId": null,
+      "finalStatus": "source_insufficient",
+      "finalModel": null,
+      "fallbackUsed": false,
+      "attemptCount": 0,
+      "httpCallCount": 0,
+      "repairCallCount": 0,
+      "durationsMs": {
+        "companionRetrieval": null,
+        "fulltextEnrichment": null,
+        "plaEnrichment": null,
+        "archiveRetrieval": 29,
+        "promptAssembly": null,
+        "drafting": null,
+        "validation": null,
+        "factVerification": null,
+        "evidenceBinding": null,
+        "glossaryCheck": null,
+        "fabricationCheck": null,
+        "articleBuild": null,
+        "total": 81933
+      },
+      "attempts": [],
+      "resourceUsage": {
+        "actualUsd": 0.0,
+        "models": []
+      }
+    },
+    {
+      "startedUtc": "2026-12-19T00:47Z",
+      "finishedUtc": "2026-12-19T00:52Z",
+      "workflow": "hourly",
+      "taskType": "article",
+      "editorialTier": "standard",
+      "routeReason": "ordinary_news",
+      "paidFallbackAllowed": true,
+      "groupId": "g-20261219-0046-2",
+      "eventId": null,
+      "sourceCount": 1,
+      "primarySource": "Simple Flying",
+      "result": "retry_pending",
+      "articleId": null,
+      "finalStatus": "source_insufficient",
+      "finalModel": null,
+      "fallbackUsed": true,
+      "attemptCount": 7,
+      "httpCallCount": 6,
+      "repairCallCount": 0,
+      "durationsMs": {
+        "companionRetrieval": null,
+        "fulltextEnrichment": null,
+        "plaEnrichment": null,
+        "archiveRetrieval": 39,
+        "promptAssembly": 7,
+        "drafting": 226249,
+        "validation": 1,
+        "factVerification": null,
+        "evidenceBinding": null,
+        "glossaryCheck": null,
+        "fabricationCheck": null,
+        "articleBuild": null,
+        "total": 308418
+      },
+      "attempts": [
+        {
+          "sequence": 1,
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "label": "gemini:gemini-4-hydrogen",
+          "startedUtc": "2026-12-19T00:48Z",
+          "durationMs": 43093,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 43091,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "http_error",
+          "failureStage": "draft",
+          "failureMessage": "HTTP 503 code=UNAVAILABLE",
+          "retryPlanned": false,
+          "disabledForRun": true
+        },
+        {
+          "sequence": 2,
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "label": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+          "startedUtc": "2026-12-19T00:49Z",
+          "durationMs": 60001,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 60000,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "timeout",
+          "failureStage": "draft",
+          "failureMessage": "ReadTimeout",
+          "retryPlanned": false,
+          "disabledForRun": true
+        },
+        {
+          "sequence": 3,
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "label": "gemini:gemini-3.8-flash",
+          "startedUtc": "2026-12-19T00:50Z",
+          "durationMs": 60001,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 60000,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "timeout",
+          "failureStage": "draft",
+          "failureMessage": "ReadTimeout",
+          "retryPlanned": false,
+          "disabledForRun": true
+        },
+        {
+          "sequence": 4,
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "label": "gemini:gemini-3.5-flash-lite",
+          "startedUtc": "2026-12-19T00:51Z",
+          "durationMs": 2635,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 2631,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "invalid_schema",
+          "failureStage": "validation",
+          "failureMessage": "publish_brief body does not meet brief contract (zh=169 content characters, en=56 words, paragraphs=2/2)",
+          "retryPlanned": false,
+          "disabledForRun": false
+        },
+        {
+          "sequence": 5,
+          "provider": "gemini",
+          "model": "gemma-4-26b-a4b-it",
+          "label": "gemini:gemma-4-26b-a4b-it",
+          "startedUtc": "2026-12-19T00:51Z",
+          "durationMs": 516,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 515,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "http_error",
+          "failureStage": "draft",
+          "failureMessage": "HTTP 503 code=UNAVAILABLE",
+          "retryPlanned": false,
+          "disabledForRun": true
+        },
+        {
+          "sequence": 6,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "label": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "startedUtc": "2026-12-19T00:51Z",
+          "durationMs": 60001,
+          "httpCalls": 1,
+          "repairCalls": 0,
+          "httpDurationMs": 60000,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "connection",
+          "failureStage": "draft",
+          "failureMessage": "ConnectionError",
+          "retryPlanned": false,
+          "disabledForRun": true
+        },
+        {
+          "sequence": 7,
+          "provider": "openai",
+          "model": "gpt-6-luna",
+          "label": "openai:gpt-6-luna",
+          "startedUtc": "2026-12-19T00:52Z",
+          "durationMs": 4,
+          "httpCalls": 0,
+          "repairCalls": 0,
+          "httpDurationMs": 0,
+          "repairDurationMs": 0,
+          "outcome": "failed",
+          "failureClass": "unexpected",
+          "failureStage": "draft",
+          "failureMessage": "OpenAI daily budget cannot cover this request (US$1.00, 2026-12-19 Taipei)",
+          "retryPlanned": false,
+          "disabledForRun": false
+        }
+      ],
+      "resourceUsage": {
+        "actualUsd": 0.0,
+        "models": []
+      }
+    },
     {
       "startedUtc": "2026-12-19T00:11Z",
       "finishedUtc": "2026-12-19T00:14Z",
@@ -66237,129 +66506,6 @@
           "disabledForRun": false
         }
       ],
-      "resourceUsage": {
-        "actualUsd": 0.0,
-        "models": []
-      }
-    },
-    {
-      "startedUtc": "2026-12-14T15:28Z",
-      "finishedUtc": "2026-12-14T15:32Z",
-      "workflow": "hourly",
-      "taskType": "article",
-      "editorialTier": "standard",
-      "routeReason": "ordinary_news",
-      "paidFallbackAllowed": true,
-      "groupId": "g-20261214-1527-3",
-      "eventId": null,
-      "sourceCount": 1,
-      "primarySource": "AeroTime",
-      "result": "no_provider",
-      "articleId": null,
-      "finalStatus": "retry_pending",
-      "finalModel": null,
-      "fallbackUsed": false,
-      "attemptCount": 0,
-      "httpCallCount": 0,
-      "repairCallCount": 0,
-      "durationsMs": {
-        "companionRetrieval": null,
-        "fulltextEnrichment": null,
-        "plaEnrichment": null,
-        "archiveRetrieval": 376,
-        "promptAssembly": null,
-        "drafting": null,
-        "validation": null,
-        "factVerification": null,
-        "evidenceBinding": null,
-        "glossaryCheck": null,
-        "fabricationCheck": null,
-        "articleBuild": null,
-        "total": 292161
-      },
-      "attempts": [],
-      "resourceUsage": {
-        "actualUsd": 0.0,
-        "models": []
-      }
-    },
-    {
-      "startedUtc": "2026-12-14T15:28Z",
-      "finishedUtc": "2026-12-14T15:32Z",
-      "workflow": "hourly",
-      "taskType": "article",
-      "editorialTier": "standard",
-      "routeReason": "ordinary_news",
-      "paidFallbackAllowed": true,
-      "groupId": "g-20261214-1527-4",
-      "eventId": null,
-      "sourceCount": 1,
-      "primarySource": "中央社 CNA 產經證券",
-      "result": "no_provider",
-      "articleId": null,
-      "finalStatus": "retry_pending",
-      "finalModel": null,
-      "fallbackUsed": false,
-      "attemptCount": 0,
-      "httpCallCount": 0,
-      "repairCallCount": 0,
-      "durationsMs": {
-        "companionRetrieval": null,
-        "fulltextEnrichment": null,
-        "plaEnrichment": null,
-        "archiveRetrieval": 106,
-        "promptAssembly": null,
-        "drafting": null,
-        "validation": null,
-        "factVerification": null,
-        "evidenceBinding": null,
-        "glossaryCheck": null,
-        "fabricationCheck": null,
-        "articleBuild": null,
-        "total": 292149
-      },
-      "attempts": [],
-      "resourceUsage": {
-        "actualUsd": 0.0,
-        "models": []
-      }
-    },
-    {
-      "startedUtc": "2026-12-14T15:28Z",
-      "finishedUtc": "2026-12-14T15:32Z",
-      "workflow": "hourly",
-      "taskType": "article",
-      "editorialTier": "standard",
-      "routeReason": "ordinary_news",
-      "paidFallbackAllowed": true,
-      "groupId": "g-20261214-1527-12",
-      "eventId": null,
-      "sourceCount": 1,
-      "primarySource": "AeroTime",
-      "result": "no_provider",
-      "articleId": null,
-      "finalStatus": "retry_pending",
-      "finalModel": null,
-      "fallbackUsed": false,
-      "attemptCount": 0,
-      "httpCallCount": 0,
-      "repairCallCount": 0,
-      "durationsMs": {
-        "companionRetrieval": null,
-        "fulltextEnrichment": null,
-        "plaEnrichment": null,
-        "archiveRetrieval": 485,
-        "promptAssembly": null,
-        "drafting": null,
-        "validation": null,
-        "factVerification": null,
-        "evidenceBinding": null,
-        "glossaryCheck": null,
-        "fabricationCheck": null,
-        "articleBuild": null,
-        "total": 292483
-      },
-      "attempts": [],
       "resourceUsage": {
         "actualUsd": 0.0,
         "models": []
