@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-20T17:46Z",
       "untilUtc": "2026-12-20T23:46Z",
+      "checkedUtc": "2026-12-20T17:46Z",
       "failureClass": "unexpected",
       "diagnostic": "publish_brief must have an empty decisionReason",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T18:46Z",
-      "checkedUtc": "2026-12-20T12:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief must have an empty decisionReason",
+      "checkedUtc": "2026-12-20T18:46Z",
+      "untilUtc": "2026-12-21T00:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
