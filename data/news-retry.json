@@ -23497,12 +23497,12 @@
         "https://www.airbus.com/en/newsroom/stories/2026-12-real-life-rescues-at-dragonstone-the-h135-raises-the-woof"
       ],
       "contentFailures": 1,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-19T14:09Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-20T12:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T20:09Z",
+      "nextRetryUtc": "2026-12-21T12:46Z",
       "title": "Real-life rescues at Dragonstone: the H135 raises the woof",
       "items": [
         {
@@ -24810,12 +24810,12 @@
         "https://simpleflying.com/boeing-painted-super-airbus-early-747s-never-do-now"
       ],
       "contentFailures": 1,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-20T04:46Z",
+      "updatedUtc": "2026-12-20T12:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T10:46Z",
+      "nextRetryUtc": "2026-12-21T12:46Z",
       "title": "Boeing Painted \"Super Airbus\" On An Early 747 That It Could Never Do Now"
     },
     "9005a3a4218c5061187fbbf3": {
@@ -25112,8 +25112,8 @@
         "https://www.mnd.gov.tw/news/plaact/88465"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -25128,8 +25128,10 @@
           "updatedUtc": "2026-12-20T04:46Z"
         }
       ],
-      "updatedUtc": "2026-12-20T10:45Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-20T12:46Z",
+      "nextRetryUtc": "2026-12-20T14:46Z",
+      "failureClass": "provider_failure",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
     },
     "2493a60dcf6c9c8182cd5bdd": {
       "sourceUrls": [
@@ -25284,6 +25286,19 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-20T14:10Z",
       "title": "Airbus delivers Aircalin’s first A350 before epic flight to New Caledonian home"
+    },
+    "a23584de033bc66cd7348901": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-30-stored-777x-jets-need-years-rework-before-airlines-get-them"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T12:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T14:46Z",
+      "title": "Boeing's 30 Stored 777X Jets Need Years Of Rework Before Airlines Get Them"
     }
   }
 }
