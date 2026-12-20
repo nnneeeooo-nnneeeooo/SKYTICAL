@@ -18609,22 +18609,27 @@
       "attempts": 8,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
+        "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-19T13:00:20.550618+00:00",
-      "next_retry_utc": "2026-12-20T13:00:20.550618+00:00"
+      "checked_utc": "2026-12-20T13:59:00.555632+00:00",
+      "next_retry_utc": "2026-12-20T14:59:00.555632+00:00"
     },
     "a-20261214-1638-reports-boeing-uzbekistan-airways-reach": {
       "status": "none",
-      "attempts": 8,
+      "attempts": 9,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
+        "commons:empty",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-19T13:00:20.550618+00:00",
-      "next_retry_utc": "2026-12-20T13:00:20.550618+00:00"
+      "checked_utc": "2026-12-20T13:59:00.555632+00:00",
+      "next_retry_utc": "2026-12-21T13:59:00.555632+00:00"
     },
     "a-20261214-1754-airbus-reports-share-buyback-transaction": {
       "status": "none",
@@ -19081,8 +19086,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-20T12:49:05.561585+00:00",
-      "next_retry_utc": "2026-12-20T13:49:05.561585+00:00"
+      "checked_utc": "2026-12-20T13:59:00.555632+00:00",
+      "next_retry_utc": "2026-12-20T14:59:00.555632+00:00"
     },
     "a-emirates-dubai-jeddah-a380-removal-20261213": {
       "status": "matched",
@@ -20530,6 +20535,35 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-20T11:48:45.393793+00:00"
+    },
+    "a-20261220-1350-alaska-airlines-faces-lawsuit-over-alleg": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Boeing_737_MAX_9_-_Alaska_Airlines_-_N823AK.jpg/1280px-Boeing_737_MAX_9_-_Alaska_Airlines_-_N823AK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/196993698",
+        "credit": "Oleg Yunakov",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "Alaska Airlines Boeing 737 MAX 9",
+        "subject": "Alaska Airlines Boeing 737 MAX 9",
+        "description": "Boeing 737 MAX 9 - Alaska Airlines - N823AK",
+        "photoYear": 2026,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-20T13:59:00.555632+00:00"
+    },
+    "a-20261220-1350-australia-extradites-former-us-marine-pi": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-photo:no-primary-visual-entity",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-20T13:59:00.555632+00:00",
+      "next_retry_utc": "2026-12-20T19:59:00.555632+00:00"
     }
   },
   "sources": {
@@ -25700,7 +25734,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 6,
-      "next_retry_utc": "2026-12-20T13:09:00.052871+00:00"
+      "next_retry_utc": "2026-12-20T19:59:00.555632+00:00"
     },
     "https://www.aerotime.aero/articles/us-fires-air-traffic-controllers-timecard-fraud-laguardia": {
       "image": {
@@ -25973,6 +26007,12 @@
       "rejection_reason": null,
       "parser_version": 6,
       "next_retry_utc": "2026-12-20T16:49:34.180729+00:00"
+    },
+    "https://www.aerotime.aero/articles/ex-marine-pilot-duggan-extradited-australia-chinese-pilots": {
+      "image": null,
+      "rejection_reason": "no-primary-visual-entity",
+      "parser_version": 6,
+      "next_retry_utc": "2026-12-20T19:59:00.555632+00:00"
     }
   }
 }
