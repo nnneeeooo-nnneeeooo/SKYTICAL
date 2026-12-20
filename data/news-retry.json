@@ -24841,19 +24841,6 @@
         }
       ]
     },
-    "a47b9c814d8ea70ae3808dc8": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-airbus-airbus-a330-diverts-dallas-bleed-air-faults-engines"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-20T05:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-20T11:46Z",
-      "title": "New York-Bound Delta Airbus A330 Diverts To Dallas After Bleed Air Faults Hit Both Engines"
-    },
     "f0c6e31f3e98505b47884b83": {
       "sourceUrls": [
         "https://www.aviationwire.jp/archives/356996"
@@ -25077,13 +25064,23 @@
         "https://simpleflying.com/pilot-mix-up-send-air-traffic-controllers-panic-flight-hijacking"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-20T08:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-20T12:10Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T10:46Z",
-      "title": "The Pilot Mix-Up That Can Send Air Traffic Controllers Into Panic Over Flight Hijacking"
+      "nextRetryUtc": "2026-12-20T18:10Z",
+      "title": "The Pilot Mix-Up That Can Send Air Traffic Controllers Into Panic Over Flight Hijacking",
+      "items": [
+        {
+          "url": "https://simpleflying.com/pilot-mix-up-send-air-traffic-controllers-panic-flight-hijacking/",
+          "title": "The Pilot Mix-Up That Can Send Air Traffic Controllers Into Panic Over Flight Hijacking",
+          "summary": "A single transponder mistake can trigger fighter jet scrambles. Discover why squawk 7500 causes such a serious aviation security response.",
+          "publishedUtc": "2026-12-20T08:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "8188dfec53d773d7b41bb717": {
       "sourceUrls": [
@@ -25191,8 +25188,8 @@
         "https://www.asahi.com/articles/ASVDC12MNVDCUTIL010M.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -25213,8 +25210,20 @@
           "updatedUtc": "2026-12-18T00:13Z"
         }
       ],
-      "updatedUtc": "2026-12-20T11:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-20T12:10Z",
+      "nextRetryUtc": "2026-12-20T18:10Z",
+      "failureClass": "source_insufficient",
+      "title": "乗員3人が死亡した本田航空の小型機墜落 伊方沖で機体が引き揚げられる 遺体の身元も特定 海上保安部など原因究明へ【愛媛】（あいテレビ）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/b6392357bf4da9011c7d21f94928f6b08395d1f1",
+          "title": "乗員3人が死亡した本田航空の小型機墜落 伊方沖で機体が引き揚げられる 遺体の身元も特定 海上保安部など原因究明へ【愛媛】（あいテレビ）",
+          "summary": "",
+          "publishedUtc": "2026-12-19T01:49Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "d81396e2885a6df128f09b43": {
       "sourceUrls": [
@@ -25261,6 +25270,20 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "4c648be6bbcadff00d189750": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/airbus-aircalin-first-a350-900-new-caledonia",
+        "https://www.airbus.com/en/newsroom/press-releases/2026-12-aircalin-takes-delivery-of-its-first-airbus-a350-900"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-20T12:10Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T14:10Z",
+      "title": "Airbus delivers Aircalin’s first A350 before epic flight to New Caledonian home"
     }
   }
 }
