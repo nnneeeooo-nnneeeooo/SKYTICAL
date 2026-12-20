@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T09:46Z",
-      "checkedUtc": "2026-12-20T03:46Z",
+      "untilUtc": "2026-12-20T17:46Z",
+      "checkedUtc": "2026-12-20T11:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "F1 claim date is not supported by its sourceQuote",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-20T10:47Z",
-      "checkedUtc": "2026-12-19T10:47Z",
+      "untilUtc": "2026-12-21T11:46Z",
+      "checkedUtc": "2026-12-20T11:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "verified",
-      "checkedUtc": "2026-12-20T10:46Z",
       "untilUtc": "2026-12-21T10:46Z",
+      "checkedUtc": "2026-12-20T10:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -84,10 +84,10 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T10:47Z",
-      "checkedUtc": "2026-12-20T04:47Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "checkedUtc": "2026-12-20T11:46Z",
+      "untilUtc": "2026-12-20T12:36Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
