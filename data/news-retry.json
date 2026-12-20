@@ -21397,12 +21397,12 @@
         "https://www.reuters.com/world/us-lawmakers-set-vote-wednesday-aviation-safety-legislation-2026-12-16"
       ],
       "contentFailures": 0,
-      "serviceFailures": 12,
+      "serviceFailures": 13,
       "history": [],
-      "updatedUtc": "2026-12-19T23:46Z",
+      "updatedUtc": "2026-12-20T05:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T05:46Z",
+      "nextRetryUtc": "2026-12-20T11:46Z",
       "title": "US lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision",
       "items": [
         {
@@ -24176,29 +24176,6 @@
         }
       ]
     },
-    "b9ea3967cd601be8751734ad": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59479"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-19T05:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T11:46Z",
-      "title": "中共解放軍臺海周邊海、空域動態（115年12月19日）",
-      "items": [
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59479",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月19日）",
-          "summary": "",
-          "publishedUtc": "2026-12-19T03:44Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "35792fc9072bd98e13e38166": {
       "sourceUrls": [
         "https://news.ntv.co.jp/category/society/to2515a3c5e8234d3fbd20fe4a19d159cc"
@@ -24920,12 +24897,12 @@
         "https://simpleflying.com/delta-airbus-airbus-a330-diverts-dallas-bleed-air-faults-engines"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-20T03:46Z",
+      "updatedUtc": "2026-12-20T05:46Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T05:46Z",
+      "nextRetryUtc": "2026-12-20T11:46Z",
       "title": "New York-Bound Delta Airbus A330 Diverts To Dallas After Bleed Air Faults Hit Both Engines"
     },
     "f0c6e31f3e98505b47884b83": {
@@ -25150,6 +25127,40 @@
           "sourceKey": "mndnews"
         }
       ]
+    },
+    "b9ea3967cd601be8751734ad": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59479",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59481"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-19T05:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-20T05:46Z",
+      "nextRetryUtc": "2026-12-20T07:46Z",
+      "failureClass": "provider_failure",
+      "title": "中共解放軍臺海周邊海、空域動態（115年12月20日）"
+    },
+    "adf511d112680b0e33180e3f": {
+      "sourceUrls": [
+        "https://simpleflying.com/faa-findings-decide-ban-airbus-a220-takeoffs-frozen-fog"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T05:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T07:46Z",
+      "title": "The FAA Findings That Made It Decide To Ban Airbus A220 Takeoffs In Frozen Fog"
     }
   }
 }
