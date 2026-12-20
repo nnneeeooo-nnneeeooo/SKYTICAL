@@ -21452,12 +21452,12 @@
         "https://www.reuters.com/world/us-lawmakers-set-vote-wednesday-aviation-safety-legislation-2026-12-16"
       ],
       "contentFailures": 0,
-      "serviceFailures": 11,
+      "serviceFailures": 12,
       "history": [],
-      "updatedUtc": "2026-12-19T17:46Z",
+      "updatedUtc": "2026-12-19T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T23:46Z",
+      "nextRetryUtc": "2026-12-20T05:46Z",
       "title": "US lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision",
       "items": [
         {
@@ -24897,12 +24897,12 @@
         "https://simpleflying.com/new-16-gate-airside-tampa-international-airport-building"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-19T17:46Z",
+      "updatedUtc": "2026-12-19T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T23:46Z",
+      "nextRetryUtc": "2026-12-20T05:46Z",
       "title": "The New 16-Gate Airside Tampa International Airport Is Building For $1.3 Billion",
       "items": [
         {
@@ -25112,6 +25112,42 @@
           "publishedUtc": "2026-12-19T22:31Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "320a09345c7545248a1dc633": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-painted-super-airbus-early-747s-never-do-now"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-19T23:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T01:46Z",
+      "title": "Boeing Painted \"Super Airbus\" On An Early 747 That It Could Never Do Now"
+    },
+    "9005a3a4218c5061187fbbf3": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/H-90-103"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-19T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T05:46Z",
+      "title": "H-90-103 - NTSB",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/H-90-103",
+          "title": "H-90-103 - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-17T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
         }
       ]
     }
