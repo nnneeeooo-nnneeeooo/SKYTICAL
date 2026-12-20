@@ -1,38 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "e385783e223aef9710764fc6": {
-      "sourceUrls": [
-        "https://news.aa.com/news/news-details/2026/Update-on-FAAs-nationwide-ground-stop",
-        "https://news.aa.com/news/news-details/2026/Update-on-FAAs-nationwide-ground-stop/default.aspx"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 13,
-      "history": [],
-      "updatedUtc": "2026-11-20T19:18Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-21T01:18Z",
-      "title": "Updates on American's operation following FAA's nationwide ground stop",
-      "items": [
-        {
-          "url": "https://news.aa.com/news/news-details/2026/Update-on-FAAs-nationwide-ground-stop/default.aspx",
-          "title": "Updates on American's operation following FAA's nationwide ground stop",
-          "summary": "",
-          "publishedUtc": "2026-11-15T22:13Z",
-          "source": "American Airlines",
-          "sourceKey": "americannews"
-        },
-        {
-          "url": "https://news.aa.com/news/news-details/2026/Update-on-FAAs-nationwide-ground-stop/",
-          "title": "Updates on American's operation following FAA's nationwide ground stop",
-          "summary": "",
-          "publishedUtc": "2026-11-15T22:13Z",
-          "source": "American Airlines",
-          "sourceKey": "americannews"
-        }
-      ]
-    },
     "aa6d122c91ea11df966924c1": {
       "sourceUrls": [
         "https://www.icao.int/news/new-exhibition-highlights-progress-towards-eliminating-aviation-fatalities"
@@ -24956,12 +24924,12 @@
         "https://simpleflying.com/faa-findings-decide-ban-airbus-a220-takeoffs-frozen-fog"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-20T13:50Z",
+      "updatedUtc": "2026-12-20T19:50Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T19:50Z",
+      "nextRetryUtc": "2026-12-21T01:50Z",
       "title": "The FAA Findings That Made It Decide To Ban Airbus A220 Takeoffs In Frozen Fog",
       "items": [
         {
@@ -24996,34 +24964,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "7ab7437401ab192499c26a10": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
-        "https://www.mnd.gov.tw/en/informationservices/publication/88020",
-        "https://www.mnd.gov.tw/news/plaact/88465"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-17T04:47Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-20T04:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-20T12:46Z",
-      "nextRetryUtc": "2026-12-20T14:46Z",
-      "failureClass": "provider_failure",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan"
     },
     "2493a60dcf6c9c8182cd5bdd": {
       "sourceUrls": [
@@ -25526,6 +25466,59 @@
           "publishedUtc": "2026-12-20T15:02Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "7ab7437401ab192499c26a10": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
+        "https://www.mnd.gov.tw/en/informationservices/publication/88020",
+        "https://www.mnd.gov.tw/news/plaact/84350",
+        "https://www.mnd.gov.tw/news/plaact/88465"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-17T04:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T04:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-20T19:50Z",
+      "nextRetryUtc": "2026-12-21T01:50Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/84350",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-12-20T18:05Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/en/informationservices/publication/88020",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2026-12-19T21:32Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }
