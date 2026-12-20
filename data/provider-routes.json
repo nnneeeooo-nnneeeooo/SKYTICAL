@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T23:54Z",
-      "checkedUtc": "2026-12-19T17:54Z",
+      "untilUtc": "2026-12-20T06:23Z",
+      "checkedUtc": "2026-12-20T00:23Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400",
       "probeVersion": 3,
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2026-12-19T23:49Z",
-      "checkedUtc": "2026-12-18T23:49Z",
+      "untilUtc": "2026-12-21T00:23Z",
+      "checkedUtc": "2026-12-20T00:23Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T23:47Z",
-      "checkedUtc": "2026-12-19T23:46Z",
+      "untilUtc": "2026-12-20T00:24Z",
+      "checkedUtc": "2026-12-20T00:23Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-19T23:46Z",
-      "untilUtc": "2026-12-19T23:47Z",
+      "checkedUtc": "2026-12-20T00:23Z",
+      "untilUtc": "2026-12-20T00:24Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T00:13Z",
-      "checkedUtc": "2026-12-19T18:13Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-20T01:13Z",
+      "checkedUtc": "2026-12-20T00:23Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "waiting",
-      "untilUtc": "2026-12-19T23:50Z",
-      "checkedUtc": "2026-12-19T17:50Z",
+      "untilUtc": "2026-12-20T06:23Z",
+      "checkedUtc": "2026-12-20T00:23Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400",
       "probeVersion": 4,

@@ -1,6 +1,110 @@
 {
   "lastEdition": "2026-12-19-00",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-20T00:23Z",
+      "routeReason": "published_short_excerpt",
+      "sourceGroupId": "",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261220-0023-boeing-s-777-9s-flew-on-six-of-seven-day",
+        "publishedUtc": "2026-12-20T00:23Z",
+        "cat": "biz",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "波音777-9仍在測試 單週七天中有六天飛行",
+          "summary": "波音777-9單週飛行六天；該機型預計2027年投入商業服務。",
+          "body": [
+            "Simple Flying 報導，波音 777-9 仍在測試，並在一週七天中有六天飛行。六天是單週內有飛行的日數，不是個別航班或飛行架次的數量；這項資訊呈現該週測試飛行活動的頻率。",
+            "Simple Flying 另稱，波音 777-9 預計於 2027 年投入商業服務。這是對未來服務時程的預期，並非商業營運已經開始的消息。2027 年是預計投入商業服務的年份，六天的數字則描述單週飛行活動，分別呈現服務時間與測試活動。"
+          ]
+        },
+        "en": {
+          "title": "Boeing's 777-9s Flew on Six of Seven Days in One Week",
+          "summary": "Boeing's 777-9s flew six of seven days in one week; commercial service is expected in 2027.",
+          "body": [
+            "Simple Flying reports that Boeing's 777-9s remain in testing and flew on six of the seven days in a single week. The six-day figure is the number of days with flying, not a count of individual flights, and it describes activity during that one-week period.",
+            "Simple Flying also says the Boeing 777-9 is set to enter commercial service in 2027. That is a future expectation, not a report that commercial operations have begun. The 2027 service year and the six-day count refer to different timeframes: an expected service entry and flying activity within one week."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Still Testing: Boeing's 777-9s Flew 6 Days Out Of 7 In A Si…",
+            "url": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-19T16:00Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Boeing's 777-9s flew on six of seven days in one week.",
+            "sourceQuote": "Boeing's 777-9s Flew 6 Days Out Of 7 In A Single Week",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The headline describes Boeing's 777-9s as still in testing.",
+            "sourceQuote": "Still Testing: Boeing's 777-9s",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The Boeing 777-9 is set to enter commercial service in 2027.",
+            "sourceQuote": "The Boeing 777-9 is set to enter commercial service in 2027.",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "confirmed",
+        "entities": {
+          "organizations": [
+            "Boeing"
+          ],
+          "aircraft_models": [
+            "777-9"
+          ],
+          "event_dates": [
+            "2027"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "organizations",
+            "value": "Boeing",
+            "sourceQuote": "Boeing's 777-9s Flew 6 Days Out Of 7 In A Single Week",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "777-9",
+            "sourceQuote": "The Boeing 777-9 is set to enter commercial service in 2027.",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2027",
+            "sourceQuote": "The Boeing 777-9 is set to enter commercial service in 2027.",
+            "sourceUrl": "https://simpleflying.com/boeing-777-9-still-testing-6-days-out-of-7/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": "a-20261220-0023-boeing-s-777-9s-flew-on-six-of-seven-day"
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
