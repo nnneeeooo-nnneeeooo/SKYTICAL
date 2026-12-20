@@ -39,21 +39,21 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T13:00Z",
-      "checkedUtc": "2026-12-20T12:10Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-20T22:46Z",
+      "checkedUtc": "2026-12-20T16:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-21T10:46Z",
-      "checkedUtc": "2026-12-20T10:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-20T16:47Z",
+      "untilUtc": "2026-12-20T22:47Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T12:36Z",
-      "checkedUtc": "2026-12-20T11:46Z",
+      "untilUtc": "2026-12-20T17:36Z",
+      "checkedUtc": "2026-12-20T16:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T13:36Z",
-      "checkedUtc": "2026-12-20T12:46Z",
+      "untilUtc": "2026-12-20T17:36Z",
+      "checkedUtc": "2026-12-20T16:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-20T16:07Z",
       "untilUtc": "2026-12-20T16:57Z",
+      "checkedUtc": "2026-12-20T16:07Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
