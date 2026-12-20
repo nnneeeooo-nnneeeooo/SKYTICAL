@@ -24510,29 +24510,6 @@
       "nextRetryUtc": "2026-12-19T16:44Z",
       "title": "Aircalin takes first A350-900 ahead of type debut on 26-hour Nouméa-Paris–Bangkok flights News"
     },
-    "2eba988705a56e1d026e20b9": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54a872a8&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-19T14:44Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T20:44Z",
-      "title": "Incident: France B773 over Atlantic on Dec 18th 2026, cargo smoke indication",
-      "items": [
-        {
-          "url": "https://avherald.com/h?article=54a872a8&opt=0",
-          "title": "Incident: France B773 over Atlantic on Dec 18th 2026, cargo smoke indication",
-          "summary": "",
-          "publishedUtc": "2026-12-18T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        }
-      ]
-    },
     "7fe7976c5472872f6055af65": {
       "sourceUrls": [
         "https://simpleflying.com/aircraft-takes-off-most-us-isnt-boeing-or-airbus"
@@ -25043,29 +25020,6 @@
         }
       ]
     },
-    "8188dfec53d773d7b41bb717": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-airbus-a321neo-diverts-overspeed-severe-turbulence-atlantic"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-20T09:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-20T15:46Z",
-      "title": "Delta A321neo Diverts After Pilots Report Overspeed In Severe Turbulence Over The Atlantic",
-      "items": [
-        {
-          "url": "https://simpleflying.com/delta-airbus-a321neo-diverts-overspeed-severe-turbulence-atlantic/",
-          "title": "Delta A321neo Diverts After Pilots Report Overspeed In Severe Turbulence Over The Atlantic",
-          "summary": "The pilots reported airspeed swings of 30 knots before deciding to turn back to the US.",
-          "publishedUtc": "2026-12-20T09:05Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "7ab7437401ab192499c26a10": {
       "sourceUrls": [
         "https://www.mnd.gov.tw/en/informationservices/publication/87905",
@@ -25238,13 +25192,13 @@
       "sourceUrls": [
         "https://simpleflying.com/boeing-30-stored-777x-jets-need-years-rework-before-airlines-get-them"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-20T12:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-20T15:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T14:46Z",
+      "nextRetryUtc": "2026-12-20T17:46Z",
       "title": "Boeing's 30 Stored 777X Jets Need Years Of Rework Before Airlines Get Them"
     },
     "f81e77854f95b08bee3591ee": {
@@ -25290,6 +25244,73 @@
           "publishedUtc": "2026-12-20T14:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "2eba988705a56e1d026e20b9": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54a872a8&opt=0",
+        "https://avherald.com/h?article=54ab1bf4&opt=0"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-19T14:44Z"
+        }
+      ],
+      "updatedUtc": "2026-12-20T15:46Z",
+      "nextRetryUtc": "2026-12-20T17:46Z",
+      "failureClass": "content_validation",
+      "title": "Incident: LATAM Chile A320 near Bogota on Dec 18th 2026, loss of cabin prressure"
+    },
+    "3f4e1ca1a27ffac3e9bc9d41": {
+      "sourceUrls": [
+        "https://simpleflying.com/usaf-still-flies-76-b-52-more-than-70-years-1st-flight"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T21:46Z",
+      "title": "The US Air Force Still Flies 76 B-52s More Than 70 Years After Its 1st Flight",
+      "items": [
+        {
+          "url": "https://simpleflying.com/usaf-still-flies-76-b-52-more-than-70-years-1st-flight/",
+          "title": "The US Air Force Still Flies 76 B-52s More Than 70 Years After Its 1st Flight",
+          "summary": "The B-52 could fly until 2052, but can the US Air Force overcome modernization delays and costs to keep the 70-year-old bomber airborne?",
+          "publishedUtc": "2026-12-20T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "27b282aa3ceb12e83d95779c": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/InformationServices/MilitaryJournals/19/Articles/189"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T21:46Z",
+      "title": "全球資訊網- 資訊服務 - 出版品 - 軍事期刊列表 - 航空兵暨特種作戰部隊半年刊 - 30期",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/en/InformationServices/MilitaryJournals/19/Articles/189",
+          "title": "全球資訊網- 資訊服務 - 出版品 - 軍事期刊列表 - 航空兵暨特種作戰部隊半年刊 - 30期",
+          "summary": "",
+          "publishedUtc": "2026-12-20T10:56Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
         }
       ]
     }
