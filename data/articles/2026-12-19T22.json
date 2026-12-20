@@ -1,0 +1,170 @@
+{
+  "articles": [
+    {
+      "id": "a-20261219-2250-ryanair-ceo-says-airline-expects-its-fir",
+      "publishedUtc": "2026-12-19T22:50Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/boeing-737-max-10-aircraft.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/",
+              "name": "Simple Flying"
+            }
+          ]
+        },
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/10/faa-certifies-boeing-737-10-image-1.jpeg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "瑞安航空執行長稱公司預期1月接收首架波音737 MAX 10",
+        "summary": "瑞安航空預期1月接收首架波音737 MAX 10，並已將該機列入夏季航線",
+        "body": [
+          "Simple Flying報導，瑞安航空執行長稱，公司預期於1月接收首架波音737 MAX 10。",
+          "Simple Flying另報導，瑞安航空已將該客機列入50條自Stansted出發的夏季航線，另列出37條自Dublin Airport出發的航線。",
+          "Aerospace Global News另報導，FAA於2026年10月認證波音737 MAX 10，並稱這項認證為波音在未來數月開始向客戶交付該機型鋪路。"
+        ]
+      },
+      "en": {
+        "title": "Ryanair CEO says airline expects its first Boeing 737 MAX 10 delivery in January",
+        "summary": "Ryanair expects its first Boeing 737 MAX 10 delivery in January and has listed it on summer routes.",
+        "body": [
+          "Simple Flying reported that Ryanair's chief executive expects the airline to receive its first Boeing 737 MAX 10 in January.",
+          "Simple Flying also reported that Ryanair has listed the aircraft on 50 summer routes from Stansted, alongside 37 from Dublin Airport.",
+          "Aerospace Global News reported that the FAA certified the Boeing 737 MAX 10 in October 2026, clearing the way for Boeing to begin delivering it to customers in the coming months."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January…",
+          "url": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "name": "Reuters — Ryanair due to receive first Boeing MAX 10 aircraft in Janu…",
+          "url": "https://www.reuters.com/business/aerospace-defense/ryanair-due-receive-first-boeing-max-10-aircraft-january-ceo-says-2026-12-18/"
+        },
+        {
+          "name": "Aerospace Global News — Boeing 737 MAX 7 vs MAX 8 vs MAX 10: What’s the difference?",
+          "url": "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-19T20:43Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Ryanair's CEO says the airline expects its first Boeing 737 MAX 10 delivery in January.",
+          "sourceQuote": "Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January, CEO Says",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Ryanair has listed the aircraft on 50 summer routes from Stansted.",
+          "sourceQuote": "Ryanair has listed the aircraft on 50 summer routes from Stansted, alongside 37 from Dublin Airport.",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Ryanair's aircraft listing includes 37 routes from Dublin Airport.",
+          "sourceQuote": "Ryanair has listed the aircraft on 50 summer routes from Stansted, alongside 37 from Dublin Airport.",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "planned",
+      "entities": {
+        "organizations": [
+          "Boeing",
+          "FAA"
+        ],
+        "airlines": [
+          "Ryanair"
+        ],
+        "aircraft_models": [
+          "Boeing 737 MAX 10"
+        ],
+        "airports": [
+          "Stansted",
+          "Dublin Airport"
+        ],
+        "event_dates": [
+          "January",
+          "October 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing 737 MAX 10",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "FAA",
+          "sourceQuote": "the FAA certified the newest and largest Boeing 737 MAX aircraft, the 737 MAX 10",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Ryanair",
+          "sourceQuote": "Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January, CEO Says",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737 MAX 10",
+          "sourceQuote": "Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January, CEO Says",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "airports",
+          "value": "Stansted",
+          "sourceQuote": "50 summer routes from Stansted",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "airports",
+          "value": "Dublin Airport",
+          "sourceQuote": "37 from Dublin Airport",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "January",
+          "sourceQuote": "Delivery In January",
+          "sourceUrl": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo/"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "October 2026",
+          "sourceQuote": "In October 2026",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}

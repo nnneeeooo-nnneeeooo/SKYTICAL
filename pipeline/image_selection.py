@@ -96,6 +96,13 @@ def model_matches(model, text):
     text = re.sub(r"(?<=[\u3400-\u9fff])(?=[A-Za-z0-9])|"
                   r"(?<=[A-Za-z0-9])(?=[\u3400-\u9fff])", " ", text)
     model = re.sub(r"^(?:Airbus|Boeing|Embraer|Bombardier)\s+", "", model, flags=re.I)
+    # A320-2xx is the ceo series; neo customer codes contain an N suffix.
+    if model.casefold() == "a320ceo":
+        return bool(re.search(r"\bA320(?:ceo|[- ]2\d{2})\b(?![- ]?neo)", text, re.I))
+    if model.casefold() == "a321neo":
+        return bool(re.search(r"\bA321(?:neo|[- ]2\d{2}NX?)\b", text, re.I))
+    if model.casefold() in {"737-7", "737 max 7"}:
+        return bool(re.search(r"\bB?737(?:-7|[- ]MAX[- ]?7)\b", text, re.I))
     # Manufacturer subtype digits are compatible within the named series.
     model = re.sub(r"(A\d{3})-([2389])\d{2}\b", r"\g<1>-\g<2>00", model)
     text = re.sub(r"(A\d{3})[ _-]([2389])\d{2}\b", r"\g<1>-\g<2>00", text, flags=re.I)
@@ -244,6 +251,15 @@ def rejection_reason(article, raw, captions=None):
             return "g400-generation-mismatch"
     airport = images.find_airport(article)
     matched = str(im.get("matched") or "")
+    if matched == "topic:taiwan-mnd":
+        named = re.search(r"\bTaiwan(?:'s)? (?:MND|Ministry of National Defense|military)\b"
+                          r"|(?:臺灣|台灣|我國)國防部", head, re.I)
+        operators = (article.get("entities") or {}).get("operators") or []
+        if (not named or model or airline or reg
+                or not any(name in ("國防部", "國防部軍備局") for name in operators)
+                or not phrase("ROC-MND Dazhi Boai Camp", ev)):
+            return "defense-ministry-unverified"
+        return None
     # Exact event caption can describe seats/ceremony without repeating model.
     if source_bound and im.get("kind") == "event_photo":
         event_evidence = f"{ev} {im.get('subject') or ''}"
@@ -295,8 +311,14 @@ def rejection_reason(article, raw, captions=None):
         if (not any(model_matches(candidate, ev) for candidate in eligible_models)
                 and not (reg and phrase(reg, ev))):
             return "aircraft-model-mismatch"
+        if re.search(r"JASDF|Japan Air Self-Defense Force|航空自衛隊", head, re.I):
+            if not re.search(r"\bJASDF\b|Japan Air Self[- ]Defense Force|航空自衛隊", ev, re.I):
+                return "military-operator-unverified"
+        if re.search(r"\bC-390\b", head, re.I) and re.search(r"South Korea|南韓|韓國", head, re.I):
+            if not re.search(r"\bROKAF\b|Republic of Korea Air Force|South Korean Air Force", ev, re.I):
+                return "military-operator-unverified"
         for pattern, required in (
-            (r"Turkish|土耳其", r"Turkish|Turkey|Türk|土耳其"),
+            (r"Turkish|Türkiye|土耳其", r"Turkish|Turkey|Türk|土耳其"),
             (r"Greek|Greece|希臘", r"Greek|Greece|Hellenic|希臘"),
             (r"Taiwan|臺灣|台灣", r"Taiwan|ROC|Republic of China|臺灣|台灣"),
         ):
@@ -381,11 +403,7 @@ def enforce_recent(articles_dir=None, cache_path=None):
     if articles_dir is None:
         batches = list(images._recent_batches())
     else:
-        batches = []
-        for p in sorted(articles_dir.glob("*.json"), reverse=True):
-            b = load_json(p, {})
-            if isinstance(b, dict):
-                batches.append((p, b, b.get("articles") or []))
+        batches = list(images._recent_batches(articles_dir))
     from roundup_images import expand_batches
     adapters = expand_batches(batches)
     rows = []

@@ -1,6 +1,17 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-11-30
+更新日期：2026-12-20
+
+## 新聞配圖查詢與重用（2026-12-20）
+
+| 專案 | 最近推送／Stars | 語言／授權 | 評估 |
+| --- | --- | --- | --- |
+| [mwclient](https://github.com/mwclient/mwclient) | 2026-07-28／349 | Python／MIT | MediaWiki 查詢與分頁可供參考，但仍需自行核對圖片授權和機型。 |
+| [Pywikibot](https://github.com/wikimedia/pywikibot) | 2026-12-19／784 | Python／MIT | 分類與檔案中繼資料查詢完整，單一唯讀搜尋流程無需引入整套框架。 |
+| [requests-cache](https://github.com/requests-cache/requests-cache) | 2026-12-16／1,518 | Python／BSD-2-Clause | 借鑑按請求參數共用回應的方式；只在單輪處理期間保留，不增加持久化後端。 |
+| [airportsdata](https://github.com/mborsetti/airportsdata) | 2026-12-12／177 | Python／程式與資料分別授權 | 沿用已安裝套件和站內機場登錄表，將明確 IATA 代碼解析為正式名稱。 |
+
+保留既有 requests、圖片來源核對與逐篇驗證。未搬用第三方程式或新增相依套件。
 
 ## Gemini 撰稿與相關報導（2026-11-30）
 
