@@ -23571,12 +23571,12 @@
         "https://simpleflying.com/jetblue-airbus-a321lr-london-heathrow-emergency"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-19T14:09Z",
+      "updatedUtc": "2026-12-20T10:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T20:09Z",
+      "nextRetryUtc": "2026-12-20T16:46Z",
       "title": "JetBlue Airbus A321LR Issues Emergency 7700 Squawk Code On Approach To London",
       "items": [
         {
@@ -23689,12 +23689,12 @@
         "https://simpleflying.com/why-congress-wants-32-f-22-raptors-air-force-cant-fight-kept-flying-until-2032"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-19T13:46Z",
+      "updatedUtc": "2026-12-20T10:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-19T19:46Z",
+      "nextRetryUtc": "2026-12-20T16:46Z",
       "title": "Why Congress Wants 32 F-22 Raptors The Air Force Says Can't Fight Kept Flying Until 2032",
       "items": [
         {
@@ -24918,45 +24918,6 @@
       "nextRetryUtc": "2026-12-20T05:46Z",
       "title": "本田航空機墜落、機体引き揚げ完了 ANAウイングス社員ら3人全員死亡"
     },
-    "7ab7437401ab192499c26a10": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
-        "https://www.mnd.gov.tw/news/plaact/88465"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-17T04:47Z"
-        }
-      ],
-      "updatedUtc": "2026-12-20T04:46Z",
-      "nextRetryUtc": "2026-12-20T10:46Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/en/informationservices/publication/87905",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-12-19T22:32Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/88465",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-12-15T05:32Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "de8580d94ff517e73ce2e26f": {
       "sourceUrls": [
         "https://data.ntsb.gov/carol-main-public/sr-details/A-02-031",
@@ -25197,6 +25158,68 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "7ab7437401ab192499c26a10": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
+        "https://www.mnd.gov.tw/en/informationservices/publication/88020",
+        "https://www.mnd.gov.tw/news/plaact/88465"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-17T04:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-20T10:45Z",
+      "nextRetryUtc": null
+    },
+    "2493a60dcf6c9c8182cd5bdd": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-more-range-boeing-787-9-vs-the-airbus-a330neo"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T10:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T16:46Z",
+      "title": "Here’s How Much More Range The Boeing 787-9 Has Compared To The Airbus A330-900",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-much-more-range-boeing-787-9-vs-the-airbus-a330neo/",
+          "title": "Here’s How Much More Range The Boeing 787-9 Has Compared To The Airbus A330-900",
+          "summary": "Both aircraft are capable of flying long distances, but which comes out on top?",
+          "publishedUtc": "2026-12-20T10:15Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "377f6e96fe1d3dc28c7d29b5": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/which-passenger-aircraft-widest-economy-seats"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-20T10:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-20T12:46Z",
+      "title": "Which passenger aircraft have the widest economy seats? News"
     }
   }
 }
