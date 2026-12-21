@@ -1,7 +1,6 @@
 """Offline regression checks for SKYTICAL search and Google News metadata."""
 from __future__ import annotations
 
-import html as html_lib
 import json
 import math
 import re
@@ -195,7 +194,6 @@ def main() -> None:
         assert "Page 2 of " in en_page_two
         assert en_page_two.count('class="feed-row"') <= build.NEWS_PAGE_SIZE
 
-    article_paths = list((ROOT / "site" / "news").glob("*/index.html"))
     source_dated = next(row for row in articles
                         if "zh" in row["available_languages"] and row["source_meta_ts"])
     article_path = ROOT / "site" / "news" / build.public_article_id(source_dated["id"])
@@ -226,21 +224,21 @@ def main() -> None:
     assert f'<time datetime="{article_schema["datePublished"]}"' in article
     assert "發布：" in article and "來源時間：" in article
     assert "SKYTICAL編輯系統" in article
-    pictured_article = next(
-        path.read_text(encoding="utf-8") for path in article_paths
-        if "<figure" in path.read_text(encoding="utf-8")
-        and "data-image-fallback" not in path.read_text(encoding="utf-8"))
-    pictured_schema = next(
-        entity for entity in _schema_entities(pictured_article)
-        if entity.get("@type") == "NewsArticle")
-    assert 'fetchpriority="high" decoding="async"' in pictured_article
-    assert 'loading="lazy"' not in re.search(
-        r'<figure.*?</figure>', pictured_article, flags=re.DOTALL).group(0)
-    assert (
-        f'<meta property="og:image" content="'
-        f'{html_lib.escape(pictured_schema["image"][0], quote=True)}">'
-        in pictured_article
-    )
+    # The first figure in a roundup is a noscript fallback, not its lead image.
+    pictured = [a for a in articles if "zh" in a["available_languages"] and a["image"]]
+    for sample in (
+        next(a for a in pictured if not a["roundup_images"] and len(a["images"]) <= 1),
+        next(a for a in pictured if not a["roundup_images"] and len(a["images"]) > 1),
+        next(a for a in pictured if a["roundup_images"] and a["roundup_images"][0]["image"]),
+    ):
+        path = ROOT / "site/news" / build.public_article_id(sample["id"]) / "index.html"
+        text = path.read_text(encoding="utf-8")
+        page = BeautifulSoup(text, "html.parser")
+        lead = page.select_one(".article-figure > img.article-image, .article-figure #hero-story-image")
+        assert lead and lead["fetchpriority"] == "high" and lead["decoding"] == "async"
+        assert lead.get("loading") != "lazy"
+        schema = next(e for e in _schema_entities(text) if e.get("@type") == "NewsArticle")
+        assert page.select_one('meta[property="og:image"]')["content"] == schema["image"][0]
 
     search = (ROOT / "site" / "search" / "index.html").read_text(
         encoding="utf-8")
