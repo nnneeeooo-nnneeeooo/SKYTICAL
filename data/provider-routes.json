@@ -93,21 +93,21 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-21T08:08Z",
       "untilUtc": "2026-12-21T08:58Z",
+      "checkedUtc": "2026-12-21T08:08Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2026-12-21T08:46Z",
-      "checkedUtc": "2026-12-20T08:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-21T14:46Z",
+      "checkedUtc": "2026-12-21T08:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "publish_brief body does not meet brief contract (zh=150 content characters, en=62 words, paragraphs=2/2)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T05:36Z",
-      "checkedUtc": "2026-12-21T04:46Z",
+      "checkedUtc": "2026-12-21T08:46Z",
+      "untilUtc": "2026-12-21T09:36Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,

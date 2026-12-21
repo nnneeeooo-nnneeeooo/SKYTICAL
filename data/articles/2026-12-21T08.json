@@ -1,0 +1,160 @@
+{
+  "articles": [
+    {
+      "id": "a-20261221-0846-images-of-unidentified-chinese-light-fig",
+      "publishedUtc": "2026-12-21T08:46Z",
+      "cat": "mil",
+      "primarySource": "Aerospace Global News",
+      "image": null,
+      "sourceImageCandidates": [
+        {
+          "url": "https://aerospaceglobalnews.com/wp-content/uploads/2026/12/chinese-mystery-fighter.jpg",
+          "sources": [
+            {
+              "url": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/",
+              "name": "Aerospace Global News"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "不明中國輕型戰鬥機影像流出 引發研發目標猜測",
+        "summary": "中國疑似新型單引擎戰鬥機影像流出；可能為出口型LDMF或垂直起降戰機",
+        "body": [
+          "近日網路流傳疑似中國研發之新型單引擎輕型戰鬥機影像，據傳拍攝地點位於貴州，但目前尚未獲得證實。",
+          "該機型外觀具備隱身設計特徵，包含 lambda 翼、雙垂直尾翼及一對水平安定面，並配有鼻端總管（pitot tube）。",
+          "目前業界對該機型身份存在不同推測。部分分析指出，這可能是航空工業集團（AVIC）研發的輕型雙模戰鬥機（LDMF）概念機，旨在作為 JF-17 的下一代出口型戰機。",
+          "另一種觀點認為，該機可能是一款為中國人民解放軍海軍（PLAN）設計的垂直/短距起降（STOVL）戰機，其角色可能類似於 F-35B。"
+        ]
+      },
+      "en": {
+        "title": "Images of Unidentified Chinese Light Fighter Spark Speculation",
+        "summary": "Unconfirmed images of a new Chinese single-engine fighter emerge; potential LDMF or STOVL candidate",
+        "body": [
+          "Images of what appears to be a mysterious new Chinese single-engine fighter have surfaced online, with reports suggesting the location may be Guizhou, though this has not been confirmed.",
+          "While the photos are grainy, the aircraft features external shaping characteristic of low-observable fighters, including a lambda wing, twin vertical tails, and a pair of horizontal stabilizers.",
+          "Analysts suggest the aircraft could be the Aviation Industry Corporation of China (AVIC) Lightweight Dual-Mode Fighter (LDMF), a proposed low-cost, 5th-generation export concept designed to complement the J-35A.",
+          "Alternatively, some speculate the design could be a short takeoff and vertical landing (STOVL) aircraft intended for the People's Liberation Army Navy (PLAN), potentially serving a role similar to the F-35B."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Aerospace Global News — Mystery Chinese fighter sparks speculation over F-35B and S…",
+          "url": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-21T00:00Z",
+      "writer": "gemini:gemma-4-26b-a4b-it",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "網路流傳疑似中國新型單引擎輕型戰鬥機影像，據傳地點在貴州，但尚未證實。",
+          "sourceQuote": "Over the weekend, images of what appears to be a mysterious new Chinese single-engine fighter appeared online. The images and location (reportedly Guizhou) have not been confirmed.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "該戰機具備 lambda 翼、雙垂直尾翼、水平安定面及隱身設計外觀特徵。",
+          "sourceQuote": "The aircraft features a lambda wing, twin vertical tails, and a pair of horizontal stabilizers. It also seems to have air intakes on either side of the forward fuselage to feed into the jet’s single engine. It has external shaping characteristic of low-observable fighters.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "航空工業集團（AVIC）曾展示過輕型雙模戰鬥機（LDMF）概念，為單引擎五代隱身設計，可用於載人或無人。",
+          "sourceQuote": "AVIC has presented the Lightweight Dual-Mode Fighter (LDMF) at Zhuhai Airshow 2026 — a single-engine fifth-generation stealth concept offered in both crewed and uncrewed variants on a common airframe.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "有說法認為該機可能是一款為中國人民解放軍海軍（PLAN）設計的 STOVL 戰機，角色類似 F-35B。",
+          "sourceQuote": "Alternatively, some have suggested it could be a STOVL aircraft for the PLAN designed to fill a role similar to the F-35B.",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "unknown",
+      "entities": {
+        "organizations": [
+          "AVIC",
+          "PLAN"
+        ],
+        "aircraft_models": [
+          "LDMF",
+          "F-35B",
+          "JF-17",
+          "J-35A",
+          "Su-75 Checkmate"
+        ],
+        "locations": [
+          "Guizhou"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "AVIC",
+          "sourceQuote": "AVIC has presented the Lightweight Dual-Mode Fighter (LDMF)",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "organizations",
+          "value": "PLAN",
+          "sourceQuote": "it could be a STOVL aircraft for the PLAN",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "LDMF",
+          "sourceQuote": "AVIC Lightweight Dual-Mode Fighter (LDMF)",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "F-35B",
+          "sourceQuote": "similar to the F-35B",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "JF-17",
+          "sourceQuote": "successor to the Sino-Pakistani JF-17",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "J-35A",
+          "sourceQuote": "below the J-35A",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Su-75 Checkmate",
+          "sourceQuote": "Russia was developing the Su-75 Checkmate for",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Guizhou",
+          "sourceQuote": "reportedly Guizhou",
+          "sourceUrl": "https://aerospaceglobalnews.com/news/mysterious-new-chinese-light-fighter/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
