@@ -19400,28 +19400,33 @@
       "rejection_reasons": [
         "source-candidate:missing-source-evidence",
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:aircraft-model-mismatch",
+        "commons:all-filtered",
         "lookup_commons:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
         "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T06:05:42.193978+00:00",
-      "next_retry_utc": "2026-12-21T07:05:42.193978+00:00"
+      "checked_utc": "2026-12-21T07:51:07.881079+00:00",
+      "next_retry_utc": "2026-12-21T08:51:07.881079+00:00"
     },
     "a-20261216-0047-turkey-edges-toward-f35-purchase-after-r": {
       "status": "none",
-      "attempts": 7,
+      "attempts": 8,
       "rejection_reasons": [
         "source-candidate:military-operator-unverified",
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:military-operator-unverified",
+        "commons:license",
+        "commons:aircraft-model-mismatch",
+        "commons:all-filtered",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T06:05:42.193978+00:00",
-      "next_retry_utc": "2026-12-21T07:05:42.193978+00:00"
+      "checked_utc": "2026-12-21T07:51:07.881079+00:00",
+      "next_retry_utc": "2026-12-22T07:51:07.881079+00:00"
     },
     "a-20261216-0047-hopper-forecasts-about-4-2-million-daily": {
       "status": "none",
@@ -20617,17 +20622,35 @@
       "next_retry_utc": "2026-12-21T04:27:57.405129+00:00"
     },
     "a-20261221-0546-air-force-s-first-two-seat-f-16v-arrives": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/PAF_F-16V_Aircraft_at_ADAS_2018.jpg/1280px-PAF_F-16V_Aircraft_at_ADAS_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/73112229",
+        "credit": "Rhk111",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "F-16V aircraft",
+        "subject": "F-16V",
+        "description": "PAF F-16V Aircraft at ADAS 2018",
+        "photoYear": 2018,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-21T07:51:07.881079+00:00"
+    },
+    "a-20261221-0746-vietjet-air-takes-delivery-of-its-first": {
       "status": "none",
       "attempts": 0,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
+        "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T06:05:42.193978+00:00",
-      "next_retry_utc": "2026-12-21T07:05:42.193978+00:00"
+      "checked_utc": "2026-12-21T07:51:07.881079+00:00",
+      "next_retry_utc": "2026-12-21T08:51:07.881079+00:00"
     }
   },
   "sources": {
