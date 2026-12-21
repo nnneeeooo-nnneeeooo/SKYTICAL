@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T22:46Z",
-      "checkedUtc": "2026-12-20T16:46Z",
+      "untilUtc": "2026-12-21T06:13Z",
+      "checkedUtc": "2026-12-21T00:13Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T17:36Z",
-      "checkedUtc": "2026-12-20T16:46Z",
+      "untilUtc": "2026-12-21T01:03Z",
+      "checkedUtc": "2026-12-21T00:13Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,10 +93,10 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-20T17:36Z",
-      "checkedUtc": "2026-12-20T16:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-21T00:13Z",
+      "untilUtc": "2026-12-21T01:03Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-20T23:46Z",
       "untilUtc": "2026-12-21T05:46Z",
+      "checkedUtc": "2026-12-20T23:46Z",
       "failureClass": "quota",
       "diagnostic": "platform cooldown",
       "probeVersion": 3,
