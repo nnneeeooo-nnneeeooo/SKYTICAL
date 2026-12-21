@@ -24893,12 +24893,12 @@
         "https://simpleflying.com/how-iran-defied-sanctions-build-secret-boeing-fleet"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-21T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T09:54Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T06:46Z",
+      "nextRetryUtc": "2026-12-22T09:54Z",
       "title": "How Iran Defied Sanctions To Build A Secret Boeing Fleet",
       "items": [
         {
@@ -24916,12 +24916,12 @@
         "https://simpleflying.com/air-new-zealand-17-hour-flights-auckland-new-york-profitable-unprofitable-overnight"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-21T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T09:54Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T06:46Z",
+      "nextRetryUtc": "2026-12-22T09:54Z",
       "title": "Air New Zealand's 17-Hour Flights Between Auckland & New York Can Go From Profitable To Unprofitable Overnight",
       "items": [
         {
@@ -26040,8 +26040,8 @@
         "https://www.afpbb.com/articles/-/3668361"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -26050,8 +26050,20 @@
           "updatedUtc": "2026-12-21T03:46Z"
         }
       ],
-      "updatedUtc": "2026-12-21T09:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-21T09:54Z",
+      "nextRetryUtc": "2026-12-21T15:54Z",
+      "failureClass": "source_insufficient",
+      "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
+      "items": [
+        {
+          "url": "https://www.afpbb.com/articles/-/3668361",
+          "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
+          "summary": "",
+          "publishedUtc": "2026-12-21T03:23Z",
+          "source": "AFPBB News",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "28346953676d4570f8dad7eb": {
       "sourceUrls": [
@@ -26092,6 +26104,42 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T11:46Z",
       "title": "Alaska Airlines Jet Stuck 6+ Hours At Seattle Declares Emergency Over Passenger's Epilepsy Meds"
+    },
+    "cc6e00d489fd49a290c10448": {
+      "sourceUrls": [
+        "https://www.daily-cargo.com/news/zadankai/2026/12/181805"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T09:54Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T15:54Z",
+      "title": "【記者座談会・空港この1年】空域閉鎖と施設投資、ハブの競争力問われる 成田さらなる機能強化で紆余曲折",
+      "items": [
+        {
+          "url": "https://www.daily-cargo.com/news/zadankai/2026/12/181805/",
+          "title": "【記者座談会・空港この1年】空域閉鎖と施設投資、ハブの競争力問われる 成田さらなる機能強化で紆余曲折",
+          "summary": "",
+          "publishedUtc": "2026-12-21T09:01Z",
+          "source": "Daily Cargo電子版",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "0f2fc63932218d6a48d3bc46": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/lufthansa-boeing-777x-2027-flight-plans-a340-747"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T09:54Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T11:54Z",
+      "title": "Lufthansa drops Boeing 777-9 from summer 2027 schedule as delays mount News"
     }
   }
 }
