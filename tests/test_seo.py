@@ -8,9 +8,11 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import feedparser
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,16 +99,40 @@ def main() -> None:
     assert "https://skytical.tech/news/" in news_html
     assert "塑膠包材循環示範聯盟" not in news_html
 
-    feed = ET.parse(ROOT / "site" / "feed.xml").getroot()
-    en_feed = ET.parse(ROOT / "site" / "en" / "feed.xml").getroot()
-    assert feed.tag == "rss" and en_feed.tag == "rss"
-    assert feed.findtext("channel/link").endswith("/news/")
-    assert en_feed.findtext("channel/link").endswith("/en/news/")
-    assert feed.findall("channel/item")
-    for feed_item in feed.findall("channel/item") + en_feed.findall("channel/item"):
-        source = feed_item.find("source")
-        assert source is not None and source.attrib.get("url")
-        assert "news.google.com" not in source.attrib["url"]
+    for lang in ("zh", "en"):
+        localized = [a for a in articles if lang in a["available_languages"]]
+        for slug in ["", *build.TOPICS]:
+            prefix = f"topics/{slug}/" if slug else ""
+            path = ROOT / "site" / build.rel_path(lang, prefix + "feed.xml")
+            data = path.read_bytes()
+            feed = feedparser.parse(data)
+            assert not feed.bozo and feed.version == "rss20"
+            assert feed.feed.link == build.absolute_page_url(lang, prefix or "news/")
+            assert feed.feed.language == ("zh-tw" if lang == "zh" else "en")
+            assert any(link.rel == "self" and link.href == build.SITE_ORIGIN + "/" +
+                       path.relative_to(ROOT / "site").as_posix() for link in feed.feed.links)
+            expected = build.topic_articles(localized, slug) if slug else localized
+            items = ET.fromstring(data).findall("channel/item")
+            assert len(items) == len(feed.entries) == min(50, len(expected))
+            assert len({entry.id for entry in feed.entries}) == len(items)
+            if not slug:
+                assert items
+            else:
+                topic = BeautifulSoup(path.with_name("index.html").read_bytes(), "html.parser")
+                for selector in ('link[type="application/rss+xml"]', 'main a[data-rss-subscribe]'):
+                    assert build.page_url(lang, prefix + "feed.xml") in {
+                        node["href"] for node in topic.select(selector)}
+            by_pub = sorted(expected, key=lambda a: a["published_dt"], reverse=True)
+            for item, entry, article in zip(items, feed.entries, by_pub):
+                assert entry.link == entry.id == build.absolute_page_url(
+                    lang, f"news/{article['id']}/")
+                assert parsedate_to_datetime(entry.published) == article["published_dt"].replace(microsecond=0)
+                assert entry.tags[0].term == build.CATS[article["cat"]][lang]
+                assert item.findtext("{http://purl.org/dc/terms/}modified") == article["modified_iso"]
+                refs = item.findall("{http://purl.org/dc/terms/}references")
+                assert refs and {r.text for r in refs} == {s["url"] for s in article["sources"]}
+                assert not any("news.google.com" in r.text for r in refs)
+                assert item.find("source") is None
 
     news_sitemap = ET.parse(ROOT / "site" / "news-sitemap.xml").getroot()
     news_rows = news_sitemap.findall("sm:url", ns)

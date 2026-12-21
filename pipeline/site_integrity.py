@@ -81,7 +81,9 @@ def check(root, quick=False, previous=None, *, base="", retired=None):
             discovered.add((source, path))
         return path
 
-    for source in ("/sitemap.xml", "/news-sitemap.xml", "/feed.xml", "/en/feed.xml"):
+    topic_feeds = sorted(p for p in files if p.startswith(("/topics/", "/en/topics/"))
+                         and p.endswith("/feed.xml"))
+    for source in ("/sitemap.xml", "/news-sitemap.xml", "/feed.xml", "/en/feed.xml", *topic_feeds):
         tree = ElementTree.parse(root / source[1:])
         for element in tree.iter():
             field = element.tag.split("}")[-1]
