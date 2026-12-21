@@ -119,9 +119,11 @@ def main() -> None:
                 assert items
             else:
                 topic = BeautifulSoup(path.with_name("index.html").read_bytes(), "html.parser")
-                for selector in ('link[type="application/rss+xml"]', 'main a[data-rss-subscribe]'):
-                    assert build.page_url(lang, prefix + "feed.xml") in {
-                        node["href"] for node in topic.select(selector)}
+                topic_url = build.page_url(lang, prefix + "feed.xml")
+                # Some readers subscribe to the first discovered feed without asking.
+                assert [node["href"] for node in topic.select('link[type="application/rss+xml"]')] == [
+                    topic_url, build.page_url(lang, "feed.xml")]
+                assert topic.select_one('main a[data-rss-subscribe]')["href"] == topic_url
             by_pub = sorted(expected, key=lambda a: a["published_dt"], reverse=True)
             for item, entry, article in zip(items, feed.entries, by_pub):
                 assert entry.link == entry.id == build.absolute_page_url(
