@@ -319,6 +319,8 @@ def classify_failure(exc) -> str:
         return "auth"
     if any(isinstance(item, ProviderQuotaError) for item in chain):
         return "quota"
+    if any(isinstance(item, ProviderBudgetError) for item in chain):
+        return "budget_denied"
     route = next((item for item in chain if isinstance(item, ProviderRouteError)), None)
     if route is not None:
         return "model_unavailable" if route.status in (404, 410) else "invalid_request"
