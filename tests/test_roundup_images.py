@@ -62,6 +62,19 @@ def test_exact_slot_count_mixed_images_and_fallback_in_both_languages():
             assert soup.select_one(slide["url"]) is not None
 
 
+def test_unnumbered_single_brief_links_to_its_visible_body():
+    a = roundup()
+    a["roundupItems"] = a["roundupItems"][:1]
+    for lang in ("zh", "en"):
+        a[lang]["body"] = [a[lang]["summary"]]
+        soup = render(a, lang)
+        links = soup.select("#hero-story-link, .roundup-copy a")
+        assert len(links) == 2
+        for link in links:
+            target = soup.select_one(link["href"])
+            assert target is not None and target.select_one(".article-paragraph")
+
+
 def test_all_missing_images_still_render_one_default_per_item():
     soup = render(roundup(), "zh")
     assert soup.select_one("#hero-story-image[data-image-fallback]")["src"].find("skytical-social.png") >= 0

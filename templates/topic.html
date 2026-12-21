@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% from "_summary.html" import notification_summary %}
+{% block head_extra %}
+<link rel="alternate" type="application/rss+xml"
+      title="SKYTICAL {{ topic.title }}" href="{{ topic_feed_url }}">
+{% endblock %}
 {% block content %}
   <main class="search-page topic-page">
     <header class="search-header">
@@ -7,6 +11,7 @@
       <h1>{{ topic.title }}</h1>
       <p class="text-muted">{{ topic.intro }}</p>
       <p class="text-muted topic-count">{{ count }} {{ t.topicCount }}</p>
+      <a href="{{ topic_feed_url }}" data-rss-subscribe>{{ t.rssSubscribe }}: {{ topic.title }}</a>
     </header>
     <section aria-label="{{ topic.title }}">
       {% for item in articles %}

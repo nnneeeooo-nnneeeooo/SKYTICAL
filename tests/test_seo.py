@@ -1,16 +1,17 @@
 """Offline regression checks for SKYTICAL search and Google News metadata."""
 from __future__ import annotations
 
-import html as html_lib
 import json
 import math
 import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import feedparser
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,16 +98,42 @@ def main() -> None:
     assert "https://skytical.tech/news/" in news_html
     assert "塑膠包材循環示範聯盟" not in news_html
 
-    feed = ET.parse(ROOT / "site" / "feed.xml").getroot()
-    en_feed = ET.parse(ROOT / "site" / "en" / "feed.xml").getroot()
-    assert feed.tag == "rss" and en_feed.tag == "rss"
-    assert feed.findtext("channel/link").endswith("/news/")
-    assert en_feed.findtext("channel/link").endswith("/en/news/")
-    assert feed.findall("channel/item")
-    for feed_item in feed.findall("channel/item") + en_feed.findall("channel/item"):
-        source = feed_item.find("source")
-        assert source is not None and source.attrib.get("url")
-        assert "news.google.com" not in source.attrib["url"]
+    for lang in ("zh", "en"):
+        localized = [a for a in articles if lang in a["available_languages"]]
+        for slug in ["", *build.TOPICS]:
+            prefix = f"topics/{slug}/" if slug else ""
+            path = ROOT / "site" / build.rel_path(lang, prefix + "feed.xml")
+            data = path.read_bytes()
+            feed = feedparser.parse(data)
+            assert not feed.bozo and feed.version == "rss20"
+            assert feed.feed.link == build.absolute_page_url(lang, prefix or "news/")
+            assert feed.feed.language == ("zh-tw" if lang == "zh" else "en")
+            assert any(link.rel == "self" and link.href == build.SITE_ORIGIN + "/" +
+                       path.relative_to(ROOT / "site").as_posix() for link in feed.feed.links)
+            expected = build.topic_articles(localized, slug) if slug else localized
+            items = ET.fromstring(data).findall("channel/item")
+            assert len(items) == len(feed.entries) == min(50, len(expected))
+            assert len({entry.id for entry in feed.entries}) == len(items)
+            if not slug:
+                assert items
+            else:
+                topic = BeautifulSoup(path.with_name("index.html").read_bytes(), "html.parser")
+                topic_url = build.page_url(lang, prefix + "feed.xml")
+                # Some readers subscribe to the first discovered feed without asking.
+                assert [node["href"] for node in topic.select('link[type="application/rss+xml"]')] == [
+                    topic_url, build.page_url(lang, "feed.xml")]
+                assert topic.select_one('main a[data-rss-subscribe]')["href"] == topic_url
+            by_pub = sorted(expected, key=lambda a: a["published_dt"], reverse=True)
+            for item, entry, article in zip(items, feed.entries, by_pub):
+                assert entry.link == entry.id == build.absolute_page_url(
+                    lang, f"news/{article['id']}/")
+                assert parsedate_to_datetime(entry.published) == article["published_dt"].replace(microsecond=0)
+                assert entry.tags[0].term == build.CATS[article["cat"]][lang]
+                assert item.findtext("{http://purl.org/dc/terms/}modified") == article["modified_iso"]
+                refs = item.findall("{http://purl.org/dc/terms/}references")
+                assert refs and {r.text for r in refs} == {s["url"] for s in article["sources"]}
+                assert not any("news.google.com" in r.text for r in refs)
+                assert item.find("source") is None
 
     news_sitemap = ET.parse(ROOT / "site" / "news-sitemap.xml").getroot()
     news_rows = news_sitemap.findall("sm:url", ns)
@@ -167,7 +194,6 @@ def main() -> None:
         assert "Page 2 of " in en_page_two
         assert en_page_two.count('class="feed-row"') <= build.NEWS_PAGE_SIZE
 
-    article_paths = list((ROOT / "site" / "news").glob("*/index.html"))
     source_dated = next(row for row in articles
                         if "zh" in row["available_languages"] and row["source_meta_ts"])
     article_path = ROOT / "site" / "news" / build.public_article_id(source_dated["id"])
@@ -198,21 +224,21 @@ def main() -> None:
     assert f'<time datetime="{article_schema["datePublished"]}"' in article
     assert "發布：" in article and "來源時間：" in article
     assert "SKYTICAL編輯系統" in article
-    pictured_article = next(
-        path.read_text(encoding="utf-8") for path in article_paths
-        if "<figure" in path.read_text(encoding="utf-8")
-        and "data-image-fallback" not in path.read_text(encoding="utf-8"))
-    pictured_schema = next(
-        entity for entity in _schema_entities(pictured_article)
-        if entity.get("@type") == "NewsArticle")
-    assert 'fetchpriority="high" decoding="async"' in pictured_article
-    assert 'loading="lazy"' not in re.search(
-        r'<figure.*?</figure>', pictured_article, flags=re.DOTALL).group(0)
-    assert (
-        f'<meta property="og:image" content="'
-        f'{html_lib.escape(pictured_schema["image"][0], quote=True)}">'
-        in pictured_article
-    )
+    # The first figure in a roundup is a noscript fallback, not its lead image.
+    pictured = [a for a in articles if "zh" in a["available_languages"] and a["image"]]
+    for sample in (
+        next(a for a in pictured if not a["roundup_images"] and len(a["images"]) <= 1),
+        next(a for a in pictured if not a["roundup_images"] and len(a["images"]) > 1),
+        next(a for a in pictured if a["roundup_images"] and a["roundup_images"][0]["image"]),
+    ):
+        path = ROOT / "site/news" / build.public_article_id(sample["id"]) / "index.html"
+        text = path.read_text(encoding="utf-8")
+        page = BeautifulSoup(text, "html.parser")
+        lead = page.select_one(".article-figure > img.article-image, .article-figure #hero-story-image")
+        assert lead and lead["fetchpriority"] == "high" and lead["decoding"] == "async"
+        assert lead.get("loading") != "lazy"
+        schema = next(e for e in _schema_entities(text) if e.get("@type") == "NewsArticle")
+        assert page.select_one('meta[property="og:image"]')["content"] == schema["image"][0]
 
     search = (ROOT / "site" / "search" / "index.html").read_text(
         encoding="utf-8")

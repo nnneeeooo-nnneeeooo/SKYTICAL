@@ -1,6 +1,18 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-12-20
+更新日期：2026-12-21
+
+## 雙語 RSS 與主題訂閱（2026-12-21）
+
+| 專案 | 最近推送／Stars | 語言／授權 | 評估 |
+| --- | --- | --- | --- |
+| [RSSHub](https://github.com/DIYgod/RSSHub) | 2026-12-21／47,741 | TypeScript／AGPL-3.0 | 參考分流、訂閱自我連結與分類。中央社公開路由本次回傳 403，不取代直連；自架需另維運 Node 服務。 |
+| [RSS-Bridge](https://github.com/RSS-Bridge/rss-bridge) | 2026-12-21／9,417 | PHP／Unlicense | 缺少原生訂閱的來源可評估獨立轉接器，仍須追蹤原站版面及使用條款。 |
+| [FreshRSS](https://github.com/FreshRSS/FreshRSS) | 2026-12-21／16,829 | PHP／AGPL-3.0 | 多來源訂閱與分類的閱讀器端參考，不在靜態站內另設資料庫。 |
+| [Miniflux](https://github.com/miniflux/v2) | 2026-12-20／10,054 | Go／Apache-2.0 | 可用於後續驗收 GUID、去重及更新行為，無需引入 PostgreSQL。 |
+| [feedparser](https://github.com/kurtmckee/feedparser) | 2026-11-02／2,470 | Python／BSD 類，GitHub 標示 NOASSERTION | 沿用既有依賴，離線測試兩種語言及各主題的解析結果。 |
+
+GitHub Pages 直接提供靜態 XML，不經第三方轉送。保留原訂閱網址和文章永久連結，沿用主題頁的選稿條件。依 [RSS 2.0 規格](https://www.rssboard.org/rss-specification#ltsourcegtSubelementOfLtitemgt)，新聞原文和 PDF 不應寫成上游訂閱源，改以 `dcterms:references` 記錄。未搬用第三方程式或新增相依套件。
 
 ## 新聞配圖查詢與重用（2026-12-20）
 

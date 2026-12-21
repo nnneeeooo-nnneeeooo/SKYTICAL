@@ -1031,8 +1031,12 @@ FAVICON = f"{BASE_PATH}/assets/skytical-mark.svg?v={ASSET_VERSION}"
 
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 NEWS_NS = "http://www.google.com/schemas/sitemap-news/0.9"
+ATOM_NS = "http://www.w3.org/2005/Atom"
+DCTERMS_NS = "http://purl.org/dc/terms/"
 ET.register_namespace("", SITEMAP_NS)
 ET.register_namespace("news", NEWS_NS)
+ET.register_namespace("atom", ATOM_NS)
+ET.register_namespace("dcterms", DCTERMS_NS)
 
 
 # ── small helpers ────────────────────────────────────────────────────────────
@@ -1718,7 +1722,9 @@ def art_view(a, lang: str):
                           if a.get("roundup_kind") == "industry" else [])
     v["roundup_kind"] = a.get("roundup_kind")
     v["roundup_slides"] = []
+    numbered_items = {s["item_number"] for s in v["body_sections"] if s["heading"]}
     for index, slot in enumerate(a.get("roundup_images") or []):
+        number = slot.get("item_number", index + 1)
         photo = localized_image(slot["image"], lang)
         caption = _hero_image_caption(photo, lang)
         if photo:
@@ -1737,7 +1743,8 @@ def art_view(a, lang: str):
                         else " · Illustrates this item only, not all events")
         v["roundup_slides"].append({
             "title": slot.get(lang) or slot.get("zh") or slot.get("en") or "",
-            "url": f"#roundup-item-{slot.get('item_number', index + 1)}", "image": photo,
+            "url": f"#roundup-item-{number}" if number in numbered_items else "#article-body",
+            "image": photo,
             "image_alt": photo["subject"] if photo else "SKYTICAL",
             "image_caption": caption,
             "kicker": (f"第 {index + 1}／{len(a['roundup_images'])} 則短訊" if lang == "zh"
@@ -4186,37 +4193,53 @@ def _write_xml(path: Path, root: ET.Element) -> None:
                short_empty_elements=True)
 
 
-def _write_rss_feed(path: Path, lang: str, articles, now) -> None:
-    """Write a small RSS 2.0 feed for the latest localized articles."""
+def _write_rss_feed(lang: str, localized, slug: str = "") -> None:
+    """Publish a localized feed by first publication, including late arrivals."""
+    feed_path = f"topics/{slug}/feed.xml" if slug else "feed.xml"
+    page_path = f"topics/{slug}/" if slug else "news/"
+    topic = TOPICS[slug][lang] if slug else None
+    entries = sorted(localized, key=lambda a: a["published_dt"], reverse=True)[:50]
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
     title = ("SKYTICAL 航空新聞" if lang == "zh"
              else "SKYTICAL Aviation News")
     description = L[lang]["newsSub"]
+    if topic:
+        title = f"SKYTICAL {topic['title']}"
+        description = topic["description"]
     ET.SubElement(channel, "title").text = title
-    ET.SubElement(channel, "link").text = absolute_page_url(lang, "news/")
+    ET.SubElement(channel, "link").text = absolute_page_url(lang, page_path)
+    ET.SubElement(channel, ET.QName(ATOM_NS, "link"), {
+        "rel": "self", "type": "application/rss+xml",
+        "href": absolute_page_url(lang, feed_path),
+    })
     ET.SubElement(channel, "description").text = description
     ET.SubElement(channel, "language").text = "zh-tw" if lang == "zh" else "en"
-    ET.SubElement(channel, "lastBuildDate").text = format_datetime(
-        now.astimezone(timezone.utc), usegmt=True)
+    if entries:
+        latest = max(article["modified_dt"] for article in entries)
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(
+            latest.astimezone(timezone.utc), usegmt=True)
     ET.SubElement(channel, "generator").text = "SKYTICAL static pipeline"
 
-    localized = [article for article in articles
-                 if lang in article["available_languages"]]
-    for article in localized[:50]:
+    for article in entries:
         item = ET.SubElement(channel, "item")
         url = absolute_page_url(lang, f"news/{article['id']}/")
         ET.SubElement(item, "title").text = article[lang]["title"]
         ET.SubElement(item, "link").text = url
         ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = url
+        summary = article[lang]["summary"] or article[lang]["title"]
         ET.SubElement(item, "description").text = (
-            article[lang]["summary"] or article[lang]["title"])
+            f"{summary} ({article['source']})")
+        ET.SubElement(item, "category").text = _bi(
+            CATS.get(article["cat"]), lang, article["cat"])
         ET.SubElement(item, "pubDate").text = format_datetime(
             article["published_dt"].astimezone(timezone.utc), usegmt=True)
-        source_attrs = {}
-        if article.get("sources") and article["sources"][0].get("url"):
-            source_attrs["url"] = article["sources"][0]["url"]
-        ET.SubElement(item, "source", source_attrs).text = article["source"]
+        ET.SubElement(item, ET.QName(DCTERMS_NS, "modified")).text = article["modified_iso"]
+        # RSS source/@url is for an upstream XML feed, not a cited article or PDF.
+        for source_url in dict.fromkeys(s["url"] for s in article["sources"]):
+            ET.SubElement(item, ET.QName(DCTERMS_NS, "references")).text = source_url
+    path = SITE_DIR / rel_path(lang, feed_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     _write_xml(path, root)
 
 
@@ -4256,6 +4279,7 @@ def write_search_discovery_files(articles, briefings, now,
         )
         add_url(lang, "", latest_modified)
         add_url(lang, "news/", latest_modified)
+        _write_rss_feed(lang, localized)
         add_url(lang, "briefings/", latest_briefing_modified)
         for sub in static_sections:
             add_url(lang, sub)
@@ -4263,6 +4287,7 @@ def write_search_discovery_files(articles, briefings, now,
             add_url(lang, f"changelog/commits/{sha}/")
         for slug in TOPICS:
             topic_rows = topic_articles(localized, slug)
+            _write_rss_feed(lang, topic_rows, slug)
             topic_modified = (
                 max(article["modified_dt"] for article in topic_rows)
                 if topic_rows else None
@@ -4307,8 +4332,6 @@ def write_search_discovery_files(articles, briefings, now,
             ET.SubElement(news, ET.QName(
                 NEWS_NS, "title")).text = article[lang]["title"]
     _write_xml(SITE_DIR / "news-sitemap.xml", news_urlset)
-    _write_rss_feed(SITE_DIR / "feed.xml", "zh", articles, now)
-    _write_rss_feed(SITE_DIR / "en" / "feed.xml", "en", articles, now)
 
     sitemap_url = f"{SITE_ORIGIN}{BASE_PATH}/sitemap.xml"
     news_sitemap_url = f"{SITE_ORIGIN}{BASE_PATH}/news-sitemap.xml"
@@ -4596,7 +4619,8 @@ def main() -> int:
                 (t["siteName"], ""),
                 (copy["title"], f"topics/{slug}/"),
             ])
-            ctx.update(topic=copy, articles=topic_views, count=len(topic_views))
+            ctx.update(topic=copy, articles=topic_views, count=len(topic_views),
+                       topic_feed_url=page_url(lang, f"{topic_path}feed.xml"))
             render(env, "topic.html",
                    rel_path(lang, f"topics/{slug}/index.html"), ctx)
             pages += 1
