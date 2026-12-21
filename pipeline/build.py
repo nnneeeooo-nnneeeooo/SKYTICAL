@@ -1722,7 +1722,9 @@ def art_view(a, lang: str):
                           if a.get("roundup_kind") == "industry" else [])
     v["roundup_kind"] = a.get("roundup_kind")
     v["roundup_slides"] = []
+    numbered_items = {s["item_number"] for s in v["body_sections"] if s["heading"]}
     for index, slot in enumerate(a.get("roundup_images") or []):
+        number = slot.get("item_number", index + 1)
         photo = localized_image(slot["image"], lang)
         caption = _hero_image_caption(photo, lang)
         if photo:
@@ -1741,7 +1743,8 @@ def art_view(a, lang: str):
                         else " · Illustrates this item only, not all events")
         v["roundup_slides"].append({
             "title": slot.get(lang) or slot.get("zh") or slot.get("en") or "",
-            "url": f"#roundup-item-{slot.get('item_number', index + 1)}", "image": photo,
+            "url": f"#roundup-item-{number}" if number in numbered_items else "#article-body",
+            "image": photo,
             "image_alt": photo["subject"] if photo else "SKYTICAL",
             "image_caption": caption,
             "kicker": (f"第 {index + 1}／{len(a['roundup_images'])} 則短訊" if lang == "zh"
