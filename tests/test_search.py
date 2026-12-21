@@ -326,8 +326,12 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
     main_markup = re.search(r'<main class="search-page">(.*?)</main>', zh,
                             re.DOTALL).group(1)
     assert "<form" not in main_markup
-    assert f'data-index-url="/search-index.json?v={build.ASSET_VERSION}"' in zh
-    assert f'data-index-url="/search-index.json?v={build.ASSET_VERSION}"' in en
+    index_url = BeautifulSoup(zh, "html.parser").select_one("#news-search-app")["data-index-url"]
+    assert index_url.startswith(f"/search-index.json?v={build.ASSET_VERSION}&build=")
+    assert index_url.split("&build=")[1]
+    for page in (home, article, zh, en):
+        assert BeautifulSoup(page, "html.parser").select_one("#news-search-form")["data-index-url"] == index_url
+    assert BeautifulSoup(en, "html.parser").select_one("#news-search-app")["data-index-url"] == index_url
     assert 'href="/en/search/"' in en
     assert "border-radius: 999px" in css
     assert ".header-search-form:focus-within" in css

@@ -197,6 +197,16 @@
     }
   }
   if (headerSearchForm && headerSearchInput) {
+    if (!document.getElementById("news-search-app")) {
+      // Warm the build-specific index only on search intent, never send typed text.
+      headerSearchInput.addEventListener("focus", function () {
+        if (navigator.connection && navigator.connection.saveData) return;
+        var url = headerSearchForm.dataset.indexUrl;
+        if (url) fetch(url, { priority: "low" }).then(function (response) {
+          if (response.ok) return response.arrayBuffer();
+        }).catch(function () { /* A submitted search retries normally. */ });
+      }, { once: true });
+    }
     headerSearchForm.addEventListener("submit", function (event) {
       if (headerSearchInput.value.trim()) return;
       if (!suggestedQuery) return;
@@ -363,20 +373,24 @@
     var heroTimer = null;
     var heroPaused = false;
     var heroChanging = false;
+    var homeHero = heroImage && !gallerySlides.length;
+    var heroBuffer = null;
+    var pendingHero = null;
     var heroTouchStart = null;
     var reduceHeroMotion = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var heroTransitionMs = reduceHeroMotion ? 0 : 220;
     var heroRotationMs = Number(heroCarousel && heroCarousel.dataset.rotationMs) || 2500;
+    var heroImageError = isZh ?
+      "圖片暫時無法載入，先顯示 SKYTICAL 預設圖片。" :
+      "Image temporarily unavailable; showing the SKYTICAL default image.";
     if (heroImage) heroImage.addEventListener("error", function () {
-      if (heroImage.hasAttribute("data-image-fallback")) return;
+      if (this !== heroImage || heroImage.hasAttribute("data-image-fallback")) return;
       heroImage.setAttribute("data-image-fallback", "true");
       heroImage.alt = "SKYTICAL";
       heroImage.src = heroImage.dataset.fallbackSrc;
       if (gallerySlides.length) heroCarousel.setAttribute("data-gallery-image-error", "");
-      if (heroImageCaption) heroImageCaption.textContent = isZh ?
-        "圖片暫時無法載入，先顯示 SKYTICAL 預設圖片。" :
-        "Image temporarily unavailable; showing the SKYTICAL default image.";
+      if (heroImageCaption) heroImageCaption.textContent = heroImageError;
     });
     if (window.matchMedia && window.matchMedia("(max-width: 720px), (max-width: 1100px) and (orientation: portrait)").matches) {
       heroRotationMs = Math.max(heroRotationMs, 10000);
@@ -433,7 +447,58 @@
       });
     }
 
-    function renderPriorityHero(story) {
+    // Keep just the next photo off-screen. Insert the decoded node itself so
+    // even a non-cacheable source never needs a second request at transition.
+    function prepareHeroPhoto(index, priority) {
+      if (heroBuffer && heroBuffer.index === index) {
+        if (priority === "high") heroBuffer.photo.fetchPriority = priority;
+        return heroBuffer.ready;
+      }
+      if (heroBuffer && heroBuffer.cancel) heroBuffer.cancel();
+      var image = heroCandidates[index].image;
+      var fallback = heroImage.dataset.fallbackSrc;
+      var buffer = { index: index };
+      function load(src) {
+        var photo = new Image();
+        buffer.photo = photo;
+        photo.fetchPriority = priority;
+        return new Promise(function (resolve) {
+          var timer = window.setTimeout(fail, src === fallback ? 2500 : 8000);
+          function finish(result) {
+            if (buffer.cancel !== fail) return;
+            window.clearTimeout(timer);
+            photo.onload = photo.onerror = null;
+            buffer.cancel = null;
+            resolve(result);
+          }
+          function fail() {
+            finish(null);
+            photo.removeAttribute("src");
+          }
+          buffer.cancel = fail;
+          photo.onerror = fail;
+          photo.onload = function () {
+            if (!photo.decode) finish(photo);
+            else photo.decode().then(function () { finish(photo); }, fail);
+          };
+          photo.src = src;
+        });
+      }
+      async function prepare() {
+        if (image && image.url) {
+          var photo = await load(image.url);
+          if (photo || heroBuffer !== buffer) return photo;
+        }
+        var placeholder = await load(fallback) || new Image();
+        placeholder.setAttribute("data-image-fallback", "true");
+        return placeholder;
+      }
+      heroBuffer = buffer;
+      buffer.ready = prepare();
+      return buffer.ready;
+    }
+
+    function renderPriorityHero(story, prepared) {
       if (!story || !heroImage) return;
       if (heroLink.tagName === "A") {
         heroLink.href = story.url || "#";
@@ -453,7 +518,15 @@
         });
       }
       var image = story.image && story.image.url ? story.image : null;
-      if (image) {
+      var failed = image && prepared && prepared.hasAttribute("data-image-fallback");
+      if (prepared) {
+        prepared.id = heroImage.id;
+        prepared.className = heroImage.className;
+        prepared.dataset.fallbackSrc = heroImage.dataset.fallbackSrc;
+        prepared.alt = failed ? "SKYTICAL" : story.image_alt || "";
+        heroImage.replaceWith(prepared);
+        heroImage = prepared;
+      } else if (image) {
         heroImage.alt = story.image_alt || "";
         heroImage.removeAttribute("data-image-fallback");
         heroImage.src = image.url;
@@ -463,7 +536,7 @@
         heroImage.src = heroImage.dataset.fallbackSrc;
       }
       if (heroImageCaption) {
-        heroImageCaption.textContent = story.image_caption || "";
+        heroImageCaption.textContent = failed ? heroImageError : story.image_caption || "";
       }
       if (heroKicker) heroKicker.textContent = story.kicker || "";
       if (heroTitle) heroTitle.textContent = story.title || "";
@@ -485,6 +558,7 @@
     function stopHeroTimer() {
       if (heroTimer !== null) window.clearTimeout(heroTimer);
       heroTimer = null;
+      if (pendingHero && pendingHero.automatic) pendingHero = null;
     }
 
     function scheduleHeroRotation() {
@@ -492,26 +566,43 @@
       // A major operational alert stays on the lead until the reader chooses
       // another story. Manual arrows, dots and swipe navigation still work.
       if (heroCarousel && heroCarousel.dataset.majorPinned === "true") return;
-      if (heroPaused || document.hidden || heroCandidates.length < 2) return;
+      if (heroChanging || pendingHero || document.hidden || heroCandidates.length < 2) return;
+      var nextIndex = (heroIndex + 1) % heroCandidates.length;
+      if (homeHero && !(navigator.connection && navigator.connection.saveData)) {
+        prepareHeroPhoto(nextIndex, "low");
+      }
+      if (heroPaused) return;
       heroTimer = window.setTimeout(function () {
-        showHero((heroIndex + 1) % heroCandidates.length, "next");
+        showHero(nextIndex, "next", true);
       }, heroRotationMs);
     }
 
-    function showHero(nextIndex, direction) {
+    async function showHero(nextIndex, direction, automatic) {
       if (heroChanging || !heroCandidates.length) return;
       nextIndex = (nextIndex + heroCandidates.length) % heroCandidates.length;
       stopHeroTimer();
+      pendingHero = null;
       if (nextIndex === heroIndex) {
         scheduleHeroRotation();
         return;
+      }
+      var prepared;
+      if (homeHero) {
+        // Keep the current story visible and interactive while the photo loads.
+        // A later selection or a pause can supersede a slow automatic advance.
+        var request = { automatic: automatic };
+        pendingHero = request;
+        prepared = await prepareHeroPhoto(nextIndex, "high");
+        if (pendingHero !== request) return;
+        pendingHero = null;
+        heroBuffer = null;
       }
       heroChanging = true;
       heroLink.classList.add(direction === "previous" ?
         "hero-exit-right" : "hero-exit-left");
       window.setTimeout(function () {
         heroIndex = nextIndex;
-        renderPriorityHero(heroCandidates[heroIndex]);
+        renderPriorityHero(heroCandidates[heroIndex], prepared);
         heroLink.classList.remove("hero-exit-left", "hero-exit-right");
         heroLink.classList.add(direction === "previous" ?
           "hero-enter-left" : "hero-enter-right");
