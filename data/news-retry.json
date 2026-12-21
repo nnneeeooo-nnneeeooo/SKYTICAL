@@ -21352,12 +21352,12 @@
         "https://www.reuters.com/world/us-lawmakers-set-vote-wednesday-aviation-safety-legislation-2026-12-16"
       ],
       "contentFailures": 0,
-      "serviceFailures": 16,
+      "serviceFailures": 17,
       "history": [],
-      "updatedUtc": "2026-12-20T23:46Z",
+      "updatedUtc": "2026-12-21T06:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T05:46Z",
+      "nextRetryUtc": "2026-12-21T12:46Z",
       "title": "US lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision",
       "items": [
         {
@@ -25031,12 +25031,12 @@
         "https://www.reuters.com/business/media-telecom/spacex-postpones-starship-test-flight-over-launchpad-issue-2026-12-20"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-20T22:54Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T06:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T04:54Z",
+      "nextRetryUtc": "2026-12-21T12:46Z",
       "title": "SpaceX postpones Starship test flight over launchpad glitch",
       "items": [
         {
@@ -25419,29 +25419,6 @@
           "title": "羽田空港Ｃ滑走路に穴 深さ５センチ、一時閉鎖",
           "summary": "",
           "publishedUtc": "2026-12-18T18:14Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "c28627619d833f1fe510dda1": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/2035777?kw=%E4%BA%AC"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T02:49Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T08:49Z",
-      "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2035777?kw=%E4%BA%AC",
-          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-          "summary": "",
-          "publishedUtc": "2026-12-18T17:41Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
         }
@@ -25902,6 +25879,84 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "c28627619d833f1fe510dda1": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/2035777?kw=%E4%BA%AC",
+        "https://www.sanyonews.jp/article/2035777?rct=global_syakai_c&kw=%E3%81%82"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T02:49Z"
+        }
+      ],
+      "updatedUtc": "2026-12-21T06:46Z",
+      "nextRetryUtc": null
+    },
+    "88627c2af8877790213bba54": {
+      "sourceUrls": [
+        "https://simpleflying.com/united-airlines-tel-aviv-flight-delayed-21-hours-passenger-airplane-mode"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T06:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T12:46Z",
+      "title": "United Flight Delayed 21 Hours In Tel Aviv After Passenger Refuses To Turn On Airplane Mode",
+      "items": [
+        {
+          "url": "https://simpleflying.com/united-airlines-tel-aviv-flight-delayed-21-hours-passenger-airplane-mode/",
+          "title": "United Flight Delayed 21 Hours In Tel Aviv After Passenger Refuses To Turn On Airplane Mode",
+          "summary": "A passenger's refusal to follow crew instructions left hundreds facing a lengthy delay.",
+          "publishedUtc": "2026-12-21T06:22Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "5f1bb4975ea2b26b93d0b8e0": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-flight-attendants-manage-sudden-jolts-turbulence-service-long-haul-flights"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T06:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T12:46Z",
+      "title": "How Flight Attendants Manage Sudden Jolts Of Turbulence During Service On Long-Haul Flights",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-flight-attendants-manage-sudden-jolts-turbulence-service-long-haul-flights/",
+          "title": "How Flight Attendants Manage Sudden Jolts Of Turbulence During Service On Long-Haul Flights",
+          "summary": "A daily occurence and very routine for flight attendants.",
+          "publishedUtc": "2026-12-21T06:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "1be7f5a4dfee1ad06ae69bc2": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/aipl/202612210078.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T06:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T08:46Z",
+      "title": "金門廈門共用機場？吳釗燮：不可能的事"
     }
   }
 }
