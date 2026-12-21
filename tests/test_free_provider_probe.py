@@ -12,6 +12,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
 import free_provider_probe as probe
 import providers
+import write
 
 
 def response(code, body):
@@ -61,6 +62,44 @@ def test_independent_accounts_overlap_without_losing_checks_or_accounting(tmp_pa
         assert [p.http_calls for p in models] == [1, 1]
         assert all(row["status"] == "verified" for row in probe.load_routes().values())
         record_run.assert_called_once_with({"label": models[1].label})
+
+
+def test_draft_503_retires_only_the_failed_cached_route(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setenv("AVWIRE_FREE_FIRST", "true")
+    monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / "routes.json")
+    failed = providers.GeminiProvider("gemma-4-31b-it")
+    peer = providers.GeminiProvider("gemma-4-26b-a4b-it")
+    alive = [failed, peer]
+    for p in alive:
+        probe.record(p.label, passed=True, now=now)
+    assert write._record_transient_platform_failure(
+        failed, providers.ProviderError("HTTP 503 code=UNAVAILABLE"), alive, set(), {})
+    assert alive == [peer]
+    assert probe.load_routes()[failed.label]["status"] == "waiting"
+    assert probe.prepare_routes([failed, peer], now, paired_fixture) == [peer]
+    assert providers.classify_failure(providers.ProviderBudgetError("local limit")) == "budget_denied"
+
+
+def test_stall_probes_independent_route_before_cached_host_siblings(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / "routes.json")
+    cached = providers.GeminiProvider("gemma-4-31b-it")
+    peer = providers.GeminiProvider("gemini-3.6-flash")
+    other = providers.GroqProvider("openai/gpt-oss-120b")
+    probe.record(cached.label, passed=True, now=now)
+    monkeypatch.setattr(probe, "catalog", lambda p: {p.model})
+    calls = []
+
+    def validate(p, fixture, **kwargs):
+        calls.append(p.label)
+        return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+    result = probe.prepare_routes([cached, peer, other], now, validate,
+                                  time_budget=480, recovering=True)
+    assert calls == [other.label]
+    assert result == [cached, other]
+    assert peer.label not in probe.load_routes()
 
 
 def test_live_admission_cuts_optional_probe_time_and_rotates_candidates(tmp_path):

@@ -1747,6 +1747,33 @@ def test_important_free_first_story_tries_all_free_routes_before_luna():
           "Terra's fallback draft still passes the normal publication gates")
 
 
+def test_stalled_free_writer_recovery():
+    _luna_safety_fixture()
+    common.save_json(DATA / "stats.json", {"newsWriter": {"status": "stalled"}})
+    bad = json.loads(json.dumps(DRAFT_SAFETY))
+    bad["en"]["body"] = ["Too short.", "Still short."]
+    first = FakeProvider("gemini", [providers.ProviderError("HTTP 503")])
+    other = FakeProvider("groq", [bad, DRAFT_SAFETY])
+    with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true", "AVWIRE_LUNA_EDITORIAL": "false"}), \
+            patch.object(write, "build_providers", return_value=[first, other]):
+        write.main()
+    check(first.calls == 1 and other.calls == 2 and len(all_articles()) == 1,
+          "stall recovery repairs a short draft once on the remaining free route")
+
+    reset_data_dir()
+    first = FakeProvider("gemini", [providers.ProviderError("HTTP 503")])
+    paid = FakeProvider("openai", [providers.ProviderBudgetError("local spend cap")])
+    paid.model = "gpt-6-luna"
+    with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true"}), \
+            patch.object(write, "build_providers", return_value=[first, paid]):
+        write.main()
+    check(len(load(DATA / "pending.json")["groups"]) > 1
+          and len(load(DATA / "news-retry.json")["stories"]) == 1,
+          "losing the last route does not spend retries for untouched groups")
+    check(not all_articles() and load(DATA / "stats.json")["newsWriter"]["status"] == "stalled",
+          "unavailable routes keep stories pending instead of reporting recovery")
+
+
 def test_luna_audit_unavailable_keeps_source_unseen():
     group, luna = _luna_safety_fixture()
     first = FakeProvider("gemini", [DRAFT_SAFETY])
@@ -1833,6 +1860,7 @@ def main():
              test_no_api_key_end_to_end,
              test_luna_important_early_audit,
              test_important_free_first_story_tries_all_free_routes_before_luna,
+             test_stalled_free_writer_recovery,
              test_luna_audit_unavailable_keeps_source_unseen,
              test_luna_audit_repairs_once_and_revalidates,
              test_luna_invalid_repair_spends_content_retry_budget]
@@ -1853,4 +1881,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -342,7 +342,9 @@ def run_check(
     )
     state = read_state(effective_state_path)
     pages = tuple(github_probes(ip, runner=runner) for ip in GITHUB_IPS)
-    altare_healthy = altare_probe(runner=runner)
+    # A standby probe only affects a decision when both primary probes fail.
+    check_standby = state["mode"] == "github" and not any(pages)
+    altare_healthy = altare_probe(runner=runner) if check_standby else False
     backlog_clear = False
     if (state["mode"] == "altare" and all(pages)
             and state["github_healthy"] >= GITHUB_RECOVERY_THRESHOLD - 1):
@@ -351,10 +353,10 @@ def run_check(
         state, pages, altare_healthy, backlog_clear=backlog_clear,
     )
     selected_mode = target or state["mode"]
-    executable = altr or shutil.which("altr") or str(DEFAULT_ALTR)
-    current = list_records(executable, config["domain"], runner=runner)
-    actions = plan_records(current, config, selected_mode)
     if target is not None:
+        executable = altr or shutil.which("altr") or str(DEFAULT_ALTR)
+        current = list_records(executable, config["domain"], runner=runner)
+        actions = plan_records(current, config, selected_mode)
         apply_plan(
             actions,
             altr=executable,
@@ -365,7 +367,7 @@ def run_check(
     write_state(effective_state_path, updated)
     print(
         f"news backup DNS: mode={state['mode']} target={selected_mode} "
-        f"github={pages[0]},{pages[1]} altare={altare_healthy} "
+        f"github={pages[0]},{pages[1]} altare={altare_healthy if check_standby else 'skipped'} "
         f"backlog_clear={backlog_clear}"
     )
     return updated

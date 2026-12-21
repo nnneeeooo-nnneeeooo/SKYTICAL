@@ -154,6 +154,32 @@ def test_publish_to_altare_uploads_activates_and_enforces_slot_invariants(tmp_pa
         server.server_close()
 
 
+def test_paused_edge_stops_upload_before_reading_more_batches(tmp_path, monkeypatch):
+    archive = tmp_path / "site.zip"
+    digest, _ = _make_zip(archive, _valid_files())
+    monkeypatch.setattr(altare_pub, "BATCH_MAX_FILES", 1)
+    reads = []
+    read = zipfile.ZipFile.read
+
+    def track(zf, info):
+        reads.append(info.filename)
+        return read(zf, info)
+
+    def request(method, url, **kwargs):
+        response = altare_pub.requests.Response()
+        response.status_code = 200 if method == "GET" else 402
+        response._content = b'{"current": null}' if method == "GET" else b"paused"
+        return response
+
+    monkeypatch.setattr(zipfile.ZipFile, "read", track)
+    session = altare_pub.requests.Session()
+    monkeypatch.setattr(session, "request", request)
+    with pytest.raises(altare_pub.AltarePublishError, match="HTTP 402"):
+        altare_pub.publish_to_altare(SLOT_1, archive, digest, publish_url="https://example.org",
+                                     publish_token=TOKEN, workers=1, session=session)
+    assert reads == ["index.html"]
+
+
 def test_publish_to_altare_rejects_private_zip_content_before_network(tmp_path):
     bad_zip = tmp_path / "private.zip"
     files = _valid_files("v1")

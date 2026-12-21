@@ -86,6 +86,18 @@ def test_missing_state_does_not_apply_different_current_records(tmp_path, monkey
     assert json.loads(state_file.read_text(encoding="utf-8"))["mode"] == "github"
 
 
+def test_healthy_primary_uses_no_altare_requests(tmp_path, monkeypatch):
+    def unexpected(*args, **kwargs):
+        raise AssertionError("healthy primary must not consume Altare requests")
+
+    monkeypatch.setattr(failover, "list_records", unexpected)
+    state = failover.run_check(
+        tmp_path / "state.json", tmp_path, CONFIG_PATH,
+        github_probes=lambda ip, **kwargs: True, altare_probe=unexpected,
+    )
+    assert state["mode"] == "github" and state["github_failures"] == 0
+
+
 def test_probes_require_expected_status_and_headers():
     responses = [
         "HTTP/2 200\r\nserver: GitHub.com\r\n\r\n200",

@@ -158,7 +158,8 @@ def _validate_route(provider, fixture, validate, deadline, tries, *, collect_tra
     return provider, failure, diagnostic, traces, time.monotonic() - started
 
 
-def prepare_routes(providers, now, validate, *, force=False, time_budget=None, parallel=False):
+def prepare_routes(providers, now, validate, *, force=False, time_budget=None, parallel=False,
+                   recovering=False):
     candidates = [provider for provider in providers
                   if model_route_allowed(provider.name, provider.model)]
     # This hosted NIM fallback receives exactly the same catalog and publication
@@ -177,18 +178,21 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
         raise ValueError("missing public provider probe fixture")
     admitted, catalogs, blocked = [], {}, {}
     previous = load_routes()
-    has_live_verified_route = any(
-        is_free_provider(provider)
+    verified_hosts = {
+        provider.name for provider in candidates
+        if is_free_provider(provider)
         and getattr(provider, "requires_verification", False)
         and (row := previous.get(provider.label)) is not None
         and row.get("status") == "verified"
         and parse_iso(row["untilUtc"]) > now
-        for provider in candidates)
+    }
     routine_probe_run = time_budget is not None and not force
     # Hourly drafting already has a qualified route to use. Spend at most one
     # full verification slot on other candidates this run; full/forced
     # qualification runs without a cached route retain their larger budget.
-    routine_short_budget = routine_probe_run and has_live_verified_route
+    # After a stalled run, a cached model is not proof the service can draft.
+    # Use the existing recovery budget until another route actually qualifies.
+    routine_short_budget = routine_probe_run and bool(verified_hosts) and not recovering
     if routine_short_budget:
         time_budget = min(time_budget, ROUTINE_PROBE_BUDGET_SECONDS)
     deadline = time.monotonic() + time_budget if time_budget is not None else float("inf")
@@ -212,6 +216,15 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
                 print(f"free-probe: {provider.label} waiting until {row['untilUtc']}")
             continue
         pending.append(provider)
+
+    if recovering and routine_probe_run:
+        # Keep oldest-first within each tier. Give a second host a slot even
+        # when several models on one API have expired together.
+        pending.sort(key=lambda p: p.name in verified_hosts)
+        if pending:
+            second = next((i for i, p in enumerate(pending) if p.name != pending[0].name), None)
+            if second is not None:
+                pending.insert(1, pending.pop(second))
 
     def next_check(other_than=None):
         nonlocal deferred

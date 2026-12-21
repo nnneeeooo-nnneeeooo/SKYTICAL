@@ -77,6 +77,7 @@ from common import (
     story_category,
 )
 import flightnews
+import free_provider_probe
 import archive_context
 import airport_codes
 from announcement_brief import candidate_item, compile_announcement, WRITER as ANNOUNCEMENT_WRITER
@@ -1628,6 +1629,9 @@ def _record_transient_platform_failure(provider, exc, alive: list,
         return False
     if free_first_enabled() and is_free_provider(provider):
         # A slow or overloaded model must not take other models on its host down.
+        if (getattr(provider, "requires_verification", False)
+                and re.search(r"\bHTTP\s+5\d\d\b", str(exc), re.IGNORECASE)):
+            free_provider_probe.record(provider.label, failure="http_error", diagnostic=str(exc))
         if provider in alive:
             alive.remove(provider)
         return True
@@ -3512,13 +3516,14 @@ def main() -> None:
             run_traces[id(group)].finish("published", "publish", ANNOUNCEMENT_WRITER, article["id"])
             print(f"write: published rule-based announcement {article['id']} (zero model calls)")
         groups = model_groups
+        previous_writer = load_json(STATS_PATH, {}).get("newsWriter") or {}
+        recovering = free_first and previous_writer.get("status") == "stalled"
         if groups and any(getattr(p, "requires_verification", False) and is_free_provider(p)
                           for p in providers):
-            from free_provider_probe import prepare_routes
-            providers = prepare_routes(
+            providers = free_provider_probe.prepare_routes(
                 accounted_providers, now, _probe_draft,
                 time_budget=FREE_ROUTE_PROBE_SECONDS_PER_RUN if free_first else None,
-                parallel=free_first)
+                parallel=free_first, recovering=recovering)
             prepared_routes = True
         draft_deadline = time.monotonic() + MAX_DRAFT_SECONDS_PER_RUN
         alive = list(providers)  # priority order; shrinks on auth/quota death
@@ -3550,7 +3555,10 @@ def main() -> None:
                     continue  # A later eligible story can still use Luna.
                 break
             if not story_providers:
-                retry_ledger.failure(group, content=False)
+                # Keep normal eligibility backoff, but don't charge a fresh
+                # story for routes lost mid-run on another group's request.
+                if not (free_first and providers and not alive):
+                    retry_ledger.failure(group, content=False)
                 run_trace.finish("no_provider", "retry_pending")
                 continue
             if source_recovery.needs_evidence(group, retry_ledger.state(group)[1]):
@@ -3617,7 +3625,10 @@ def main() -> None:
                 tries = 2 if (is_fallback or provider is story_providers[0]
                               or not fallback_repair_used) else 1
                 if free_first and not is_fallback:
-                    tries = getattr(provider, "validation_attempts", 1)
+                    # One source-bound repair on the last free route after a stall.
+                    # Refusals and HTTP failures still return immediately.
+                    last_free = recovering and provider is story_providers[free_count - 1]
+                    tries = getattr(provider, "validation_attempts", 2 if last_free else 1)
                     attempt_cap = _free_attempt_cap(free_count)
                 elif luna_editorial.enabled() and not is_fallback:
                     tries = 1  # switch platforms before spending time on repairs
@@ -3654,8 +3665,10 @@ def main() -> None:
                     provider_health.mark_failure(provider.name, "auth")
                     run_trace.disable_last_provider()
                     continue
-                except ProviderBudgetError:
+                except ProviderBudgetError as exc:
                     # A local spend cap is not an API account failure.
+                    print(f"write: {provider.label} unavailable: {safe_failure_message(str(exc))}")
+                    run_trace.disable_last_provider()
                     alive[:] = [p for p in alive if p.name != "openai"]
                     continue
                 except ProviderQuotaError as exc:
@@ -3902,7 +3915,8 @@ def main() -> None:
 
     refresh_stats(now)
     remaining_count = len(remaining)
-    stalled = bool(ai_calls and remaining_count and not new_articles and not roundup_groups
+    stalled = bool((ai_calls or (groups and not providers)) and remaining_count
+                   and not new_articles and not roundup_groups
                    and not updated_articles)
     stats = load_json(STATS_PATH, {})
     stats["newsWriter"] = {
@@ -3955,4 +3969,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
