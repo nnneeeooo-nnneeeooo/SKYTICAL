@@ -25529,29 +25529,6 @@
         }
       ]
     },
-    "b909646c65c0f8ee102abd9c": {
-      "sourceUrls": [
-        "https://jp.yna.co.kr/view/PYH20261221094100882?section=image%2Fphotos"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T04:04Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T10:04Z",
-      "title": "179人犠牲の旅客機事故 発生から間もなく2年",
-      "items": [
-        {
-          "url": "https://jp.yna.co.kr/view/PYH20261221094100882?section=image/photos",
-          "title": "179人犠牲の旅客機事故 発生から間もなく2年",
-          "summary": "",
-          "publishedUtc": "2026-12-21T02:48Z",
-          "source": "聯合ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "aefc03110ee779c7fe6aad46": {
       "sourceUrls": [
         "https://www.hokkaido-np.co.jp/article_photo/list?article_id=1388213&pid=15844902"
@@ -25622,12 +25599,12 @@
         "https://simpleflying.com/how-flight-attendants-manage-sudden-jolts-turbulence-service-long-haul-flights"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-21T06:46Z",
+      "updatedUtc": "2026-12-21T16:50Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T12:46Z",
+      "nextRetryUtc": "2026-12-21T22:50Z",
       "title": "How Flight Attendants Manage Sudden Jolts Of Turbulence During Service On Long-Haul Flights",
       "items": [
         {
@@ -26250,19 +26227,6 @@
         }
       ]
     },
-    "26841d9c4354b4aad0d0cc72": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/first-f-35b-fighter-singapore-air-force-fifth-gen-fleet-lockheed-martin"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T13:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T15:46Z",
-      "title": "First F-35B fighter for Singapore’s future fifth-gen fleet unveiled in Texas"
-    },
     "2db2671d6643287837a058b1": {
       "sourceUrls": [
         "https://simpleflying.com/air-canada-first-boeing-787-10-delivery"
@@ -26466,6 +26430,45 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T18:17Z",
       "title": "How Many Years The Boeing 777 Flew Before Its 1st Fatal Crash"
+    },
+    "b909646c65c0f8ee102abd9c": {
+      "sourceUrls": [
+        "https://jp.yna.co.kr/view/PYH20261221094100882",
+        "https://jp.yna.co.kr/view/PYH20261221094100882?section=image%2Fphotos"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T04:04Z"
+        }
+      ],
+      "updatedUtc": "2026-12-21T16:50Z",
+      "nextRetryUtc": "2026-12-21T22:50Z",
+      "failureClass": "source_insufficient",
+      "title": "179人犠牲の旅客機事故 発生から間もなく2年",
+      "items": [
+        {
+          "url": "https://jp.yna.co.kr/view/PYH20261221094100882",
+          "title": "179人犠牲の旅客機事故 発生から間もなく2年",
+          "summary": "",
+          "publishedUtc": "2026-12-21T02:48Z",
+          "source": "聯合ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://jp.yna.co.kr/view/PYH20261221094100882?section=image/photos",
+          "title": "179人犠牲の旅客機事故 発生から間もなく2年",
+          "summary": "",
+          "publishedUtc": "2026-12-21T02:48Z",
+          "source": "聯合ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
