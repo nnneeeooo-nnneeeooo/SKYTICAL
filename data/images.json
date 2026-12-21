@@ -18822,14 +18822,15 @@
       "attempts": 8,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:all-filtered",
         "lookup_commons:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
         "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T16:45:34.087593+00:00",
-      "next_retry_utc": "2026-12-21T17:45:34.087593+00:00"
+      "checked_utc": "2026-12-21T18:32:57.936583+00:00",
+      "next_retry_utc": "2026-12-21T19:32:57.936583+00:00"
     },
     "a-united-express-family-boards-without-son-20261212": {
       "status": "matched",
@@ -19084,7 +19085,7 @@
     },
     "a-honda-aviation-oita-da42-underwater-drone-jtsb-20261214": {
       "status": "none",
-      "attempts": 8,
+      "attempts": 9,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:empty",
@@ -19092,8 +19093,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-20T17:52:42.764725+00:00",
-      "next_retry_utc": "2026-12-21T17:52:42.764725+00:00"
+      "checked_utc": "2026-12-21T18:32:57.936583+00:00",
+      "next_retry_utc": "2026-12-22T18:32:57.936583+00:00"
     },
     "a-emirates-dubai-jeddah-a380-removal-20261213": {
       "status": "matched",
@@ -19400,14 +19401,16 @@
       "rejection_reasons": [
         "source-candidate:missing-source-evidence",
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:aircraft-model-mismatch",
+        "commons:all-filtered",
         "lookup_commons:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
         "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T16:45:34.087593+00:00",
-      "next_retry_utc": "2026-12-21T17:45:34.087593+00:00"
+      "checked_utc": "2026-12-21T18:32:57.936583+00:00",
+      "next_retry_utc": "2026-12-21T19:32:57.936583+00:00"
     },
     "a-20261216-0047-turkey-edges-toward-f35-purchase-after-r": {
       "status": "none",
@@ -20676,8 +20679,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-21T16:45:34.087593+00:00",
-      "next_retry_utc": "2026-12-21T17:45:34.087593+00:00"
+      "checked_utc": "2026-12-21T18:32:57.936583+00:00",
+      "next_retry_utc": "2026-12-21T19:32:57.936583+00:00"
     },
     "a-20261221-1650-airbus-reports-buyback-of-3-008-454-shar": {
       "status": "matched",
@@ -20710,6 +20713,21 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-21T17:08:35.662798+00:00"
+    },
+    "a-20261221-1746-brand-finance-names-cebu-pacific-the-phi": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Untitled-Design-2026-12-21T230449.440-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/cebu-pacific-keeps-strongest-ph-airline-brand-title-brand-value-climbs-to-494m",
+        "subject": "A Cebu Pacific passenger jet flies through a bright blue sky",
+        "sourceCaption": "A Cebu Pacific passenger jet flies through a bright blue sky. DLeng / Shutterstock.com",
+        "credit": "DLeng / Shutterstock.com",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "file_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-21T18:32:57.936583+00:00"
     }
   },
   "sources": {
@@ -26175,6 +26193,22 @@
       "rejection_reason": null,
       "parser_version": 6,
       "next_retry_utc": "2026-12-21T23:08:35.662798+00:00"
+    },
+    "https://www.aerotime.aero/articles/cebu-pacific-keeps-strongest-ph-airline-brand-title-brand-value-climbs-to-494m": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Untitled-Design-2026-12-21T230449.440-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/cebu-pacific-keeps-strongest-ph-airline-brand-title-brand-value-climbs-to-494m",
+        "subject": "A Cebu Pacific passenger jet flies through a bright blue sky",
+        "sourceCaption": "A Cebu Pacific passenger jet flies through a bright blue sky. DLeng / Shutterstock.com",
+        "credit": "DLeng / Shutterstock.com",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "file_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 6,
+      "next_retry_utc": "2026-12-22T00:32:57.936583+00:00"
     }
   }
 }

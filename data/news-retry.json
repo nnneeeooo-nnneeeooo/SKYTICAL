@@ -231,19 +231,6 @@
         }
       ]
     },
-    "0376010316eb084ffa1a84cc": {
-      "sourceUrls": [
-        "https://simpleflying.com/jetblue-launches-8-new-routes-from-new-no1-airport"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-21T17:38Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-21T19:38Z",
-      "title": "JetBlue Launches 8 New Routes From New No.1 Airport: See Full List Now"
-    },
     "71543910dbda02492bd5e89e": {
       "sourceUrls": [
         "https://simpleflying.com/can-microsoft-flight-simulator-teach-you-fly-boeing-737-airbus-a320"
@@ -26245,13 +26232,23 @@
         "https://simpleflying.com/airline-pilots-retire-65-many-captains-say-2-years-too-soon"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-21T14:51Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-21T17:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T16:51Z",
-      "title": "Airline Pilots Retire At 65, But Many Captains Say That’s 2 Years Too Soon"
+      "nextRetryUtc": "2026-12-21T23:46Z",
+      "title": "Airline Pilots Retire At 65, But Many Captains Say That’s 2 Years Too Soon",
+      "items": [
+        {
+          "url": "https://simpleflying.com/airline-pilots-retire-65-many-captains-say-2-years-too-soon/",
+          "title": "Airline Pilots Retire At 65, But Many Captains Say That’s 2 Years Too Soon",
+          "summary": "A veteran captain's last landing offers a glimpse of the judgment and mentorship that can be hard to measure on a flight deck.",
+          "publishedUtc": "2026-12-21T14:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "ae6cfc9aef962cb559438d9c": {
       "sourceUrls": [
@@ -26350,19 +26347,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T17:29Z",
       "title": "ITA Airways partners with Vertical on Italian air taxis as eVTOL plans gather pace News"
-    },
-    "3b71c5ed2ac6b9b64e74fe1a": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/cebu-pacific-keeps-strongest-ph-airline-brand-title-brand-value-climbs-to-494m"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T15:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T17:46Z",
-      "title": "Cebu Pacific keeps strongest PH airline brand title, brand value climbs to $494M"
     },
     "7e38ac0b6c314dc65ee24573": {
       "sourceUrls": [
@@ -26469,6 +26453,46 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "3f3fa22acd3d0dccce9af719": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/boeing-737-max7-max8-max10-difference",
+        "https://simpleflying.com/key-routes-southwest-airlines-new-boeing-737-max-7-save-max-8-struggled"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-21T17:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T19:46Z",
+      "title": "The Key Routes Southwest Airlines' New Boeing 737 MAX 7 Will Save What The MAX 8 Has Struggled On"
+    },
+    "b26fda50e9b32f474010eea9": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-launches-10-hour-nonstop-route-from-us-41st-busiest-airport"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-21T17:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T19:46Z",
+      "title": "Delta Launches 10-Hour Nonstop Route From US's 41st-Busiest Airport: Only 2 Flights"
+    },
+    "8de1c1ab7007ee3ec21ec2eb": {
+      "sourceUrls": [
+        "https://simpleflying.com/alaska-airlines-blames-snow-removal-after-passengers-spent-up-to-9-hours-stuck-on-planes"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-21T17:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T19:46Z",
+      "title": "Alaska Airlines Blames Snow Removal After Passengers Spent Up To 9 Hours Stuck On Planes"
     }
   }
 }
