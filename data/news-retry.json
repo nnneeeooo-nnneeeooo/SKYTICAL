@@ -26296,19 +26296,6 @@
         }
       ]
     },
-    "f598e97bce22527477ddd342": {
-      "sourceUrls": [
-        "https://simpleflying.com/airbus-built-251-a380s-only-1-airline-over-100"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T15:07Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T17:07Z",
-      "title": "Airbus Built 251 A380s & Only 1 Airline Has Over 100"
-    },
     "af5945b3653c0a38c12db054": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/australia-brings-p-8a-poseidon-upgrades-home-as-boeing-grows-its-local-workforce"
@@ -26407,13 +26394,23 @@
         "https://simpleflying.com/how-many-years-boeing-777-flew-before-1st-fatal-crash"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-21T16:17Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-21T18:35Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T18:17Z",
-      "title": "How Many Years The Boeing 777 Flew Before Its 1st Fatal Crash"
+      "nextRetryUtc": "2026-12-22T00:35Z",
+      "title": "How Many Years The Boeing 777 Flew Before Its 1st Fatal Crash",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-many-years-boeing-777-flew-before-1st-fatal-crash/",
+          "title": "How Many Years The Boeing 777 Flew Before Its 1st Fatal Crash",
+          "summary": "Analyzing the safety record of the world's most popular widebody flying today.",
+          "publishedUtc": "2026-12-21T16:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "b909646c65c0f8ee102abd9c": {
       "sourceUrls": [
@@ -26493,6 +26490,61 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T19:46Z",
       "title": "Alaska Airlines Blames Snow Removal After Passengers Spent Up To 9 Hours Stuck On Planes"
+    },
+    "11865993ec65583115c90c46": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54adf4d4&opt=0",
+        "https://avherald.com/h?article=54ae657c&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T18:35Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T00:35Z",
+      "title": "Incident: PSA CRJ7 near Memphis on Dec 20th 2026, smell of smoke in cockpit",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54ae657c&opt=0",
+          "title": "Incident: PSA CRJ7 near Memphis on Dec 20th 2026, smell of smoke in cockpit",
+          "summary": "",
+          "publishedUtc": "2026-12-20T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54adf4d4&opt=0",
+          "title": "Incident: Swiss A21N at Athens on Dec 19th 2026, smoke/fumes on board",
+          "summary": "",
+          "publishedUtc": "2026-12-19T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ]
+    },
+    "1b198324b26aa3100b3763e6": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/world-at-work/indias-spicejet-employees-protest-airlines-headquarters-over-unpaid-salaries-2026-12-21"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T18:35Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T00:35Z",
+      "title": "Chair of India's crisis-hit SpiceJet tells staff airline not shutting down, sources say",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/world-at-work/indias-spicejet-employees-protest-airlines-headquarters-over-unpaid-salaries-2026-12-21/",
+          "title": "Chair of India's crisis-hit SpiceJet tells staff airline not shutting down, sources say",
+          "summary": "",
+          "publishedUtc": "2026-12-21T13:31Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
     }
   }
 }
