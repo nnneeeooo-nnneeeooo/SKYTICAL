@@ -24824,12 +24824,12 @@
         "https://simpleflying.com/how-airbus-a220-combines-big-jet-comfort-small-jet-efficiency"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-21T00:13Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T06:13Z",
+      "nextRetryUtc": "2026-12-22T10:46Z",
       "title": "How The Airbus A220 Combines Big Jet Comfort With Small Jet Efficiency",
       "items": [
         {
@@ -24847,12 +24847,12 @@
         "https://simpleflying.com/american-airlines-a321xlr-expansion-7-new-routes-you-can-fly-2027"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-21T01:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T10:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T07:46Z",
+      "nextRetryUtc": "2026-12-22T10:46Z",
       "title": "American Airlines' Airbus A321XLR Expansion: 7 New Routes You Can Fly In 2027",
       "items": [
         {
@@ -25724,29 +25724,6 @@
         }
       ]
     },
-    "ed059164396785306fbf39bb": {
-      "sourceUrls": [
-        "https://trafficnews.jp/post/738833"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T04:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T10:46Z",
-      "title": "「黒い土煙を上げて滑走路外に突っ込む大型貨物機」その瞬間が映像に、一体何が？ 当局が公表の新事実（1/2 ページ）",
-      "items": [
-        {
-          "url": "https://trafficnews.jp/post/738833",
-          "title": "「黒い土煙を上げて滑走路外に突っ込む大型貨物機」その瞬間が映像に、一体何が？ 当局が公表の新事実（1/2 ページ）",
-          "summary": "",
-          "publishedUtc": "2026-12-18T10:12Z",
-          "source": "乗りものニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "c28627619d833f1fe510dda1": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/2035777?kw=%E4%BA%AC",
@@ -26140,6 +26117,64 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T11:54Z",
       "title": "Lufthansa drops Boeing 777-9 from summer 2027 schedule as delays mount News"
+    },
+    "ed059164396785306fbf39bb": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/6c62b69e700a0a2673246feca14b874a82481dd4",
+        "https://trafficnews.jp/post/738833"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T04:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-21T10:46Z",
+      "nextRetryUtc": null
+    },
+    "f89e3fcfa9b6e7cdc0335104": {
+      "sourceUrls": [
+        "https://simpleflying.com/emirates-shakes-up-sydney-melbourne-flights-in-2027-whats-changing"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T12:46Z",
+      "title": "Emirates Shakes Up Sydney & Melbourne Flights In 2027: What’s Changing?"
+    },
+    "9727c2ae80b56de171d9e87c": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/sea-tac-snowstorm-stranded-planes-flight-cancellations-seattle-airport"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T12:46Z",
+      "title": "Sea-Tac snowstorm chaos: hours stranded on planes as 500+ flights cancelled"
+    },
+    "a9bab3cce1c4d559815bb78a": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/Publication/88521"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T10:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T12:46Z",
+      "title": "「科技新知」駐立陶宛德軍接裝AI無人機 強化北約東翼防務"
     }
   }
 }
