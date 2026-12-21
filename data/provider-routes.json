@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T18:36Z",
-      "checkedUtc": "2026-12-21T17:46Z",
+      "untilUtc": "2026-12-21T22:36Z",
+      "checkedUtc": "2026-12-21T21:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-21T20:58Z",
       "untilUtc": "2026-12-21T21:48Z",
+      "checkedUtc": "2026-12-21T20:58Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,21 +93,21 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T18:36Z",
-      "checkedUtc": "2026-12-21T17:46Z",
+      "untilUtc": "2026-12-21T22:36Z",
+      "checkedUtc": "2026-12-21T21:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-21T18:36Z",
-      "checkedUtc": "2026-12-21T17:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-21T21:46Z",
+      "untilUtc": "2026-12-22T21:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T21:46Z",
-      "checkedUtc": "2026-12-21T15:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "publish_brief body does not meet brief contract (zh=277 content characters, en=66 words, paragraphs=3/3)",
+      "untilUtc": "2026-12-21T22:36Z",
+      "checkedUtc": "2026-12-21T21:46Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
