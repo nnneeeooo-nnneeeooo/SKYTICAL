@@ -102,6 +102,30 @@ def test_stall_probes_independent_route_before_cached_host_siblings(tmp_path, mo
     assert peer.label not in probe.load_routes()
 
 
+def test_recovery_repair_stays_in_one_slot_and_requires_evidence(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    route = providers.GroqProvider("openai/gpt-oss-120b")
+    clock = AdvancingClock()
+    monkeypatch.setattr(probe.time, "monotonic", clock.monotonic)
+    monkeypatch.setattr(probe, "catalog", lambda p: {p.model})
+    for recovering, evidence in ((False, True), (True, False), (True, True)):
+        path = tmp_path / f"{recovering}-{evidence}.json"
+        monkeypatch.setattr(probe, "HEALTH_PATH", path)
+        calls = []
+
+        def validate(p, source, *, tries, deadline, **kwargs):
+            calls.append((tries, deadline - clock.value))
+            if tries == 1:
+                raise write.DraftInvalid("brief contract: 66 English words")
+            return {"status": "publish_brief"}, [{"factId": "F1"}] if evidence else []
+
+        result = probe.prepare_routes([route], now, validate, time_budget=480, recovering=recovering)
+        assert len(calls) == 1 and calls[0][0] == (2 if recovering else 1)
+        assert 179 < calls[0][1] <= 180
+        assert result == ([route] if recovering and evidence else [])
+        assert probe.load_routes()[route.label]["status"] == ("verified" if result else "waiting")
+
+
 def test_live_admission_cuts_optional_probe_time_and_rotates_candidates(tmp_path):
     now = datetime(2026, 12, 10, tzinfo=timezone.utc)
     cached = providers.GeminiProvider("gemini-3.6-flash")

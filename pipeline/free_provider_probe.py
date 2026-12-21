@@ -304,7 +304,10 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
             print(f"free-probe: {provider.label} failed: {diagnostic}")
 
     def arguments(provider):
-        tries = getattr(provider, "validation_attempts", 1) if time_budget is not None else 2
+        # A stalled writer may have no admitted route left to repair a draft.
+        # Let validation feedback use the remainder of the same probe slot.
+        default_tries = 2 if recovering and routine_probe_run else 1
+        tries = getattr(provider, "validation_attempts", default_tries) if time_budget is not None else 2
         allowance = PROBE_SECONDS if time_budget is not None else tries * PROBE_SECONDS
         return provider, fixture, validate, min(deadline, time.monotonic() + allowance), tries
 
