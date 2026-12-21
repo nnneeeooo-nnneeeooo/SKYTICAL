@@ -25991,20 +25991,6 @@
       "nextRetryUtc": "2026-12-21T12:46Z",
       "title": "「科技新知」駐立陶宛德軍接裝AI無人機 強化北約東翼防務"
     },
-    "74b8dbbf7c4e8540c2bdb2af": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/first-vietjet-a330neo-lands-in-ho-chi-minh-city-first-of-40-widebodies-on-order",
-        "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-delivers-first-a330neo-for-vietjet-air"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-21T13:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T19:46Z",
-      "title": "First Vietjet A330neo lands in Ho Chi Minh City, first of 40 widebodies on order"
-    },
     "1262879bbc2bd1909aba532f": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/singapore-unveils-first-f-35b-stealth-fighter-land-scarcity"
@@ -26509,13 +26495,23 @@
         "https://simpleflying.com/delta-launches-10-hour-nonstop-route-from-us-41st-busiest-airport"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-21T17:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-21T20:18Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T19:46Z",
-      "title": "Delta Launches 10-Hour Nonstop Route From US's 41st-Busiest Airport: Only 2 Flights"
+      "nextRetryUtc": "2026-12-22T02:18Z",
+      "title": "Delta Launches 10-Hour Nonstop Route From US's 41st-Busiest Airport: Only 2 Flights",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-launches-10-hour-nonstop-route-from-us-41st-busiest-airport/",
+          "title": "Delta Launches 10-Hour Nonstop Route From US's 41st-Busiest Airport: Only 2 Flights",
+          "summary": "The airline will operate the flights to cater to demand surrounding an event in Spain.",
+          "publishedUtc": "2026-12-21T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "8de1c1ab7007ee3ec21ec2eb": {
       "sourceUrls": [
@@ -26529,38 +26525,6 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-21T19:46Z",
       "title": "Alaska Airlines Blames Snow Removal After Passengers Spent Up To 9 Hours Stuck On Planes"
-    },
-    "11865993ec65583115c90c46": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54adf4d4&opt=0",
-        "https://avherald.com/h?article=54ae657c&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T18:35Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-22T00:35Z",
-      "title": "Incident: PSA CRJ7 near Memphis on Dec 20th 2026, smell of smoke in cockpit",
-      "items": [
-        {
-          "url": "https://avherald.com/h?article=54ae657c&opt=0",
-          "title": "Incident: PSA CRJ7 near Memphis on Dec 20th 2026, smell of smoke in cockpit",
-          "summary": "",
-          "publishedUtc": "2026-12-20T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        },
-        {
-          "url": "https://avherald.com/h?article=54adf4d4&opt=0",
-          "title": "Incident: Swiss A21N at Athens on Dec 19th 2026, smoke/fumes on board",
-          "summary": "",
-          "publishedUtc": "2026-12-19T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        }
-      ]
     },
     "1b198324b26aa3100b3763e6": {
       "sourceUrls": [
@@ -26605,6 +26569,29 @@
           "publishedUtc": "2026-12-20T03:02Z",
           "source": "連合（日本労働組合総連合会）",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "f2e7360e5c2863001b62083c": {
+      "sourceUrls": [
+        "https://simpleflying.com/alaska-airlines-drops-5-nonstop-6-hour-hawaii-routes"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T20:18Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T02:18Z",
+      "title": "Alaska Airlines Drops 5 Nonstop 6-Hour Hawaii Routes: Full List",
+      "items": [
+        {
+          "url": "https://simpleflying.com/alaska-airlines-drops-5-nonstop-6-hour-hawaii-routes/",
+          "title": "Alaska Airlines Drops 5 Nonstop 6-Hour Hawaii Routes: Full List",
+          "summary": "The schedule changes remove links from San Jose, Sacramento and Oakland, with Lihue losing service from two cities.",
+          "publishedUtc": "2026-12-21T20:06Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
