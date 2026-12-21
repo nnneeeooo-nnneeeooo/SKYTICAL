@@ -23059,45 +23059,6 @@
         }
       ]
     },
-    "c0a1345b03edc4a108484363": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/13dea619efa68ec3dcb5000b3965ebc774ba89de",
-        "https://tosonline.jp/news/20261218/00000003.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-18T05:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-18T06:46Z",
-      "nextRetryUtc": "2026-12-18T12:46Z",
-      "failureClass": "source_insufficient",
-      "title": "【速報】会見LIVE配信中 本田航空が事故を謝罪 訓練機墜落 乗員3人死亡事故 大分（TOSテレビ大分）",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/13dea619efa68ec3dcb5000b3965ebc774ba89de",
-          "title": "【速報】会見LIVE配信中 本田航空が事故を謝罪 訓練機墜落 乗員3人死亡事故 大分（TOSテレビ大分）",
-          "summary": "",
-          "publishedUtc": "2026-12-18T04:40Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://tosonline.jp/news/20261218/00000003.html",
-          "title": "【速報】本田航空が事故を謝罪 訓練機墜落 乗員3人死亡事故 大分",
-          "summary": "",
-          "publishedUtc": "2026-12-18T04:30Z",
-          "source": "TOSオンライン",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "726e57ece633bba2bd576377": {
       "sourceUrls": [
         "https://www.cna.com.tw/news/aipl/202612180129.aspx"
@@ -25798,6 +25759,57 @@
           "publishedUtc": "2026-12-18T17:41Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c0a1345b03edc4a108484363": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/13dea619efa68ec3dcb5000b3965ebc774ba89de",
+        "https://tosonline.jp/news/20261218/00000003.html",
+        "https://www.fnn.jp/articles/-/1174143"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-18T05:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-18T06:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-21T02:56Z",
+      "nextRetryUtc": "2026-12-21T04:56Z",
+      "failureClass": "content_validation",
+      "title": "本田航空が事故を謝罪「事故が発生したことは痛恨の極み」訓練機墜落 乗員3人死亡事故"
+    },
+    "6498803576fc667f180f96b2": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-do-boeing-777-pilots-make-2026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T02:56Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T08:56Z",
+      "title": "How Much Do Boeing 777 Pilots Make In 2026?",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-much-do-boeing-777-pilots-make-2026/",
+          "title": "How Much Do Boeing 777 Pilots Make In 2026?",
+          "summary": "Boeing 777 pilots can easily earn six-figure salaries.",
+          "publishedUtc": "2026-12-21T02:45Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
