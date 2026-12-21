@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 import json
 import mimetypes
@@ -21,7 +21,7 @@ from pathlib import Path
 import sys
 import tempfile
 import time
-from typing import Callable
+from typing import Callable, Iterator
 from urllib.parse import quote, urlsplit
 import zipfile
 
@@ -40,7 +40,7 @@ READBACK_URL_ENV = "SKYTICAL_NEWS_BACKUP_READBACK_URL"
 BATCH_MAX_FILES = 25
 BATCH_MAX_RAW_BYTES = 1_500_000
 SINGLE_UPLOAD_THRESHOLD = 384 * 1024
-DEFAULT_WORKERS = 12
+DEFAULT_WORKERS = 4
 DEFAULT_TIMEOUT = 60.0
 DEFAULT_RETRIES = 3
 
@@ -107,43 +107,25 @@ def _request_with_retry(
     raise AltarePublishError(f"Altare publisher request failed after {retries} attempts: {last_exc}")
 
 
-def _build_upload_plan(
-    archive_path: Path,
-    entries: list[zipfile.ZipInfo],
-    marker_bytes: bytes,
-) -> tuple[list[list[tuple[str, str, bytes]]], list[tuple[str, str, bytes]]]:
-    batches: list[list[tuple[str, str, bytes]]] = []
-    singles: list[tuple[str, str, bytes]] = []
-    current_batch: list[tuple[str, str, bytes]] = []
+def _upload_batches(entries: list[zipfile.ZipInfo]) -> Iterator[list[zipfile.ZipInfo]]:
+    """Plan from ZIP metadata; only in-flight workers inflate file contents."""
+    current_batch = []
     current_bytes = 0
-
-    with zipfile.ZipFile(archive_path, "r") as zf:
-        for info in entries:
-            if info.is_dir():
-                continue
-            rel_path = info.filename
-            payload = zf.read(info)
-            ctype = _content_type(rel_path)
-            if len(payload) > SINGLE_UPLOAD_THRESHOLD:
-                singles.append((rel_path, ctype, payload))
-                continue
-            if current_batch and (
-                len(current_batch) >= BATCH_MAX_FILES
-                or current_bytes + len(payload) > BATCH_MAX_RAW_BYTES
-            ):
-                batches.append(current_batch)
-                current_batch = []
-                current_bytes = 0
-            current_batch.append((rel_path, ctype, payload))
-            current_bytes += len(payload)
-
+    for info in entries:
+        if info.is_dir():
+            continue
+        if info.file_size > SINGLE_UPLOAD_THRESHOLD:
+            yield [info]
+            continue
+        if current_batch and (len(current_batch) >= BATCH_MAX_FILES
+                              or current_bytes + info.file_size > BATCH_MAX_RAW_BYTES):
+            yield current_batch
+            current_batch = []
+            current_bytes = 0
+        current_batch.append(info)
+        current_bytes += info.file_size
     if current_batch:
-        batches.append(current_batch)
-
-    singles.append(
-        (static_pub.VERSION_NAME, "application/json; charset=utf-8", marker_bytes)
-    )
-    return batches, singles
+        yield current_batch
 
 
 def publish_to_altare(
@@ -255,17 +237,18 @@ def publish_to_altare(
             json.dumps(marker, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
         ).encode("utf-8")
 
-        batches, singles = _build_upload_plan(archive_path, entries, marker_bytes)
-
-        def upload_batch(batch: list[tuple[str, str, bytes]]) -> int:
+        def upload_batch(batch: list[zipfile.ZipInfo]) -> int:
+            if batch[0].file_size > SINGLE_UPLOAD_THRESHOLD:
+                info = batch[0]
+                return upload_single(info.filename, _content_type(info.filename), archive.read(info))
             payload = {
                 "files": [
                     {
-                        "path": rel_path,
-                        "contentType": ctype,
-                        "base64": base64.b64encode(raw).decode("ascii"),
+                        "path": info.filename,
+                        "contentType": _content_type(info.filename),
+                        "base64": base64.b64encode(archive.read(info)).decode("ascii"),
                     }
-                    for rel_path, ctype, raw in batch
+                    for info in batch
                 ]
             }
             resp = _request_with_retry(
@@ -283,8 +266,7 @@ def publish_to_altare(
                 )
             return len(batch)
 
-        def upload_single(item: tuple[str, str, bytes]) -> int:
-            rel_path, ctype, raw = item
+        def upload_single(rel_path: str, ctype: str, raw: bytes) -> int:
             encoded = quote(rel_path, safe="/")
             headers = {**auth_headers, "Content-Type": ctype}
             resp = _request_with_retry(
@@ -303,14 +285,20 @@ def publish_to_altare(
             return 1
 
         uploaded_files = 0
-        with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-            futures = [executor.submit(upload_batch, batch) for batch in batches]
-            futures.extend(executor.submit(upload_single, item) for item in singles)
-            for future in as_completed(futures):
-                uploaded_files += future.result()
+        workers = max(1, workers)
+        with zipfile.ZipFile(archive_path) as archive, ThreadPoolExecutor(workers) as executor:
+            pending = set()
+            for batch in _upload_batches(entries):
+                pending.add(executor.submit(upload_batch, batch))
+                if len(pending) >= workers:
+                    done, pending = wait(pending, return_when=FIRST_COMPLETED)
+                    uploaded_files += sum(f.result() for f in done)
+            uploaded_files += sum(f.result() for f in pending)
 
         if static_pub._hash_file(archive_path) != digest:
             raise AltarePublishError("source ZIP changed during upload")
+        uploaded_files += upload_single(
+            static_pub.VERSION_NAME, "application/json; charset=utf-8", marker_bytes)
 
         activate_payload = {
             "schema": 1,
