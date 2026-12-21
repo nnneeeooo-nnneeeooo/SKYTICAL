@@ -25114,12 +25114,12 @@
         "https://simpleflying.com/air-force-one-metlife-arrival-pass-headlines-return-pass-came-8-minutes-after-newark-takeoff"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-21T00:13Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T06:13Z",
+      "nextRetryUtc": "2026-12-21T15:46Z",
       "title": "Air Force One's MetLife Arrival Pass Got The Headlines, But The Return Pass Came 8 Minutes After Newark Takeoff",
       "items": [
         {
@@ -25370,12 +25370,12 @@
         "https://simpleflying.com/how-much-do-boeing-777-pilots-make-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-21T02:56Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-21T09:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T08:56Z",
+      "nextRetryUtc": "2026-12-21T15:46Z",
       "title": "How Much Do Boeing 777 Pilots Make In 2026?",
       "items": [
         {
@@ -25486,29 +25486,6 @@
           "summary": "",
           "publishedUtc": "2026-12-18T01:26Z",
           "source": "熊本日日新聞社",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "065ecb5f1c36332a207eb544": {
-      "sourceUrls": [
-        "https://www.afpbb.com/articles/-/3668361"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T03:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T09:46Z",
-      "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
-      "items": [
-        {
-          "url": "https://www.afpbb.com/articles/-/3668361",
-          "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
-          "summary": "",
-          "publishedUtc": "2026-12-21T03:23Z",
-          "source": "AFPBB News",
           "sourceKey": "japansafety"
         }
       ]
@@ -26056,6 +26033,65 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "065ecb5f1c36332a207eb544": {
+      "sourceUrls": [
+        "https://topics.smt.docomo.ne.jp/article/afpbb/world/afpbb-3668361",
+        "https://www.afpbb.com/articles/-/3668361"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-21T09:46Z",
+      "nextRetryUtc": null
+    },
+    "28346953676d4570f8dad7eb": {
+      "sourceUrls": [
+        "https://mna.mnd.gov.tw/news/detail?UserKey=51c3c8c0-878a-4375-8f01-96aea107a704",
+        "https://www.cna.com.tw/news/aipl/202612210103.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T11:46Z",
+      "title": "空軍鳳翔專案F-16V首架雙座機 飛抵台東志航基地"
+    },
+    "e8e4a7b3b34c749d090dc02a": {
+      "sourceUrls": [
+        "https://simpleflying.com/lufthansa-quadjet-fleet-flies-more-any-other-passenger-airline"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T11:46Z",
+      "title": "Lufthansa's Quadjet Fleet: How It Flies More Than Any Other Passenger Airline"
+    },
+    "c387b84386e4450349022037": {
+      "sourceUrls": [
+        "https://simpleflying.com/alaska-airlines-stuck-seattle-airport-emergency-passenger-epilepsy-meds"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T09:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T11:46Z",
+      "title": "Alaska Airlines Jet Stuck 6+ Hours At Seattle Declares Emergency Over Passenger's Epilepsy Meds"
     }
   }
 }
