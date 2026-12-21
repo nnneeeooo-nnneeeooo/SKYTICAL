@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T11:46Z",
-      "checkedUtc": "2026-12-21T05:46Z",
+      "untilUtc": "2026-12-21T18:47Z",
+      "checkedUtc": "2026-12-21T12:47Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400",
       "probeVersion": 3,
@@ -39,10 +39,10 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T12:46Z",
-      "checkedUtc": "2026-12-21T06:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "untilUtc": "2026-12-21T13:37Z",
+      "checkedUtc": "2026-12-21T12:47Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T08:58Z",
-      "checkedUtc": "2026-12-21T08:08Z",
+      "untilUtc": "2026-12-21T13:37Z",
+      "checkedUtc": "2026-12-21T12:47Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T08:58Z",
-      "checkedUtc": "2026-12-21T08:08Z",
+      "checkedUtc": "2026-12-21T12:47Z",
+      "untilUtc": "2026-12-21T13:37Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -111,8 +111,8 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "checkedUtc": "2026-12-21T11:46Z",
       "untilUtc": "2026-12-21T17:46Z",
+      "checkedUtc": "2026-12-21T11:46Z",
       "failureClass": "unexpected",
       "diagnostic": "F2 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-21T11:46Z",
-      "checkedUtc": "2026-12-21T05:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "entity value '空中巴士' is not verbatim in its sourceQuote",
+      "untilUtc": "2026-12-21T18:47Z",
+      "checkedUtc": "2026-12-21T12:47Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
