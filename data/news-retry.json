@@ -21365,12 +21365,12 @@
         "https://www.reuters.com/world/us-lawmakers-set-vote-wednesday-aviation-safety-legislation-2026-12-16"
       ],
       "contentFailures": 0,
-      "serviceFailures": 15,
+      "serviceFailures": 16,
       "history": [],
-      "updatedUtc": "2026-12-20T17:46Z",
+      "updatedUtc": "2026-12-20T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-20T23:46Z",
+      "nextRetryUtc": "2026-12-21T05:46Z",
       "title": "US lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision",
       "items": [
         {
@@ -25446,59 +25446,6 @@
         }
       ]
     },
-    "7ab7437401ab192499c26a10": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
-        "https://www.mnd.gov.tw/en/informationservices/publication/88020",
-        "https://www.mnd.gov.tw/news/plaact/84350",
-        "https://www.mnd.gov.tw/news/plaact/88465"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-17T04:47Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-20T04:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-20T12:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-20T19:50Z",
-      "nextRetryUtc": "2026-12-21T01:50Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/84350",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-12-20T18:05Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/en/informationservices/publication/88020",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2026-12-19T21:32Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "5234f1efe58340fdde6eaed4": {
       "sourceUrls": [
         "https://simpleflying.com/how-many-hours-can-airbus-a350-1000-fly-without-refueling"
@@ -25565,6 +25512,69 @@
           "publishedUtc": "2026-12-20T21:36Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "7ab7437401ab192499c26a10": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/en/informationservices/publication/87905",
+        "https://www.mnd.gov.tw/en/informationservices/publication/88020",
+        "https://www.mnd.gov.tw/en/informationservices/publication/88141",
+        "https://www.mnd.gov.tw/news/plaact/84350",
+        "https://www.mnd.gov.tw/news/plaact/88465"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-17T04:47Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T04:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T12:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-20T19:50Z"
+        }
+      ],
+      "updatedUtc": "2026-12-20T23:46Z",
+      "nextRetryUtc": null
+    },
+    "50e1d35af53dd8841cd391ca": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-honeymoon-downgrade-9-hour-flight-selling-premium-seat"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-20T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-21T05:46Z",
+      "title": "Delta Criticized For Downgrading Honeymooners On 9-Hour Flight While Still Selling Premium Seats",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-air-lines-honeymoon-downgrade-9-hour-flight-selling-premium-seat/",
+          "title": "Delta Criticized For Downgrading Honeymooners On 9-Hour Flight While Still Selling Premium Seats",
+          "summary": "An aircraft substitution cut available Comfort seats by 32, leaving the four travelers in standard economy.",
+          "publishedUtc": "2026-12-20T23:41Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
