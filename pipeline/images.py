@@ -66,9 +66,9 @@ from image_policy import (  # noqa: E402
 )
 from requests.exceptions import RequestException
 from source_images import (PARSER_VERSION as SOURCE_IMAGE_PARSER_VERSION,
-                           can_upgrade, lookup_source_photo, supported_source)
+                           can_upgrade, lookup_source_photo, source_cache_key, supported_source)
 from image_selection import (rejection_reason, prepare_image, enforce_recent,
-                             image_key, stock_usage, MAX_STOCK_REUSE)
+                             event_focus, image_key, stock_usage, MAX_STOCK_REUSE)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_PATH = DATA_DIR / "images.json"
@@ -1072,9 +1072,10 @@ def find_bank_photo(article, airline, bank, usage):
     return None
 
 
-def resolve_image(article: dict, *, usage=None, diagnostics=None, attempts=0, bank=()) -> dict | None:
+def resolve_image(article: dict, *, usage=None, diagnostics=None, attempts=0, bank=(),
+                  source_checked=False) -> dict | None:
     """Try independently failing providers; never relax subject constraints."""
-    if article.get("articleFormat") == "roundup":
+    if article.get("articleFormat") == "roundup" or article.get("editorialImageLocked"):
         return None
     def attempt(fn, *args, **kwargs):
         label = getattr(fn, "__name__", "provider")
@@ -1099,9 +1100,18 @@ def resolve_image(article: dict, *, usage=None, diagnostics=None, attempts=0, ba
                     f"{label}:lookup-error:{type(exc).__name__}")
             print(f"images: {label}: {type(exc).__name__}")
         return None
+    # Batch callers check the same sources under a separate retry budget.
+    if not source_checked and can_upgrade(article) and source_cache_key(article):
+        photo = attempt(lookup_source_photo, article)
+        if photo:
+            return photo
     photo = attempt(lookup_official_source_photo, article)
     if photo:
         return photo
+    if event_focus(article):
+        if diagnostics is not None:
+            diagnostics.append("event:no-verified-photo")
+        return None
     reg = find_registration(article)
     if reg:
         # Validate once in ``attempt`` so the precise reason is retained.
@@ -1297,9 +1307,9 @@ def main() -> int:
                     break
             # A stock fallback is provisional: RSS often omits the publisher's
             # body photo. Check the exact cited page before keeping that fallback.
-            source_url = supported_source(article) if can_upgrade(article) else None
-            if source_url:
-                source_entry = source_entries.get(source_url) or {}
+            source_key = source_cache_key(article) if can_upgrade(article) else None
+            if source_key:
+                source_entry = source_entries.get(source_key) or {}
                 source_image = source_entry.get("image")
                 parser_stale = (
                     source_entry.get("parser_version")
@@ -1316,7 +1326,9 @@ def main() -> int:
                     )
                 except (KeyError, TypeError, ValueError):
                     pass
-                if not source_image and retry_due and source_lookups < lookup_budget:
+                provisional = (source_image and source_image.get("kind") == "file_photo"
+                               and source_entry.get("next_retry_utc"))
+                if (not source_image or provisional) and retry_due and source_lookups < lookup_budget:
                     source_lookups += 1
                     source_reason = "no-event-photo"
                     try:
@@ -1328,7 +1340,7 @@ def main() -> int:
                         source_reason = rejection_reason(article, source_image)
                         if source_reason:
                             source_image = None
-                    source_entries[source_url] = {
+                    source_entries[source_key] = {
                         "image": source_image,
                         "rejection_reason": source_reason,
                         "parser_version": SOURCE_IMAGE_PARSER_VERSION,
@@ -1377,7 +1389,7 @@ def main() -> int:
             try:
                 if bank is None and find_airline(article):
                     bank = approved_stock_bank(ARTICLES_DIR)
-                image = resolve_image(article, usage=usage,
+                image = resolve_image(article, usage=usage, source_checked=True,
                                       attempts=entry.get("attempts", 0), bank=bank,
                                       diagnostics=rejection_reasons)
             except Exception as exc:  # enhancement only: never fail the run

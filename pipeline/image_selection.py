@@ -10,8 +10,95 @@ from collections import Counter
 from html import unescape
 from urllib.parse import unquote, urlsplit
 
-POLICY_VERSION = 2
+from image_policy import article_headline_text, article_lead_text
+
+POLICY_VERSION = 3
 MAX_STOCK_REUSE = 2  # per rolling seven-day news window; brand art is exempt
+
+_EVENTS = {
+    "press": r"記者會|發表會|說明會|法說會|媒體聯訪|\b(?:press|news) (?:conference|briefing)\b|media briefing",
+    "award": r"獲獎|得獎|獲頒|榮獲|頒獎|領獎|獎項|大獎|旅遊獎|航空獎|捧獎|"
+             r"\bawards?\b(?! (?:tickets?|travel|miles|space|seats?|flights?|contracts?|\$))|\btroph(?:y|ies)\b",
+    "signing": r"簽約|簽署|簽訂|簽字|合作備忘錄|\bsigning\b|\b(?:signs?|signed)\b.{0,55}\b(?:mou|agreement|deal|pact|contract|lease|memorandum)\b",
+    "ambassador": r"代言人?|(?:形象|品牌|航線|宣傳|觀光)大使|\b(?:brand |route )?ambassador\b",
+    "conference": r"論壇|[峰峯]會|研討會|旅展|博覽會|\b(?:summit|forum|travel fair|expo)\b",
+    "opening": r"剪綵|揭牌|開幕典禮|啟用典禮|動土典禮|ribbon.cutting|opening ceremony|groundbreaking ceremony",
+    "inaugural": r"首航|開航儀式|\binaugural (?:flight|service|ceremony)\b",
+    "delivery": r"交機|交付儀式|接機典禮|\b(?:takes? delivery|delivery ceremony|handover)\b",
+}
+_EVENT_PATTERNS = {key: re.compile(pattern, re.I) for key, pattern in _EVENTS.items()}
+_FILE_OR_ARTWORK = re.compile(
+    r"資料照|檔案照|示意|合成|模擬圖|去年|往年|歷屆|非本次|"
+    r"\b(?:file (?:image|photo)|archive[ds]?|stock (?:image|photo)|illustration|"
+    r"rendering|mockup|last year|previous edition|logo|poster|shutterstock|getty images)\b", re.I)
+
+
+def event_topics(text):
+    return {key for key, pattern in _EVENT_PATTERNS.items() if pattern.search(text)}
+
+
+def event_focus(article):
+    """Only a headline event displaces stock. A briefing in the body may just be a source."""
+    head = article_headline_text(article)
+    focus = event_topics(head) - {"inaugural", "delivery"}
+    if focus == {"signing"} and not re.search(r"儀式|典禮|ceremony", head, re.I):
+        # An order for a specific aircraft is also a story about that aircraft.
+        import images
+        if images.headline_aircraft_types(article):
+            return set()
+    return focus
+
+
+def event_detail(head, caption, aliases):
+    """Independent detail beyond company and event type, for uncited releases."""
+    def details(text):
+        for alias in sorted(aliases, key=len, reverse=True):
+            text = re.sub(re.escape(alias), " ", text, flags=re.I)
+        for pattern in _EVENT_PATTERNS.values():
+            text = pattern.sub(" ", text)
+        return re.sub(r"宣布|宣佈|舉辦|出席|舉行|合作|持續|航空公司|航空|今年|正式|共同|首次|首度|活動|現場|擔任", " ", text)
+    title, description = details(head), details(caption)
+    return any(term in description for term in re.findall(r"(?=([一-鿿]{3}))", title))
+
+
+def event_caption_matches(article, caption):
+    """An image's own caption must identify both the action and a participant."""
+    import images
+    topics = event_topics(caption)
+    if not topics or _FILE_OR_ARTWORK.search(caption):
+        return False
+    head = article_headline_text(article)
+    focus = event_focus(article) or event_topics(head) or event_topics(article_lead_text(article))
+    if not focus.intersection(topics):
+        return False
+    years = set(re.findall(r"(?<!\d)20\d{2}(?!\d)", caption))
+    if years and not years.intersection({str(images._article_year(article)),
+                                        *re.findall(r"(?<!\d)20\d{2}(?!\d)", head)}):
+        return False
+    airline = images.find_airline(article)
+    aliases = images._airline_aliases(airline) if airline else []
+    entities = article.get("entities") or {}
+    named = [name for key in ("organizations", "airports", "manufacturers")
+             for name in entities.get(key) or []
+             if isinstance(name, str) and phrase(name, head)]
+    if re.search(r"民航局|民用航空局|\bCAA\b", head, re.I):
+        named.extend(("民航局", "民用航空局", "CAA"))
+    if not any(phrase(name, caption) for name in (aliases or named)):
+        return False
+    if "award" in focus:
+        for names in (("Skytrax",), ("APEX",), ("World Travel Awards", "世界旅遊獎"), ("AirlineRatings",)):
+            if any(phrase(n, head) for n in names) and not any(phrase(n, caption) for n in names):
+                return False
+    if "ambassador" in focus and re.search("[一-鿿]", caption) and re.search("[一-鿿]", head):
+        if not event_detail(head, caption, aliases):
+            return False
+    for key in ("people", "persons", "locations"):
+        subjects = [s for s in entities.get(key) or [] if isinstance(s, str) and phrase(s, head)]
+        if subjects and not any(phrase(s, caption) for s in subjects):
+            # A caption in the other language cannot disprove a named entity.
+            if any(bool(re.search("[一-鿿]", s)) == bool(re.search("[一-鿿]", caption)) for s in subjects):
+                return False
+    return True
 
 
 def normalized(value):
@@ -40,6 +127,8 @@ def image_key(image):
         path = path.replace("/thumb/", "/")
         path = re.sub(r"/\d+px-[^/]+$", "", path)
         return "commons:" + path
+    if p.hostname == "www.aerotime.aero":
+        path = re.sub(r"(\.(?:jpe?g|png))\.webp$", r"\1", path, flags=re.I)
     path = re.sub(r"-(?:\d{2,4}x\d{2,4}|scaled)(?=\.[^.]+$)", "", path)
     # Keep query parameters that may identify distinct files (CAA attachments).
     from urllib.parse import parse_qsl, urlencode
@@ -157,7 +246,7 @@ def airline_matches(article, airline, image, evidence_text):
 
 
 def rejection_reason(article, raw, captions=None):
-    from image_policy import (article_context_text, article_headline_text,
+    from image_policy import (article_context_text,
                               article_is_airport_operations, article_is_cabin_story,
                               article_is_drone_story, article_is_incident)
     import images
@@ -181,6 +270,25 @@ def rejection_reason(article, raw, captions=None):
     ev = evidence(im)
     source_urls = {s.get("url") for s in article.get("sources", []) if isinstance(s, dict)}
     source_bound = im.get("link") in source_urls and bool(im.get("sourceCaption"))
+    if im.get("matched") == "source:cna-business":
+        from source_images import business_photo_bound
+        if not business_photo_bound(article, im):
+            return "publisher-image-rights-unverified"
+        source_bound = True
+    if im.get("matched") == "source:boeing":
+        from source_images import boeing_photo_bound
+        if not boeing_photo_bound(im):
+            return "publisher-image-rights-unverified"
+    focus = event_focus(article)
+    # A named agency's headquarters can remain a disclosed fallback; its
+    # supplier's or a member airline's aircraft cannot stand in for the event.
+    event = (im.get("kind") == "event_photo" or
+             ("ambassador" in focus and im.get("kind") == "source_image"
+              and im.get("matched") in {"source:official", "source:cna-business"}))
+    if (focus and not event
+            and not (im.get("provider") == "Wikimedia Commons" and images.find_org(article)
+                     and re.search(r"\bheadquarters\b|總部", ev, re.I))):
+        return "event-not-depicted"
     reg = images.find_registration(article)
     if im.get("provider") == "Planespotters.net":
         # Registration identifies an airframe, not its current livery/product.
@@ -200,13 +308,22 @@ def rejection_reason(article, raw, captions=None):
     if not ev.strip():
         return "missing-source-evidence"
     # Documented event images have their own caption, not a generic stock label.
-    if im.get("kind") == "event_photo" and not source_bound:
+    if event and not source_bound:
         return "unbound-event-photo"
     # A publisher caption and credit identify a photo, but do not grant reuse.
     # CNA explicitly reserves its images; do not publish an unlicensed embed.
     if im.get("provider") == "中央社 CNA" and not im.get("license"):
         return "publisher-image-rights-unverified"
-    stock = not source_bound or im.get("kind") != "event_photo"
+    if event and (focus or im.get("matched") in {"source:cna-business", "source:boeing", "source:official"}):
+        from source_images import official_provider
+        if not event_caption_matches(article, ev):
+            return "event-caption-unverified"
+        official = (official_provider(im.get("link")) or
+                    (im.get("provider") == "交通部民用航空局"
+                     and urlsplit(im["link"]).hostname in images._CAA_HOSTS))
+        if not im.get("credit") or not (official or im.get("license")):
+            return "publisher-image-rights-unverified"
+    stock = not event
     if stock and re.search(r"\b(?:map|logo|diagram|schematic|wreckage|debris|statue|"
                            r"museum|kabiin|mock up|mockup|rendering|model kit)\b|muuseum", normalized(ev)):
         return "non-documentary-stock"
@@ -261,8 +378,8 @@ def rejection_reason(article, raw, captions=None):
             return "defense-ministry-unverified"
         return None
     # Exact event caption can describe seats/ceremony without repeating model.
-    if source_bound and im.get("kind") == "event_photo":
-        event_evidence = f"{ev} {im.get('subject') or ''}"
+    if event:
+        event_evidence = ev if focus else f"{ev} {im.get('subject') or ''}"
         if airline and not airline_matches(
                 article, airline, im, event_evidence):
             return "source-airline-unverified"
@@ -400,6 +517,7 @@ def enforce_recent(articles_dir=None, cache_path=None):
     cache_path = cache_path or images.CACHE_PATH
     cache = load_json(cache_path, {})
     entries = cache.setdefault("articles", {})
+    previous_count = len(entries)
     if articles_dir is None:
         batches = list(images._recent_batches())
     else:
@@ -421,6 +539,17 @@ def enforce_recent(articles_dir=None, cache_path=None):
         if a.get("editorialImageLocked") is True:
             continue
         raw = a.get("image")
+        if a.get("images") and not manual_image(a, raw) and event_focus(a):
+            # Repair both fields even when lookup budgets are exhausted.
+            # A valid body photo may already be behind a stale stock cover.
+            from image_galleries import verified
+            photos = verified(a, [raw, *a["images"]], captions)
+            if photos != a["images"] or (photos and photos[0] != raw):
+                a["images"] = photos
+                if photos:
+                    a["image"] = raw = photos[0]
+                entries.pop(a.get("id"), None)
+                changed.add(p)
         if not raw:
             continue
         reason = rejection_reason(a, raw, captions)
@@ -449,7 +578,7 @@ def enforce_recent(articles_dir=None, cache_path=None):
     for p, b, adapter in adapters:
         if adapter.sync() or p in changed:
             save_json(p, b)
-    if decisions and cache != load_json(cache_path, {}):
+    if len(entries) != previous_count:
         save_json(cache_path, cache)
     print(f"image selection: {len(rows)} recent articles; {len(decisions)} rejected; {len(changed)} batches repaired")
     return decisions

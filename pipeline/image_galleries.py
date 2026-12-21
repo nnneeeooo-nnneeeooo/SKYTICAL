@@ -7,12 +7,18 @@ from datetime import timedelta
 from urllib.parse import urlsplit
 
 from common import DATA_DIR, load_json, now_utc, parse_iso, save_json
-from image_selection import image_key, manual_image, prepare_image, rejection_reason, stock_usage
+from image_selection import (event_caption_matches, event_focus, image_key, manual_image,
+                             prepare_image, rejection_reason, stock_usage)
 
 CACHE_PATH = DATA_DIR / "image-galleries.json"
-VERSION = 3
+VERSION = 4
 MAX_IMAGES = 5
 JOBS_PER_RUN = 8
+
+
+def direct_event(article, image):
+    return (image.get("kind") in {"event_photo", "source_image"}
+            and event_caption_matches(article, image.get("sourceCaption") or ""))
 
 
 def rank(article, image):
@@ -24,7 +30,7 @@ def rank(article, image):
     airline, model = images.find_airline(article), images.find_aircraft_type(article)
     same_airline = bool(airline and any(phrase(alias, text) for alias in images._airline_aliases(airline)))
     same_model = bool(model and model_matches(model, text))
-    return (image.get("kind") == "event_photo",
+    return (direct_event(article, image), image.get("kind") == "event_photo",
             bool(registration and phrase(registration, text)),
             same_airline and same_model, same_model, same_airline,
             image.get("link") in {s.get("url") for s in article.get("sources", []) if isinstance(s, dict)})
@@ -32,23 +38,26 @@ def rank(article, image):
 
 def verified(article, candidates, captions=None):
     """Fail closed for every photo, deduplicate resize variants, keep stable ties."""
-    found, seen = [], set()
+    found = {}
     for raw in candidates:
         image = prepare_image(article, raw, captions)
         if not isinstance(image, dict) or rejection_reason(article, image, captions):
             continue
         key = image_key(image)
-        if not key or key in seen:
+        if not key:
             continue
         try:
             if urlsplit(str(image.get("url", ""))).scheme not in {"http", "https"}:
                 continue
         except ValueError:
             continue
-        seen.add(key)
-        found.append(image)
+        if key not in found or (direct_event(article, image) and not direct_event(article, found[key])):
+            found[key] = image
     limit = 1 if article.get("_galleryLimit") == 1 else MAX_IMAGES
-    return sorted(found, key=lambda image: rank(article, image), reverse=True)[:limit]
+    photos = sorted(found.values(), key=lambda image: rank(article, image), reverse=True)
+    if photos and direct_event(article, photos[0]) and not article.get("editorialImageLocked"):
+        photos = [im for im in photos if direct_event(article, im) or manual_image(article, im)]
+    return photos[:limit]
 
 
 def collect(article, usage=None):
@@ -59,6 +68,10 @@ def collect(article, usage=None):
         candidates.extend(lookup_source_photos(article))
     except Exception as exc:
         print(f"gallery: source lookup: {type(exc).__name__}")
+    if event_focus(article) or any(isinstance(im, dict) and direct_event(article, im) for im in candidates):
+        photos = verified(article, candidates)
+        if event_focus(article) or (photos and direct_event(article, photos[0])):
+            return photos
     airline = images.find_airline(article)
     model = images.find_aircraft_type(article)
     airport = images.find_airport(article)
@@ -139,7 +152,7 @@ def main():
             # publisher can still expose additional captioned body pictures.
             cover = covers.get(art_id) or {}
             if (not article.get("image") and not article.get("images")
-                    and cover.get("status") == "none" and not images.supported_source(article)
+                    and cover.get("status") == "none" and not images.source_cache_key(article)
                     and parse_iso(cover["next_retry_utc"]) > now):
                 continue
         except (KeyError, TypeError, ValueError):

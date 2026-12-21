@@ -2,6 +2,16 @@
 
 更新日期：2026-12-21
 
+## 事件照片與圖說核對（2026-12-21）
+
+| 專案 | 最近推送／Stars | 語言／授權 | 評估 |
+| --- | --- | --- | --- |
+| [Trafilatura](https://github.com/adbar/trafilatura) | 2026-12-15／7,358 | Python／Apache-2.0 | 可辨識新聞正文，但正文抽取可能捨棄附件，不能單靠頁面主圖判斷事件。 |
+| [Metascraper](https://github.com/microlinkhq/metascraper) | 2026-12-19／2,759 | JavaScript／MIT | 借鑑多來源規則排序；不為圖片欄位另開 Node 程序。 |
+| [extruct](https://github.com/scrapinghub/extruct) | 2026-10-15／992 | Python／BSD-3-Clause | 日後遇到僅在 JSON-LD 提供照片的來源可再評估；結構化資料仍不足以證明重用權或活動身分。 |
+
+保留 requests、BeautifulSoup 和既有來源驗證。分別核對[中央社財經訊息平台供稿](https://www.cna.com.tw/business/notice)與[波音新聞室編輯用途](https://www.boeing.com/contact-us)的適用範圍，不搬用外部程式或新增依賴。
+
 ## 雙語 RSS 與主題訂閱（2026-12-21）
 
 | 專案 | 最近推送／Stars | 語言／授權 | 評估 |
