@@ -21339,12 +21339,12 @@
         "https://www.reuters.com/world/us-lawmakers-set-vote-wednesday-aviation-safety-legislation-2026-12-16"
       ],
       "contentFailures": 0,
-      "serviceFailures": 18,
+      "serviceFailures": 19,
       "history": [],
-      "updatedUtc": "2026-12-21T12:47Z",
+      "updatedUtc": "2026-12-21T18:53Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T18:47Z",
+      "nextRetryUtc": "2026-12-22T00:53Z",
       "title": "US lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision",
       "items": [
         {
@@ -26092,8 +26092,8 @@
         "https://www.ntsb.gov/_layouts/ntsb.aviation/Results.aspx?queryId=d46ded6a-42ab-4716-ae4b-59cccbaf35c1"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -26126,8 +26126,60 @@
           "updatedUtc": "2026-12-21T04:04Z"
         }
       ],
-      "updatedUtc": "2026-12-21T12:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-21T18:53Z",
+      "nextRetryUtc": "2026-12-22T00:53Z",
+      "failureClass": "source_insufficient",
+      "title": "- NTSB (.gov)",
+      "items": [
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Frelated%2Ehtm",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-19T21:55Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D1491%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-20T20:17Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Finvestigations%2FDocuments%2FDCA26MA024%20Investigative%20Update%2Epdf%2F",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-16T22:34Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2Faviationquery%2Fbrief%2Easpx%3Fev%25255Fid%3D38466%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-18T18:38Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D34507%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-17T22:30Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        },
+        {
+          "url": "https://www.ntsb.gov/_layouts/15/Authenticate.aspx?Source=%2FPages%2Fbrief%2Easpx%3Fev%25255Fid%3D71712%26key%3D0",
+          "title": "- NTSB (.gov)",
+          "summary": "",
+          "publishedUtc": "2026-12-20T22:56Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
     },
     "fa49319e62547eae968c2223": {
       "sourceUrls": [
@@ -26213,19 +26265,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "2db2671d6643287837a058b1": {
-      "sourceUrls": [
-        "https://simpleflying.com/air-canada-first-boeing-787-10-delivery"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T14:51Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T16:51Z",
-      "title": "Air Canada Joins Exclusive Club As 1st Boeing 787-10 Dreamliner Is Finally Delivered"
     },
     "5b8fa4a3207191e0e0aae25f": {
       "sourceUrls": [
@@ -26543,6 +26582,29 @@
           "publishedUtc": "2026-12-21T13:31Z",
           "source": "Reuters",
           "sourceKey": "reuters"
+        }
+      ]
+    },
+    "f3ab0b3c27443dc69fcd8d32": {
+      "sourceUrls": [
+        "https://www.jtuc-rengo.or.jp/rengo_online/2026/12/20/10440"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-21T18:53Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T00:53Z",
+      "title": "航空機運航に不可欠なグランドハンドリング 多重委託構造が価格転嫁の壁に – RENGO ONLINE",
+      "items": [
+        {
+          "url": "https://www.jtuc-rengo.or.jp/rengo_online/2026/12/20/10440/",
+          "title": "航空機運航に不可欠なグランドハンドリング 多重委託構造が価格転嫁の壁に – RENGO ONLINE",
+          "summary": "",
+          "publishedUtc": "2026-12-20T03:02Z",
+          "source": "連合（日本労働組合総連合会）",
+          "sourceKey": "japansafety"
         }
       ]
     }

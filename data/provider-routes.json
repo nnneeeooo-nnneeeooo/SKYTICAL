@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "checkedUtc": "2026-12-21T18:35Z",
       "untilUtc": "2026-12-22T18:35Z",
+      "checkedUtc": "2026-12-21T18:35Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -236,11 +236,11 @@
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
-      "status": "verified",
-      "untilUtc": "2026-12-21T14:02Z",
-      "checkedUtc": "2026-12-20T14:02Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-21T18:53Z",
+      "untilUtc": "2026-12-22T00:53Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
