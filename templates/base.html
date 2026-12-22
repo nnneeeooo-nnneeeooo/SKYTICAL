@@ -44,13 +44,11 @@
 {% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ favicon }}" data-pixel-href="{{ base }}/assets/skytical-mark-8bit.svg?v={{ asset_version }}">
 <script>try{var u=localStorage.getItem("skytical-8bit-unlocked")==="true";if(u){document.documentElement.dataset.pixelUnlocked="true";}var t=localStorage.getItem("avwire-theme");if(t==="light"||t==="dark"||(t==="8bit"&&u)){document.documentElement.dataset.theme=t;}}catch(e){}document.documentElement.classList.add("js");</script>
-{% if a is defined %}
 <script>
 if (matchMedia('(max-width:720px)').matches) {
-  document.documentElement.classList.add('mobile-refresh', 'expanded-mobile-header');
+  document.documentElement.classList.add('mobile-refresh');
 }
 </script>
-{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -63,6 +61,7 @@ if (matchMedia('(max-width:720px)').matches) {
 <link rel="stylesheet" href="{{ base }}/assets/tablet.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/header.css?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ base }}/assets/reader-layout.css?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ base }}/assets/compact-mobile.css?v={{ asset_version }}">
 {% block head_extra %}{% endblock %}
 <link rel="alternate" type="application/rss+xml"
       title="{{ t.siteName }} — {{ t.latest }}" href="{{ feed_url }}">
@@ -164,7 +163,7 @@ if (matchMedia('(max-width:720px)').matches) {
   <nav class="site-nav" id="site-nav">
     {% for n in nav %}
     {% set is_briefing_nav = n.url.endswith('/briefings/') %}
-    <a class="nav-link{% if n.url == home_url or n.url.endswith('/sources/') %} nav-link-mobile-hidden{% endif %}{% if is_briefing_nav %} nav-link-briefing{% endif %}{% if n.active %} active{% endif %}" href="{{ n.url }}"{% if n.url == home_url %} data-mobile-label="{% if lang == 'zh' %}最新{% else %}Latest{% endif %}"{% endif %}>{% if is_briefing_nav %}<span class="nav-link-label">{{ n.label }}</span><span class="nav-beta">BETA</span>{% else %}{{ n.label }}{% endif %}</a>
+    <a class="nav-link{% if n.url == home_url or n.url.endswith('/sources/') %} nav-link-mobile-hidden{% endif %}{% if is_briefing_nav %} nav-link-briefing{% endif %}{% if n.active %} active{% endif %}" href="{{ n.url }}"{% if n.url.endswith(('/sources/', '/about/', '/team/')) %} data-mobile-secondary{% endif %}>{% if is_briefing_nav %}<span class="nav-link-label">{{ n.label }}</span><span class="nav-beta">BETA</span>{% else %}{{ n.label }}{% endif %}</a>
     {% endfor %}
   </nav>
   <div class="utility-bar">

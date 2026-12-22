@@ -9,9 +9,7 @@
   var panel = menu && menu.querySelector('.mobile-more-panel');
   if (!header || !toggle || !panel) return;
   var relocations = [];
-  var home = document.querySelector('[data-mobile-label]');
-  var homeLabel = home && home.textContent;
-  var homepage = header.closest('.page--home');
+  var page = header.closest('.page');
   var english = root.lang.startsWith('en');
   var labels = new Map();
   var networks = document.createElement('div');
@@ -48,7 +46,7 @@
         labels.set(el, el.textContent);
         el.textContent = label;
       }
-      if (['about', 'sources', 'team'].includes(section)) move(el, panel);
+      if (el.hasAttribute('data-mobile-secondary')) move(el, panel);
     });
     var social = header.querySelector('.header-social-links');
     move(social, header);
@@ -61,25 +59,15 @@
     active = next;
     root.classList.toggle('mobile-refresh', active);
     if (active) {
-      if (homepage) compactHeader();
+      compactHeader();
       document.querySelectorAll('.utility-row .seg').forEach(function (el) {
-        if (homepage) {
-          el.dataset.caption = el.querySelector('[data-set-theme]') ?
-            (english ? 'Display' : '顯示模式') : (english ? 'Language' : '語言');
-        }
+        el.dataset.caption = el.querySelector('[data-set-theme]') ?
+          (english ? 'Display' : '顯示模式') : (english ? 'Language' : '語言');
         move(el, panel);
       });
-      if (homepage) {
-        panel.append(networks);
-      } else {
-        document.querySelectorAll('.site-nav a').forEach(function (link) {
-          if (/\/(about|team|sources)\/$/.test(link.pathname)) move(link, panel);
-        });
-        if (!header.closest('.reading')) move(header.querySelector('.header-social-links'), panel);
-      }
+      panel.append(networks);
       document.querySelectorAll('.utility-row .utility-clock').forEach(function (el) { move(el, timezone); });
-      (homepage ? document.querySelector('.utility-row') : panel).appendChild(timezone);
-      if (home) home.textContent = home.dataset.mobileLabel;
+      document.querySelector('.utility-row').appendChild(timezone);
       if (help) {
         help.parentNode.insertBefore(helpPanel, help);
         move(help, helpPanel);
@@ -96,7 +84,6 @@
       labels.clear();
       timezone.remove();
       helpPanel.remove();
-      if (home) home.textContent = homeLabel;
     }
   }
   toggle.addEventListener('click', function () {
@@ -106,36 +93,39 @@
     var input = document.getElementById('news-search-input');
     if (open && input) input.focus();
   });
-  menu.addEventListener('toggle', function () { if (menu.open && active) searchState(false); });
-  if (homepage) {
-    var trigger = menu.querySelector('summary');
-    var openLabel = trigger.getAttribute('aria-label');
-    menu.addEventListener('toggle', function () {
-      trigger.setAttribute('aria-label', menu.open ? (english ? 'Close menu' : '收合選單') : openLabel);
-    });
-    menu.addEventListener('focusout', function (event) {
-      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
-    });
-    var feed = homepage.querySelector('.mobile-latest-head');
-    var summaries = feed.querySelector('.feed-summaries');
-    function visibleRows() {
-      return homepage.querySelectorAll('.home-feed-row:not(.is-hidden)');
-    }
+  var trigger = menu.querySelector('summary');
+  var openLabel = trigger.getAttribute('aria-label');
+  menu.addEventListener('toggle', function () {
+    if (menu.open && active) searchState(false);
+    trigger.setAttribute('aria-label', menu.open ? (english ? 'Close menu' : '收合選單') : openLabel);
+  });
+  menu.addEventListener('focusout', function (event) {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  var feed = page.querySelector('.mobile-latest-head, .incidents-toolbar');
+  var summaries = page.querySelector('.feed-summaries');
+  function visibleRows() {
+    return page.querySelectorAll('.feed-row:not(.is-hidden)');
+  }
+  if (summaries) {
     summaries.addEventListener('click', function () {
-      var rows = visibleRows();
-      var edge = feed.getBoundingClientRect().bottom;
+      var rows = feed ? visibleRows() : [];
+      var edge = feed ? feed.getBoundingClientRect().bottom : 0;
       var anchor = Array.from(rows).find(function (row) {
         return row.getBoundingClientRect().bottom > edge + 1;
       });
-      var show = homepage.classList.toggle('with-summaries');
+      var show = page.classList.toggle('with-summaries');
       summaries.setAttribute('aria-checked', String(show));
       if (anchor && anchor !== rows[0]) {
         window.scrollBy({top: anchor.getBoundingClientRect().top - edge, behavior: 'instant'});
       }
     });
+  }
+  if (feed) {
     // Capture the feed origin before app.js hides rows under the sticky filters.
     feed.addEventListener('click', function (event) {
-      if (!active || !event.target.closest('[data-filter-cat]')) return;
+      if (!event.target.closest('[data-filter-cat], [data-filter-sev]')) return;
+      if (getComputedStyle(feed).position !== 'sticky') return;
       var first = visibleRows()[0];
       if (!first) return;
       var top = first.getBoundingClientRect().top - feed.offsetHeight;

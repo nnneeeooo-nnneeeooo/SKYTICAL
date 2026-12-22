@@ -42,7 +42,7 @@ def main() -> None:
     for html, prefix in ((home, ""), (en_home, "/en")):
         document = BeautifulSoup(html, "html.parser")
         assert document.select_one(".page.page--home")
-        assert document.select_one('link[href*="/assets/home-mobile.css?v="]')
+        assert document.select_one('link[href*="/assets/compact-mobile.css?v="]')
         switch = document.select_one('.mobile-latest-head button.feed-summaries[role="switch"]')
         assert switch["aria-checked"] == "false"
         assert switch.get_text(strip=True) == ("Summaries" if prefix else "顯示摘要")
@@ -62,10 +62,11 @@ def main() -> None:
         nav = document.select_one("#site-nav")
         assert nav is not None
         visible = [link for link in nav.find_all("a", recursive=False)
-                   if "nav-link-mobile-hidden" not in link.get("class", [])]
+                   if "nav-link-mobile-hidden" not in link.get("class", [])
+                   and not link.has_attr("data-mobile-secondary")]
         assert [link["href"] for link in visible] == [
             f"{prefix}/{section}/" for section in
-            ("news", "briefings", "radar", "incidents", "about", "team")
+            ("news", "briefings", "radar", "incidents")
         ]
         assert "BETA" in visible[1].get_text()
     assert 'class="utility-row"' in home
@@ -85,7 +86,7 @@ def main() -> None:
     assert 'aria-label="重點摘要"' in home
     assert "<span>重點摘要</span>" not in home
     assert 'class="article-page"' in article
-    assert "home-mobile.css" not in article
+    assert "/assets/compact-mobile.css?v=" in article
     assert 'class="page page--home"' not in article
     assert 'class="summary-preview' not in article
     assert 'class="article-source-row"' in article
@@ -152,9 +153,6 @@ def main() -> None:
     assert '"time category thumbnail" "copy copy thumbnail" "summary summary thumbnail" "source source thumbnail" ". . thumbnail"' in mobile_css
     assert 'grid-template-areas:"body thumbnail"' in mobile_css
     assert 'grid-template-areas:"meta" "title" "summary" "footer"' in mobile_css
-    assert re.search(
-        r":is\(\.feed-row\.home-feed-row,\.feed-row--illustrated\)\{height:153px;", mobile_css,
-    )
     assert re.search(r"\.feed-row\.home-feed-row\{[^}]*grid-template-rows:repeat\(4,max-content\) 1fr", mobile_css)
     assert re.search(r"\.news-story-body\{[^}]*grid-template-rows:repeat\(4,max-content\)", mobile_css)
     assert re.search(r"\.summary-preview--feed\{margin:3px 0 0", mobile_css)

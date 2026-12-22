@@ -8,27 +8,37 @@
 {% endblock %}
 {% block content %}
   <article class="article-page" data-format="{{ a.article_format }}">
-    <div>
-      <span class="tag {{ a.tag_class }}">{{ a.cat_label }}</span>
-      {% if a.late_ingest %}<span class="tag tag-outline">{{ t.lateIngestLabel }}</span>{% endif %}
-      {% if a.article_format == "brief" %}
-      <span class="tag tag-neutral">{{ t.briefLabel }}</span>
-      {% elif a.article_format == "roundup" %}
-      <span class="tag tag-neutral">{{ t.roundupLabel }}</span>
-      {% elif a.article_format == "announcement" %}
-      <span class="tag tag-neutral">{{ t.announcementLabel }}</span>
-      {% endif %}
-      <h1 class="article-title">{{ a.title }}</h1>
-      <div class="article-meta text-muted">
-        <time datetime="{{ a.published_iso }}" class="article-meta-published">{{ t.publishedLabel }}{{ t.metaColon }}{{ a.published_meta_ts }}</time>
-        {% if a.modified_iso != a.published_iso %}<time datetime="{{ a.modified_iso }}">{{ t.modifiedLabel }}{{ t.metaColon }}{{ a.modified_meta_ts }}</time>{% endif %}
-        {% if a.show_news_time %}<time datetime="{{ a.news_iso }}">{{ t.newsTimeLabel }}{{ t.metaColon }}{{ a.meta_ts }}</time>{% endif %}
-        {% if a.source_meta_ts %}<span>{{ t.sourceTimeLabel }}{{ t.metaColon }}{{ a.source_meta_ts }}</span>{% endif %}
-        <span>{{ t.articleBylineLabel }}{{ t.metaColon }}<a href="{{ about_url }}">{{ t.articleByline }}</a></span>
-        <span>{{ t.autoCompiled }} · {{ t.mainSource }}: {{ a.source }}</span>
-        <span class="article-meta-note">{{ t.refreshNote }}</span>
+    <header class="article-header">
+      <div class="article-section">
+        <span>{{ a.cat_label }}</span>
+        {% if a.late_ingest %}<span>{{ t.lateIngestLabel }}</span>{% endif %}
+        {% if a.article_format == "brief" %}
+        <span>{{ t.briefLabel }}</span>
+        {% elif a.article_format == "roundup" %}
+        <span>{{ t.roundupLabel }}</span>
+        {% elif a.article_format == "announcement" %}
+        <span>{{ t.announcementLabel }}</span>
+        {% endif %}
       </div>
-    </div>
+      <h1 class="article-title">{{ a.title }}</h1>
+      <div class="article-attribution">
+        <div class="article-meta">
+          <a class="article-byline" href="{{ about_url }}" rel="author">{{ t.articleByline }}</a>
+          <time datetime="{{ a.published_iso }}" class="article-meta-published"
+                aria-label="{{ t.publishedLabel }}{{ t.metaColon }}{{ a.published_meta_ts }}">{{ a.published_meta_ts }}</time>
+        </div>
+        <details class="article-info">
+          <summary>{% if lang == 'zh' %}報導資訊{% else %}Story info{% endif %}</summary>
+          <div class="article-info-body">
+            <span>{{ t.mainSource }}{{ t.metaColon }}{{ a.source }}</span>
+            {% if a.modified_iso != a.published_iso %}<time datetime="{{ a.modified_iso }}">{{ t.modifiedLabel }}{{ t.metaColon }}{{ a.modified_meta_ts }}</time>{% endif %}
+            {% if a.show_news_time %}<time datetime="{{ a.news_iso }}">{{ t.newsTimeLabel }}{{ t.metaColon }}{{ a.meta_ts }}</time>{% endif %}
+            {% if a.source_meta_ts %}<span>{{ t.sourceTimeLabel }}{{ t.metaColon }}{{ a.source_meta_ts }}</span>{% endif %}
+            <span>{{ t.autoCompiled }} · {{ t.refreshNote }}</span>
+          </div>
+        </details>
+      </div>
+    </header>
     <div id="article-body" class="article-body" data-article-body
          data-search-aliases-url="{{ search_aliases_url }}">
       {% set has_intro = a.body_sections and not a.body_sections[0].heading %}
