@@ -26516,12 +26516,12 @@
         "https://simpleflying.com/flights-unexpected-fuel-stops-headwinds-disrupt-holiday-travel"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-22T01:46Z",
+      "updatedUtc": "2026-12-22T04:12Z",
       "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-22T03:46Z",
+      "nextRetryUtc": "2026-12-22T10:12Z",
       "title": "Flights Forced To Make Unexpected Fuel Stops As Powerful Headwinds Disrupt Holiday Travel"
     },
     "2d4cba8cc986b037cc64df85": {
@@ -26730,8 +26730,8 @@
         "https://www.asahi.com/articles/ASVDL3RX1VDLTPJB001M.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -26752,8 +26752,20 @@
           "updatedUtc": "2026-12-21T08:08Z"
         }
       ],
-      "updatedUtc": "2026-12-22T03:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-22T04:12Z",
+      "nextRetryUtc": "2026-12-22T10:12Z",
+      "failureClass": "source_insufficient",
+      "title": "【更新中】「深い悲しみと無念さを感じております」本田航空が会見 愛媛県沖で小型機墜落 乗組員3人の死亡を確認",
+      "items": [
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/900206402.html",
+          "title": "【更新中】「深い悲しみと無念さを感じております」本田航空が会見 愛媛県沖で小型機墜落 乗組員3人の死亡を確認",
+          "summary": "",
+          "publishedUtc": "2026-12-19T09:00Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "206961a147fe14e5f67cf15d": {
       "sourceUrls": [
@@ -26773,6 +26785,29 @@
           "title": "米北西部シアトルで激しい降雪 シアトル･タコマ国際空港は閉鎖（AP通信）",
           "summary": "",
           "publishedUtc": "2026-12-22T02:39Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "254edbc5cee6798d95b440b8": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/a761eb6a514933b99fd2af57830e52e479f031ae"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-22T04:12Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T10:12Z",
+      "title": "本田航空機墜落、機体引き揚げ完了 ANAウイングス社員ら3人全員死亡（Aviation Wire）",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/a761eb6a514933b99fd2af57830e52e479f031ae",
+          "title": "本田航空機墜落、機体引き揚げ完了 ANAウイングス社員ら3人全員死亡（Aviation Wire）",
+          "summary": "",
+          "publishedUtc": "2026-12-19T10:09Z",
           "source": "Yahoo!ニュース",
           "sourceKey": "japansafety"
         }
