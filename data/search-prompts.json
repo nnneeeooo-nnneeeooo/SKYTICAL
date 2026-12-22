@@ -1,13 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-21T16:45Z",
-  "targetDateTpe": "2026-12-22",
+  "generatedUtc": "2026-12-22T16:09Z",
+  "targetDateTpe": "2026-12-23",
   "sourceWindow": "month_to_date",
-  "generationMode": "deterministic",
-  "provider": null,
-  "sourceArticleIds": [],
+  "generationMode": "llm",
+  "provider": "gemini:gemini-3.6-flash",
+  "sourceArticleIds": [
+    "a-20261222-1547-emirates-temporarily-halves-a380-flights",
+    "a-20261222-1547-eve-air-mobility-completes-first-evtol-f",
+    "a-20261222-1547-us-approves-possible-sale-of-up-to-16-si",
+    "a-jetsmart-aip-airbus-pdp-financing-20261221",
+    "a-20261221-2146-sea-tac-airport-struck-by-severe-snowsto",
+    "a-20261221-2056-emirates-flight-catering-puts-its-first"
+  ],
   "prompts": {
-    "zh": [],
-    "en": []
+    "zh": [
+      "阿聯酋航空在五條航線將 A380 班次減半是永久撤銷嗎？",
+      "Eve 於哪一天在巴西完成首架 eVTOL 完整過渡飛行？",
+      "美國批准向加拿大出售最多幾架 UH-60M 黑鷹直升機？",
+      "JetSMART 籌集 8,800 萬美元融資是用於新增訂單嗎？",
+      "西雅圖塔科馬機場因暴風雪襲擊導致多少航班取消？",
+      "阿聯酋航空餐飲首輛全電動飛機餐飲升降車投入了什麼計畫？"
+    ],
+    "en": [
+      "Are Emirates' 50% A380 flight cuts on five routes permanent?",
+      "When did Eve complete its first eVTOL full transition flight in Brazil?",
+      "How many UH-60M Black Hawks did the US approve selling to Canada?",
+      "Is JetSMART's $88 million financing for a new aircraft order?",
+      "How many Sea-Tac flights were canceled due to the severe snowstorm?",
+      "What program includes EKFC's first electric catering high loader?"
+    ]
   }
 }

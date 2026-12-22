@@ -20009,15 +20009,16 @@
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
+        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
-        "commons:empty",
-        "lookup_commons:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T14:54:55.333218+00:00",
-      "next_retry_utc": "2026-12-22T15:54:55.333218+00:00"
+      "checked_utc": "2026-12-22T16:09:09.968975+00:00",
+      "next_retry_utc": "2026-12-22T17:09:09.968975+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -20900,6 +20901,46 @@
         "subjectEn": "File photo: American Airlines Boeing 787-9 (N827AN) @ LHR, July 2024 (01)"
       },
       "checked_utc": "2026-12-21T23:20:51.256244+00:00"
+    },
+    "a-20261222-1547-pilots-retire-at-65-captains-say-too-ear": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-22T16:09:09.968975+00:00",
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+    },
+    "a-20261222-1547-eve-air-mobility-completes-first-evtol-f": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Eve-s-engineering-prototype_full-transition-flight-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/eve-air-mobility-completes-successful-first-evtol-full-transition-flight",
+        "subject": "eVTOL prototype",
+        "sourceCaption": "EVE Air Mobility",
+        "credit": "EVE Air Mobility",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-22T16:09:09.968975+00:00"
+    },
+    "a-20261222-1547-us-approves-possible-sale-of-up-to-16-si": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-22T16:09:09.968975+00:00",
+      "next_retry_utc": "2026-12-22T17:09:09.968975+00:00"
     }
   },
   "sources": {
@@ -25918,13 +25959,13 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T14:55:18.710098+00:00"
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
     },
     "https://www.aerotime.aero/articles/ge-aerospace-ohio-military-engine-plant-350-million": {
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T14:55:18.710098+00:00"
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
     },
     "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision": {
       "image": null,
@@ -26440,13 +26481,35 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T14:55:18.710098+00:00"
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
     },
     "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines": {
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T14:55:18.710098+00:00"
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+    },
+    "https://www.aerotime.aero/articles/eve-air-mobility-completes-successful-first-evtol-full-transition-flight": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Eve-s-engineering-prototype_full-transition-flight-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/eve-air-mobility-completes-successful-first-evtol-full-transition-flight",
+        "subject": "eVTOL prototype",
+        "sourceCaption": "EVE Air Mobility",
+        "credit": "EVE Air Mobility",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+    },
+    "https://www.aerotime.aero/articles/canada-eyes-16-black-hawks-for-special-forces-as-us-approves-possible-1-3b-sale": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
     }
   }
 }
