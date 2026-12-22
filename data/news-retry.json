@@ -23846,29 +23846,6 @@
         }
       ]
     },
-    "68e929b897af58a64d53dd7b": {
-      "sourceUrls": [
-        "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-19T09:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-19T15:46Z",
-      "title": "【写真・画像】高知空港に米軍機緊急着陸 けが人なしか、理由不明 | | 全国のニュース",
-      "items": [
-        {
-          "url": "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
-          "title": "【写真・画像】高知空港に米軍機緊急着陸 けが人なしか、理由不明 | | 全国のニュース",
-          "summary": "",
-          "publishedUtc": "2026-12-18T20:06Z",
-          "source": "佐賀新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "2b12d235cf2708bfdcd2740b": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/defence-aerospace-chiefs-urge-eu-not-reduce-tech-research-funding-ambitions-2026-12-18"
@@ -25764,12 +25741,12 @@
         "https://simpleflying.com/video/9-hours-on-a-narrowbody-united-s-a321xlr-makes-history"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-21T23:00Z",
+      "updatedUtc": "2026-12-22T21:20Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-22T05:00Z",
+      "nextRetryUtc": "2026-12-23T03:20Z",
       "title": "9+ Hours on a Narrowbody: United’s A321XLR Makes History",
       "items": [
         {
@@ -25912,13 +25889,13 @@
       "sourceUrls": [
         "https://simpleflying.com/how-many-years-boeing-777-flew-before-1st-fatal-crash"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-22T00:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-22T21:20Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-22T06:46Z",
+      "nextRetryUtc": "2026-12-22T23:20Z",
       "title": "How Many Years The Boeing 777 Flew Before Its 1st Fatal Crash",
       "items": [
         {
@@ -27197,6 +27174,91 @@
           "publishedUtc": "2026-12-22T16:01Z",
           "source": "American Airlines",
           "sourceKey": "americannews"
+        }
+      ]
+    },
+    "68e929b897af58a64d53dd7b": {
+      "sourceUrls": [
+        "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
+        "https://www.sanyonews.jp/article/2024554?kw=%E3%83%AA"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-19T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-22T21:20Z",
+      "nextRetryUtc": "2026-12-23T03:20Z",
+      "failureClass": "source_insufficient",
+      "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/2024554?kw=%E3%83%AA",
+          "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
+          "summary": "",
+          "publishedUtc": "2026-12-22T18:38Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
+          "title": "【写真・画像】高知空港に米軍機緊急着陸 けが人なしか、理由不明 | | 全国のニュース",
+          "summary": "",
+          "publishedUtc": "2026-12-18T20:06Z",
+          "source": "佐賀新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "cf93f55dd3de9245f6f7bca1": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/hang-khong-viet-nam-don-hon-132-trieu-luot-khach-duy-tri-an-toan-bay"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-22T21:20Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T03:20Z",
+      "title": "ベトナム航空は1億3200万人以上の乗客を迎え、飛行の安全性を維持した。",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/hang-khong-viet-nam-don-hon-132-trieu-luot-khach-duy-tri-an-toan-bay",
+          "title": "ベトナム航空は1億3200万人以上の乗客を迎え、飛行の安全性を維持した。",
+          "summary": "",
+          "publishedUtc": "2026-12-22T11:02Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c5497394019d4ae034c60577": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/hang-khong-viet-nam-giu-vung-an-toan-khong-de-xay-ra-tai-nan-tau-bay"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-22T21:20Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T03:20Z",
+      "title": "ベトナムの航空業界は安全性を維持しており、航空機事故は発生していない。",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/hang-khong-viet-nam-giu-vung-an-toan-khong-de-xay-ra-tai-nan-tau-bay",
+          "title": "ベトナムの航空業界は安全性を維持しており、航空機事故は発生していない。",
+          "summary": "",
+          "publishedUtc": "2026-12-22T10:53Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
         }
       ]
     }
