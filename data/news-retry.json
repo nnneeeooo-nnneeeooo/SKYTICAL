@@ -26652,44 +26652,6 @@
         }
       ]
     },
-    "065ecb5f1c36332a207eb544": {
-      "sourceUrls": [
-        "https://news.infoseek.co.jp/article/afpbb_3668361",
-        "https://topics.smt.docomo.ne.jp/article/afpbb/world/afpbb-3668361",
-        "https://www.afpbb.com/articles/-/3668361"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-21T03:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-21T09:54Z"
-        }
-      ],
-      "updatedUtc": "2026-12-22T03:46Z",
-      "nextRetryUtc": "2026-12-22T09:46Z",
-      "failureClass": "source_insufficient",
-      "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
-      "items": [
-        {
-          "url": "https://www.afpbb.com/articles/-/3668361",
-          "title": "仏パリ空港利用者に新税、都心と結ぶ連絡鉄道の建設費に",
-          "summary": "",
-          "publishedUtc": "2026-12-21T03:23Z",
-          "source": "AFPBB News",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "3ef0548ebf7070bb7d507a9b": {
       "sourceUrls": [
         "https://simpleflying.com/airbus-a320-pilot-flying-world-challenging-terrains"
@@ -26919,6 +26881,52 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-22T10:46Z",
       "title": "EASA publishes new European Plan for Aviation Safety, strengthening the link between strategy, risks and actions"
+    },
+    "065ecb5f1c36332a207eb544": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/article/afpbb_3668361",
+        "https://news.yahoo.co.jp/articles/ba2863d18862047591cf4b4084d1ab16a3923932/images/000",
+        "https://topics.smt.docomo.ne.jp/article/afpbb/world/afpbb-3668361",
+        "https://www.afpbb.com/articles/-/3668361"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T09:54Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-22T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-22T09:36Z",
+      "nextRetryUtc": null
+    },
+    "94b999afe5d428fcc4e2c625": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-airlines-dont-always-want-to-fly-nonstop"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-22T09:36Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T11:36Z",
+      "title": "Why Airlines Don't Always Want To Fly Nonstop"
     }
   }
 }
