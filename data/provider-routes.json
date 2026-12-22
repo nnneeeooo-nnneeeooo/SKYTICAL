@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-22T00:46Z",
       "untilUtc": "2026-12-22T01:36Z",
+      "checkedUtc": "2026-12-22T00:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -83,22 +83,22 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-22T23:26Z",
-      "checkedUtc": "2026-12-21T23:26Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2026-12-22T02:42Z",
+      "checkedUtc": "2026-12-22T01:52Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-22T23:46Z",
-      "checkedUtc": "2026-12-21T23:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-22T01:53Z",
+      "untilUtc": "2026-12-22T02:43Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T01:36Z",
-      "checkedUtc": "2026-12-22T00:46Z",
+      "untilUtc": "2026-12-22T02:36Z",
+      "checkedUtc": "2026-12-22T01:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T00:57Z",
-      "checkedUtc": "2026-12-22T00:07Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-22T07:46Z",
+      "checkedUtc": "2026-12-22T01:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "ChunkedEncodingError",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T00:57Z",
-      "checkedUtc": "2026-12-22T00:07Z",
+      "untilUtc": "2026-12-22T02:36Z",
+      "checkedUtc": "2026-12-22T01:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
