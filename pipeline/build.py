@@ -101,7 +101,7 @@ def static_asset_version() -> str:
         "site.css",
         "modernist.css",
         "mobile.css",
-        "home-mobile.css",
+        "compact-mobile.css",
         "mobile.js",
         "tablet.css",
         "tablet.js",
@@ -1135,6 +1135,7 @@ def normalize_image(raw_img, titles=()):
                 str(title).strip().casefold() for title in titles if title}:
             return None
         link = str(raw_img.get("link") or cached.get("link") or "")
+        license_url = str(raw_img.get("licenseUrl") or "")
         kind = raw_img.get("kind") or "file_photo"
         # An exact publisher caption establishes the subject, not whether the
         # asset is a photograph. Keep stock accounting in the selection layer;
@@ -1149,6 +1150,7 @@ def normalize_image(raw_img, titles=()):
             "link": link if link and _safe_web_url(link) else None,
             "credit": str(raw_img.get("credit") or "") or None,
             "license": str(raw_img.get("license") or "") or None,
+            "licenseUrl": license_url if license_url and _safe_web_url(license_url) else None,
             "provider": str(raw_img.get("provider") or cached.get("provider") or "") or None,
             "subject": subject,
             "subjectEn": clean_description(raw_img.get("subjectEn")),
@@ -4751,7 +4753,7 @@ def main() -> int:
 
         for a, v in zip(lang_articles, views):
             try:
-                ctx = base_ctx(lang, "home", f"news/{a['id']}/",
+                ctx = base_ctx(lang, "news", f"news/{a['id']}/",
                                title=f"{v['title']}｜{t['siteName']}",
                                description=v["summary"] or t["siteDesc"],
                                ticker=ticker, build=build,

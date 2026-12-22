@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_summary.html" import notification_summary %}
+{% from "_summary.html" import summary_switch, feed_content %}
 {% block head_extra %}
 <link rel="alternate" type="application/rss+xml"
       title="SKYTICAL {{ topic.title }}" href="{{ topic_feed_url }}">
@@ -8,21 +8,19 @@
   <main class="search-page topic-page">
     <header class="search-header">
       <span class="card-kicker">{{ t.topicKicker }}</span>
-      <h1>{{ topic.title }}</h1>
+      <div class="topic-heading">
+        <h1>{{ topic.title }}</h1>
+        {% if articles %}{{ summary_switch(lang) }}{% endif %}
+      </div>
       <p class="text-muted">{{ topic.intro }}</p>
       <p class="text-muted topic-count">{{ count }} {{ t.topicCount }}</p>
       <a href="{{ topic_feed_url }}" data-rss-subscribe>{{ t.rssSubscribe }}: {{ topic.title }}</a>
     </header>
     <section aria-label="{{ topic.title }}">
+      {% set fallback = base ~ '/assets/skytical-social.png?v=' ~ asset_version %}
       {% for item in articles %}
       <a class="feed-row" href="{{ item.url }}">
-        <span class="feed-time">{{ item.time }}</span>
-        <span class="feed-category tag {{ item.tag_class }}">{{ item.cat_label }}</span>
-        <span class="feed-copy">
-          <span class="feed-title">{{ item.title }}</span>
-        </span>
-        {{ notification_summary(item.display_summary, t.summaryLabel, 'feed') }}
-        <span class="feed-source text-muted">{{ item.source }}</span>
+        {{ feed_content(item, t, fallback, topic=true) }}
       </a>
       {% else %}
       <p class="text-muted">{{ t.awaiting }}</p>
