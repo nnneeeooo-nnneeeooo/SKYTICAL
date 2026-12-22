@@ -10,6 +10,7 @@ from datetime import timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 
 import feedparser
 from bs4 import BeautifulSoup
@@ -39,6 +40,44 @@ def _schema_entities(html: str) -> list[dict]:
             if isinstance(entity, dict)
         )
     return entities
+
+
+def _check_archives(lang, pages, locations):
+    prefix = "en/" if lang == "en" else ""
+    root = ROOT / "site" / prefix
+    for sub in ("", "sources/"):
+        page = BeautifulSoup((root / sub / "index.html").read_text(encoding="utf-8"), "lxml")
+        assert len(page.find_all("h1")) == 1 and page.h1.get_text(strip=True)
+    if pages > 1:
+        page = BeautifulSoup((root / "news/index.html").read_text(encoding="utf-8"), "lxml")
+        links = page.select(".news-archive a[href]")
+        assert [a["href"] for a in links] == [f"/{prefix}news/"] + [
+            f"/{prefix}news/page/{n}/" for n in range(2, pages + 1)]
+        assert page.select_one('.news-archive [aria-current="page"]') == links[0]
+
+    index = BeautifulSoup((root / "briefings/index.html").read_text(encoding="utf-8"), "lxml")
+    hrefs = [a["href"] for a in index.select(".briefing-archive a[href]")]
+    files = list((root / "briefings").glob("*/index.html"))
+    assert sorted(hrefs) == sorted(f"/{prefix}briefings/{p.parent.name}/" for p in files)
+    titles = set()
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", text)[1]
+        assert title not in titles and path.parent.name[:10] in title
+        titles.add(title)
+        url = build.absolute_page_url(lang, f"briefings/{path.parent.name}/")
+        refs = re.findall(r'class="briefing-citation" href="([^"]+)"', text)
+        assert (url in locations) == bool(refs)
+        if not refs:
+            assert '<meta name="robots" content="noindex,follow">' in text
+            assert not _json_ld(text)
+            continue
+        collection = next(e for e in _schema_entities(text) if e["@type"] == "CollectionPage")
+        assert collection["url"] == url
+        items = collection["mainEntity"]
+        assert items["numberOfItems"] == len(refs)
+        assert [item["url"] for item in items["itemListElement"]] == [
+            build.SITE_ORIGIN + ref for ref in refs]
 
 
 def main() -> None:
@@ -152,7 +191,22 @@ def main() -> None:
         assert row.findtext("news:news/news:title", namespaces=ns)
 
     robots = (ROOT / "site" / "robots.txt").read_text(encoding="utf-8")
-    assert "User-agent: *\nAllow: /" in robots
+    assert "User-agent: *" in robots and "Allow: /" in robots
+    policy = RobotFileParser()
+    policy.parse(robots.splitlines())
+    for agent in ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User",
+                  "Claude-SearchBot", "Claude-User", "Googlebot", "bingbot"):
+        assert all(policy.can_fetch(agent, path) for path in
+                   ("/news/", "/en/briefings/", "/topics/taiwan-aviation/", "/feed.xml"))
+        assert not policy.can_fetch(agent, "/admin/")
+    directory = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+    directory_links = set(re.findall(r"\]\(([^)]+)\)", directory))
+    xml = {build.absolute_page_url(lang, (f"topics/{slug}/" if slug else "") + "feed.xml")
+           for lang in ("zh", "en") for slug in ["", *build.TOPICS]}
+    xml.update({build.SITE_ORIGIN + path for path in ("/sitemap.xml", "/news-sitemap.xml")})
+    assert xml <= directory_links <= xml | set(locations)
+    for lang, count in (("zh", expected_zh_pages), ("en", expected_en_pages)):
+        _check_archives(lang, count, set(locations))
     assert f"Sitemap: {build.SITE_ORIGIN}{build.BASE_PATH}/sitemap.xml" in robots
     assert (f"Sitemap: {build.SITE_ORIGIN}{build.BASE_PATH}/news-sitemap.xml"
             in robots)
@@ -265,6 +319,12 @@ def main() -> None:
             encoding="utf-8")
         page = BeautifulSoup(page_html, "html.parser")
         topic_links = page.select('nav[aria-labelledby="article-topics-heading"] a')
+        story = next(e for e in _schema_entities(page_html) if e["@type"] == "NewsArticle")
+        assert story["publishingPrinciples"] == build.absolute_page_url(lang, "editorial-policy/")
+        assert [item["url"] for item in story["citation"]] == list(dict.fromkeys(
+            link["href"] for link in page.select(".article-source-row a")))
+        assert [item["url"] for item in story["about"]] == [
+            build.SITE_ORIGIN + link["href"] for link in topic_links]
         assert [link["data-article-topic"] for link in topic_links] == expected_topics
         for link, slug in zip(topic_links, expected_topics):
             assert link["href"] == build.page_url(lang, f"topics/{slug}/")

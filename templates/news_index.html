@@ -46,6 +46,16 @@
       <span class="news-pagination-status">{{ t.pageLabel.format(page=page_number, pages=page_count) }}</span>
       {% if next_url %}<a class="btn btn-secondary" href="{{ next_url }}">{{ t.nextPage }} →</a>{% endif %}
     </nav>
+    <details class="news-archive">
+      <summary>{% if lang == 'zh' %}依日期跳頁{% else %}Browse news by date{% endif %}</summary>
+      <nav aria-label="{% if lang == 'zh' %}新聞日期索引{% else %}News archive by date{% endif %}">
+        {% for entry in archive %}
+        <a href="{{ entry.url }}"{% if entry.number == page_number %} aria-current="page"{% endif %}>
+          <span>{{ entry.number }}</span> {{ entry.dates }}
+        </a>
+        {% endfor %}
+      </nav>
+    </details>
     {% endif %}
   </main>
 {% endblock %}

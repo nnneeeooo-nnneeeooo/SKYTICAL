@@ -2,6 +2,7 @@
 {% from "_summary.html" import notification_summary, summary_switch, feed_content %}
 {% block page_class %} page--home{% endblock %}
 {% block content %}
+  <h1 class="sr-only">{{ title }}</h1>
   {% if hero_candidates %}
   <script type="application/json" id="hero-candidates">{{ hero_candidates | tojson }}</script>
   {% endif %}
