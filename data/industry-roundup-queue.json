@@ -1,6 +1,148 @@
 {
   "lastEdition": "2026-12-23-00",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-22T21:34Z",
+      "routeReason": "published_short_excerpt",
+      "sourceGroupId": "",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261222-2134-delta-to-remove-boeing-757-from-29-route",
+        "publishedUtc": "2026-12-22T21:34Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/delta-air-lines-boeing-757-200-taking-off-from-the-runway.jpg",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "達美航空調整2027年班表 波音757將自29條航線撤出",
+          "summary": "達美航空2027年自29條航線撤出波音757，涵蓋跨大西洋與國內線。",
+          "body": [
+            "根據外媒 Simple Flying 報導，達美航空（Delta）將在 2027 年自 29 條航線中撤下波音 757（Boeing 757）客機。這批航線在 2026 年的班表排程中仍可見到波音 757 執飛，但在 2027 年將不再由該機型營運。",
+            "報導指出，這些班表異動涵蓋休閒航線、國內線以及跨大西洋飛行航線。在受影響的航點與航線中，包括由底特律前往冰島的航線，以及連接亞特蘭大與西雅圖的航線，均列於這波機型調整名單之中。"
+          ]
+        },
+        "en": {
+          "title": "Delta To Remove Boeing 757 From 29 Routes In 2027 Schedule Update",
+          "summary": "Delta will remove the Boeing 757 from 29 domestic and transatlantic routes in 2027.",
+          "body": [
+            "According to reporting from Simple Flying, Delta is removing the Boeing 757 from 29 routes in 2027. While the Boeing 757 appears on the airline's schedule across these routes in 2026, the aircraft is slated to be removed from them beginning in 2027.",
+            "The recorded schedule changes span leisure, domestic, and transatlantic flying. Across the 29 affected routes, the adjustments involve diverse services, ranging from Detroit’s route to Iceland to the domestic service linking Atlanta and Seattle, marking significant shifts in where the Boeing 757 operates between 2026 and 2027."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Seen In 2026, Gone In 2027: Delta Boeing 757 Removed From 2…",
+            "url": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-22T19:05Z",
+        "writer": "gemini:gemini-3.8-flash",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Delta is removing the Boeing 757 from 29 routes in 2027 after scheduling the aircraft on those routes in 2026.",
+            "sourceQuote": "Seen In 2026, Gone In 2027: Delta Boeing 757 Removed From 29 Routes",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The schedule changes span leisure, domestic, and transatlantic flying, including routes from Detroit to Iceland and Atlanta to Seattle.",
+            "sourceQuote": "From Detroit’s Iceland link to Atlanta–Seattle, the schedule changes span leisure, domestic and transatlantic flying.",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "planned",
+        "entities": {
+          "airlines": [
+            "Delta"
+          ],
+          "aircraft_models": [
+            "Boeing 757"
+          ],
+          "locations": [
+            "Detroit",
+            "Iceland",
+            "Atlanta",
+            "Seattle"
+          ],
+          "event_dates": [
+            "2026",
+            "2027"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "Delta",
+            "sourceQuote": "Delta Boeing 757 Removed From 29 Routes",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Boeing 757",
+            "sourceQuote": "Delta Boeing 757 Removed From 29 Routes",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Detroit",
+            "sourceQuote": "From Detroit’s Iceland link to Atlanta–Seattle, the schedule changes span leisure, domestic and transatlantic flying.",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Iceland",
+            "sourceQuote": "From Detroit’s Iceland link to Atlanta–Seattle, the schedule changes span leisure, domestic and transatlantic flying.",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Atlanta",
+            "sourceQuote": "From Detroit’s Iceland link to Atlanta–Seattle, the schedule changes span leisure, domestic and transatlantic flying.",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "locations",
+            "value": "Seattle",
+            "sourceQuote": "From Detroit’s Iceland link to Atlanta–Seattle, the schedule changes span leisure, domestic and transatlantic flying.",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2026",
+            "sourceQuote": "Seen In 2026, Gone In 2027: Delta Boeing 757 Removed From 29 Routes",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "2027",
+            "sourceQuote": "Seen In 2026, Gone In 2027: Delta Boeing 757 Removed From 29 Routes",
+            "sourceUrl": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": "a-20261222-2134-delta-to-remove-boeing-757-from-29-route"
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
