@@ -20009,6 +20009,7 @@
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
+        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
@@ -20016,8 +20017,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T00:55:54.032836+00:00",
-      "next_retry_utc": "2026-12-22T01:55:54.032836+00:00"
+      "checked_utc": "2026-12-22T02:17:59.501315+00:00",
+      "next_retry_utc": "2026-12-22T03:17:59.501315+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -25910,21 +25911,21 @@
     },
     "https://www.aerotime.aero/articles/indonesian-army-bell-412-helicopter-crash-west-java": {
       "image": null,
-      "rejection_reason": "aircraft-model-mismatch",
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-22T02:14:10.222407+00:00"
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     },
     "https://www.emirates.com/ae/english/destinations/dxb/jed/flights-from-dubai-to-jeddah/": {
       "image": null,
-      "rejection_reason": "lookup-error:ReadTimeout",
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-22T02:14:10.222407+00:00"
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     },
     "https://www.aerotime.aero/articles/ge-aerospace-ohio-military-engine-plant-350-million": {
       "image": null,
       "rejection_reason": "no-event-photo",
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-22T02:14:10.222407+00:00"
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     },
     "https://www.aerotime.aero/articles/el-al-boeing-787-delta-connection-crj900-jfk-collision": {
       "image": null,
@@ -25945,8 +25946,8 @@
         "matched": "source:aerotime"
       },
       "rejection_reason": null,
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-16T06:24:14.147604+00:00"
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     },
     "https://www.aerotime.aero/articles/south-korea-embraer-c390-millennium-first-delivery": {
       "image": {
@@ -26067,10 +26068,20 @@
       "next_retry_utc": "2026-12-17T00:45:15.066498+00:00"
     },
     "https://www.aerotime.aero/articles/airbus-begins-us-facility-expansion-in-pursuit-of-12-per-month-a350-build-rate": {
-      "image": null,
-      "rejection_reason": "no-event-photo",
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-22T03:04:18.579167+00:00"
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Airbus-Kinston-A350-production-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/airbus-begins-us-facility-expansion-in-pursuit-of-12-per-month-a350-build-rate",
+        "subject": "Airbus A350",
+        "sourceCaption": "Airbus",
+        "credit": "Airbus",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     },
     "https://www.aerotime.aero/articles/us-fires-air-traffic-controllers-timecard-fraud-laguardia": {
       "image": {
@@ -26423,8 +26434,20 @@
         "matched": "source:aerotime"
       },
       "rejection_reason": null,
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-22T04:05:50.868509+00:00"
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
+    },
+    "https://boeing.mediaroom.com/2026-12-17-UPS-Orders-20-Boeing-777-and-777-8-Freighters": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
+    },
+    "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T08:17:59.501315+00:00"
     }
   }
 }
