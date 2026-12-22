@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% from "_summary.html" import notification_summary %}
 {% block page_class %} page--home{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ base }}/assets/home-mobile.css?v={{ asset_version }}">
+{% endblock %}
 {% block content %}
   {% if hero_candidates %}
   <script type="application/json" id="hero-candidates">{{ hero_candidates | tojson }}</script>
@@ -96,13 +99,14 @@
       {% endif %}
       <hr class="hr feed-divider">
       <div class="feed-head mobile-latest-head">
-        <h6 class="feed-head-title"><a href="{{ news_url }}" class="plain-link">{{ t.latest }} →</a></h6>
+        <h6 class="feed-head-title"><a href="{{ news_url }}" class="plain-link">{{ t.latest }}<span aria-hidden="true"> →</span></a></h6>
+        <button type="button" class="feed-summaries" role="switch" aria-checked="false">{% if lang == 'zh' %}顯示摘要{% else %}Summaries{% endif %}</button>
         {% if agg %}
         <span class="text-muted feed-head-note">{{ t.aggNote }}</span>
         {% else %}
         <span class="seg seg-cat">
           {% for key, label in cat_seg %}
-          <button type="button" class="seg-btn{% if key == 'all' %} active{% endif %}" data-filter-cat="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>
+          <button type="button" class="seg-btn{% if key == 'all' %} active{% endif %}" data-filter-cat="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}"{% if key == 'feature' and lang == 'zh' %} data-short-label="專欄"{% endif %}>{{ label }}</button>
           {% endfor %}
         </span>
         {% endif %}
@@ -116,13 +120,15 @@
                width="160" height="90" loading="lazy" decoding="async"
                data-fallback="{{ fallback }}">
         </span>
-        <span class="feed-time">{{ item.time }}</span>
-        <span class="feed-category tag {{ item.tag_class }}">{{ item.cat_label }}{% if item.article_format == "brief" %} · {{ t.briefLabel }}{% elif item.article_format == "roundup" %} · {{ t.roundupLabel }}{% elif item.article_format == "announcement" %} · {{ t.announcementLabel }}{% endif %}</span>
+        <span class="feed-meta">
+          <span class="feed-time">{{ item.time }}</span>
+          <span class="feed-category tag {{ item.tag_class }}">{{ item.cat_label }}<span class="feed-format">{% if item.article_format == "brief" %} · {{ t.briefLabel }}{% elif item.article_format == "roundup" %} · {{ t.roundupLabel }}{% elif item.article_format == "announcement" %} · {{ t.announcementLabel }}{% endif %}</span></span>
+          <span class="feed-source text-muted" title="{{ item.source }}">{{ item.source }}</span>
+        </span>
         <span class="feed-copy">
           <span class="feed-title">{{ item.title }}</span>
         </span>
         {{ notification_summary(item.display_summary, t.summaryLabel, 'feed') }}
-        <span class="feed-source text-muted">{{ item.source }}</span>
       </a>
       {% else %}
       <div class="text-muted feed-empty">{{ t.awaiting }}</div>

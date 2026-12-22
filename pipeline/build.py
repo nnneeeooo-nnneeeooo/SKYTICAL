@@ -101,6 +101,7 @@ def static_asset_version() -> str:
         "site.css",
         "modernist.css",
         "mobile.css",
+        "home-mobile.css",
         "mobile.js",
         "tablet.css",
         "tablet.js",

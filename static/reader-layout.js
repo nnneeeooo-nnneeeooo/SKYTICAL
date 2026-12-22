@@ -17,7 +17,7 @@
       return;
     }
     menu.open = false;
-    if (header.closest('.reading')) return;
+    if (header.closest('.reading, .page--home')) return;
     header.append(panel);
     const socials = document.querySelector('.header-social-links');
     header.append(socials);
