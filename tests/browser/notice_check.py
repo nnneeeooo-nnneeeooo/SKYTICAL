@@ -112,7 +112,11 @@ def main():
                     check(label + ' theme applied', page.locator('html').get_attribute('data-theme') == theme)
                     metrics = page.evaluate("""()=>{
                         const h=document.querySelector('.header-search-row');
-                        const nodes=innerWidth<=720?[h.querySelector(document.documentElement.dataset.theme==='8bit'?'.pixel-brand':'.brand-link'),...h.querySelectorAll('.header-social-links>a,.header-announcement-button')]:[h.querySelector('.header-search-form'),...h.querySelectorAll('.header-social-links>a,.header-announcement-button')];
+                        const nodes=innerWidth<=720
+                            ? [h.querySelector(document.documentElement.dataset.theme==='8bit'?'.pixel-brand':'.brand-link'),
+                               h.querySelector('.header-announcement-button'),h.querySelector('.mobile-search-toggle'),
+                               h.querySelector('.mobile-more summary')]
+                            : [h.querySelector('.header-search-form'),...h.querySelectorAll('.header-social-links>a,.header-announcement-button')];
                         const rects=nodes.map(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,cy:(r.top+r.bottom)/2,height:r.height};});
                         return {overflow:h.scrollWidth>h.clientWidth+1,rects,mobile:document.documentElement.classList.contains('mobile-refresh')};
                     }""")
@@ -120,7 +124,37 @@ def main():
                     check(label + ' aligned header without overlap', not metrics['overflow'] and max(r['cy'] for r in rects)-min(r['cy'] for r in rects)<2 and all(r['left']>=0 and r['right']<=width and r['height']>=30 for r in rects) and all(rects[i-1]['right']<=rects[i]['left']+1 for i in range(1,len(rects))))
                     if phone:
                         check(label + ' current phone layout', metrics['mobile'])
-                        check(label + ' no menu and exposed controls', not page.locator('.mobile-more').is_visible() and page.locator('.header-social-links').is_visible() and page.locator('.header-search-row .seg').count()==2 and page.locator('.site-nav>a:visible').count()==8)
+                        nav = page.locator('.site-nav > a:visible').evaluate_all(
+                            "links => links.map(a => [a.pathname, a.offsetTop, a.offsetHeight])")
+                        check(label + ' four primary links in one row',
+                              [link[0] for link in nav] == [f'/{path}{section}/' for section in
+                                                          ('news', 'briefings', 'radar', 'incidents')]
+                              and len({link[1] for link in nav}) == 1 and min(link[2] for link in nav) >= 44)
+                        check(label + ' announcement visible with menu and search closed',
+                              page.locator('[data-notice-open]').is_visible()
+                              and not page.locator('.mobile-more-panel').is_visible()
+                              and not page.locator('.header-search-form').is_visible())
+                        page.locator('.mobile-more summary').click()
+                        panel = page.locator('.mobile-more-panel')
+                        check(label + ' secondary pages, language, theme and social links in menu',
+                              panel.locator(':scope > a:visible').count() == 3
+                              and panel.locator('.seg-lang:visible').count() == 2
+                              and panel.locator('.mobile-networks a:visible').count() == 2)
+                        page.keyboard.press('Escape')
+                        page.locator('.mobile-search-toggle').click()
+                        check(label + ' search opens and focuses input',
+                              page.locator('#news-search-input:focus').count() == 1 and not panel.is_visible())
+                        page.keyboard.press('Escape')
+                        check(label + ' compact feed with optional summaries',
+                              page.locator('.home-feed-row .feed-title').first.evaluate(
+                                  'el=>getComputedStyle(el).fontSize') == '15px'
+                              and page.locator('.home-feed-row .summary-preview:visible').count() == 0)
+                        switch = page.locator('.feed-summaries')
+                        switch.click()
+                        check(label + ' summaries expand', switch.get_attribute('aria-checked') == 'true'
+                              and page.locator('.home-feed-row .summary-preview:visible').count() > 0)
+                        switch.click()
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                     elif theme == '8bit':
                         check(label + ' single pixel brand', not page.locator('.header-search-row .brand-link').is_visible() and page.locator('.header-search-row .pixel-brand').is_visible())
                     page.screenshot(path=str(output / f'header-{theme}-{lang}-{width}.png'), clip={'x':0,'y':0,'width':width,'height':190})
