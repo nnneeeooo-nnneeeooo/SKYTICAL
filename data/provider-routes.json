@@ -92,13 +92,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
-      "status": "verified",
-      "checkedUtc": "2026-12-22T04:46Z",
-      "untilUtc": "2026-12-23T04:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-22T04:58Z",
+      "untilUtc": "2026-12-22T05:48Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T04:24Z",
-      "checkedUtc": "2026-12-22T04:23Z",
+      "untilUtc": "2026-12-22T04:57Z",
+      "checkedUtc": "2026-12-22T04:56Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T04:24Z",
-      "checkedUtc": "2026-12-22T04:23Z",
+      "untilUtc": "2026-12-22T04:57Z",
+      "checkedUtc": "2026-12-22T04:56Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
