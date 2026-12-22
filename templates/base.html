@@ -1,3 +1,4 @@
+{% set search_index_href = (search_index_url|default(base ~ '/search-index.json?v=' ~ asset_version)) ~ '&build=' ~ (build.stamp|default('')|urlencode) %}
 <!DOCTYPE html>
 <html lang="{{ html_lang }}">
 <head>
@@ -112,6 +113,7 @@ if (matchMedia('(max-width:720px)').matches) {
         <img src="{{ base }}/assets/skytical-mark.svg?v={{ asset_version }}" alt="" width="24" height="24" loading="lazy">
       </a>
     <form id="news-search-form" class="header-search-form"
+          data-index-url="{{ search_index_href }}"
           action="{{ search_url }}" method="get" role="search">
       <svg class="header-search-icon" aria-hidden="true" viewBox="0 0 24 24">
         <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"></path>

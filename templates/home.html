@@ -57,12 +57,12 @@
            aria-label="{% if html_lang.startswith('zh') %}頭條新聞輪播{% else %}Headline story carousel{% endif %}">
       <a id="hero-story-link" class="hero-story" href="{{ hero.url }}"{% if hero.external %} target="_blank" rel="noopener"{% endif %}>
         {% if hero.image %}
-        <img id="hero-story-image" class="hero-img"
+        <img id="hero-story-image" class="hero-img" fetchpriority="high"
              data-fallback-src="{{ base }}/assets/skytical-social.png?v={{ asset_version }}"
              src="{{ hero.image.url }}" alt="{{ hero.image.subject or '' }}">
         <div id="hero-image-caption" class="text-muted hero-caption"><b data-image-description class="hero-caption-subject">{{ hero.image.subject }}</b>{% if hero.image.credit %} · © {{ hero.image.credit }}{% endif %}{% if hero.image.license %} · {{ hero.image.license }}{% endif %}{% if hero.image.provider %} · {{ hero.image.provider }}{% endif %}</div>
         {% else %}
-        <img id="hero-story-image" class="hero-img" data-image-fallback="true"
+        <img id="hero-story-image" class="hero-img" fetchpriority="high" data-image-fallback="true"
              data-fallback-src="{{ base }}/assets/skytical-social.png?v={{ asset_version }}"
              src="{{ base }}/assets/skytical-social.png?v={{ asset_version }}" alt="SKYTICAL">
         <div id="hero-image-caption" class="text-muted hero-caption">{% if html_lang.startswith('zh') %}暫無可驗證的事件或資料照片，先顯示 SKYTICAL 預設圖片。{% else %}No verified event or file photo is available yet; showing the SKYTICAL default image.{% endif %}</div>

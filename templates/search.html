@@ -1,4 +1,17 @@
 {% extends "base.html" %}
+{% block head_extra %}
+<link rel="preload" as="script" href="{{ base }}/assets/search.js?v={{ asset_version }}">
+<script>
+if (/[\p{L}\p{N}_]/u.test(new URL(location.href).searchParams.get("q") || "")) {
+  var indexPreload = document.createElement("link");
+  indexPreload.rel = "preload";
+  indexPreload.as = "fetch";
+  indexPreload.crossOrigin = "anonymous";
+  indexPreload.href = {{ search_index_href|tojson }};
+  document.head.appendChild(indexPreload);
+}
+</script>
+{% endblock %}
 {% block content %}
   <main class="search-page">
     <header class="search-header search-header--help">
@@ -16,7 +29,7 @@
     </header>
 
     <section id="news-search-app" class="news-search"
-             data-index-url="{{ search_index_url }}"
+             data-index-url="{{ search_index_href }}"
              data-lang="{{ lang }}"
              data-loading="{{ t.searchLoading }}"
              data-prompt="{{ t.searchPrompt }}"

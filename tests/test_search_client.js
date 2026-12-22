@@ -46,6 +46,10 @@ assert.strictEqual(search.termMatches(search.normalize("DE A320"), "de"), true);
 assert.strictEqual(search.termMatches(search.normalize("waiting for passengers"), "it"), false);
 assert.strictEqual(search.termMatches(search.normalize("IT flight 216"), "it"), true);
 assert.strictEqual(search.termMatches(beyond, "beyond"), true);
+assert.strictEqual(search.termMatches("中 華 航空", "華航"), true);
+assert.strictEqual(search.termMatches("中 華 A350 航空", "華航"), false);
+assert.strictEqual(search.termMatches("桃園 TPE 直飛".toLowerCase(), "tpe"), true);
+assert.strictEqual(search.termMatches("tpe1 tpetpe atpe", "tpe"), false);
 
 const articles = [
   {
