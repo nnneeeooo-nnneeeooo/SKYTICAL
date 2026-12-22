@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-22T06:51Z",
       "untilUtc": "2026-12-22T12:51Z",
+      "checkedUtc": "2026-12-22T06:51Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -48,10 +48,10 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T05:53Z",
-      "checkedUtc": "2026-12-22T05:03Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-22T13:46Z",
+      "checkedUtc": "2026-12-22T07:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-22T05:53Z",
-      "checkedUtc": "2026-12-22T05:03Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-22T07:46Z",
+      "untilUtc": "2026-12-23T07:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-22T07:46Z",
-      "checkedUtc": "2026-12-22T01:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "ChunkedEncodingError",
+      "untilUtc": "2026-12-22T08:36Z",
+      "checkedUtc": "2026-12-22T07:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
