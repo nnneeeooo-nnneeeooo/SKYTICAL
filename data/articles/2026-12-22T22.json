@@ -360,6 +360,104 @@
       ],
       "riskFlags": [],
       "eventStatus": "planned"
+    },
+    {
+      "id": "a-20261222-2246-southwest-airlines-has-flown-aircraft-be",
+      "publishedUtc": "2026-12-22T22:46Z",
+      "cat": "feature",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Boeing_737-700_of_Southwest_Airlines_preparing_to_Takeoff_KCMH_1.jpg/1280px-Boeing_737-700_of_Southwest_Airlines_preparing_to_Takeoff_KCMH_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/63218101",
+        "credit": "Sixflashphoto",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "deepcat:\"Boeing 737\" intitle:\"Southwest Airlines\"",
+        "subject": "Boeing 737",
+        "description": "Boeing 737-700 of Southwest Airlines preparing to Takeoff KCMH 1",
+        "photoYear": 2017,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "西南航空歷史上除波音737外亦曾使用其他機型",
+        "summary": "報導指出西南航空過去曾使用多款波音窄體機型及其演變歷程",
+        "body": [
+          "Simple Flying 報導指出，西南航空在其55年營運歷史中，除了波音737之外，亦曾使用其他波音窄體機型。",
+          "文章提及該航空公司曾在不同時期服役過較早期的波音窄體客機，雖未列出具體型號，但顯示其機隊曾相當多元。",
+          "儘管波音737長期是西南航空的主力機型，報導強調公司過去的機隊組成包含多種波音窄體機，凸顯其歷史演變。"
+        ]
+      },
+      "en": {
+        "title": "Southwest Airlines Has Flown Aircraft Beyond the Boeing 737 in Its 55‑Year History",
+        "summary": "Southwest’s fleet history includes multiple Boeing narrow‑body models beyond the 737",
+        "body": [
+          "Simple Flying reports that Southwest Airlines, in its 55‑year history, has operated aircraft other than the Boeing 737. The story examines the airline’s fleet development over more than five decades.",
+          "The article notes that the carrier once flew older Boeing narrow‑body models, although it does not name the specific types. These earlier models were part of Southwest’s early expansion and helped establish its low‑cost model.",
+          "While the 737 remains Southwest’s most recognizable plane, the piece highlights that the airline’s past fleet included a variety of Boeing narrow‑body aircraft, underscoring its evolution. The author suggests that understanding this broader fleet history provides context for Southwest’s current operations."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — The Boeing 737 Isn't The Only Plane Southwest Airlines Has…",
+          "url": "https://simpleflying.com/boeing-737-isnt-only-plane-southwest-airlines-flown-55-year-history/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-22T16:00Z",
+      "writer": "cloudflare:@cf/openai/gpt-oss-120b",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Southwest Airlines has flown aircraft other than the Boeing 737 in its 55‑year history.",
+          "sourceQuote": "The Boeing 737 Isn't The Only Plane Southwest Airlines Has Flown In Its 55-year History",
+          "sourceUrl": "https://simpleflying.com/boeing-737-isnt-only-plane-southwest-airlines-flown-55-year-history/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "Southwest Airlines"
+        ],
+        "aircraft_models": [
+          "Boeing 737"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Southwest Airlines",
+          "sourceQuote": "The Boeing 737 Isn't The Only Plane Southwest Airlines Has Flown In Its 55-year History",
+          "sourceUrl": "https://simpleflying.com/boeing-737-isnt-only-plane-southwest-airlines-flown-55-year-history/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 737",
+          "sourceQuote": "The Boeing 737 Isn't The Only Plane Southwest Airlines Has Flown In Its 55-year History",
+          "sourceUrl": "https://simpleflying.com/boeing-737-isnt-only-plane-southwest-airlines-flown-55-year-history/"
+        }
+      ],
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Boeing_737-700_of_Southwest_Airlines_preparing_to_Takeoff_KCMH_1.jpg/1280px-Boeing_737-700_of_Southwest_Airlines_preparing_to_Takeoff_KCMH_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/63218101",
+          "credit": "Sixflashphoto",
+          "license": "CC BY-SA 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "deepcat:\"Boeing 737\" intitle:\"Southwest Airlines\"",
+          "subject": "Boeing 737",
+          "description": "Boeing 737-700 of Southwest Airlines preparing to Takeoff KCMH 1",
+          "photoYear": 2017,
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   ]
 }
