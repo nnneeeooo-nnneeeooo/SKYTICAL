@@ -19,18 +19,21 @@
     ) || [];
   }
 
-  function termMatches(haystack, term) {
+  function termMatcher(term) {
     if (/^[a-z0-9]{1,3}$/.test(term)) {
-      return haystack.split(/\s+/).indexOf(term) !== -1;
+      var word = new RegExp("(?:^|\\s)" + term + "(?=\\s|$)");
+      return function (text) { return word.test(text); };
     }
-    if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(term)) {
-      var compactCjk = haystack.replace(
-        /([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])\s+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])/gu,
-        "$1"
-      );
-      return compactCjk.indexOf(term) !== -1;
+    // Compile gaps once per query instead of stripping spaces from every body.
+    if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]{2,}$/u.test(term)) {
+      var phrase = new RegExp(Array.from(term).join("\\s*"), "u");
+      return function (text) { return phrase.test(text); };
     }
-    return haystack.indexOf(term) !== -1;
+    return function (text) { return text.indexOf(term) !== -1; };
+  }
+
+  function termMatches(haystack, term) {
+    return termMatcher(term)(haystack);
   }
 
   function parseAirlineCodeQuery(query, codeIndex) {
@@ -82,8 +85,10 @@
     return [value.zh || "", value.en || ""];
   }
 
+  var normalizedBodies = false;
+  var searchFields = new WeakMap();
   function recordSearchText(record) {
-    return normalize([
+    var metadata = normalize([
       record.id,
       record.source,
       record.date,
@@ -91,25 +96,24 @@
       localizedValues(record, "title").join(" "),
       localizedValues(record, "summary").join(" "),
       localizedValues(record, "category").join(" "),
-      record.search,
-      (record.models || []).join(" "),
     ].join(" "));
+    // Version 2 already normalizes the full bilingual body at build time.
+    var body = normalizedBodies ? record.search || "" : normalize(record.search);
+    return [metadata, body, normalize((record.models || []).join(" "))].join(" ");
   }
 
-  function scoreRecord(record, criteria, minimumMatches, title, titleRank) {
-    var haystack = recordSearchText(record);
-    var matchedTerms = criteria.terms.filter(function (term) {
-      return termMatches(haystack, term);
+  function scoreRecord(fields, criteria, minimumMatches, titleRank) {
+    var matchedTerms = criteria.matchers.filter(function (matches) {
+      return matches(fields.text);
     });
     if (!titleRank && matchedTerms.length < minimumMatches) {
       return -1;
     }
-    var summary = normalize(localized(record, "summary", criteria.lang));
     var score = 1;
-    if (criteria.normalizedQuery && title.includes(criteria.normalizedQuery)) score += 100;
-    matchedTerms.forEach(function (term) {
-      if (termMatches(title, term)) score += 20;
-      if (termMatches(summary, term)) score += 6;
+    if (criteria.normalizedQuery && fields.title.includes(criteria.normalizedQuery)) score += 100;
+    matchedTerms.forEach(function (matches) {
+      if (matches(fields.title)) score += 20;
+      if (matches(fields.summary)) score += 6;
     });
     return score;
   }
@@ -123,7 +127,17 @@
       if (criteria.airlineKey && airlines.indexOf(criteria.airlineKey) === -1) {
         return { record: record, score: -1 };
       }
-      var title = normalize(localized(record, "title", criteria.lang));
+      var fields = searchFields.get(record);
+      if (!fields || fields.lang !== criteria.lang) {
+        fields = {
+          lang: criteria.lang,
+          text: recordSearchText(record),
+          title: normalize(localized(record, "title", criteria.lang)),
+          summary: normalize(localized(record, "summary", criteria.lang))
+        };
+        searchFields.set(record, fields);
+      }
+      var title = fields.title;
       var query = criteria.normalizedQuery;
       // Match headline text even when the keyword tokenizer splits CJK and
       // adjacent numbers differently. Prefer lead phrases over roundup mentions.
@@ -132,7 +146,7 @@
       return {
         record: record,
         titleRank: titleRank,
-        score: scoreRecord(record, criteria, minimumMatches, title, titleRank)
+        score: scoreRecord(fields, criteria, minimumMatches, titleRank)
       };
     }).filter(function (row) {
       return row.score >= 0;
@@ -172,7 +186,7 @@
     var terms = queryTerms(textQuery);
     var criteria = {
       normalizedQuery: normalizedQuery,
-      terms: terms,
+      matchers: terms.map(termMatcher),
       airlineKey: airlineQuery ? airlineQuery.key : "",
       model: modelQuery ? modelQuery.model : "",
       lang: lang
@@ -216,7 +230,6 @@
     document.getElementById("news-search-app");
   if (!root) return;
 
-  var form = document.getElementById("news-search-form");
   var input = document.getElementById("news-search-input");
   var status = document.getElementById("news-search-status");
   var results = document.getElementById("news-search-results");
@@ -226,7 +239,8 @@
   var airlineCodes = { iata: {}, icao: {}, labels: {} };
   var ready = false;
   var loading = null;
-  var debounceTimer = 0;
+  var inputFrame = 0;
+  var resultObserver = null;
 
   function recordUrl(record, highlightQuery) {
     var urls = record.url || {};
@@ -290,6 +304,8 @@
   function runSearch() {
     var query = input.value.trim();
 
+    if (resultObserver) resultObserver.disconnect();
+    resultObserver = null;
     results.replaceChildren();
 
     if (!query) {
@@ -304,7 +320,7 @@
 
     if (!ready) {
       status.textContent = root.dataset.loading;
-      loadIndex().then(runSearch).catch(showLoadError);
+      if (!loading) loadIndex().then(runSearch, showLoadError);
       return;
     }
 
@@ -318,11 +334,26 @@
     }
     if (!matches.length) return;
 
-    var fragment = document.createDocumentFragment();
-    matches.forEach(function (row) {
-      fragment.appendChild(resultCard(row.record, highlightQuery));
-    });
-    results.appendChild(fragment);
+    // Rank the entire index, but only lay out cards near the viewport.
+    var offset = 0;
+    var batchSize = window.IntersectionObserver ? 16 : matches.length;
+    function appendBatch() {
+      var fragment = document.createDocumentFragment();
+      matches.slice(offset, offset + batchSize).forEach(function (row) {
+        fragment.appendChild(resultCard(row.record, highlightQuery));
+      });
+      results.appendChild(fragment);
+      offset += batchSize;
+      if (offset < matches.length) resultObserver.observe(results.lastElementChild);
+    }
+    if (matches.length > batchSize) {
+      resultObserver = new window.IntersectionObserver(function (entries, observer) {
+        if (observer !== resultObserver || !entries[0].isIntersecting) return;
+        observer.disconnect();
+        appendBatch();
+      }, { rootMargin: "800px" });
+    }
+    appendBatch();
   }
 
   function searchStatus(query, airlineQuery, count) {
@@ -346,10 +377,15 @@
 
   // Native GET on explicit submit keeps shareable URLs and normal back/forward.
   // Live suggestions and category filters do not navigate.
-  input.addEventListener("input", function () {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(runSearch, 120);
-  });
+  function queueSearch(event) {
+    if (event.isComposing || inputFrame) return;
+    inputFrame = window.requestAnimationFrame(function () {
+      inputFrame = 0;
+      runSearch();
+    });
+  }
+  input.addEventListener("input", queueSearch);
+  input.addEventListener("compositionend", queueSearch);
   try {
     input.value = new URL(window.location.href).searchParams.get("q") || "";
   } catch (error) {
@@ -359,6 +395,7 @@
   function showLoadError() {
     ready = false;
     loading = null;
+    if (!normalize(input.value)) return;
     results.replaceChildren();
     status.textContent = root.dataset.error;
   }
@@ -366,25 +403,27 @@
   function loadIndex() {
     if (ready) return Promise.resolve();
     if (loading) return loading;
-    // Revalidate cached indexes when airline mappings or public credits change.
-    loading = fetch(root.dataset.indexUrl, { credentials: "same-origin", cache: "no-cache" })
+    loading = fetch(root.dataset.indexUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
       .then(function (payload) {
+        normalizedBodies = payload.version === 2;
         records = Array.isArray(payload.items) ? payload.items : [];
         airlineCodes = payload.airlineCodes &&
           typeof payload.airlineCodes === "object" ? payload.airlineCodes :
           { iata: {}, icao: {}, labels: {} };
         ready = true;
-      })
-      .catch(function (error) {
-        showLoadError();
-        throw error;
       });
     return loading;
   }
+
+  input.addEventListener("focus", function () {
+    if (ready || loading || input.value.trim()) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    loadIndex().then(runSearch, showLoadError);
+  }, { once: true });
 
   submitted = input.value.trim();
   if (submitted) runSearch();
