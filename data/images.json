@@ -20009,6 +20009,7 @@
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
+        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
@@ -20016,8 +20017,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T21:07:44.752980+00:00",
-      "next_retry_utc": "2026-12-22T22:07:44.752980+00:00"
+      "checked_utc": "2026-12-22T22:19:21.731334+00:00",
+      "next_retry_utc": "2026-12-22T23:19:21.731334+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -20992,18 +20993,21 @@
       "checked_utc": "2026-12-22T18:11:49.108979+00:00"
     },
     "a-20261222-1817-easa-publishes-2027-european-plan-for-av": {
-      "status": "none",
-      "attempts": 0,
-      "rejection_reasons": [
-        "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
-        "commons:all-filtered",
-        "lookup_commons_category:no-result",
-        "topic_image:no-result"
-      ],
-      "checked_utc": "2026-12-22T21:07:44.752980+00:00",
-      "next_retry_utc": "2026-12-22T22:07:44.752980+00:00"
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/EASA_Headquarters_-_EASA_Direktion.jpg/1280px-EASA_Headquarters_-_EASA_Direktion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49320120",
+        "credit": null,
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "European Union Aviation Safety Agency",
+        "subject": "歐盟航空安全局（EASA）",
+        "description": "EASA Headquarters - EASA Direktion",
+        "photoYear": 2016,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-22T22:19:21.731334+00:00"
     },
     "a-20261223-industry-roundup-00-image-1": {
       "status": "none",
@@ -21028,6 +21032,23 @@
       ],
       "checked_utc": "2026-12-22T21:07:44.752980+00:00",
       "next_retry_utc": "2026-12-23T03:07:44.752980+00:00"
+    },
+    "a-20261222-2208-delta-criticized-for-downgrading-honeymo": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Delta_Air_Lines_Airbus_A350-900_N507DN_taking_off_from_Taoyuan_February_2026.jpg/1280px-Delta_Air_Lines_Airbus_A350-900_N507DN_taking_off_from_Taoyuan_February_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187409494",
+        "credit": "4300streetcar",
+        "license": "CC BY 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "Delta Air Lines Airbus A350-900",
+        "subject": "Delta Air Lines Airbus A350-900",
+        "description": "Delta Air Lines Airbus A350-900 N507DN taking off from Taoyuan February 2026",
+        "photoYear": 2026,
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "checked_utc": "2026-12-22T22:19:21.731334+00:00"
     }
   },
   "sources": {
@@ -26568,13 +26589,13 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+      "next_retry_utc": "2026-12-23T04:19:21.731334+00:00"
     },
     "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines": {
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+      "next_retry_utc": "2026-12-23T04:19:21.731334+00:00"
     },
     "https://www.aerotime.aero/articles/eve-air-mobility-completes-successful-first-evtol-full-transition-flight": {
       "image": {
@@ -26596,7 +26617,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+      "next_retry_utc": "2026-12-23T04:19:21.731334+00:00"
     },
     "https://www.aerotime.aero/articles/jal-changes-turbulence-rules-for-cabin-crew-after-a-flight-attendant-breaks-foot": {
       "image": null,

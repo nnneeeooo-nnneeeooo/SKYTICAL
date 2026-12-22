@@ -24812,12 +24812,12 @@
         "https://simpleflying.com/how-many-hours-can-airbus-a350-1000-fly-without-refueling"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-21T23:26Z",
+      "updatedUtc": "2026-12-22T22:08Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-22T05:26Z",
+      "nextRetryUtc": "2026-12-23T04:08Z",
       "title": "How Many Hours Can The Airbus A350-1000 Fly Without Refueling?",
       "items": [
         {
@@ -24933,29 +24933,6 @@
           "publishedUtc": "2026-12-19T21:32Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
-        }
-      ]
-    },
-    "50e1d35af53dd8841cd391ca": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-air-lines-honeymoon-downgrade-9-hour-flight-selling-premium-seat"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 3,
-      "history": [],
-      "updatedUtc": "2026-12-21T21:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-22T03:46Z",
-      "title": "Delta Criticized For Downgrading Honeymooners On 9-Hour Flight While Still Selling Premium Seats",
-      "items": [
-        {
-          "url": "https://simpleflying.com/delta-air-lines-honeymoon-downgrade-9-hour-flight-selling-premium-seat/",
-          "title": "Delta Criticized For Downgrading Honeymooners On 9-Hour Flight While Still Selling Premium Seats",
-          "summary": "An aircraft substitution cut available Comfort seats by 32, leaving the travelers and their in-laws stuck in standard economy.",
-          "publishedUtc": "2026-12-20T23:41Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
         }
       ]
     },
@@ -27231,8 +27208,8 @@
         "https://www.shinmai.co.jp/news/article/gfkn2026121801000510"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27265,8 +27242,28 @@
           "updatedUtc": "2026-12-21T03:46Z"
         }
       ],
-      "updatedUtc": "2026-12-22T21:48Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-22T22:08Z",
+      "nextRetryUtc": "2026-12-23T04:08Z",
+      "failureClass": "source_insufficient",
+      "title": "【羽田衝突事故】誤検知多発、信頼性に疑問 滑走路の警報システム",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/2040315",
+          "title": "【羽田衝突事故】誤検知多発、信頼性に疑問 滑走路の警報システム",
+          "summary": "",
+          "publishedUtc": "2026-12-21T10:39Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/photo/detail?article_id=2040315&pid=6239504",
+          "title": "【羽田衝突事故】誤検知多発、信頼性に疑問 滑走路の警報システム",
+          "summary": "",
+          "publishedUtc": "2026-12-21T08:00Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "0900a167b5ab9b5a9db050a1": {
       "sourceUrls": [
@@ -27290,6 +27287,32 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "de21cafc8a5ce6e336ad5a84": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/us-lawmakers-100-retired-f16s-ukraine"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-22T22:08Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T00:08Z",
+      "title": "Could Ukraine get 100 more F-16s? US lawmakers push for major fighter jet sale News"
+    },
+    "0f9d24475b0de622faeb0a89": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/us-christmas-winter-storm-flights-airports-airlines-2026"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-22T22:08Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T00:08Z",
+      "title": "US winter storm threatens Christmas flights: Which airports and airlines could be affected?"
     }
   }
 }
