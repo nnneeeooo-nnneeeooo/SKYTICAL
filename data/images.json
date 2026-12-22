@@ -20009,7 +20009,6 @@
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
-        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
@@ -20017,8 +20016,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T16:09:09.968975+00:00",
-      "next_retry_utc": "2026-12-22T17:09:09.968975+00:00"
+      "checked_utc": "2026-12-22T17:31:21.227282+00:00",
+      "next_retry_utc": "2026-12-22T18:31:21.227282+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -20932,15 +20931,31 @@
       "status": "none",
       "attempts": 0,
       "rejection_reasons": [
-        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T16:09:09.968975+00:00",
-      "next_retry_utc": "2026-12-22T17:09:09.968975+00:00"
+      "checked_utc": "2026-12-22T17:31:21.227282+00:00",
+      "next_retry_utc": "2026-12-22T18:31:21.227282+00:00"
+    },
+    "a-20261222-1646-japan-airlines-revises-turbulence-proced": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Japan_Airlines_777_Engine_Failure_on_Departure_%282_of_2%29_%2851599589068%29.jpg/1280px-Japan_Airlines_777_Engine_Failure_on_Departure_%282_of_2%29_%2851599589068%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157431673",
+        "credit": "Glenn Beltz from Goleta, CA, USA",
+        "license": "CC BY 2.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "intitle:\"Japan Airlines\"",
+        "subject": "Japan Airlines",
+        "description": "Japan Airlines 777 Engine Failure on Departure (2 of 2) (51599589068)",
+        "photoYear": 2021,
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "checked_utc": "2026-12-22T17:31:21.227282+00:00"
     }
   },
   "sources": {
@@ -26510,6 +26525,12 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-22T22:09:09.968975+00:00"
+    },
+    "https://www.aerotime.aero/articles/jal-changes-turbulence-rules-for-cabin-crew-after-a-flight-attendant-breaks-foot": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-22T23:31:21.227282+00:00"
     }
   }
 }
