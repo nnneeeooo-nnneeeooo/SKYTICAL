@@ -581,15 +581,25 @@ html[lang^="zh"] .feed-category {
 .article-info summary:hover, .article-info[open] summary { color: var(--article-ink); }
 .article-header :is(a, summary):focus-visible { outline: 2px solid var(--article-ink); outline-offset: 2px; }
 .article-info-body { display: grid; gap: 4px; padding-top: 10px; }
-.article-sources { margin-top: 28px; padding: 16px 20px 12px; border: 2px solid var(--color-divider); }
-.article-source-row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; font-size: 13.5px; }
-.article-source-row a { min-width: 0; overflow-wrap: anywhere; }
-.article-sources-heading { margin: 0 0 10px; }
-.article-source-number { font-weight: 800; font-size: 12px; }
-.article-source-host { font-size: 11.5px; }
+.article-sources {
+  --article-rule: color-mix(in srgb, var(--color-text) 16%, transparent);
+  margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--article-rule);
+  overflow-wrap: anywhere;
+}
+.article-sources-heading { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.4; }
+.article-source-row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; font-size: .875rem; }
+/* Keep the citation number beside the first line, even for long titles and domains. */
+.article-source-row:not([data-admin-source]) {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 8px;
+}
+.article-source-row a { min-width: 0; line-height: 1.55; }
+.article-source-number { font-weight: 700; font-size: .8125rem; }
+.article-source-host { grid-column: 2; font-size: .75rem; }
+.article-sources .footer-tag { max-width: 100%; min-height: 44px; font-size: .875rem; padding: 6px 12px; }
+.article-sources .footer-tag:hover { text-decoration: underline; }
 .article-sources-note {
-  font-size: 12px; margin-top: 10px; padding-top: 10px;
-  border-top: 1px solid var(--color-divider);
+  font-size: .8125rem; line-height: 1.6; margin-top: 10px; padding-top: 10px; text-wrap: pretty;
+  border-top: 1px solid var(--article-rule);
 }
 .search-hit {
   padding: 0 .08em; border-radius: 3px;
@@ -1230,8 +1240,7 @@ html[lang="en"] .search-help-term:not(:last-child) { margin-right: .3em; }
   .article-title { font-size: 29px; line-height: 1.22; }
   .article-header .article-title { font-size: 30px; }
   .summary-preview { gap: 5px; }
-  .article-sources { padding: 14px 12px 10px; }
-  .article-source-row { flex-wrap: wrap; gap: 4px 8px; }
+  .article-source-row[data-admin-source] { flex-wrap: wrap; gap: 4px 8px; }
   .footer-grid { padding: 20px 12px 28px; gap: 24px; }
   .search-page { padding: 24px 14px 40px; }
   .search-result h2 { font-size: 18px; }

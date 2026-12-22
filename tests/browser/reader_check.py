@@ -12,6 +12,37 @@ PATHS = ("news/a-20261022-2320-ci-a330-787-a350-fleet-transition/",
          "news/a-20261014-2328-sia-7779-firstflight/")
 
 
+class ReaderServer(http.server.ThreadingHTTPServer):
+    # A navigation requests the page's styles and scripts in parallel.
+    request_queue_size = 64
+
+
+def check_article_sections(page):
+    # The page clips horizontal overflow, so inspect the actual section contents.
+    metrics = page.locator(".article-sources").evaluate_all("""sections => sections.map(section => {
+        const title = section.querySelector('h2');
+        const box = section.getBoundingClientRect();
+        const heading = title.getBoundingClientRect();
+        const inset = Math.min(heading.left - box.left, box.right - heading.right);
+        const overflow = [...section.querySelectorAll('h2, a, span, .article-source-row')]
+          .filter(el => [...el.getClientRects()].some(r =>
+            r.left < heading.left - 1 || r.right > heading.right + 1))
+          .map(el => el.className || el.tagName);
+        return {title: title.textContent, size: parseFloat(getComputedStyle(title).fontSize),
+                inset, overflow};
+    })""")
+    assert metrics, page.url
+    for section in metrics:
+        assert section["inset"] >= 12, (page.url, section)
+        assert 16 <= section["size"] <= 18, (page.url, section)
+        assert not section["overflow"], (page.url, section)
+    assert page.locator(".article-source-row").evaluate_all("""rows => rows.every(row => {
+        const number = row.querySelector('.article-source-number').getBoundingClientRect();
+        const link = row.querySelector('a').getBoundingClientRect();
+        return number.right <= link.left && number.bottom > link.top;
+    })"""), page.url
+
+
 def check_phone_navigation(page, base, prefix):
     def header():
         page.wait_for_load_state("domcontentloaded")
@@ -33,6 +64,7 @@ def check_phone_navigation(page, base, prefix):
     page.locator('.home-feed-row:not([target="_blank"])').first.click()
     page.locator(".article-title").wait_for()
     header()
+    check_article_sections(page)
     assert page.locator(".site-nav .active").get_attribute("href") == "/" + prefix + "news/"
     assert page.locator(".article-meta time[datetime]").is_visible()
     assert page.locator(".article-byline").is_visible()
@@ -89,7 +121,7 @@ def check_phone_navigation(page, base, prefix):
 
 def check(site):
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=site)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
+    with ReaderServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{server.server_port}/"
         browser = pw.chromium.launch()
@@ -123,10 +155,12 @@ def check(site):
                     assert page.locator(".article-paragraph").all_text_contents().count(lead.inner_text()) == 1
                     assert not page.locator("dialog[open]").count()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    if width <= 768:
+                        check_article_sections(page)
                     if width == 390:
                         sizes = page.evaluate("""() => ['.article-title', '[data-lead]', '.article-meta-published']
                             .map(s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize))""")
-                        assert sizes[0] >= 25 and sizes[0] > sizes[1] > sizes[2], sizes
+                        assert 22 <= sizes[0] <= 24 and sizes[1] == 16 > sizes[2], sizes
                         page.locator(".mobile-more summary").click()
                         assert page.locator(".mobile-more-panel .seg-lang").first.is_visible()
                         page.keyboard.press("Escape")

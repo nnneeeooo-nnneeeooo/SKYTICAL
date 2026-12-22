@@ -46,6 +46,7 @@
 html:not([data-theme="dark"]):not([data-theme="8bit"]) .reading .article-page {
   --color-accent: #bd2912;
 }
+[data-theme="dark"] .reading .article-page { --color-accent: #ff836c; }
 
 /* Live headlines follow the story on article pages. */
 .reading .header-search-row { padding-block: 6px; }
@@ -53,9 +54,20 @@ html:not([data-theme="dark"]):not([data-theme="8bit"]) .reading .article-page {
 .reading .article-paragraph { font-size: 1.0625rem; line-height: 1.8; }
 .reading .article-image { display: block; aspect-ratio: 16/9; object-fit: contain; }
 .reading .article-gallery-stage .hero-img { object-fit: contain; }
-.reading .article-sources { border: 0; border-top: 1px solid var(--color-divider); padding: 16px 0; }
-.reading [aria-labelledby="related-articles-heading"] ul { list-style: none; padding: 0; }
-.reading [aria-labelledby="related-articles-heading"] a,
+.reading .article-source-row a, .reading .story-exits a { color: var(--color-accent); }
+.reading .article-source-row a { text-underline-offset: .2em; }
+.reading [aria-labelledby="related-articles-heading"] ul { list-style: none; margin: 0; padding: 0; }
+.reading [aria-labelledby="related-articles-heading"] li + li { border-top: 1px solid var(--article-rule); }
+.reading [aria-labelledby="related-articles-heading"] a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 10px 0; font-size: .9375rem; line-height: 1.5;
+  font-weight: 600; color: var(--color-text); text-decoration: none; text-wrap: balance;
+}
+.reading [aria-labelledby="related-articles-heading"] a::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin-right: 3px;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.reading [aria-labelledby="related-articles-heading"] a:hover { color: var(--color-accent); }
 .story-exits a { display: block; padding: 12px 0; line-height: 1.5; min-height: 44px; }
 .story-exits { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
 @media (min-width: 1025px) {
