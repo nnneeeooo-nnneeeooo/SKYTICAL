@@ -42,6 +42,13 @@ def main() -> None:
     for html, prefix in ((home, ""), (en_home, "/en")):
         document = BeautifulSoup(html, "html.parser")
         assert document.select_one(".page.page--home")
+        assert document.select_one('link[href*="/assets/home-mobile.css?v="]')
+        switch = document.select_one('.mobile-latest-head button.feed-summaries[role="switch"]')
+        assert switch["aria-checked"] == "false"
+        assert switch.get_text(strip=True) == ("Summaries" if prefix else "顯示摘要")
+        for row in document.select(".home-feed-row"):
+            assert row.select_one(".feed-meta > .feed-time + .feed-category + .feed-source")
+            assert row.select_one(".feed-copy > .feed-title")
         header = document.select_one(".header-search-row")
         assert header is not None
         assert [child.get("class", [""])[0] for child in header.find_all(recursive=False)] == [
@@ -78,6 +85,7 @@ def main() -> None:
     assert 'aria-label="重點摘要"' in home
     assert "<span>重點摘要</span>" not in home
     assert 'class="article-page"' in article
+    assert "home-mobile.css" not in article
     assert 'class="page page--home"' not in article
     assert 'class="summary-preview' not in article
     assert 'class="article-source-row"' in article
