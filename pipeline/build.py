@@ -4086,7 +4086,8 @@ def website_structured_data(lang: str) -> dict:
                 "@type": "Organization",
                 "@id": f"{SITE_ORIGIN}{BASE_PATH}/#organization",
                 "name": "SKYTICAL",
-                "url": home,
+                "url": absolute_page_url("zh", ""),
+                "publishingPrinciples": absolute_page_url(lang, "editorial-policy/"),
                 "logo": {
                     "@type": "ImageObject",
                     "url": (
@@ -4137,7 +4138,42 @@ def breadcrumb_structured_data(lang: str, crumbs) -> dict:
     }
 
 
-def article_structured_data(lang: str, article: dict) -> dict:
+def briefing_metadata(lang: str, view: dict) -> dict:
+    """Describe the actual edition, not unrendered briefing notes or raw sources."""
+    name = f"{view['date_iso']} {view['title']}"
+    items = [item for section in view["sections"] for item in section["items"]]
+    if not items:
+        return {"title": name, "description": L[lang]["brEmpty"],
+                "hreflang": False, "robots_meta": "noindex,follow"}
+
+    url = SITE_ORIGIN + view["url"]
+    crumbs = breadcrumb_entity(lang, [
+        (L[lang]["siteName"], ""),
+        (L[lang]["brIndexTitle"], "briefings/"),
+        (name, f"briefings/{view['id']}/"),
+    ])
+    description = f"{name} · {items[0]['headline']}"
+    if view["partial"]:
+        description += " · " + L[lang]["brPartial"]
+    page = {
+        "@type": "CollectionPage", "@id": url, "url": url,
+        "name": name, "description": description,
+        "inLanguage": "zh-Hant-TW" if lang == "zh" else "en",
+        "breadcrumb": {"@id": crumbs["@id"]},
+        "mainEntity": {
+            "@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": item["headline"],
+                 "url": SITE_ORIGIN + item["url"]}
+                for i, item in enumerate(items, 1)
+            ],
+        },
+    }
+    return {"title": name, "description": description, "structured_data": {
+        "@context": "https://schema.org", "@graph": [page, crumbs]}}
+
+
+def article_structured_data(lang: str, article: dict, topics=()) -> dict:
     """Google-supported NewsArticle fields, grounded in rendered content."""
     article_url = absolute_page_url(lang, f"news/{article['id']}/")
     publisher_id = f"{SITE_ORIGIN}{BASE_PATH}/#organization"
@@ -4149,6 +4185,8 @@ def article_structured_data(lang: str, article: dict) -> dict:
             "@id": article_url,
         },
         "url": article_url,
+        "isPartOf": {"@id": absolute_page_url(lang, "") + "#website"},
+        "publishingPrinciples": absolute_page_url(lang, "editorial-policy/"),
         "headline": article["title"],
         "description": article["summary"] or L[lang]["siteDesc"],
         "datePublished": article["published_iso"],
@@ -4165,7 +4203,7 @@ def article_structured_data(lang: str, article: dict) -> dict:
             "@type": "Organization",
             "@id": publisher_id,
             "name": "SKYTICAL",
-            "url": absolute_page_url(lang, ""),
+            "url": absolute_page_url("zh", ""),
             "logo": {
                 "@type": "ImageObject",
                 "url": (
@@ -4175,6 +4213,25 @@ def article_structured_data(lang: str, article: dict) -> dict:
             },
         },
     }
+    # Only use the filtered, localized links shown in the source box.
+    citations = {}
+    for source in article["sources"]:
+        citations.setdefault(source["url"], {
+            "@type": "CreativeWork", "url": source["url"], "name": source["name"],
+        })
+    article_entity["citation"] = list(citations.values())
+    if topics:
+        article_entity["about"] = [
+            {"@type": "Thing", "name": topic["label"], "url": SITE_ORIGIN + topic["url"]}
+            for topic in topics
+        ]
+    parts = [
+        {"@type": "WebPageElement", "name": section["heading"],
+         "url": f"{article_url}#roundup-item-{section['item_number']}"}
+        for section in article["body_sections"] if section["heading"]
+    ]
+    if parts:
+        article_entity["hasPart"] = parts
     if article.get("image"):
         article_entity["image"] = list(dict.fromkeys(
             p["url"] for p in [article["image"], *(article.get("images") or [])] if p))
@@ -4246,8 +4303,35 @@ def _write_rss_feed(lang: str, localized, slug: str = "") -> None:
     _write_xml(path, root)
 
 
+def _write_llms_index() -> None:
+    """Small optional Markdown directory; RSS and sitemaps carry changing URLs."""
+    lines = [
+        "# SKYTICAL",
+        "",
+        "> Aviation news in Traditional Chinese and English, covering Taiwan and global aviation.",
+        "",
+        "Reports link to their sources. Publication and update times refer to the SKYTICAL "
+        "report, not necessarily the event. Briefing cutoffs use Taipei time (UTC+8).",
+    ]
+    for lang, heading in (("zh", "繁體中文"), ("en", "English")):
+        lines.extend(["", f"## {heading}", ""])
+        t = L[lang]
+        for label, path in [(t["newsTitle"], "news/"), ("RSS", "feed.xml"),
+                            (t["brIndexTitle"], "briefings/"), (t["incTitle"], "incidents/"),
+                            (t["srcTitle"], "sources/"), (t["policyLink"], "editorial-policy/"),
+                            (t["nav"][6], "about/"), (t["nav"][7], "team/")]:
+            lines.append(f"- [{label}]({absolute_page_url(lang, path)})")
+        for slug, topic in TOPICS.items():
+            url = absolute_page_url(lang, f"topics/{slug}/")
+            lines.append(f"- [{topic[lang]['title']}]({url}): [RSS]({url}feed.xml)")
+    lines.extend(["", "## Optional", "",
+                  f"- [Recent news sitemap]({absolute_page_url('zh', 'news-sitemap.xml')})",
+                  f"- [Full sitemap]({absolute_page_url('zh', 'sitemap.xml')})"])
+    (SITE_DIR / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
 def write_search_discovery_files(articles, briefings, now,
-                                 commit_records=None) -> None:
+                                 commit_records=None, empty_briefings=()) -> None:
     """Write sitemaps, RSS feeds and a crawler policy for the public site."""
     urlset = ET.Element(ET.QName(SITEMAP_NS, "urlset"))
     seen = set()
@@ -4307,6 +4391,8 @@ def write_search_discovery_files(articles, briefings, now,
         modified = _tpe_dt(briefing.get("generated_at")
                            or briefing.get("cutoff_time"))
         for lang in ("zh", "en"):
+            if (lang, briefing.get("briefing_id")) in empty_briefings:
+                continue
             add_url(lang, f"briefings/{briefing.get('briefing_id')}/",
                     modified)
     for article in articles:
@@ -4335,11 +4421,12 @@ def write_search_discovery_files(articles, briefings, now,
             ET.SubElement(news, ET.QName(
                 NEWS_NS, "title")).text = article[lang]["title"]
     _write_xml(SITE_DIR / "news-sitemap.xml", news_urlset)
+    _write_llms_index()
 
     sitemap_url = f"{SITE_ORIGIN}{BASE_PATH}/sitemap.xml"
     news_sitemap_url = f"{SITE_ORIGIN}{BASE_PATH}/news-sitemap.xml"
     (SITE_DIR / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nDisallow: {BASE_PATH}/admin/\n\n"
+        f"User-agent: *\nDisallow: {BASE_PATH}/admin/\nAllow: /\n\n"
         f"Sitemap: {sitemap_url}\nSitemap: {news_sitemap_url}\n",
         encoding="utf-8", newline="\n")
 
@@ -4484,6 +4571,7 @@ def main() -> int:
     # source headlines instead of an empty page.
     agg_items = [] if articles else collect_agg_items(now)
 
+    empty_briefings = set()
     for lang in ("zh", "en"):
         t = L[lang]
         agg = False
@@ -4561,6 +4649,18 @@ def main() -> int:
         pages += 1
 
         page_count = max(1, math.ceil(len(views) / NEWS_PAGE_SIZE))
+        # Expose the whole timeline from /news/ without a long chain of Next links.
+        archive = []
+        for offset in range(0, len(views), NEWS_PAGE_SIZE):
+            number = len(archive) + 1
+            rows = lang_articles[offset:offset + NEWS_PAGE_SIZE]
+            first = rows[0]["news_dt"].astimezone(TPE).date()
+            last = rows[-1]["news_dt"].astimezone(TPE).date()
+            archive.append({
+                "number": number,
+                "url": page_url(lang, "news/" if number == 1 else f"news/page/{number}/"),
+                "dates": str(first) if first == last else f"{last} – {first}",
+            })
         for page_number in range(1, page_count + 1):
             start = (page_number - 1) * NEWS_PAGE_SIZE
             end = start + NEWS_PAGE_SIZE
@@ -4574,9 +4674,12 @@ def main() -> int:
                 title=(f"{t['newsTitle']}｜{t['siteName']}"
                        if page_number == 1 else
                        f"{t['newsTitle']} · {t['pageLabel'].format(page=page_number, pages=page_count)}｜{t['siteName']}"),
-                description=t["newsSub"], ticker=ticker, build=build)
+                description=(t["newsSub"] if page_number == 1 else
+                             f"{archive[page_number - 1]['dates']} · {t['newsSub']}"),
+                ticker=ticker, build=build)
             news_ctx.update(
                 articles=views[start:end], count=len(views),
+                archive=archive,
                 page_number=page_number, page_count=page_count,
                 previous_url=(page_url(lang, previous_sub)
                               if page_number > 1 else None),
@@ -4640,15 +4743,13 @@ def main() -> int:
 
         for bv in bviews:
             try:
+                meta = briefing_metadata(lang, bv)
                 ctx = base_ctx(lang, "briefings", f"briefings/{bv['id']}/",
-                               title=f"{bv['title']}｜{t['siteName']}",
-                               description=f"{bv['title']} · {bv['date_label']}",
+                               title=meta["title"], description=meta["description"],
                                ticker=ticker, build=build)
-                ctx["structured_data"] = breadcrumb_structured_data(lang, [
-                    (t["siteName"], ""),
-                    (t["brIndexTitle"], "briefings/"),
-                    (bv["title"], f"briefings/{bv['id']}/"),
-                ])
+                ctx.update(meta)
+                if not bv["total"]:
+                    empty_briefings.add((lang, bv["id"]))
                 ctx["b"] = bv
                 ctx["briefing_navigation"] = briefing_navigation(bv, bviews, lang)
                 ctx["fallback_image_url"] = f"{BASE_PATH}/assets/skytical-social.png?v={ASSET_VERSION}"
@@ -4659,9 +4760,10 @@ def main() -> int:
                 failed += 1
                 print(f"build: briefing {bv['id']} ({lang}) failed: {exc}")
 
-        groups: dict[str, list] = {}
-        for bv in bviews:  # bviews sorted newest cutoff first -> dates desc
-            groups.setdefault(bv["date_label"], []).append(bv)
+        months = {}
+        for bv in bviews:  # newest cutoff first; keep gaps in the publication calendar
+            day = bv["date_iso"]
+            months.setdefault(day[:7], {}).setdefault(day, []).append(bv)
         ctx = base_ctx(lang, "briefings", "briefings/",
                        title=f"{t['brIndexTitle']}｜{t['siteName']}",
                        description=t["brIndexSub"], ticker=ticker, build=build)
@@ -4669,9 +4771,7 @@ def main() -> int:
             (t["siteName"], ""),
             (t["brIndexTitle"], "briefings/"),
         ])
-        ctx.update(groups=[
-            {"date": d, "rows": sorted(rows, key=lambda r: r["cutoff_iso"])}
-            for d, rows in groups.items()])
+        ctx["months"] = months
         ctx["b"] = latest_brief or (bviews[0] if bviews else None)
         ctx["briefing_navigation"] = briefing_navigation(ctx["b"], bviews, lang) if ctx["b"] else None
         ctx["fallback_image_url"] = f"{BASE_PATH}/assets/skytical-social.png?v={ASSET_VERSION}"
@@ -4766,11 +4866,11 @@ def main() -> int:
                     ctx["social_image_width"] = None
                     ctx["social_image_height"] = None
                     ctx["social_image_type"] = None
-                ctx["structured_data"] = article_structured_data(lang, v)
+                ctx["article_topics"] = article_topics.get(a["id"], [])
+                ctx["structured_data"] = article_structured_data(lang, v, ctx["article_topics"])
                 if v.get("image"):
                     v["image_srcset"] = commons_srcset(v["image"]["url"])
                 ctx["a"] = v
-                ctx["article_topics"] = article_topics.get(a["id"], [])
                 ctx["related_articles"] = [
                     {"title": article_lookup[article_id][lang]["title"],
                      "url": page_url(lang, f"news/{article_id}/")}
@@ -4925,7 +5025,7 @@ def main() -> int:
 
     # Never promote a partial render or publish references to missing stories.
     if not failed:
-        write_search_discovery_files(articles, briefings, now, commit_records)
+        write_search_discovery_files(articles, briefings, now, commit_records, empty_briefings)
 
     catastrophic = render_failures_are_catastrophic(
         failed, expected_guarded_pages)

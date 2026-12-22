@@ -1,6 +1,17 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-12-21
+更新日期：2026-12-22
+
+## AI 搜尋與來源追溯（2026-12-22）
+
+| 專案 | 最近推送／Stars | 語言／授權 | 評估 |
+| --- | --- | --- | --- |
+| [jekyll-seo-tag](https://github.com/jekyll/jekyll-seo-tag) | 2026-09-29／1,733 | Ruby／MIT | 參考靜態頁面和 JSON-LD 共用中繼資料的方式，不引入 Jekyll 或第二條建站管線。 |
+| [schema-org](https://github.com/spatie/schema-org) | 2026-12-18／1,514 | PHP／MIT | 參考 CreativeWork、ItemList 等型別關係，Python 直接輸出，不引入 Composer。 |
+| [extruct](https://github.com/scrapinghub/extruct) | 2026-10-15／992 | Python／BSD-3-Clause | 多格式抽取可供日後驗證；本站以現有 HTML 解析器和 json 核對可見來源、標題與連結。 |
+| [robotstxt](https://github.com/google/robotstxt) | 2026-04-01／3,482 | C++／Apache-2.0 | 複雜群組與萬用字元可參考 Google 解析器；本站只有單一通用群組，現有規則以標準庫驗證即可。 |
+
+保留 Python/Jinja 靜態輸出、一般 HTML 連結、兩份 sitemap 與雙語 RSS，未搬用外部程式或新增依賴。`llms.txt` 僅是選用的目錄，不是搜尋平台收錄條件。
 
 ## 事件照片與圖說核對（2026-12-21）
 

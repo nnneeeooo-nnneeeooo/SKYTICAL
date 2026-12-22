@@ -9,6 +9,24 @@
   {% if b %}
   {% include "_briefing_picker.html" %}
   {% include "_briefing_report.html" %}
+  {% if months %}
+  <nav class="briefing-archive" aria-labelledby="archive-heading">
+    <h2 id="archive-heading">{% if lang == 'zh' %}歷期航空快報{% else %}Aviation briefing archive{% endif %}</h2>
+    {% for month, days in months.items() %}
+    <details>
+      <summary>{{ month }}</summary>
+      {% for day, editions in days.items() %}
+      <div class="briefing-archive-day">
+        <time datetime="{{ day }}">{{ editions[0].date_label }}</time>
+        {% for edition in editions|reverse %}
+        <a href="{{ edition.url }}" aria-label="{{ day }} {{ edition.label }}">{{ edition.label.removesuffix(' Briefing') }}</a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </details>
+    {% endfor %}
+  </nav>
+  {% endif %}
   {% else %}
   <p class="briefing-empty text-muted">{{ t.awaiting }}</p>
   {% endif %}
