@@ -1,29 +1,6 @@
 {
   "schemaVersion": 1,
   "stories": {
-    "801a9cafb8f53a6788b972c4": {
-      "sourceUrls": [
-        "https://www.reuters.com/business/us-bankruptcy-judge-approves-spirit-airlines-data-sale-google-2026-11-17"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 9,
-      "history": [],
-      "updatedUtc": "2026-11-22T18:06Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-23T00:06Z",
-      "title": "US bankruptcy judge approves Spirit Airlines data sale to Google",
-      "items": [
-        {
-          "url": "https://www.reuters.com/business/us-bankruptcy-judge-approves-spirit-airlines-data-sale-google-2026-11-17/",
-          "title": "US bankruptcy judge approves Spirit Airlines data sale to Google",
-          "summary": "",
-          "publishedUtc": "2026-11-17T22:59Z",
-          "source": "Reuters",
-          "sourceKey": "reuters"
-        }
-      ]
-    },
     "d4295061db9714480465d027": {
       "sourceUrls": [
         "https://simpleflying.com/untold-history-boeing-747-unique-5th-engine-mounting"
@@ -414,38 +391,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "fedf4573c22640c224eebf81": {
-      "sourceUrls": [
-        "https://simpleflying.com/avelo-airlines-cancels-33-routes",
-        "https://simpleflying.com/united-cancels-27-international-737-max-routes"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-22T02:42Z"
-        }
-      ],
-      "updatedUtc": "2026-11-22T18:05Z",
-      "nextRetryUtc": null
-    },
-    "48b322e1a5bbdd04ab14c3e1": {
-      "sourceUrls": [
-        "https://simpleflying.com/we-tracked-133-diverted-flights-two-weeks"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-22T18:06Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-22T20:06Z",
-      "title": "We Tracked 133 Diverted Flights In Two Weeks: Here’s Where They Ended Up"
     },
     "1efc381094a64d0eecd54d4e": {
       "sourceUrls": [
@@ -26469,12 +26414,12 @@
         "https://simpleflying.com/how-airline-built-compete-korean-air-ended-up-becoming-part-of-it"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-22T00:07Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-22T18:17Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-22T06:07Z",
+      "nextRetryUtc": "2026-12-23T00:17Z",
       "title": "How The Airline That Was Built To Compete With Korean Air Ended Up Becoming A Part Of It",
       "items": [
         {
@@ -26741,19 +26686,6 @@
         }
       ]
     },
-    "3a884411c21a4092685af21e": {
-      "sourceUrls": [
-        "https://www.easa.europa.eu/newsroom-and-events/press-releases/easa-publishes-new-european-plan-aviation-safety-strengthening-link-between-strategy-risks-and"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-22T08:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-22T10:46Z",
-      "title": "EASA publishes new European Plan for Aviation Safety, strengthening the link between strategy, risks and actions"
-    },
     "065ecb5f1c36332a207eb544": {
       "sourceUrls": [
         "https://news.infoseek.co.jp/article/afpbb_3668361",
@@ -26842,9 +26774,9 @@
         "https://mna.mnd.gov.tw/news/detail?UserKey=51c3c8c0-878a-4375-8f01-96aea107a704",
         "https://www.cna.com.tw/news/aipl/202612210103.aspx"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 0,
-      "status": "ready",
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -26853,8 +26785,10 @@
           "updatedUtc": "2026-12-21T09:46Z"
         }
       ],
-      "updatedUtc": "2026-12-22T11:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-22T18:17Z",
+      "nextRetryUtc": "2026-12-22T20:17Z",
+      "failureClass": "content_validation",
+      "title": "Taiwan receives first two-seat F-16 Block 70 – but where are the remaining 55 jets?"
     },
     "c16746cbda977fe2a1bbb66a": {
       "sourceUrls": [
@@ -27035,6 +26969,42 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-22T19:35Z",
       "title": "Alaska Airlines Launches New 7-Hour Nonstop Hawaii Routes [Map]"
+    },
+    "f08678fcaae0d24cb4d61e02": {
+      "sourceUrls": [
+        "https://simpleflying.com/united-airlines-kicks-off-1st-ever-nonstop-routes-to-this-sun-soaked-gem-map"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-22T18:17Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-22T20:17Z",
+      "title": "United Airlines Kicks Off 1st-Ever Nonstop Routes To This Sun-Soaked Gem [Map]"
+    },
+    "91437d1038338875cb858a61": {
+      "sourceUrls": [
+        "https://simpleflying.com/alaska-airlines-quietly-cuts-this-6-hour-nonstop-route-for-2027-map"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-22T18:17Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T00:17Z",
+      "title": "Alaska Airlines Quietly Cuts This 6-Hour Nonstop Route For 2027 [Map]",
+      "items": [
+        {
+          "url": "https://simpleflying.com/alaska-airlines-quietly-cuts-this-6-hour-nonstop-route-for-2027-map/",
+          "title": "Alaska Airlines Quietly Cuts This 6-Hour Nonstop Route For 2027 [Map]",
+          "summary": "Flights only returned in 2026...",
+          "publishedUtc": "2026-12-22T18:05Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
