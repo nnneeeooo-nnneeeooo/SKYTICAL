@@ -26414,29 +26414,6 @@
       "nextRetryUtc": "2026-12-22T08:46Z",
       "title": "How Qantas Freed Up A Boeing 787-9 For Its 7,720-Mile Nonstop Las Vegas Flights"
     },
-    "562f616579e1b12adbf5b3a9": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59485"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-22T07:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-22T13:46Z",
-      "title": "中共解放軍臺海周邊海、空域動態（115年12月22日）",
-      "items": [
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59485",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月22日）",
-          "summary": "",
-          "publishedUtc": "2026-12-22T03:51Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "065ecb5f1c36332a207eb544": {
       "sourceUrls": [
         "https://news.infoseek.co.jp/article/afpbb_3668361",
@@ -27472,6 +27449,41 @@
           "sourceKey": "mndnews"
         }
       ]
+    },
+    "562f616579e1b12adbf5b3a9": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59485",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59487",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2615&lang=1"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-22T07:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-23T06:46Z",
+      "nextRetryUtc": "2026-12-23T08:46Z",
+      "failureClass": "content_validation",
+      "title": "116年228連假離島管制航線12月28日上午9時開放訂位"
+    },
+    "281470e37c98b2c16d044667": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-boeing-787-dreamliner-flight-costs-hour-airlines"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-23T06:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T08:46Z",
+      "title": "How Much A Boeing 787 Dreamliner Flight Costs Per Hour For Airlines"
     }
   }
 }
