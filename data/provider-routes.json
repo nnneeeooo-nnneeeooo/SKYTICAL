@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7018",
+      "untilUtc": "2026-12-23T20:46Z",
+      "checkedUtc": "2026-12-23T14:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
+      "checkedUtc": "2026-12-23T14:47Z",
+      "untilUtc": "2026-12-23T15:37Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T13:46Z",
       "untilUtc": "2026-12-23T14:36Z",
+      "checkedUtc": "2026-12-23T13:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
