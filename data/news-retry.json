@@ -27051,29 +27051,6 @@
         }
       ]
     },
-    "381bc021b31c2e83c029bf6b": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1975633?kw=%EF%BC%88%E3%81%AA"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-23T00:05Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-23T06:05Z",
-      "title": "沖縄知事、Ｆ１５立ち往生は遺憾 近く那覇空港視察へ",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1975633?kw=%EF%BC%88%E3%81%AA",
-          "title": "沖縄知事、Ｆ１５立ち往生は遺憾 近く那覇空港視察へ",
-          "summary": "",
-          "publishedUtc": "2026-12-22T21:21Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "428ef032c09d31f039fa5e13": {
       "sourceUrls": [
         "https://data.ntsb.gov/carol-main-public/sr-details/A-76-092"
@@ -27513,49 +27490,26 @@
       "sourceUrls": [
         "https://www.cna.com.tw/news/ahel/202612230239.aspx"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 0,
       "history": [],
-      "updatedUtc": "2026-12-23T09:46Z",
+      "updatedUtc": "2026-12-23T11:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-23T11:46Z",
+      "nextRetryUtc": "2026-12-23T17:46Z",
       "title": "華信航空耶誕送暖 松機周邊學校150學生獲活力包"
-    },
-    "fecd2ee4379be4efd525a2fa": {
-      "sourceUrls": [
-        "https://simpleflying.com/send-to-sumit-for-title-and-image-ethiopian-airlines-review"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-23T09:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-23T15:46Z",
-      "title": "A 5th Freedom Boeing 787, 737 MAX & Dash 8: My Adventure Flying With Ethiopian Airlines",
-      "items": [
-        {
-          "url": "https://simpleflying.com/send-to-sumit-for-title-and-image-ethiopian-airlines-review/",
-          "title": "A 5th Freedom Boeing 787, 737 MAX & Dash 8: My Adventure Flying With Ethiopian Airlines",
-          "summary": "Ethiopian Airlines is now the largest and most connected airline in Africa although flying internationally and domestically are very different affairs",
-          "publishedUtc": "2026-12-23T09:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
     },
     "7048b6397907625f1d30a9c1": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/largest-us-airlines-capacity-2026-united-american-delta"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-23T09:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-23T11:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-23T11:46Z",
+      "nextRetryUtc": "2026-12-23T13:46Z",
       "title": "Largest US airlines by capacity in 2026: United tops the ranking"
     },
     "cdfb2fa256854b8714020725": {
@@ -27614,6 +27568,67 @@
           "publishedUtc": "2026-12-22T22:40Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "fecd2ee4379be4efd525a2fa": {
+      "sourceUrls": [
+        "https://simpleflying.com/ethiopian-airlines-flight-review",
+        "https://simpleflying.com/send-to-sumit-for-title-and-image-ethiopian-airlines-review"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-23T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-23T11:46Z",
+      "nextRetryUtc": null
+    },
+    "381bc021b31c2e83c029bf6b": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1975633?kw=%E3%81%A6",
+        "https://www.sanyonews.jp/article/1975633?kw=%EF%BC%88%E3%81%AA"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-23T00:05Z"
+        }
+      ],
+      "updatedUtc": "2026-12-23T11:46Z",
+      "nextRetryUtc": null
+    },
+    "62dcafcf2de8c180631a4584": {
+      "sourceUrls": [
+        "https://simpleflying.com/rolls-royce-boeing-787-pilot-interview"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-23T11:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T17:46Z",
+      "title": "An Interview With A Rolls-Royce Boeing 787 Pilot: How To Fly The Boeing 787 Like A Pro",
+      "items": [
+        {
+          "url": "https://simpleflying.com/rolls-royce-boeing-787-pilot-interview/",
+          "title": "An Interview With A Rolls-Royce Boeing 787 Pilot: How To Fly The Boeing 787 Like A Pro",
+          "summary": "A Rolls-Royce 787 test pilot explains thrust management, fuel efficiency and Trent 1000 engine durability.",
+          "publishedUtc": "2026-12-23T11:30Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
