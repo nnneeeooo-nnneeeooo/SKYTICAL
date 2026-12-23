@@ -1,0 +1,650 @@
+{
+  "content_type": "daily_transport_briefing",
+  "briefing_id": "2026-12-23-evening",
+  "date": "2026-12-23",
+  "edition": "evening",
+  "edition_label": "晚間快報",
+  "timezone": "Asia/Taipei",
+  "window_start": "2026-12-22T23:00:00+08:00",
+  "window_end": "2026-12-23T23:00:00+08:00",
+  "cutoff_time": "2026-12-23T23:00:00+08:00",
+  "scheduled_time": "2026-12-23T23:15:00+08:00",
+  "generated_at": "2026-12-23T23:15:35.637931+08:00",
+  "status": "partial",
+  "item_count": 11,
+  "sections": {
+    "aviation_incidents": [
+      {
+        "event_id": "ev-67a46e652e5e7d0d",
+        "item_type": "new",
+        "previous_event_id": null,
+        "category": "aviation_incident",
+        "headline": "美國航空AA1733進場通報導航異常　改以目視降落達拉斯",
+        "summary": "這架從密爾瓦基飛往達拉斯沃斯堡的空中巴士A320在進場時宣布緊急狀況，機組目視機場後完成降落；異常原因尚未公布。",
+        "headline_en": "American Airlines Flight 1733 reports navigation problems, lands visually at Dallas/Fort Worth",
+        "summary_en": "An Airbus A320 from Milwaukee declared an emergency during approach and landed after its crew reported the airport in sight. The cause has not been made public.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T21:14:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "American Airlines",
+          "MKE",
+          "DFW",
+          "A320",
+          "N663AW"
+        ],
+        "severity": "significant",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "AeroCorner",
+            "url": "https://aerocorner.com/news/american-aa1733-n663aw-a320-milwaukee-dallas-navigation-failure-approach/"
+          },
+          {
+            "name": "Simple Flying",
+            "url": "https://simpleflying.com/american-airlines-a320-emergency-navigation-failure-pilots-off-course-airport/"
+          },
+          {
+            "name": "Flightradar24",
+            "url": "https://www.flightradar24.com/data/flights/aa1733/schedules/5905455280"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-american-aa1733-dfw-navigation-emergency-20261221",
+        "article_copy_digest": "26aa79a9d6d49e871e6dc6a70bf1e594e67cea97ac2538badf9317893360fe39",
+        "keyword_zh": "美國航空AA1733進場通報導航異",
+        "keyword_en": "American Airlines Flight 1733"
+      },
+      {
+        "event_id": "ev-86288bfea7f5e3d3",
+        "item_type": "new",
+        "previous_event_id": null,
+        "category": "aviation_incident",
+        "headline": "聯合航空UA652遇強風重飛　隨後安全降落拉斯維加斯",
+        "summary": "這架自丹佛飛往拉斯維加斯的波音737-800載有75名旅客與6名機組員，落地後旅客在登機門正常下機。",
+        "headline_en": "United Flight 652 goes around in high winds before landing safely in Las Vegas",
+        "summary_en": "The Boeing 737-800 arrived from Denver with 75 passengers and six crew. Passengers deplaned normally at the gate.",
+        "event_time": null,
+        "source_published_at": "2026-12-23T08:03:35+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "United Airlines",
+          "DEN",
+          "LAS",
+          "737-800"
+        ],
+        "severity": "significant",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Simple Flying",
+            "url": "https://simpleflying.com/united-airlines-boeing-737-pilots-abort-las-vegas-landing-crosswind/"
+          },
+          {
+            "name": "FOX5 Las Vegas／United Airlines",
+            "url": "https://www.fox5vegas.com/2026/12/22/united-flight-lands-safely-after-experiencing-high-winds-las-vegas/"
+          },
+          {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/planes-dicey-landing-in-las-vegas"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-united-ua652-las-vegas-go-around-20261222",
+        "article_copy_digest": "a2f9f9a87d5865f6044cc243021e8a6dd5804df230f9149bc4fa5633c13586a5",
+        "keyword_zh": "聯合航空UA652遇強風重飛隨後",
+        "keyword_en": "United Flight 652 goes around in"
+      }
+    ],
+    "taiwan_aviation": [
+      {
+        "event_id": "ev-a068cc075b959365",
+        "item_type": "new",
+        "previous_event_id": null,
+        "category": "taiwan_aviation",
+        "headline": "西南航空與中國國際航空展開聯運　洛杉磯、舊金山可轉機",
+        "summary": "旅客可透過中國國際航空等通路，在同一張票上預訂兩家航空公司的航段。",
+        "headline_en": "Southwest and Air China launch interline connections via Los Angeles and San Francisco",
+        "summary_en": "Passengers can book sectors on both carriers on one ticket through Air China and other sales channels.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T21:42:13+00:00",
+        "source_updated_at": null,
+        "location": "United States",
+        "entities": [
+          "Southwest Airlines",
+          "Air China",
+          "China Airlines",
+          "LAX",
+          "SFO",
+          "United States",
+          "China"
+        ],
+        "severity": "routine",
+        "taiwan_priority": true,
+        "military": false,
+        "sources": [
+          {
+            "name": "Simple Flying",
+            "url": "https://simpleflying.com/southwest-air-china-13th-international-airline-partner/"
+          },
+          {
+            "name": "Southwest Airlines",
+            "url": "https://www.southwest.com/airline-partners/?clk=HC_Booking_P2057_Southwest"
+          },
+          {
+            "name": "AirlineGeeks",
+            "url": "https://airlinegeeks.com/2026/12/22/southwest-partners-with-air-china/"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-southwest-air-china-interline-20261222",
+        "article_copy_digest": "37b4dd47c3bfded0f780102c0247a1081fca13b7306c956c8f89e4dc7569586b",
+        "keyword_zh": "西南航空與中國國際航空展開聯",
+        "keyword_en": "Southwest and Air China launch"
+      },
+      {
+        "event_id": "ev-ac17a4e239dc54cf",
+        "item_type": "new",
+        "previous_event_id": null,
+        "category": "taiwan_aviation",
+        "headline": "二二八連假澎金馬航線12月28日9時開放訂位　民航局規劃近8萬座",
+        "summary": "民航局規劃2027年二二八連假前後五天提供1,038架次、79,638個座位，尖峰方向部分日期的機票限當日當班使用。",
+        "headline_en": "Taiwan opens February 28 holiday island flight bookings on December 28",
+        "summary_en": "Taiwan’s Civil Aviation Administration plans 79,638 seats on 1,038 flights serving Penghu, Kinmen and Matsu across the five-day travel period.",
+        "event_time": null,
+        "source_published_at": "2026-12-23T00:00:00+00:00",
+        "source_updated_at": null,
+        "location": "Taiwan",
+        "entities": [
+          "Taiwan Civil Aviation Administration",
+          "Taiwan",
+          "Penghu",
+          "Kinmen",
+          "Matsu"
+        ],
+        "severity": "routine",
+        "taiwan_priority": true,
+        "military": false,
+        "sources": [
+          {
+            "name": "交通部民用航空局",
+            "url": "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&lang=1&ngid=1&nid=2615&sed=2026%2F12%2F23&ssd=2025%2F12%2F23&title="
+          },
+          {
+            "name": "中央社",
+            "url": "https://www.cna.com.tw/news/ahel/202612230106.aspx"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-taiwan-caa-228-island-flights-bookings-20261223",
+        "article_copy_digest": "a690d5cdc46cc8deb8d4cd9d8bb422be44da762f233015ff9ec65421a919a315",
+        "keyword_zh": "二二八連假澎金馬航線12月28日",
+        "keyword_en": "Taiwan opens February 28 holiday"
+      },
+      {
+        "event_id": "ev-d504b2d4370babd9",
+        "item_type": "new",
+        "previous_event_id": null,
+        "category": "taiwan_aviation",
+        "headline": "華信航空捐贈150個空服員用包　送給松山機場周邊五校學生",
+        "summary": "華信航空將服裝專案結束後仍可使用的空服員用包轉作捐贈，空服員另準備了耶誕禮物和手寫明信片。",
+        "headline_en": "Mandarin Airlines donates 150 crew bags to students near Taipei Songshan Airport (TSA)",
+        "summary_en": "The airline put bags from a completed cabin crew uniform project back into use and added holiday gifts and handwritten postcards for students at five schools.",
+        "event_time": null,
+        "source_published_at": "2026-12-23T09:04:00+00:00",
+        "source_updated_at": null,
+        "location": "Taipei",
+        "entities": [
+          "Mandarin Airlines",
+          "TSA",
+          "Taipei",
+          "Taiwan"
+        ],
+        "severity": "routine",
+        "taiwan_priority": true,
+        "military": false,
+        "sources": [
+          {
+            "name": "中央社",
+            "url": "https://www.cna.com.tw/news/ahel/202612230239.aspx"
+          },
+          {
+            "name": "華信航空",
+            "url": "https://www.mandarin-airlines.com/Content/%E8%8F%AF%E4%BF%A1%E8%88%AA%E7%A9%BA%E8%81%96%E8%AA%95%E5%82%B3%E6%84%9B%E5%BF%83%20%E6%B4%BB%E5%8A%9B%E5%86%8D%E5%87%BA%E7%99%BC%20%20%E6%8D%90%E8%B4%88%E6%9D%BE%E5%B1%B1%E6%A9%9F%E5%A0%B4%E9%84%B0%E8%BF%91%E4%BA%94%E6%A0%A1%20150%E5%80%8B%E7%A9%BA%E6%9C%8D%E5%93%A1%E6%B4%BB%E5%8A%9B%E5%8C%85-2026120004-52"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-mandarin-airlines-songshan-school-bag-donation-20261223",
+        "article_copy_digest": "d6619a4c18ad1724b8a7d7f07573b096687acd57455b45096e4ae55251d07380",
+        "keyword_zh": "華信航空捐贈150個空服員用包",
+        "keyword_en": "Mandarin Airlines donates 150 crew"
+      }
+    ],
+    "international_aviation": [
+      {
+        "event_id": "ev-bfa72bd5797082bd",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-bfa72bd5797082bd",
+        "category": "aviation_industry",
+        "headline": "阿聯酋航空調整2027年首季部分A380班次",
+        "summary": "首季部分杜拜航線改派波音777-300ER，部分航線的每日A380班次將由兩班減至一班。",
+        "headline_en": "Emirates schedules 777s in place of some A380 flights in early 2027",
+        "summary_en": "The planned changes reduce A380 frequencies on some Dubai routes without canceling those services.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T15:01:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "Emirates",
+          "A380"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "AeroRoutes — December 10 Emirates schedule filing",
+            "url": "https://www.aeroroutes.com/eng/261210-ek1q27388"
+          },
+          {
+            "name": "Simple Flying — Emirates Halves A380 Flights On 5 Global Routes: What’s Rep…",
+            "url": "https://simpleflying.com/emirates-halves-a380-flights-on-5-global-routes-whats-replacing-them/"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261222-1547-emirates-temporarily-halves-a380-flights",
+        "article_copy_digest": "9a214bb5e688f4f8c2b8e3f5d6342a14c341046a87e0cb3ad663fb881a62b66c",
+        "keyword_zh": "阿聯酋航空調整2027年首季部分",
+        "keyword_en": "Emirates schedules 777s in place of"
+      },
+      {
+        "event_id": "ev-45c06173189b322e",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-45c06173189b322e",
+        "category": "aviation_industry",
+        "headline": "Eve 電動垂直起降原型機首次完成完整轉換飛行",
+        "summary": "Eve 在巴西完成工程原型機的完整轉換測試，預計2027年開始組裝後續取證用原型機。",
+        "headline_en": "Eve eVTOL prototype completes its first full transition flight",
+        "summary_en": "Eve completed its full-transition test series in Brazil and plans to begin assembling certification test aircraft in 2027.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T15:01:00+00:00",
+        "source_updated_at": null,
+        "location": "Gavião Peixoto, in the interior of Sao Paulo state, Brazil",
+        "entities": [
+          "Eve Air Mobility",
+          "Embraer",
+          "eVTOL prototype",
+          "Gavião Peixoto, in the interior of Sao Paulo state, Brazil",
+          "December 22, 2026"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Eve Air Mobility — full transition announcement",
+            "url": "https://www.prnewswire.com/news-releases/eve-air-mobility-completes-full-evtol-transition-to-wing-borne-flight-302973633.html"
+          },
+          {
+            "name": "AeroTime — Eve Air Mobility completes successful first eVTOL full tran…",
+            "url": "https://www.aerotime.aero/articles/eve-air-mobility-completes-successful-first-evtol-full-transition-flight"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261222-1547-eve-air-mobility-completes-first-evtol-f",
+        "article_copy_digest": "733798bbf306011bf9c32128cd1d7e7e64fee60ae61626cb8cfe08e0d7c375f1",
+        "keyword_zh": "Eve電動垂直起降原型機首次完",
+        "keyword_en": "Eve eVTOL prototype completes its"
+      },
+      {
+        "event_id": "ev-b3360fe58c72d04d",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-b3360fe58c72d04d",
+        "category": "aviation_industry",
+        "headline": "西南航空也曾飛過波音727　波音717則由子公司營運",
+        "summary": "西南航空官方史料證實曾短期使用波音727；達美公告顯示，717由西南航空子公司 AirTran 執飛。",
+        "headline_en": "Southwest briefly flew Boeing 727s; its subsidiary operated the 717s",
+        "summary_en": "Southwest’s company history confirms its Boeing 727 operation. Delta’s agreement identifies AirTran as the operator of the 717s.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T16:00:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "Southwest Airlines",
+          "Boeing 737"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Southwest History — Aircraft FAQ",
+            "url": "https://history.southwest.com/faqs/"
+          },
+          {
+            "name": "Delta Air Lines — Boeing 717 fleet agreement",
+            "url": "https://ir.delta.com/news/news-details/2012/Delta-to-Add-Boeing-717-Fleet-in-2013-Replacing-Small-Jets/default.aspx"
+          },
+          {
+            "name": "Simple Flying — The Boeing 737 Isn't The Only Plane Southwest Airlines Has…",
+            "url": "https://simpleflying.com/boeing-737-isnt-only-plane-southwest-airlines-flown-55-year-history/"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261222-2246-southwest-airlines-has-flown-aircraft-be",
+        "article_copy_digest": "c4bdc953e0d3d2b5a2909c1392154d527f4cb0736030a9349d0fe56b105e2122",
+        "keyword_zh": "西南航空也曾飛過波音727波音",
+        "keyword_en": "Southwest briefly flew Boeing 727s"
+      },
+      {
+        "event_id": "ev-ed4b72f2420cd92e",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-ed4b72f2420cd92e",
+        "category": "aviation_industry",
+        "headline": "美國上訴法院撤銷華盛頓雷根機場時段分配　交運輸部重審",
+        "summary": "美國上訴法院撤銷2024年時段豁免分配命令，未指定由哪家航空公司取得時段。",
+        "headline_en": "US appeals court vacates Reagan National slot award and remands to DOT",
+        "summary_en": "The court set aside the 2024 slot-exemption order without awarding the slots to another airline.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T18:29:00+00:00",
+        "source_updated_at": null,
+        "location": "Washington DC",
+        "entities": [
+          "US",
+          "Alaska Airlines",
+          "Washington DC",
+          "2024"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "U.S. Court of Appeals for the D.C. Circuit — Frontier Airlines, Inc. v. DOT, No. 25-1002",
+            "url": "https://media.cadc.uscourts.gov/opinions/docs/2026/12/25-1002-2209656.pdf"
+          },
+          {
+            "name": "U.S. DOT — Slots and Exemptions",
+            "url": "https://www.transportation.gov/policy/aviation-policy/competition-data-analysis/slots-exemptions"
+          },
+          {
+            "name": "Reuters — Court orders US to reconsider 2024 Washington DC flight awa…",
+            "url": "https://www.reuters.com/legal/litigation/court-orders-us-reconsider-2024-washington-dc-flight-award-alaska-airlines-2026-12-22/"
+          }
+        ],
+        "risk_flags": [
+          "regulatory_action"
+        ],
+        "article_id": "a-20261222-2016-court-orders-us-to-reconsider-2024-washi",
+        "article_copy_digest": "27035952ac52b55e274be21648e0d6e9c3319a5a83a7df3201f9ebb074c7b519",
+        "keyword_zh": "美國上訴法院撤銷華盛頓雷根機",
+        "keyword_en": "US appeals court vacates Reagan"
+      },
+      {
+        "event_id": "ev-d771ea753aa63102",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-d771ea753aa63102",
+        "category": "aviation_industry",
+        "headline": "達美航空調整波音757-200班表　部分航線換機、部分未列入2027年排程",
+        "summary": "媒體盤點29條航線不再排定757-200；達美仍計畫以該機型執飛波士頓至冰島的新航線。",
+        "headline_en": "Delta’s 757-200 schedule changes on 29 routes, but the type remains in service",
+        "summary_en": "A schedule analysis identifies 29 routes losing 757-200 service; Delta still plans to use the type on its new Boston–Iceland route.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T19:05:00+00:00",
+        "source_updated_at": null,
+        "location": "Detroit",
+        "entities": [
+          "Delta",
+          "Boeing 757",
+          "Detroit",
+          "Iceland",
+          "Atlanta",
+          "Seattle",
+          "2026",
+          "2027"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Simple Flying — Seen In 2026, Gone In 2027: Delta Boeing 757 Removed From 2…",
+            "url": "https://simpleflying.com/seen-in-2026-gone-in-2027-delta-boeing-757-removed-from-29-routes/"
+          },
+          {
+            "name": "Delta News Hub — Delta announces new route to Iceland",
+            "url": "https://news.delta.com/no-one-better-connects-boston-world-delta-announces-new-route-iceland"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261222-2134-delta-to-remove-boeing-757-from-29-route",
+        "article_copy_digest": "cd1f857c17094499a2accec7d12f6b2a1df628015d8351ac2d103182e06d7821",
+        "keyword_zh": "達美航空調整波音757-200班表",
+        "keyword_en": "Delta s 757-200 schedule changes on"
+      },
+      {
+        "event_id": "ev-79759c114ecdf20f",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-79759c114ecdf20f",
+        "category": "aviation_industry",
+        "headline": "FAA擬1月與航空公司協調　因應聖地牙哥2027年夏季班表超出容量",
+        "summary": "監管機關警告航空公司擬增加的班次可能超出機場容量；尚未宣布最終削減規模。",
+        "headline_en": "FAA to meet airlines over San Diego’s summer 2027 schedule",
+        "summary_en": "The FAA says proposed growth would exceed airport capacity; no final cuts or allocations have been announced.",
+        "event_time": null,
+        "source_published_at": "2026-12-22T23:09:00+00:00",
+        "source_updated_at": null,
+        "location": "Southern California",
+        "entities": [
+          "FAA",
+          "San Diego Airport",
+          "Southern California",
+          "Summer 2027"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Reuters — FAA to convene January meeting",
+            "url": "https://www.aol.com/articles/faa-convene-meeting-cut-flights-152934000.html"
+          },
+          {
+            "name": "Simple Flying — FAA Moves To Force Flight Cuts At San Diego Airport Ahead O…",
+            "url": "https://simpleflying.com/faa-flight-cuts-san-diego-airport-summer-2027/"
+          }
+        ],
+        "risk_flags": [
+          "unconfirmed_or_developing"
+        ],
+        "article_id": "a-20261222-2346-faa-proposes-flight-cuts-at-san-diego-ai",
+        "article_copy_digest": "7ce2772c40ee5ec4e917575901130a65314bc823268e5ca9b709629f1fd7eddb",
+        "keyword_zh": "FAA擬1月與航空公司協調因應聖",
+        "keyword_en": "FAA to meet airlines over San Diego"
+      }
+    ]
+  },
+  "coverage_notes": {
+    "taiwan_military": {
+      "zh": "本期 24 小時資料窗口內，已查核來源未收錄國軍航空器事故、迫降或人員傷亡通報。",
+      "en": "No ROC military-aircraft accident, forced landing or casualty report was found in the checked sources during this 24-hour window.",
+      "sources": [
+        {
+          "name": "中央社 CNA",
+          "url": "https://www.cna.com.tw"
+        },
+        {
+          "name": "國防部・軍聞社",
+          "url": "https://www.mnd.gov.tw"
+        }
+      ]
+    }
+  },
+  "checked_sources": [
+    {
+      "name": "FAA",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.faa.gov"
+    },
+    {
+      "name": "STARLUX Airlines",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://latestnews.starlux-airlines.com"
+    },
+    {
+      "name": "American Airlines",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://news.aa.com"
+    },
+    {
+      "name": "BFU Germany",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.bfu-web.de"
+    },
+    {
+      "name": "NTSB",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.ntsb.gov"
+    },
+    {
+      "name": "ICAO",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.icao.int"
+    },
+    {
+      "name": "IATA",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.iata.org"
+    },
+    {
+      "name": "EASA",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.easa.europa.eu"
+    },
+    {
+      "name": "Eurocontrol",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.eurocontrol.int"
+    },
+    {
+      "name": "Reuters",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.reuters.com"
+    },
+    {
+      "name": "The Aviation Herald",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://avherald.com"
+    },
+    {
+      "name": "Aerospace Global News",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://aerospaceglobalnews.com/"
+    },
+    {
+      "name": "CAA Taiwan",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.caa.gov.tw"
+    },
+    {
+      "name": "長榮航空 EVA Air",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.evaair.com/zh-tw/about-eva-air/news/"
+    },
+    {
+      "name": "海南航空官方資訊",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.hnair.com"
+    },
+    {
+      "name": "日本突發飛安新聞索引",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": null
+    },
+    {
+      "name": "亞洲航空機隊新聞索引",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": null
+    },
+    {
+      "name": "Simple Flying",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://simpleflying.com"
+    },
+    {
+      "name": "AeroTime",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.aerotime.aero"
+    },
+    {
+      "name": "中央社 CNA",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.cna.com.tw"
+    },
+    {
+      "name": "中央社 CNA 產經證券",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.cna.com.tw/list/aie.aspx"
+    },
+    {
+      "name": "中央社 CNA 國籍航空",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.cna.com.tw"
+    },
+    {
+      "name": "國防部・軍聞社",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.mnd.gov.tw"
+    },
+    {
+      "name": "Airbus",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.airbus.com/en/newsroom"
+    },
+    {
+      "name": "Boeing",
+      "ok": true,
+      "last_fetch_utc": "2026-12-23T14:45Z",
+      "url": "https://www.boeing.com/"
+    }
+  ],
+  "warnings": [
+    "3 item(s) dropped by BRIEFING_MAX_ITEMS/_PER_SECTION caps",
+    "AI 搜尋補充暫時不穩定；本期仍依已查證新聞與來源查核結果彙整，系統將於下一期自動重試",
+    "briefing writer fallback: ProviderBudgetError"
+  ],
+  "generation_mode": "deterministic",
+  "generation_model": null,
+  "grounded_beta": {
+    "used": false,
+    "items": 0
+  }
+}
