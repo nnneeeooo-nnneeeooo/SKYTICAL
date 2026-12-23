@@ -21177,6 +21177,20 @@
       ],
       "checked_utc": "2026-12-23T18:25:48.837272+00:00",
       "next_retry_utc": "2026-12-24T00:25:48.837272+00:00"
+    },
+    "a-20261223-1846-us-air-force-pours-20-acres-of-concrete": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "source-candidate:headline-organization-unverified",
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-23T19:15:28.005045+00:00",
+      "next_retry_utc": "2026-12-23T20:15:28.005045+00:00"
     }
   },
   "sources": {
@@ -26802,6 +26816,12 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-24T00:25:48.837272+00:00"
+    },
+    "https://www.aerotime.aero/articles/qatar-airways-cargo-unveils-new-boeing-777-freighter-in-special-aerospace-livery": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-24T01:15:28.005045+00:00"
     }
   }
 }
