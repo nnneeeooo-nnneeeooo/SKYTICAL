@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T19:52Z",
       "untilUtc": "2026-12-23T20:42Z",
+      "checkedUtc": "2026-12-23T19:52Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -120,26 +120,26 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T18:36Z",
-      "checkedUtc": "2026-12-23T17:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-24T02:22Z",
+      "checkedUtc": "2026-12-23T20:22Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T18:36Z",
-      "checkedUtc": "2026-12-23T17:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "untilUtc": "2026-12-24T02:22Z",
+      "checkedUtc": "2026-12-23T20:22Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T18:36Z",
-      "checkedUtc": "2026-12-23T17:46Z",
+      "checkedUtc": "2026-12-23T20:22Z",
+      "untilUtc": "2026-12-23T21:12Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -363,10 +363,10 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T17:39Z",
-      "checkedUtc": "2026-12-23T16:49Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503",
+      "untilUtc": "2026-12-23T21:12Z",
+      "checkedUtc": "2026-12-23T20:22Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 4,
       "schemaMode": null
     }
