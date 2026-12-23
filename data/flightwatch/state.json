@@ -2,18 +2,6 @@
   "tracks": {
     "7585a2@RCTP": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.152,
-        "lon": 121.535,
-        "alt_baro": 12625,
-        "ground_speed": 260.9,
-        "vertical_rate": 2816.0,
-        "distance_km": 31.49,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 24.741,
@@ -27,18 +15,6 @@
       }
     ],
     "7585a2@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.152,
-        "lon": 121.535,
-        "alt_baro": 12625,
-        "ground_speed": 260.9,
-        "vertical_rate": 2816.0,
-        "distance_km": 9.34,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -54,14 +30,14 @@
     ],
     "89914e@RCNN": [
       {
-        "ts": "2026-12-23T02:25:16Z",
+        "ts": "2026-12-23T03:30:14Z",
         "provider": "airplanes_live",
-        "lat": 22.581,
-        "lon": 120.23,
-        "alt_baro": 1725,
-        "ground_speed": 124.0,
-        "vertical_rate": -640.0,
-        "distance_km": 41.18,
+        "lat": 22.67,
+        "lon": 120.16,
+        "alt_baro": 8850,
+        "ground_speed": 208.9,
+        "vertical_rate": 1152.0,
+        "distance_km": 31.51,
         "quality": "good",
         "low_confidence": false
       }
@@ -312,20 +288,6 @@
         "low_confidence": false
       }
     ],
-    "89906b@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.967,
-        "lon": 120.926,
-        "alt_baro": 13225,
-        "ground_speed": 315.8,
-        "vertical_rate": 1088.0,
-        "distance_km": 33.23,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "8990dc@RCTP": [
       {
         "ts": "2026-12-23T02:30:15Z",
@@ -482,6 +444,18 @@
         "distance_km": 0.9,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.069,
+        "lon": 121.228,
+        "alt_baro": "ground",
+        "ground_speed": 16.5,
+        "vertical_rate": null,
+        "distance_km": 1.04,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "899130@RCNN": [
@@ -508,6 +482,18 @@
         "distance_km": 16.5,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.21,
+        "lon": 119.876,
+        "alt_baro": 13000,
+        "ground_speed": 258.0,
+        "vertical_rate": 0.0,
+        "distance_km": 44.42,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "71c596@RCSS": [
@@ -532,6 +518,18 @@
         "ground_speed": 0.0,
         "vertical_rate": null,
         "distance_km": 31.35,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.069,
+        "lon": 121.228,
+        "alt_baro": "ground",
+        "ground_speed": 16.5,
+        "vertical_rate": null,
+        "distance_km": 32.68,
         "quality": "good",
         "low_confidence": false
       }
@@ -574,47 +572,7 @@
         "low_confidence": false
       }
     ],
-    "899029@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.059,
-        "lon": 121.198,
-        "alt_baro": 300,
-        "ground_speed": 140.4,
-        "vertical_rate": -704.0,
-        "distance_km": 4.11,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "899029@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.059,
-        "lon": 121.198,
-        "alt_baro": 300,
-        "ground_speed": 140.4,
-        "vertical_rate": -704.0,
-        "distance_km": 35.75,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "89914e@RCKH": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 22.581,
-        "lon": 120.23,
-        "alt_baro": 1725,
-        "ground_speed": 124.0,
-        "vertical_rate": -640.0,
-        "distance_km": 12.26,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T03:25:12Z",
         "provider": "airplanes_live",
@@ -626,35 +584,21 @@
         "distance_km": 10.1,
         "quality": "good",
         "low_confidence": false
-      }
-    ],
-    "899142@RCMQ": [
+      },
       {
-        "ts": "2026-12-23T02:25:16Z",
+        "ts": "2026-12-23T03:30:14Z",
         "provider": "airplanes_live",
-        "lat": 24.147,
-        "lon": 120.387,
-        "alt_baro": 12900,
-        "ground_speed": 255.5,
-        "vertical_rate": -384.0,
-        "distance_km": 27.07,
+        "lat": 22.67,
+        "lon": 120.16,
+        "alt_baro": 8850,
+        "ground_speed": 208.9,
+        "vertical_rate": 1152.0,
+        "distance_km": 22.02,
         "quality": "good",
         "low_confidence": false
       }
     ],
     "8991a9@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.009,
-        "lon": 121.313,
-        "alt_baro": 3775,
-        "ground_speed": 168.0,
-        "vertical_rate": 64.0,
-        "distance_km": 11.11,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -670,18 +614,6 @@
     ],
     "8991a9@RCSS": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.009,
-        "lon": 121.313,
-        "alt_baro": 3775,
-        "ground_speed": 168.0,
-        "vertical_rate": 64.0,
-        "distance_km": 25.06,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 25.075,
@@ -694,103 +626,7 @@
         "low_confidence": false
       }
     ],
-    "8990e2@RCQC": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.455,
-        "lon": 119.394,
-        "alt_baro": 34000,
-        "ground_speed": 444.5,
-        "vertical_rate": 0.0,
-        "distance_km": 27.01,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7892a0@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.506,
-        "lon": 120.599,
-        "alt_baro": 10400,
-        "ground_speed": 346.5,
-        "vertical_rate": -1792.0,
-        "distance_km": 26.92,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "789254@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.988,
-        "lon": 121.108,
-        "alt_baro": 2325,
-        "ground_speed": 183.5,
-        "vertical_rate": -832.0,
-        "distance_km": 16.06,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "89911f@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.968,
-        "lon": 121.631,
-        "alt_baro": 26825,
-        "ground_speed": 454.1,
-        "vertical_rate": 1216.0,
-        "distance_km": 41.97,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "71c586@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.848,
-        "lon": 121.097,
-        "alt_baro": 34000,
-        "ground_speed": 415.6,
-        "vertical_rate": 0.0,
-        "distance_km": 29.0,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "71c586@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.848,
-        "lon": 121.097,
-        "alt_baro": 34000,
-        "ground_speed": 415.6,
-        "vertical_rate": 0.0,
-        "distance_km": 52.11,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "8990bb@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.822,
-        "lon": 121.423,
-        "alt_baro": 17725,
-        "ground_speed": 347.6,
-        "vertical_rate": -960.0,
-        "distance_km": 34.36,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -804,159 +640,7 @@
         "low_confidence": false
       }
     ],
-    "8990bb@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.822,
-        "lon": 121.423,
-        "alt_baro": 17725,
-        "ground_speed": 347.6,
-        "vertical_rate": -960.0,
-        "distance_km": 30.48,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "8990e2@RCCM": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.455,
-        "lon": 119.394,
-        "alt_baro": 34000,
-        "ground_speed": 444.5,
-        "vertical_rate": 0.0,
-        "distance_km": 26.96,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "8990e2@RCWA": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.455,
-        "lon": 119.394,
-        "alt_baro": 34000,
-        "ground_speed": 444.5,
-        "vertical_rate": 0.0,
-        "distance_km": 14.73,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "78929c@RCQC": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.205,
-        "lon": 119.64,
-        "alt_baro": 39000,
-        "ground_speed": 516.9,
-        "vertical_rate": 0.0,
-        "distance_km": 40.46,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "78929c@RCCM": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.205,
-        "lon": 119.64,
-        "alt_baro": 39000,
-        "ground_speed": 516.9,
-        "vertical_rate": 0.0,
-        "distance_km": 22.71,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "78929c@RCWA": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.205,
-        "lon": 119.64,
-        "alt_baro": 39000,
-        "ground_speed": 516.9,
-        "vertical_rate": 0.0,
-        "distance_km": 22.85,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7810ea@RCFG": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 26.27,
-        "lon": 119.819,
-        "alt_baro": 24600,
-        "ground_speed": null,
-        "vertical_rate": null,
-        "distance_km": 18.52,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7810ea@RCMT": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 26.27,
-        "lon": 119.819,
-        "alt_baro": 24600,
-        "ground_speed": null,
-        "vertical_rate": null,
-        "distance_km": 19.07,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7892b0@RCKU": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.431,
-        "lon": 119.993,
-        "alt_baro": 36975,
-        "ground_speed": 477.4,
-        "vertical_rate": 0.0,
-        "distance_km": 40.94,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7892b0@RCQC": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.431,
-        "lon": 119.993,
-        "alt_baro": 36975,
-        "ground_speed": 477.4,
-        "vertical_rate": 0.0,
-        "distance_km": 40.28,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "8990f2@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.179,
-        "lon": 120.293,
-        "alt_baro": 8775,
-        "ground_speed": 252.5,
-        "vertical_rate": 64.0,
-        "distance_km": 34.55,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -984,18 +668,6 @@
     ],
     "76bd47@RCMQ": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.048,
-        "lon": 120.393,
-        "alt_baro": 20350,
-        "ground_speed": 391.2,
-        "vertical_rate": -2144.0,
-        "distance_km": 33.4,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 24.561,
@@ -1009,18 +681,6 @@
       }
     ],
     "780a35@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.88,
-        "lon": 120.459,
-        "alt_baro": 33000,
-        "ground_speed": 518.4,
-        "vertical_rate": 0.0,
-        "distance_km": 45.8,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -1036,18 +696,6 @@
     ],
     "789293@RCMQ": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.268,
-        "lon": 120.521,
-        "alt_baro": 7675,
-        "ground_speed": 263.2,
-        "vertical_rate": 2752.0,
-        "distance_km": 10.08,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 24.069,
@@ -1062,18 +710,6 @@
     ],
     "789270@RCMQ": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.979,
-        "lon": 120.562,
-        "alt_baro": 35000,
-        "ground_speed": 490.1,
-        "vertical_rate": 0.0,
-        "distance_km": 32.33,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 24.46,
@@ -1086,33 +722,7 @@
         "low_confidence": false
       }
     ],
-    "888141@RCKW": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 21.871,
-        "lon": 120.611,
-        "alt_baro": 33975,
-        "ground_speed": 443.8,
-        "vertical_rate": 0.0,
-        "distance_km": 22.59,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "71c752@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.494,
-        "lon": 120.652,
-        "alt_baro": 36000,
-        "ground_speed": 424.4,
-        "vertical_rate": 0.0,
-        "distance_km": 25.67,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -1126,47 +736,7 @@
         "low_confidence": false
       }
     ],
-    "76cc72@RCKW": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 22.015,
-        "lon": 120.735,
-        "alt_baro": 36000,
-        "ground_speed": 479.5,
-        "vertical_rate": 32.0,
-        "distance_km": 2.99,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "78927c@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.262,
-        "lon": 120.862,
-        "alt_baro": 39000,
-        "ground_speed": 500.7,
-        "vertical_rate": 0.0,
-        "distance_km": 24.48,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "89904f@RCMQ": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.328,
-        "lon": 121.095,
-        "alt_baro": 20550,
-        "ground_speed": 400.4,
-        "vertical_rate": 960.0,
-        "distance_km": 48.56,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -1180,47 +750,7 @@
         "low_confidence": false
       }
     ],
-    "8881b0@RCFN": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 22.675,
-        "lon": 121.102,
-        "alt_baro": 32025,
-        "ground_speed": 464.9,
-        "vertical_rate": 0.0,
-        "distance_km": 8.87,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "789254@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.988,
-        "lon": 121.108,
-        "alt_baro": 2325,
-        "ground_speed": 183.5,
-        "vertical_rate": -832.0,
-        "distance_km": 45.7,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "7892a2@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.861,
-        "lon": 121.217,
-        "alt_baro": 35000,
-        "ground_speed": 473.4,
-        "vertical_rate": 0.0,
-        "distance_km": 24.2,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -1236,18 +766,6 @@
     ],
     "7892a2@RCSS": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.861,
-        "lon": 121.217,
-        "alt_baro": 35000,
-        "ground_speed": 473.4,
-        "vertical_rate": 0.0,
-        "distance_km": 41.04,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 25.335,
@@ -1261,18 +779,6 @@
       }
     ],
     "899053@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.064,
-        "lon": 121.225,
-        "alt_baro": "ground",
-        "ground_speed": 7.2,
-        "vertical_rate": null,
-        "distance_km": 1.72,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:40:17Z",
         "provider": "airplanes_live",
@@ -1300,18 +806,6 @@
     ],
     "899053@RCSS": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.064,
-        "lon": 121.225,
-        "alt_baro": "ground",
-        "ground_speed": 7.2,
-        "vertical_rate": null,
-        "distance_km": 33.04,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:40:17Z",
         "provider": "airplanes_live",
         "lat": 25.272,
@@ -1326,18 +820,6 @@
     ],
     "899122@RCTP": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.183,
-        "lon": 121.228,
-        "alt_baro": 5225,
-        "ground_speed": 322.0,
-        "vertical_rate": 896.0,
-        "distance_km": 11.68,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 24.928,
@@ -1350,33 +832,7 @@
         "low_confidence": false
       }
     ],
-    "899122@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.183,
-        "lon": 121.228,
-        "alt_baro": 5225,
-        "ground_speed": 322.0,
-        "vertical_rate": 896.0,
-        "distance_km": 35.04,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
     "78016e@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.582,
-        "lon": 121.255,
-        "alt_baro": 35000,
-        "ground_speed": 527.6,
-        "vertical_rate": -32.0,
-        "distance_km": 55.16,
-        "quality": "good",
-        "low_confidence": false
-      },
       {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
@@ -1392,18 +848,6 @@
     ],
     "8990dd@RCTP": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.126,
-        "lon": 121.284,
-        "alt_baro": 2475,
-        "ground_speed": 194.5,
-        "vertical_rate": 1856.0,
-        "distance_km": 7.51,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 25.113,
@@ -1418,18 +862,6 @@
     ],
     "8990dd@RCSS": [
       {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.126,
-        "lon": 121.284,
-        "alt_baro": 2475,
-        "ground_speed": 194.5,
-        "vertical_rate": 1856.0,
-        "distance_km": 27.74,
-        "quality": "good",
-        "low_confidence": false
-      },
-      {
         "ts": "2026-12-23T02:30:15Z",
         "provider": "airplanes_live",
         "lat": 25.113,
@@ -1438,90 +870,6 @@
         "ground_speed": 323.1,
         "vertical_rate": 640.0,
         "distance_km": 5.14,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7892af@RCTP": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.796,
-        "lon": 121.552,
-        "alt_baro": 37000,
-        "ground_speed": 492.7,
-        "vertical_rate": -64.0,
-        "distance_km": 44.86,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "7892af@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.796,
-        "lon": 121.552,
-        "alt_baro": 37000,
-        "ground_speed": 492.7,
-        "vertical_rate": -64.0,
-        "distance_km": 30.35,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "89911f@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.968,
-        "lon": 121.631,
-        "alt_baro": 26825,
-        "ground_speed": 454.1,
-        "vertical_rate": 1216.0,
-        "distance_km": 13.8,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "8881ac@RCYU": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 23.697,
-        "lon": 121.731,
-        "alt_baro": 33975,
-        "ground_speed": 443.9,
-        "vertical_rate": 0.0,
-        "distance_km": 37.99,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "a603b0@RCYU": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 24.002,
-        "lon": 121.914,
-        "alt_baro": 37000,
-        "ground_speed": 492.6,
-        "vertical_rate": 0.0,
-        "distance_km": 30.17,
-        "quality": "good",
-        "low_confidence": false
-      }
-    ],
-    "71bf01@RCSS": [
-      {
-        "ts": "2026-12-23T02:25:16Z",
-        "provider": "airplanes_live",
-        "lat": 25.028,
-        "lon": 122.055,
-        "alt_baro": 38000,
-        "ground_speed": 500.3,
-        "vertical_rate": 64.0,
-        "distance_km": 50.79,
         "quality": "good",
         "low_confidence": false
       }
@@ -8206,6 +7554,18 @@
         "distance_km": 13.04,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 22.574,
+        "lon": 120.341,
+        "alt_baro": "ground",
+        "ground_speed": 10.2,
+        "vertical_rate": null,
+        "distance_km": 44.06,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "4d20c9@RCKU": [
@@ -8380,6 +7740,18 @@
         "distance_km": 33.18,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.686,
+        "lon": 121.826,
+        "alt_baro": 19250,
+        "ground_speed": 403.8,
+        "vertical_rate": 1792.0,
+        "distance_km": 74.01,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "758404@RCSS": [
@@ -8416,6 +7788,18 @@
         "ground_speed": 315.7,
         "vertical_rate": 960.0,
         "distance_km": 6.13,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.686,
+        "lon": 121.826,
+        "alt_baro": 19250,
+        "ground_speed": 403.8,
+        "vertical_rate": 1792.0,
+        "distance_km": 50.77,
         "quality": "good",
         "low_confidence": false
       }
@@ -8902,6 +8286,18 @@
         "ground_speed": 233.1,
         "vertical_rate": -768.0,
         "distance_km": 39.36,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 22.574,
+        "lon": 120.341,
+        "alt_baro": "ground",
+        "ground_speed": 10.2,
+        "vertical_rate": null,
+        "distance_km": 0.98,
         "quality": "good",
         "low_confidence": false
       }
@@ -9438,6 +8834,18 @@
         "distance_km": 8.86,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.564,
+        "lon": 121.586,
+        "alt_baro": 26800,
+        "ground_speed": 450.9,
+        "vertical_rate": 1216.0,
+        "distance_km": 64.69,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "71ba18@RCMQ": [
@@ -9650,6 +9058,18 @@
         "distance_km": 25.04,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.897,
+        "lon": 121.313,
+        "alt_baro": 4300,
+        "ground_speed": 186.0,
+        "vertical_rate": -512.0,
+        "distance_km": 21.68,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "8990ad@RCSS": [
@@ -9674,6 +9094,18 @@
         "ground_speed": 194.0,
         "vertical_rate": 0.0,
         "distance_km": 8.58,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.897,
+        "lon": 121.313,
+        "alt_baro": 4300,
+        "ground_speed": 186.0,
+        "vertical_rate": -512.0,
+        "distance_km": 30.87,
         "quality": "good",
         "low_confidence": false
       }
@@ -9882,6 +9314,18 @@
         "distance_km": 43.84,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.465,
+        "lon": 119.411,
+        "alt_baro": 38000,
+        "ground_speed": 426.4,
+        "vertical_rate": 0.0,
+        "distance_km": 24.91,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "89914d@RCFG": [
@@ -9924,6 +9368,18 @@
         "distance_km": 41.47,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.564,
+        "lon": 120.594,
+        "alt_baro": 9925,
+        "ground_speed": 362.3,
+        "vertical_rate": -1600.0,
+        "distance_km": 33.43,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "86dd08@RCMQ": [
@@ -9936,6 +9392,18 @@
         "ground_speed": 529.8,
         "vertical_rate": 32.0,
         "distance_km": 43.74,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.423,
+        "lon": 121.038,
+        "alt_baro": 41000,
+        "ground_speed": 532.7,
+        "vertical_rate": 0.0,
+        "distance_km": 45.75,
         "quality": "good",
         "low_confidence": false
       }
@@ -9994,6 +9462,18 @@
         "distance_km": 48.77,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.252,
+        "lon": 120.377,
+        "alt_baro": 38000,
+        "ground_speed": 420.8,
+        "vertical_rate": 0.0,
+        "distance_km": 24.79,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "750572@RCKW": [
@@ -10020,6 +9500,18 @@
         "ground_speed": 403.5,
         "vertical_rate": 1216.0,
         "distance_km": 40.67,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.564,
+        "lon": 121.586,
+        "alt_baro": 26800,
+        "ground_speed": 450.9,
+        "vertical_rate": 1216.0,
+        "distance_km": 55.12,
         "quality": "good",
         "low_confidence": false
       }
@@ -10050,6 +9542,18 @@
         "distance_km": 35.49,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.845,
+        "lon": 121.328,
+        "alt_baro": 7800,
+        "ground_speed": 199.5,
+        "vertical_rate": 0.0,
+        "distance_km": 27.58,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "8990f1@RCSS": [
@@ -10062,6 +9566,18 @@
         "ground_speed": 172.2,
         "vertical_rate": 1088.0,
         "distance_km": 9.64,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.845,
+        "lon": 121.328,
+        "alt_baro": 7800,
+        "ground_speed": 199.5,
+        "vertical_rate": 0.0,
+        "distance_km": 33.7,
         "quality": "good",
         "low_confidence": false
       }
@@ -10148,6 +9664,18 @@
         "distance_km": 60.06,
         "quality": "good",
         "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.966,
+        "lon": 121.266,
+        "alt_baro": 31975,
+        "ground_speed": 415.6,
+        "vertical_rate": 0.0,
+        "distance_km": 12.92,
+        "quality": "good",
+        "low_confidence": false
       }
     ],
     "789268@RCSS": [
@@ -10160,6 +9688,18 @@
         "ground_speed": 416.1,
         "vertical_rate": 64.0,
         "distance_km": 37.13,
+        "quality": "good",
+        "low_confidence": false
+      },
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.966,
+        "lon": 121.266,
+        "alt_baro": 31975,
+        "ground_speed": 415.6,
+        "vertical_rate": 0.0,
+        "distance_km": 31.05,
         "quality": "good",
         "low_confidence": false
       }
@@ -10188,6 +9728,272 @@
         "ground_speed": 487.1,
         "vertical_rate": -32.0,
         "distance_km": 29.63,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "78195f@RCBS": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.027,
+        "lon": 118.483,
+        "alt_baro": 36100,
+        "ground_speed": 445.8,
+        "vertical_rate": 0.0,
+        "distance_km": 46.26,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "780a65@RCWA": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.465,
+        "lon": 119.411,
+        "alt_baro": 38000,
+        "ground_speed": 426.4,
+        "vertical_rate": 0.0,
+        "distance_km": 14.28,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "888099@RCQC": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.414,
+        "lon": 119.672,
+        "alt_baro": 30725,
+        "ground_speed": 488.4,
+        "vertical_rate": -1472.0,
+        "distance_km": 17.75,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "888099@RCWA": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.414,
+        "lon": 119.672,
+        "alt_baro": 30725,
+        "ground_speed": 488.4,
+        "vertical_rate": -1472.0,
+        "distance_km": 18.04,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "780a63@RCQC": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.359,
+        "lon": 119.911,
+        "alt_baro": 35000,
+        "ground_speed": 524.2,
+        "vertical_rate": 0.0,
+        "distance_km": 37.08,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "888165@RCKH": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 22.479,
+        "lon": 120.021,
+        "alt_baro": 4075,
+        "ground_speed": 262.7,
+        "vertical_rate": -1152.0,
+        "distance_km": 35.5,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "71bf10@RCKH": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 22.53,
+        "lon": 120.113,
+        "alt_baro": 41000,
+        "ground_speed": 443.5,
+        "vertical_rate": 32.0,
+        "distance_km": 24.91,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "4d20c8@RCKU": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 23.605,
+        "lon": 120.173,
+        "alt_baro": 37000,
+        "ground_speed": 497.9,
+        "vertical_rate": -32.0,
+        "distance_km": 27.46,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "89912c@RCMQ": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.238,
+        "lon": 120.306,
+        "alt_baro": 16625,
+        "ground_speed": 411.4,
+        "vertical_rate": -1280.0,
+        "distance_km": 32.04,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "780a94@RCMQ": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.39,
+        "lon": 120.575,
+        "alt_baro": 40000,
+        "ground_speed": 412.6,
+        "vertical_rate": 0.0,
+        "distance_km": 14.68,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "780192@RCMQ": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.532,
+        "lon": 120.696,
+        "alt_baro": 38000,
+        "ground_speed": 424.3,
+        "vertical_rate": 0.0,
+        "distance_km": 30.72,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "888164@RCKW": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 21.925,
+        "lon": 120.83,
+        "alt_baro": 30000,
+        "ground_speed": 433.0,
+        "vertical_rate": 0.0,
+        "distance_km": 16.46,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "899144@RCTP": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.713,
+        "lon": 120.924,
+        "alt_baro": 13000,
+        "ground_speed": 237.6,
+        "vertical_rate": -128.0,
+        "distance_km": 51.09,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "899050@RCTP": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.06,
+        "lon": 121.091,
+        "alt_baro": 7150,
+        "ground_speed": 329.1,
+        "vertical_rate": 3264.0,
+        "distance_km": 14.38,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "899050@RCSS": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.06,
+        "lon": 121.091,
+        "alt_baro": 7150,
+        "ground_speed": 329.1,
+        "vertical_rate": 3264.0,
+        "distance_km": 46.47,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "789271@RCTP": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.568,
+        "lon": 121.236,
+        "alt_baro": 34975,
+        "ground_speed": 492.0,
+        "vertical_rate": 0.0,
+        "distance_km": 56.64,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "8990df@RCTP": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.077,
+        "lon": 121.236,
+        "alt_baro": "ground",
+        "ground_speed": 2.2,
+        "vertical_rate": null,
+        "distance_km": 0.38,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "8990df@RCSS": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 25.077,
+        "lon": 121.236,
+        "alt_baro": "ground",
+        "ground_speed": 2.2,
+        "vertical_rate": null,
+        "distance_km": 31.84,
+        "quality": "good",
+        "low_confidence": false
+      }
+    ],
+    "71c553@RCSS": [
+      {
+        "ts": "2026-12-23T03:30:14Z",
+        "provider": "airplanes_live",
+        "lat": 24.896,
+        "lon": 122.049,
+        "alt_baro": 36000,
+        "ground_speed": 474.3,
+        "vertical_rate": 0.0,
+        "distance_km": 53.67,
         "quality": "good",
         "low_confidence": false
       }
