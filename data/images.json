@@ -20668,7 +20668,7 @@
     },
     "a-20261221-1617-faa-certifies-bx-turbo-beaver-turboprop": {
       "status": "none",
-      "attempts": 4,
+      "attempts": 5,
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "lookup_official_source_photo:no-result",
@@ -20677,8 +20677,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-22T21:07:44.752980+00:00",
-      "next_retry_utc": "2026-12-23T21:07:44.752980+00:00"
+      "checked_utc": "2026-12-23T22:00:45.441433+00:00",
+      "next_retry_utc": "2026-12-24T22:00:45.441433+00:00"
     },
     "a-20261221-1650-airbus-reports-buyback-of-3-008-454-shar": {
       "status": "matched",
@@ -21294,6 +21294,18 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "checked_utc": "2026-12-23T21:04:58.671485+00:00"
+    },
+    "a-20261223-2146-helicopter-crash-in-the-catalan-pyrenees": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-23T22:00:45.441433+00:00",
+      "next_retry_utc": "2026-12-24T04:00:45.441433+00:00"
     }
   },
   "sources": {
@@ -26953,6 +26965,12 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-24T03:04:58.671485+00:00"
+    },
+    "https://www.aerotime.aero/articles/three-killed-in-pyrenees-helicopter-crash-during-avalanche-risk-inspection": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-24T04:00:45.441433+00:00"
     }
   }
 }
