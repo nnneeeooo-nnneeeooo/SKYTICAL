@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T23:36Z",
-      "checkedUtc": "2026-12-23T22:46Z",
+      "checkedUtc": "2026-12-23T23:52Z",
+      "untilUtc": "2026-12-24T00:42Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T23:36Z",
-      "checkedUtc": "2026-12-23T22:46Z",
+      "untilUtc": "2026-12-24T00:36Z",
+      "checkedUtc": "2026-12-23T23:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T23:34Z",
       "untilUtc": "2026-12-23T23:35Z",
+      "checkedUtc": "2026-12-23T23:34Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
