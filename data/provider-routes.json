@@ -47,13 +47,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "verified",
-      "untilUtc": "2026-12-24T16:46Z",
-      "checkedUtc": "2026-12-23T16:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-23T17:50Z",
+      "untilUtc": "2026-12-23T23:50Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
+      "untilUtc": "2026-12-23T18:36Z",
+      "checkedUtc": "2026-12-23T17:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -129,8 +129,8 @@
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
+      "untilUtc": "2026-12-23T18:36Z",
+      "checkedUtc": "2026-12-23T17:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
+      "untilUtc": "2026-12-23T18:36Z",
+      "checkedUtc": "2026-12-23T17:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T16:49Z",
       "untilUtc": "2026-12-23T17:39Z",
+      "checkedUtc": "2026-12-23T16:49Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503",
       "probeVersion": 4,
