@@ -23118,13 +23118,13 @@
       "sourceUrls": [
         "https://www.airbus.com/en/newsroom/stories/2026-12-real-life-rescues-at-dragonstone-the-h135-raises-the-woof"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-20T12:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-23T02:58Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T12:46Z",
+      "nextRetryUtc": "2026-12-23T08:58Z",
       "title": "Real-life rescues at Dragonstone: the H135 raises the woof",
       "items": [
         {
@@ -23141,13 +23141,13 @@
       "sourceUrls": [
         "https://simpleflying.com/jetblue-airbus-a321lr-london-heathrow-emergency"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 6,
       "history": [],
-      "updatedUtc": "2026-12-21T04:04Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-23T02:58Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-21T10:04Z",
+      "nextRetryUtc": "2026-12-23T04:58Z",
       "title": "JetBlue Airbus A321LR Issues Emergency 7700 Squawk Code On Approach To London",
       "items": [
         {
@@ -25289,38 +25289,6 @@
       "updatedUtc": "2026-12-21T07:46Z",
       "nextRetryUtc": null
     },
-    "816a33fea86f1f3d74eae1da": {
-      "sourceUrls": [
-        "https://www.hokkaido-np.co.jp/article_photo/list?article_id=1424430&pid=15991415",
-        "https://www.sanyonews.jp/article/2035777?kw=43434433"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-21T07:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-21T13:46Z",
-      "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2035777?kw=43434433",
-          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-          "summary": "",
-          "publishedUtc": "2026-12-20T23:01Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.hokkaido-np.co.jp/article_photo/list/?article_id=1424430&pid=15991415",
-          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員119人にけがなし",
-          "summary": "",
-          "publishedUtc": "2026-12-18T15:33Z",
-          "source": "北海道新聞デジタル",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "bb524cf3c9b64a9546f43d2f": {
       "sourceUrls": [
         "https://news.jkn.co.kr/editions/japanese/post/1180724"
@@ -27391,6 +27359,100 @@
           "summary": "",
           "publishedUtc": "2026-12-23T02:22Z",
           "source": "サンスポ",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "816a33fea86f1f3d74eae1da": {
+      "sourceUrls": [
+        "https://www.hokkaido-np.co.jp/article_photo/list?article_id=1424430&pid=15991415",
+        "https://www.sanyonews.jp/article/2035777?kw=43434433",
+        "https://www.sanyonews.jp/article/2035777?kw=83"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-21T07:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-23T02:58Z",
+      "nextRetryUtc": "2026-12-23T08:58Z",
+      "failureClass": "source_insufficient",
+      "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/2035777?kw=83",
+          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
+          "summary": "",
+          "publishedUtc": "2026-12-22T23:44Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/2035777?kw=43434433",
+          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
+          "summary": "",
+          "publishedUtc": "2026-12-20T23:01Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.hokkaido-np.co.jp/article_photo/list/?article_id=1424430&pid=15991415",
+          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員119人にけがなし",
+          "summary": "",
+          "publishedUtc": "2026-12-18T15:33Z",
+          "source": "北海道新聞デジタル",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "ec35f3f6a8d95761688555c4": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/chu-dong-nhan-dien-phong-ngua-nguy-co-mat-an-toan-hang-khong"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-23T02:58Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T08:58Z",
+      "title": "航空安全上のリスクを積極的に特定し、防止する。",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/chu-dong-nhan-dien-phong-ngua-nguy-co-mat-an-toan-hang-khong",
+          "title": "航空安全上のリスクを積極的に特定し、防止する。",
+          "summary": "",
+          "publishedUtc": "2026-12-23T02:57Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "dcaacc55d70e6a2dcf21f5bb": {
+      "sourceUrls": [
+        "https://japanese.joins.com/jarticle/328274?servcode=a00&sectcode=a00"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-23T02:58Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-23T08:58Z",
+      "title": "ボーイング旅客機、今回は車輪２個が爆発…オーストラリアで離陸中に事故",
+      "items": [
+        {
+          "url": "https://japanese.joins.com/jarticle/328274?servcode=a00&sectcode=a00&ref=mobile",
+          "title": "ボーイング旅客機、今回は車輪２個が爆発…オーストラリアで離陸中に事故",
+          "summary": "",
+          "publishedUtc": "2026-12-22T22:17Z",
+          "source": "中央日報",
           "sourceKey": "japansafety"
         }
       ]
