@@ -21179,18 +21179,37 @@
       "next_retry_utc": "2026-12-24T00:25:48.837272+00:00"
     },
     "a-20261223-1846-us-air-force-pours-20-acres-of-concrete": {
-      "status": "none",
-      "attempts": 0,
-      "rejection_reasons": [
-        "source-candidate:headline-organization-unverified",
-        "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
-        "lookup_commons_category:no-result",
-        "topic_image:no-result"
-      ],
-      "checked_utc": "2026-12-23T19:15:28.005045+00:00",
-      "next_retry_utc": "2026-12-23T20:15:28.005045+00:00"
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/US_Air_Force_%28USAF%29_members_with_the_15th_Civil_Engineering_Squadron_%28CES%29_from_Hickam_Air_Force_Base_%28AFB%29%2C_Hawaii%2C_arrive_on_Andersen_Air_Force_Base_%28AFB%29%2C_Guam%2C_to_help_with_the_-_DPLA_-_6fa5b7530ceb8139f819d6c2edc3e9b8.jpeg/1280px-thumbnail.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/96390244",
+        "credit": "Department of Defense. American Forces Information Service. Defense Visual Infor",
+        "license": "Public domain",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "Andersen AFB",
+        "subject": "Andersen AFB",
+        "description": "US Air Force (USAF) members with the 15th Civil Engineering Squadron (CES) from Hickam Air Force Base (AFB), Hawaii, arrive on Andersen Air Force Base (AFB), Guam, to help with the - DPLA - 6fa5b7530ceb8139f819d6c2edc3e9b8",
+        "photoYear": 2002
+      },
+      "checked_utc": "2026-12-23T20:17:58.362323+00:00"
+    },
+    "a-20261223-1946-american-airlines-reverses-holiday-acces": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/American_Airlines-_Boeing_787-9_Dreamliner_-_N826AN_%2854904350522%29.jpg/1280px-American_Airlines-_Boeing_787-9_Dreamliner_-_N826AN_%2854904350522%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/178936315",
+        "credit": "Umedha Hettigoda",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "American Airlines Boeing 787-9",
+        "subject": "American Airlines Boeing 787-9",
+        "description": "American Airlines- Boeing 787-9 Dreamliner - N826AN (54904350522)",
+        "photoYear": 2025,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-23T20:17:58.362323+00:00"
     }
   },
   "sources": {
@@ -26822,6 +26841,12 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-24T01:15:28.005045+00:00"
+    },
+    "https://www.aerotime.aero/articles/american-airlines-drops-holiday-accessory-ban-for-flight-attendants-after-uproar": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-24T02:17:58.362323+00:00"
     }
   }
 }
