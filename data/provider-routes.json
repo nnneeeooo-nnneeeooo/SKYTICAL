@@ -39,21 +39,21 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T15:52Z",
       "untilUtc": "2026-12-23T16:42Z",
+      "checkedUtc": "2026-12-23T15:52Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "untilUtc": "2026-12-24T16:46Z",
+      "checkedUtc": "2026-12-23T16:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T14:36Z",
-      "checkedUtc": "2026-12-23T13:46Z",
+      "untilUtc": "2026-12-23T17:36Z",
+      "checkedUtc": "2026-12-23T16:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T16:46Z",
-      "checkedUtc": "2026-12-23T10:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2026-12-23T22:46Z",
+      "checkedUtc": "2026-12-23T16:46Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "verified",
-      "untilUtc": "2026-12-24T07:46Z",
-      "checkedUtc": "2026-12-23T07:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-23T16:49Z",
+      "untilUtc": "2026-12-23T17:39Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503",
       "probeVersion": 4,
       "schemaMode": null
     }

@@ -21121,6 +21121,18 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-23T11:59:25.752140+00:00"
+    },
+    "a-20261223-1646-fatal-accidents-involving-us-amateur-bui": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-23T17:15:04.348596+00:00",
+      "next_retry_utc": "2026-12-23T23:15:04.348596+00:00"
     }
   },
   "sources": {
@@ -26661,7 +26673,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-23T16:53:36.616970+00:00"
+      "next_retry_utc": "2026-12-23T23:15:04.348596+00:00"
     },
     "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines": {
       "image": null,
@@ -26689,7 +26701,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-23T16:53:36.616970+00:00"
+      "next_retry_utc": "2026-12-23T23:15:04.348596+00:00"
     },
     "https://www.aerotime.aero/articles/jal-changes-turbulence-rules-for-cabin-crew-after-a-flight-attendant-breaks-foot": {
       "image": null,
@@ -26724,6 +26736,12 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-23T17:59:25.752140+00:00"
+    },
+    "https://www.aerotime.aero/articles/fatal-accidents-involving-us-amateur-built-aircraft-fall-to-record-low-in-fy2026": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-23T23:15:04.348596+00:00"
     }
   }
 }
