@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from datetime import timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -83,7 +84,11 @@ def _check_archives(lang, pages, locations):
 def main() -> None:
     assert build.SITE_ORIGIN == "https://skytical.tech"
     assert build.BASE_PATH == ""
-    assert build.main() == 0
+    # Production uses its build-start clock for the two-day News sitemap.
+    # Freeze that instant; a long build and RSS checks may cross the cutoff.
+    build_started = build.now_utc()
+    with patch.object(build, "now_utc", return_value=build_started):
+        assert build.main() == 0
 
     verification = ROOT / "site" / "google83f7fe8f9aeba973.html"
     assert verification.read_text(encoding="utf-8").strip() == (
@@ -177,7 +182,15 @@ def main() -> None:
     news_sitemap = ET.parse(ROOT / "site" / "news-sitemap.xml").getroot()
     news_rows = news_sitemap.findall("sm:url", ns)
     assert news_rows and len(news_rows) <= 1000
-    cutoff = build.now_utc() - timedelta(days=2, minutes=1)
+    cutoff = build_started - timedelta(days=2)
+    expected_news_urls = {
+        build.absolute_page_url(lang, f"news/{article['id']}/")
+        for article in articles if article["published_dt"] >= cutoff
+        for lang in article["available_languages"]
+    }
+    actual_news_urls = [row.findtext("sm:loc", namespaces=ns) for row in news_rows]
+    assert len(actual_news_urls) == len(set(actual_news_urls))
+    assert set(actual_news_urls) == expected_news_urls
     for row in news_rows:
         assert row.findtext("sm:loc", namespaces=ns).startswith(
             f"{build.SITE_ORIGIN}{build.BASE_PATH}/")
@@ -249,7 +262,8 @@ def main() -> None:
         assert en_page_two.count('class="feed-row"') <= build.NEWS_PAGE_SIZE
 
     source_dated = next(row for row in articles
-                        if "zh" in row["available_languages"] and row["source_meta_ts"])
+                        if "zh" in row["available_languages"] and row["source_meta_ts"]
+                        and not row.get("author"))
     article_path = ROOT / "site" / "news" / build.public_article_id(source_dated["id"])
     article = (article_path / "index.html").read_text(encoding="utf-8")
     article_entities = _schema_entities(article)
@@ -278,6 +292,19 @@ def main() -> None:
     assert f'<time datetime="{article_schema["datePublished"]}"' in article
     assert "發布：" in article and "來源時間：" in article
     assert "SKYTICAL編輯系統" in article
+    # Authored columns must retain their own author rather than inherit the
+    # ordinary SKYTICAL newsroom byline, including their structured metadata.
+    for authored in (row for row in articles if row.get("cat") == "column"
+                     and row.get("author") == "neo"):
+        for lang in authored["available_languages"]:
+            path = ROOT / "site" / build.rel_path(
+                lang, f"news/{authored['id']}/index.html")
+            authored_html = path.read_text(encoding="utf-8")
+            entity = next(e for e in _schema_entities(authored_html)
+                          if e.get("@type") == "NewsArticle")
+            assert entity["author"]["name"] == "neo"
+            assert entity["publisher"]["name"] == "SKYTICAL"
+            assert '<meta property="article:author" content="neo">' in authored_html
     # The first figure in a roundup is a noscript fallback, not its lead image.
     pictured = [a for a in articles if "zh" in a["available_languages"] and a["image"]]
     for sample in (

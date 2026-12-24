@@ -1,0 +1,55 @@
+# Never runs on a schedule, pull request or push. No publisher or write token.
+name: TurboRouter isolated preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_zero_charge:
+        description: "Exact selected model has verified zero charge; dedicated key has a hard no-paid-overage limit. Allow ONE synthetic request."
+        required: true
+        type: boolean
+        default: false
+      confirmed_model:
+        description: "Exact GPT-6.1 Terra catalog model ID whose zero-charge terms are verified (blank for catalog-only)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turborouter-isolated-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: turborouter-preview
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install HTTP dependency
+        run: pip install 'requests>=2.32,<3'
+      - name: Offline mock regression
+        run: python -B tests/test_turborouter_preview.py
+      - name: Read advertised models only
+        if: ${{ !inputs.confirm_zero_charge }}
+        env:
+          TURBOROUTER_API_KEY: ${{ secrets.TURBOROUTER_API_KEY }}
+        run: python -B pipeline/turborouter_preview.py catalog
+      - name: One guarded synthetic request only
+        if: ${{ inputs.confirm_zero_charge }}
+        env:
+          TURBOROUTER_PREVIEW_ENABLED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_ZERO_CHARGE_VERIFIED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_MODEL: ${{ inputs.confirmed_model }}
+          TURBOROUTER_API_KEY: ${{ secrets.TURBOROUTER_API_KEY }}
+        run: python -B pipeline/turborouter_preview.py draft
