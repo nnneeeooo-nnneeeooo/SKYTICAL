@@ -27938,26 +27938,35 @@
     },
     "ee935dc3e7c64c939f4f68a9": {
       "sourceUrls": [
-        "https://article.auone.jp/2ef05115-d554-446a-b213-297e93c303d3"
+        "https://article.auone.jp/2ef05115-d554-446a-b213-297e93c303d3",
+        "https://trafficnews.jp/post/739866"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-23T23:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-24T00:08Z",
+      "nextRetryUtc": null
+    },
+    "2a4efc3c8d8c56d6bdc9d525": {
+      "sourceUrls": [
+        "https://simpleflying.com/remains-of-american-wwii-aircraft-on-a-remote-pacific-island"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-23T23:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-24T00:08Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-24T05:46Z",
-      "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
-      "items": [
-        {
-          "url": "https://article.auone.jp/2ef05115-d554-446a-b213-297e93c303d3",
-          "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
-          "summary": "",
-          "publishedUtc": "2026-12-23T23:12Z",
-          "source": "au Webポータル",
-          "sourceKey": "japansafety"
-        }
-      ]
+      "nextRetryUtc": "2026-12-24T02:08Z",
+      "title": "I Found The Remains Of American WWII Aircraft On A Remote Pacific Island"
     }
   }
 }

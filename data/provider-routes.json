@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T23:50Z",
-      "checkedUtc": "2026-12-23T17:50Z",
+      "checkedUtc": "2026-12-24T00:11Z",
+      "untilUtc": "2026-12-24T06:11Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-23T23:52Z",
       "untilUtc": "2026-12-24T00:42Z",
+      "checkedUtc": "2026-12-23T23:52Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -273,10 +273,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-23T23:35Z",
-      "checkedUtc": "2026-12-23T23:34Z",
-      "failureClass": "rate_limit",
-      "diagnostic": "HTTP 429 rate limit",
+      "untilUtc": "2026-12-24T00:58Z",
+      "checkedUtc": "2026-12-24T00:08Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
