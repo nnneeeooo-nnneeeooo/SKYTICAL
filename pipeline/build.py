@@ -232,7 +232,7 @@ L = {
         "footerSources": "資料來源",
         "footerChangelog": "網站更新紀錄",
         "nav": ["最新", "全部新聞", "快報", "航班雷達", "事故資料庫", "來源", "關於 SKYTICAL", "SKYTICAL團隊"],
-        "cats": ["全部", "事故", "法規", "商業", "營運", "軍事", "專欄報導"],
+        "cats": ["全部", "事故", "法規", "商業", "營運", "軍事", "專欄報導", "筆者專欄"],
         "searchKicker": "News Search", "searchTitle": "搜尋新聞",
         "newsKicker": "News Index", "newsTitle": "全部新聞",
         "newsSub": "依發布時間排列的本站航空新聞索引。",
@@ -390,7 +390,7 @@ L = {
         "nav": ["Latest", "All news", "Briefings", "Flight Radar", "Incident DB", "Sources",
                  "About SKYTICAL", "SKYTICAL Team"],
         "cats": ["All", "Safety", "Regulation", "Business", "Operations",
-                 "Military", "Feature"],
+                 "Military", "Feature", "Author Columns"],
         "searchKicker": "News Search", "searchTitle": "Search news",
         "newsKicker": "News Index", "newsTitle": "All news",
         "newsSub": "An archive of SKYTICAL aviation news, ordered by publication time.",
@@ -494,6 +494,7 @@ CATS = {
     "ops": {"zh": "營運", "en": "Operations"},
     "mil": {"zh": "軍事", "en": "Military"},
     "feature": {"zh": "專欄報導", "en": "Feature"},
+    "column": {"zh": "筆者專欄", "en": "Author Column"},
 }
 
 # Permanent, crawlable topic hubs.  These turn the home-page filters into
@@ -641,6 +642,7 @@ TAGCLS = {
     "ops": "tag-neutral",
     "mil": "tag-accent-2",
     "feature": "tag-accent-2",
+    "column": "tag-accent-2",
 }
 
 
@@ -1318,6 +1320,8 @@ def prep_article(raw):
             "title": str(own.get("title") or other.get("title") or ""),
             "summary": str(own.get("summary") or other.get("summary") or ""),
             "body": [str(p) for p in body if str(p).strip()],
+            "editorial_notes": own.get("editorialNotes", []) if isinstance(
+                own.get("editorialNotes"), list) else [],
         }
 
     sources = []
@@ -1339,7 +1343,7 @@ def prep_article(raw):
         # Hard site rule: every published article must credit >=1 source.
         return None
 
-    cat = story_category(raw.get("cat"), raw)
+    cat = "column" if raw.get("cat") == "column" else story_category(raw.get("cat"), raw)
     raw_languages = raw.get("availableLanguages")
     available_languages = [
         lang for lang in ("zh", "en")
@@ -1424,6 +1428,7 @@ def prep_article(raw):
             f"{modified_tpe:%Y-%m-%d} {clock_12(modified_tpe)} UTC+8"),
         "late_ingest": late_ingest,
         "cat": cat,
+        "author": str(raw.get("author") or "").strip() if cat == "column" else "",
         "tag_class": TAGCLS.get(cat, "tag-neutral"),
         "image": image,
         "images": gallery,
@@ -1779,7 +1784,7 @@ def art_view(a, lang: str):
                 "model_label": image_model_label(photo),
             })
     v.update(
-        id=a["id"], cat=a["cat"], tag_class=a["tag_class"],
+        id=a["id"], cat=a["cat"], tag_class=a["tag_class"], author=a.get("author", ""),
         image=localized_image(a["image"], lang),
         cat_label=_bi(CATS.get(a["cat"]), lang, a["cat"]),
         source=localized_label(a["source"], lang), time=a["time"], meta_ts=a["meta_ts"],
@@ -2034,7 +2039,7 @@ def major_operational_articles(articles, now=None):
 
 def headline_carousel_articles(articles, now=None, limit=_HERO_CAROUSEL_LIMIT,
                               pinned_ids=None):
-    """Lead with major disruptions, then editorial pins and regional news."""
+    """Honor a column pin, then prioritize major disruptions and regional news."""
     if limit <= 0:
         return []
     now = now or now_utc()
@@ -2043,16 +2048,16 @@ def headline_carousel_articles(articles, now=None, limit=_HERO_CAROUSEL_LIMIT,
     if not isinstance(pinned_ids, list):
         pinned_ids = []
     by_id = {article["id"]: article for article in articles}
-    selected = major_operational_articles(articles, now)[:limit]
-    selected_ids = {article["id"] for article in selected}
-    if len(selected) >= limit:
-        return selected
+    major = major_operational_articles(articles, now)
+    major_ids = {article["id"] for article in major}
+    pins = []
     for article_id in pinned_ids:
         if (not isinstance(article_id, str) or article_id not in by_id
-                or article_id in selected_ids):
+                or article_id in major_ids):
             continue
         article = by_id[article_id]
-        published = news_time(article)
+        published = (article.get("published_dt") if article.get("cat") == "column"
+                     else news_time(article))
         if published is None:
             continue
         try:
@@ -2061,11 +2066,15 @@ def headline_carousel_articles(articles, now=None, limit=_HERO_CAROUSEL_LIMIT,
             continue
         if not timedelta(0) <= age <= _HERO_EDITORIAL_PIN_MAX_AGE:
             continue
-        selected.append(article)
-        selected_ids.add(article_id)
-        if (len(selected) >= limit
-                or len(selected) >= _HERO_EDITORIAL_PIN_LIMIT):
+        if article not in pins:
+            pins.append(article)
+        if len(pins) >= _HERO_EDITORIAL_PIN_LIMIT:
             break
+    if pins and pins[0].get("cat") == "column":
+        selected = (pins + major)[:limit]
+    else:
+        selected = (major + pins)[:limit]
+    selected_ids = {article["id"] for article in selected}
     if len(selected) >= limit:
         return selected
     focus = taiwan_focus_articles(articles, now, limit=1)
@@ -4195,9 +4204,9 @@ def article_structured_data(lang: str, article: dict, topics=()) -> dict:
         "isAccessibleForFree": True,
         "articleSection": article["cat_label"],
         "author": {
-            "@type": "Organization",
-            "name": "SKYTICAL",
-            "url": absolute_page_url(lang, "about/"),
+            "@type": "Person" if article.get("author") else "Organization",
+            "name": article.get("author") or "SKYTICAL",
+            "url": absolute_page_url(lang, "team/" if article.get("author") else "about/"),
         },
         "publisher": {
             "@type": "Organization",
@@ -4562,7 +4571,7 @@ def main() -> int:
             lang: header_search_headline_hints(articles, lang) for lang in ("zh", "en")
         },
     }
-    cat_keys = ["all", "safety", "reg", "biz", "ops", "mil", "feature"]
+    cat_keys = ["all", "safety", "reg", "biz", "ops", "mil", "feature", "column"]
     sev_keys = ["week", "all", "acc", "ser", "inc"]
     pages = 0
     failed = 0
