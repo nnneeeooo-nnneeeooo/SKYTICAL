@@ -1,34 +1,13 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-23T17:15Z",
-  "targetDateTpe": "2026-12-24",
+  "generatedUtc": "2026-12-24T16:35Z",
+  "targetDateTpe": "2026-12-25",
   "sourceWindow": "month_to_date",
-  "generationMode": "llm",
-  "provider": "gemini:gemini-3.6-flash",
-  "sourceArticleIds": [
-    "a-20261223-1646-fatal-accidents-involving-us-amateur-bui",
-    "a-taiwan-caa-228-island-flights-bookings-20261223",
-    "a-united-ua652-las-vegas-go-around-20261222",
-    "a-mandarin-airlines-songshan-school-bag-donation-20261223",
-    "a-20261223-1059-boeing-7879-hourly-operating-cost-can-re",
-    "a-southwest-air-china-interline-20261222"
-  ],
+  "generationMode": "deterministic",
+  "provider": null,
+  "sourceArticleIds": [],
   "prompts": {
-    "zh": [
-      "美國自製飛機在2026財政年度發生了幾起致命事故？",
-      "民航局為二二八連假離島航線規劃了多少個座位？",
-      "聯合航空UA652班機在拉斯維加斯降落前為何重飛？",
-      "華信航空向松山機場周邊學校捐贈了多少個空服員用包？",
-      "波音787-9客機的每小時營運成本最高可達多少美元？",
-      "西南航空與中國國際航空的聯運服務提供在哪兩個城市轉機？"
-    ],
-    "en": [
-      "How many fatal accidents involved US amateur-built aircraft in FY2026?",
-      "How many seats are planned for Taiwan Feb 28 island holiday flights?",
-      "Why did United Flight 652 go around before landing in Las Vegas?",
-      "How many crew bags did Mandarin Airlines donate to local students?",
-      "What can the hourly operating cost of a Boeing 787-9 reach?",
-      "Which cities host Southwest and Air China interline connections?"
-    ]
+    "zh": [],
+    "en": []
   }
 }
