@@ -27040,28 +27040,6 @@
         }
       ]
     },
-    "562f616579e1b12adbf5b3a9": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59485",
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59487",
-        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2615&lang=1"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 3,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-22T07:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-24T01:46Z",
-      "nextRetryUtc": "2026-12-25T01:46Z",
-      "failureClass": "provider_failure",
-      "title": "116年228連假離島管制航線12月28日上午9時開放訂位"
-    },
     "de8580d94ff517e73ce2e26f": {
       "sourceUrls": [
         "https://data.ntsb.gov/carol-main-public/sr-details/A-02-031",
@@ -28109,6 +28087,74 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "562f616579e1b12adbf5b3a9": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59485",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59487",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59489",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2615&lang=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-22T07:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 2,
+          "serviceFailures": 3,
+          "updatedUtc": "2026-12-24T01:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-24T07:46Z",
+      "nextRetryUtc": "2026-12-24T13:46Z",
+      "failureClass": "source_insufficient",
+      "title": "116年228連假離島管制航線12月28日上午9時開放訂位",
+      "items": [
+        {
+          "url": "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2615&lang=1",
+          "title": "116年228連假離島管制航線12月28日上午9時開放訂位",
+          "summary": "交通部民用航空局新聞稿 日期：中華民國115年12月23日 聯絡電話：02-2349-6041 聯絡人：邱美珍科長 明(116)年228有3天連假，交通部民用航空局今天宣布，澎湖、金門、馬祖三離島管制航線將提供1,038架次，計79,638個座位數，並自12月28日上午9時起開放訂位。 明年228假期自116年2月27日(週六)至116年3月1日(週一)有3天連假，民航局規劃，2月26日(週五)至3月2日(週二)為航空疏運期，共計5天。民航局指出，228連假仍以澎湖、金門及馬祖等離島航線為疏運重點，各航空公司均已依據市場需求規劃航班。 在各航線運能提供方面，澎湖航線490架次、33,304個座位數；金門航線464架次、40,544個座位數；馬祖航線84架次、5,790個座位數；上述3離島航線共計提供1,038架次、79,638個座位數，民航局已要求航空公司持續注意訂位狀況，後續並將視需求適時增班。 民航局提醒旅客，此次228連假，於尖峰時段2月26日至2月28日臺灣出發往離島方向，以及2月28日至3月2日離島出發回臺灣方向之機票，均會加註「限當日當班次」、「逾期作廢」之使用限制，並實…",
+          "publishedUtc": "2026-12-23T00:00Z",
+          "source": "CAA Taiwan",
+          "sourceKey": "caataiwan"
+        },
+        {
+          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59487",
+          "title": "中共解放軍臺海周邊海、空域動態（115年12月23日）",
+          "summary": "",
+          "publishedUtc": "2026-12-23T03:58Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59489",
+          "title": "中共解放軍臺海周邊海、空域動態（115年12月24日）",
+          "summary": "",
+          "publishedUtc": "2026-12-24T04:01Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "a79fe39a4b9e6fc61e6ca764": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/afe/202612240171.aspx"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-24T07:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-24T09:46Z",
+      "title": "迅杰跨足無人機告捷 奪日本委託設計開發案"
     }
   }
 }

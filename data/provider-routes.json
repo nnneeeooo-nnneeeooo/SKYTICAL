@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T07:36Z",
-      "checkedUtc": "2026-12-24T06:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7018",
+      "untilUtc": "2026-12-24T13:46Z",
+      "checkedUtc": "2026-12-24T07:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2026-12-25T05:46Z",
-      "checkedUtc": "2026-12-24T05:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-24T07:54Z",
+      "untilUtc": "2026-12-24T08:44Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-24T06:46Z",
-      "untilUtc": "2026-12-24T07:36Z",
+      "untilUtc": "2026-12-24T08:36Z",
+      "checkedUtc": "2026-12-24T07:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T06:36Z",
-      "checkedUtc": "2026-12-24T05:46Z",
+      "untilUtc": "2026-12-24T08:36Z",
+      "checkedUtc": "2026-12-24T07:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T04:47Z",
-      "checkedUtc": "2026-12-24T04:46Z",
+      "untilUtc": "2026-12-24T07:47Z",
+      "checkedUtc": "2026-12-24T07:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T04:47Z",
-      "checkedUtc": "2026-12-24T04:46Z",
+      "untilUtc": "2026-12-24T07:47Z",
+      "checkedUtc": "2026-12-24T07:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,10 +309,10 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T05:36Z",
-      "checkedUtc": "2026-12-24T04:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-24T08:36Z",
+      "checkedUtc": "2026-12-24T07:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
