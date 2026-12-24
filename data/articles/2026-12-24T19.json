@@ -1,0 +1,250 @@
+{
+  "articles": [
+    {
+      "id": "a-20261224-1932-safety-roundup-five-independent-aviation",
+      "publishedUtc": "2026-12-24T19:32Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "五起彼此獨立的航空事件彙整，包括客艙火警與系統故障",
+        "summary": "Pelita空中巴士A320於2026年12月24日在泗水發生客艙火警",
+        "body": [
+          "The Aviation Herald報導五起彼此獨立的航空事件，未提及它們彼此相關。",
+          "1. Pelita的空中巴士A320（ICAO機型代碼A320）於2026年12月24日在泗水發生客艙火警。",
+          "2. United的波音787-9（ICAO機型代碼B789）於2026年12月23日在倫敦發生多項系統故障。",
+          "3. Swiss的空中巴士A330-300（ICAO機型代碼A333）於2026年12月23日在巴庫附近發生機師失能。",
+          "4. Norwegian的波音737-800（ICAO機型代碼B738）於2026年12月23日在奧斯陸中止起飛。",
+          "5. PAL的空中巴士A321（ICAO機型代碼A321）於2026年12月21日在菲律賓海上空發生客艙失壓。"
+        ]
+      },
+      "en": {
+        "title": "Safety roundup: five independent aviation incidents include a cabin fire and system failures",
+        "summary": "Pelita’s Airbus A320 had a cabin fire at Surabaya on Dec. 24, 2026, one of five independent incidents.",
+        "body": [
+          "The Aviation Herald reported five independent aviation incidents; no connection among them was stated.",
+          "1. Pelita’s Airbus A320 (ICAO type code A320) had a cabin fire at Surabaya on Dec. 24, 2026.",
+          "2. United’s Boeing 787-9 (ICAO type code B789) had multiple system failures at London on Dec. 23, 2026.",
+          "3. A pilot was reported incapacitated in an incident involving a Swiss Airbus A330-300 (ICAO type code A333) near Baku on Dec. 23, 2026.",
+          "4. Norwegian’s Boeing 737-800 (ICAO type code B738) rejected a takeoff at Oslo on Dec. 23, 2026.",
+          "5. PAL’s Airbus A321 (ICAO type code A321) had a cabin-pressure loss over the Philippine Sea on Dec. 21, 2026."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: Pelita A320 at Surabaya on Dec 24th 2026, fire in…",
+          "url": "https://avherald.com/h?article=54b99f50&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: United B789 at London on Dec 23rd 2026, multiple…",
+          "url": "https://avherald.com/h?article=54b5ceee&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Swiss A333 near Baku on Dec 23rd 2026, pilot inca…",
+          "url": "https://avherald.com/h?article=54b5b4d1&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Norwegian B738 at Oslo on Dec 23rd 2026, rejected…",
+          "url": "https://avherald.com/h?article=54b9c2b2&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: PAL A321 over Philippine Sea on Dec 21st 2026, lo…",
+          "url": "https://avherald.com/h?article=54aec26e&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-24T18:32Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A Pelita A320 incident at Surabaya on Dec 24th 2026 involved a fire in the cabin.",
+          "sourceQuote": "Incident: Pelita A320 at Surabaya on Dec 24th 2026, fire in cabin",
+          "sourceUrl": "https://avherald.com/h?article=54b99f50&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "A United B789 incident at London on Dec 23rd 2026 involved multiple system failures.",
+          "sourceQuote": "Incident: United B789 at London on Dec 23rd 2026, multiple system failures",
+          "sourceUrl": "https://avherald.com/h?article=54b5ceee&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "A Swiss A333 incident near Baku on Dec 23rd 2026 involved pilot incapacitation.",
+          "sourceQuote": "Incident: Swiss A333 near Baku on Dec 23rd 2026, pilot incapacitated",
+          "sourceUrl": "https://avherald.com/h?article=54b5b4d1&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F4",
+          "claim": "A Norwegian B738 rejected a takeoff at Oslo on Dec 23rd 2026.",
+          "sourceQuote": "Norwegian B738 at Oslo on Dec 23rd 2026, rejected takeoff",
+          "sourceUrl": "https://avherald.com/h?article=54b9c2b2&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F5",
+          "claim": "A PAL A321 incident over Philippine Sea on Dec 21st 2026 involved loss of cabin pressure.",
+          "sourceQuote": "Incident: PAL A321 over Philippine Sea on Dec 21st 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=54aec26e&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "accident_or_serious_incident"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "Pelita",
+          "United",
+          "Swiss",
+          "Norwegian",
+          "PAL"
+        ],
+        "aircraft_models": [
+          "A320",
+          "B789",
+          "A333",
+          "B738",
+          "A321"
+        ],
+        "locations": [
+          "Surabaya",
+          "London",
+          "Baku",
+          "Oslo",
+          "Philippine Sea"
+        ],
+        "event_dates": [
+          "Dec 24th 2026",
+          "Dec 23rd 2026",
+          "Dec 21st 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Pelita",
+          "sourceQuote": "Pelita A320 at Surabaya on Dec 24th 2026, fire in cabin",
+          "sourceUrl": "https://avherald.com/h?article=54b99f50&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "United",
+          "sourceQuote": "United B789 at London on Dec 23rd 2026, multiple system failures",
+          "sourceUrl": "https://avherald.com/h?article=54b5ceee&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Swiss",
+          "sourceQuote": "Swiss A333 near Baku on Dec 23rd 2026, pilot incapacitated",
+          "sourceUrl": "https://avherald.com/h?article=54b5b4d1&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Norwegian",
+          "sourceQuote": "Norwegian B738 at Oslo on Dec 23rd 2026, rejected takeoff",
+          "sourceUrl": "https://avherald.com/h?article=54b9c2b2&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "PAL",
+          "sourceQuote": "PAL A321 over Philippine Sea on Dec 21st 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=54aec26e&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A320",
+          "sourceQuote": "Pelita A320 at Surabaya on Dec 24th 2026, fire in cabin",
+          "sourceUrl": "https://avherald.com/h?article=54b99f50&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B789",
+          "sourceQuote": "United B789 at London on Dec 23rd 2026, multiple system failures",
+          "sourceUrl": "https://avherald.com/h?article=54b5ceee&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A333",
+          "sourceQuote": "Swiss A333 near Baku on Dec 23rd 2026, pilot incapacitated",
+          "sourceUrl": "https://avherald.com/h?article=54b5b4d1&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "B738",
+          "sourceQuote": "Norwegian B738 at Oslo on Dec 23rd 2026, rejected takeoff",
+          "sourceUrl": "https://avherald.com/h?article=54b9c2b2&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A321",
+          "sourceQuote": "PAL A321 over Philippine Sea on Dec 21st 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=54aec26e&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Surabaya",
+          "sourceQuote": "Pelita A320 at Surabaya on Dec 24th 2026, fire in cabin",
+          "sourceUrl": "https://avherald.com/h?article=54b99f50&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "London",
+          "sourceQuote": "United B789 at London on Dec 23rd 2026, multiple system failures",
+          "sourceUrl": "https://avherald.com/h?article=54b5ceee&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Baku",
+          "sourceQuote": "Swiss A333 near Baku on Dec 23rd 2026, pilot incapacitated",
+          "sourceUrl": "https://avherald.com/h?article=54b5b4d1&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Oslo",
+          "sourceQuote": "Norwegian B738 at Oslo on Dec 23rd 2026, rejected takeoff",
+          "sourceUrl": "https://avherald.com/h?article=54b9c2b2&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Philippine Sea",
+          "sourceQuote": "PAL A321 over Philippine Sea on Dec 21st 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=54aec26e&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 24th 2026",
+          "sourceQuote": "Pelita A320 at Surabaya on Dec 24th 2026, fire in cabin",
+          "sourceUrl": "https://avherald.com/h?article=54b99f50&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 23rd 2026",
+          "sourceQuote": "United B789 at London on Dec 23rd 2026, multiple system failures",
+          "sourceUrl": "https://avherald.com/h?article=54b5ceee&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 21st 2026",
+          "sourceQuote": "PAL A321 over Philippine Sea on Dec 21st 2026, loss of cabin pressure",
+          "sourceUrl": "https://avherald.com/h?article=54aec26e&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
