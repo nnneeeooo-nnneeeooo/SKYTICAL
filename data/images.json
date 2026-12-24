@@ -20673,13 +20673,14 @@
       "rejection_reasons": [
         "source-candidate:aircraft-model-mismatch",
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
+        "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-23T22:00:45.441433+00:00",
-      "next_retry_utc": "2026-12-24T22:00:45.441433+00:00"
+      "checked_utc": "2026-12-24T22:13:12.309366+00:00",
+      "next_retry_utc": "2026-12-24T23:13:12.309366+00:00"
     },
     "a-20261221-1650-airbus-reports-buyback-of-3-008-454-shar": {
       "status": "matched",
@@ -21478,34 +21479,35 @@
     },
     "a-20261224-1954-qatar-airways-welcomes-specially-liverie": {
       "status": "none",
-      "attempts": 0,
+      "attempts": 1,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
         "commons:special-livery-unverified",
+        "commons:license",
         "commons:all-filtered",
+        "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-24T21:02:04.776463+00:00",
-      "next_retry_utc": "2026-12-24T22:02:04.776463+00:00"
+      "checked_utc": "2026-12-24T22:13:12.309366+00:00",
+      "next_retry_utc": "2026-12-25T04:13:12.309366+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
-      "status": "none",
-      "attempts": 0,
-      "rejection_reasons": [
-        "source-candidate:missing-source-evidence",
-        "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
-        "commons:empty",
-        "commons:all-filtered",
-        "lookup_commons_category:no-result",
-        "topic_image:no-result"
-      ],
-      "checked_utc": "2026-12-24T20:08:26.353433+00:00",
-      "next_retry_utc": "2026-12-24T21:08:26.353433+00:00"
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Boeing_737_MAX_8-200_-_9H-VVI_from_Ryanair_close_view.jpg/1280px-Boeing_737_MAX_8-200_-_9H-VVI_from_Ryanair_close_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147269077",
+        "credit": "Hugo LUC",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "Ryanair 737 MAX 8-200",
+        "subject": "Ryanair 737 MAX 8-200",
+        "description": "Boeing 737 MAX 8-200 - 9H-VVI from Ryanair close view",
+        "photoYear": 2024,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-24T22:13:12.309366+00:00"
     },
     "a-20261224-2046-alaska-airlines-applied-to-join-atlantic": {
       "status": "matched",
