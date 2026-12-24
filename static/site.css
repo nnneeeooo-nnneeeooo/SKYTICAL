@@ -541,6 +541,14 @@ html[lang^="zh"] .feed-category {
 .article-caption--row { display: flex; gap: 10px; flex-wrap: wrap; }
 .article-caption-subject { font-weight: 800; color: var(--color-text); }
 .article-paragraph { font-size: 16px; line-height: 1.95; margin: 0 0 18px; }
+.article-editorial-note {
+  margin: 0 0 24px; padding: .75rem 1rem;
+  border-inline-start: 2px solid var(--color-divider);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  font-size: .875rem; line-height: 1.75;
+}
+.article-editorial-note strong { display: block; margin-bottom: .2em; }
+.article-editorial-note p { margin: 0; }
 .article-body .roundup-item { margin-top: 32px; }
 .article-body .roundup-item h2 {
   margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 24px);
