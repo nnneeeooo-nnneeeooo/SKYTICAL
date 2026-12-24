@@ -20010,14 +20010,14 @@
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
         "lookup_official_source_photo:no-result",
-        "commons:empty",
-        "lookup_commons:no-result",
         "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-24T12:13:20.590834+00:00",
-      "next_retry_utc": "2026-12-24T13:13:20.590834+00:00"
+      "checked_utc": "2026-12-24T13:56:00.863940+00:00",
+      "next_retry_utc": "2026-12-24T14:56:00.863940+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -21169,15 +21169,15 @@
     },
     "a-20261224-industry-roundup-00-image-2": {
       "status": "none",
-      "attempts": 3,
+      "attempts": 4,
       "rejection_reasons": [
         "source-candidate:missing-source-evidence",
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-24T06:55:11.672731+00:00",
-      "next_retry_utc": "2026-12-24T12:55:11.672731+00:00"
+      "checked_utc": "2026-12-24T13:56:00.863940+00:00",
+      "next_retry_utc": "2026-12-25T13:56:00.863940+00:00"
     },
     "a-20261223-1846-us-air-force-pours-20-acres-of-concrete": {
       "status": "matched",
@@ -21368,6 +21368,33 @@
         "subjectEn": "File photo: A7-ANJ QATAR AIRWAYS AIRBUS A350-1000 (49841999737)"
       },
       "checked_utc": "2026-12-24T10:55:12.754150+00:00"
+    },
+    "a-20261224-1346-embraer-e195-e2-certified-with-automatic": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/11/Embraer-and-Brazils-National-Civil-Aviation-Agency-ANAC-mark-the-certification-of-the-E195-E2s-automatic-takeoff-system-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
+        "subject": "Embraer E195-E2",
+        "sourceCaption": "Embraer and Brazil’s National Civil Aviation Agency (ANAC) mark the certification of the E195-E2’s automatic takeoff system. (Credit: Embraer)",
+        "credit": "Embraer",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-24T13:56:00.863940+00:00"
+    },
+    "a-20261224-1346-ukrainian-air-force-maintains-airspace-a": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-candidate:headline-organization-unverified",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-24T13:56:00.863940+00:00",
+      "next_retry_utc": "2026-12-24T19:56:00.863940+00:00"
     }
   },
   "sources": {
@@ -25606,19 +25633,19 @@
     },
     "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification": {
       "image": {
-        "url": "https://www.aerotime.aero/images/2026/11/A-LOT-Polish-Airlines-Embraer-E195-E2-takes-off-from-Zurich-Airport-1200x675.jpg",
+        "url": "https://www.aerotime.aero/images/2026/11/Embraer-and-Brazils-National-Civil-Aviation-Agency-ANAC-mark-the-certification-of-the-E195-E2s-automatic-takeoff-system-1200x800.jpg",
         "link": "https://www.aerotime.aero/articles/embraer-e195-e2-automatic-takeoff-certification",
-        "subject": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background",
-        "sourceCaption": "LOT Polish Airlines passenger jet taxiing on an airport runway with forested hills in the background. A LOT Polish Airlines Embraer E195-E2 takes off from Zurich Airport. (Credit: André Gerwing / Wikimedia Commons)",
-        "credit": "André Gerwing / Wikimedia Commons",
+        "subject": "Embraer E195-E2",
+        "sourceCaption": "Embraer and Brazil’s National Civil Aviation Agency (ANAC) mark the certification of the E195-E2’s automatic takeoff system. (Credit: Embraer)",
+        "credit": "Embraer",
         "license": null,
         "provider": "AeroTime",
-        "kind": "file_photo",
+        "kind": "event_photo",
         "matched": "source:aerotime"
       },
       "rejection_reason": null,
-      "parser_version": 6,
-      "next_retry_utc": "2026-12-01T04:15:20.918267+00:00"
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-24T19:56:00.863940+00:00"
     },
     "https://www.aerotime.aero/articles/airbus-autonomous-h145-flight-tests": {
       "image": {
