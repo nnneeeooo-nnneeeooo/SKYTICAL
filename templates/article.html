@@ -23,7 +23,7 @@
       <h1 class="article-title"{% if a.cat == 'column' %} data-compact-copy{% endif %}>{{ a.title }}</h1>
       <div class="article-attribution">
         <div class="article-meta">
-          <a class="article-byline" href="{{ home_url ~ 'team/' if a.author else about_url }}" rel="author">{{ a.author or t.articleByline }}</a>
+          <a class="article-byline" href="{{ home_url ~ 'team/' if a.author else about_url }}" rel="author">{% if a.author == 'neo' %}{{ '作者：站長 neo' if lang == 'zh' else 'By neo, SKYTICAL founder' }}{% else %}{{ a.author or t.articleByline }}{% endif %}</a>
           <time datetime="{{ a.published_iso }}" class="article-meta-published"
                 aria-label="{{ t.publishedLabel }}{{ t.metaColon }}{{ a.published_meta_ts }}">{{ a.published_meta_ts }}</time>
         </div>
