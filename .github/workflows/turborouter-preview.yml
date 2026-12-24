@@ -1,0 +1,44 @@
+# Never runs on a schedule, pull request or push. No publisher or write token.
+name: TurboRouter isolated preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_zero_charge:
+        description: "Provider confirms this dedicated key cannot incur extra charges; allow ONE synthetic request"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turborouter-isolated-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_zero_charge
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: turborouter-preview
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install HTTP dependency
+        run: pip install 'requests>=2.32,<3'
+      - name: Offline mock regression
+        run: python -B tests/test_turborouter_preview.py
+      - name: One guarded synthetic request only
+        env:
+          TURBOROUTER_PREVIEW_ENABLED: ${{ vars.TURBOROUTER_PREVIEW_ENABLED }}
+          TURBOROUTER_ZERO_CHARGE_VERIFIED: ${{ vars.TURBOROUTER_ZERO_CHARGE_VERIFIED }}
+          TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED: ${{ vars.TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED }}
+          TURBOROUTER_MODEL: ${{ vars.TURBOROUTER_MODEL }}
+          TURBOROUTER_API_KEY: ${{ secrets.TURBOROUTER_API_KEY }}
+        run: python -B pipeline/turborouter_preview.py
