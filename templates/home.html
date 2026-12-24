@@ -69,7 +69,7 @@
         {% endif %}
         <div class="hero-copy">
           <span id="hero-story-kicker" class="card-kicker hero-kicker">{% if hero_candidates %}{{ hero_candidates[0].kicker }}{% else %}{{ hero.cat_label }}{% if html_lang.startswith('zh') %}-{{ t.topStory }}．{% else %} — {{ t.topStory }} · {% endif %}{{ hero.time }}{% endif %}</span>
-          <h2 id="hero-story-title" class="hero-title" aria-live="polite">{{ hero.title }}</h2>
+          <h2 id="hero-story-title" class="hero-title" aria-live="polite"{% if hero.cat == 'column' %} data-compact-copy{% endif %}>{{ hero.title }}</h2>
           {{ notification_summary(hero.display_summary, t.summaryLabel, 'hero') }}
         </div>
       </a>
