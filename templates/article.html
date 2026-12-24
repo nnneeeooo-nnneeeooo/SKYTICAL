@@ -4,7 +4,7 @@
 <meta property="article:published_time" content="{{ a.published_iso }}">
 <meta property="article:modified_time" content="{{ a.modified_iso }}">
 <meta property="article:section" content="{{ a.cat_label }}">
-<meta property="article:author" content="SKYTICAL">
+<meta property="article:author" content="{{ a.author or 'SKYTICAL' }}">
 {% endblock %}
 {% block content %}
   <article class="article-page" data-format="{{ a.article_format }}">
@@ -20,10 +20,10 @@
         <span>{{ t.announcementLabel }}</span>
         {% endif %}
       </div>
-      <h1 class="article-title">{{ a.title }}</h1>
+      <h1 class="article-title"{% if a.cat == 'column' %} data-compact-copy{% endif %}>{{ a.title }}</h1>
       <div class="article-attribution">
         <div class="article-meta">
-          <a class="article-byline" href="{{ about_url }}" rel="author">{{ t.articleByline }}</a>
+          <a class="article-byline" href="{{ home_url ~ 'team/' if a.author else about_url }}" rel="author">{{ a.author or t.articleByline }}</a>
           <time datetime="{{ a.published_iso }}" class="article-meta-published"
                 aria-label="{{ t.publishedLabel }}{{ t.metaColon }}{{ a.published_meta_ts }}">{{ a.published_meta_ts }}</time>
         </div>
@@ -34,7 +34,7 @@
             {% if a.modified_iso != a.published_iso %}<time datetime="{{ a.modified_iso }}">{{ t.modifiedLabel }}{{ t.metaColon }}{{ a.modified_meta_ts }}</time>{% endif %}
             {% if a.show_news_time %}<time datetime="{{ a.news_iso }}">{{ t.newsTimeLabel }}{{ t.metaColon }}{{ a.meta_ts }}</time>{% endif %}
             {% if a.source_meta_ts %}<span>{{ t.sourceTimeLabel }}{{ t.metaColon }}{{ a.source_meta_ts }}</span>{% endif %}
-            <span>{{ t.autoCompiled }} · {{ t.refreshNote }}</span>
+            {% if not a.author %}<span>{{ t.autoCompiled }} · {{ t.refreshNote }}</span>{% endif %}
           </div>
         </details>
       </div>
@@ -47,7 +47,7 @@
       <p class="article-paragraph"{% if loop.first %} data-lead{% endif %}>{{ paragraph }}</p>
       {% endfor %}
       {% elif not a.body_sections and a.body %}
-      <p class="article-paragraph" data-lead>{{ a.body[0] }}</p>
+      <p class="article-paragraph" data-lead{% if a.cat == 'column' %} data-compact-copy{% endif %}>{{ a.body[0] }}</p>
       {% endif %}
     {% if a.roundup_slides %}
     {% include '_roundup_images.html' %}
@@ -77,6 +77,9 @@
       <figcaption class="text-muted article-caption">{% if html_lang.startswith('zh') %}暫無可驗證的事件或資料照片，先顯示 SKYTICAL 預設圖片。{% else %}No verified event or file photo is available yet; showing the SKYTICAL default image.{% endif %}</figcaption>
     </figure>
     {% endif %}
+      {% if a.editorial_notes and a.editorial_notes[0] %}
+      <aside class="article-editorial-note"><strong>查核補註</strong><p>{{ a.editorial_notes[0] }}</p></aside>
+      {% endif %}
       {% if a.body_sections %}
       {% for item in (a.body_sections[1:] if has_intro else a.body_sections) %}
       {% if item.heading %}<section class="roundup-item" id="roundup-item-{{ item.item_number }}">
@@ -88,7 +91,10 @@
       {% endfor %}
       {% else %}
       {% for p in a.body[1:] %}
-      <p class="article-paragraph">{{ p }}</p>
+      <p class="article-paragraph"{% if a.cat == 'column' %} data-compact-copy{% endif %}>{{ p }}</p>
+      {% if a.editorial_notes and a.editorial_notes[loop.index] %}
+      <aside class="article-editorial-note"><strong>查核補註</strong><p>{{ a.editorial_notes[loop.index] }}</p></aside>
+      {% endif %}
       {% endfor %}
       {% endif %}
     </div>
@@ -101,9 +107,9 @@
         <span class="text-muted article-source-host">{{ s.host }}</span>
       </div>
       {% endfor %}
-      <div class="text-muted article-sources-note">
+      {% if not a.author %}<div class="text-muted article-sources-note">
         <span>{% if a.article_format == "announcement" %}{{ t.ruleNote }}{% else %}{{ t.genNote }}{% if a.writer_model %} • {% if a.roundup_kind == "industry" %}{% if lang == "zh" %}原稿模型：{% else %}Original-report models: {% endif %}{% endif %}{{ a.writer_model }}{% else %}{{ t.genNotePunct }}{% endif %}{% endif %}</span>
-      </div>
+      </div>{% endif %}
     </div>
     {% if article_topics | default([]) %}
     <nav class="article-sources" aria-labelledby="article-topics-heading">
