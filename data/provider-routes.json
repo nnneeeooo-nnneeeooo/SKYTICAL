@@ -47,13 +47,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-24T06:11Z",
-      "checkedUtc": "2026-12-24T00:11Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "status": "verified",
+      "untilUtc": "2026-12-25T08:46Z",
+      "checkedUtc": "2026-12-24T08:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "waiting",
@@ -102,8 +102,8 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "checkedUtc": "2026-12-24T07:54Z",
       "untilUtc": "2026-12-24T08:44Z",
+      "checkedUtc": "2026-12-24T07:54Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -228,10 +228,10 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T08:46Z",
-      "checkedUtc": "2026-12-24T02:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "checkedUtc": "2026-12-24T08:46Z",
+      "untilUtc": "2026-12-24T09:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },

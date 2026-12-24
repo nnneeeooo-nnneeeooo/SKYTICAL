@@ -20010,14 +20010,14 @@
         "source-candidate:aircraft-model-mismatch",
         "source-candidate:missing-source-evidence",
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
         "commons:empty",
+        "lookup_commons:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-24T06:55:11.672731+00:00",
-      "next_retry_utc": "2026-12-24T07:55:11.672731+00:00"
+      "checked_utc": "2026-12-24T08:54:07.436515+00:00",
+      "next_retry_utc": "2026-12-24T09:54:07.436515+00:00"
     },
     "a-20261217-2107-starlux-names-chen-chieh-hsien-as-ambass": {
       "status": "none",
@@ -21335,6 +21335,21 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "checked_utc": "2026-12-23T23:52:15.439252+00:00"
+    },
+    "a-20261224-0846-swiss-and-qantas-unveil-new-festive-airc": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2025/12/SWISS-AirDeer-Christmas-livery-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/christmas-themed-liveries-festive",
+        "subject": "SWISS Airbus A321neo HB-JPE",
+        "sourceCaption": "SWISS",
+        "credit": "SWISS",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-24T08:54:07.436515+00:00"
     }
   },
   "sources": {
@@ -26971,7 +26986,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-24T08:52:39.635621+00:00"
+      "next_retry_utc": "2026-12-24T14:54:07.436515+00:00"
     },
     "https://www.aerotime.aero/articles/eva-air-boeing-787-9-dreamliner-order-16-aircraft": {
       "image": {
@@ -27000,6 +27015,22 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-24T04:00:45.441433+00:00"
+    },
+    "https://www.aerotime.aero/articles/christmas-themed-liveries-festive": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2025/12/SWISS-AirDeer-Christmas-livery-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/christmas-themed-liveries-festive",
+        "subject": "SWISS Airbus A321neo HB-JPE",
+        "sourceCaption": "SWISS",
+        "credit": "SWISS",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-24T14:54:07.436515+00:00"
     }
   }
 }
