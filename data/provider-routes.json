@@ -56,11 +56,11 @@
       "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "waiting",
-      "untilUtc": "2026-12-24T10:46Z",
-      "checkedUtc": "2026-12-24T04:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "status": "verified",
+      "untilUtc": "2026-12-25T10:46Z",
+      "checkedUtc": "2026-12-24T10:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -83,18 +83,18 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-25T10:05Z",
-      "checkedUtc": "2026-12-24T10:05Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-24T10:47Z",
+      "untilUtc": "2026-12-24T11:37Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-24T10:05Z",
       "untilUtc": "2026-12-24T10:55Z",
+      "checkedUtc": "2026-12-24T10:05Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T10:46Z",
-      "checkedUtc": "2026-12-24T04:46Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-24T16:46Z",
+      "checkedUtc": "2026-12-24T10:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
