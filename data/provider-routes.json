@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T18:46Z",
-      "checkedUtc": "2026-12-24T12:46Z",
+      "untilUtc": "2026-12-25T00:46Z",
+      "checkedUtc": "2026-12-24T18:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T18:28Z",
-      "checkedUtc": "2026-12-24T17:38Z",
+      "untilUtc": "2026-12-24T19:36Z",
+      "checkedUtc": "2026-12-24T18:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,10 +93,10 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T18:28Z",
-      "checkedUtc": "2026-12-24T17:38Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "checkedUtc": "2026-12-24T18:48Z",
+      "untilUtc": "2026-12-24T19:38Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-24T18:07Z",
       "untilUtc": "2026-12-24T18:08Z",
+      "checkedUtc": "2026-12-24T18:07Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
