@@ -14,7 +14,7 @@ ENV = {
     "TURBOROUTER_PREVIEW_ENABLED": "true",
     "TURBOROUTER_ZERO_CHARGE_VERIFIED": "true",
     "TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED": "true",
-    "TURBOROUTER_MODEL": "gpt-test",
+    "TURBOROUTER_MODEL": "gpt-6.1-terra",
     "TURBOROUTER_API_KEY": "fake-preview-not-a-real-key",
     "OPENAI_API_KEY": "not-the-preview-key",
     "GITHUB_TOKEN": "do-not-send",
@@ -27,7 +27,7 @@ DRAFT = {
 }
 
 
-def completion(*, message=None, finish="stop", model="gpt-test"):
+def completion(*, message=None, finish="stop", model="gpt-6.1-terra"):
     if message is None:
         message = {"role": "assistant", "content": json.dumps(DRAFT)}
     return {"model": model, "choices": [
@@ -42,13 +42,20 @@ class PreviewTests(unittest.TestCase):
         self.addCleanup(self.patch_session.stop)
         self.session = self.session_factory.return_value.__enter__.return_value
         self.response = self.session.post.return_value.__enter__.return_value
+        self.catalog_response = self.session.get.return_value.__enter__.return_value
         self.fixture(completion())
+        self.catalog_fixture({"data": [{"id": ENV["TURBOROUTER_MODEL"]}]})
 
     def fixture(self, data, status=200, content_type="application/json"):
         self.response.status_code = status
         self.response.headers = {"Content-Type": content_type}
         raw = data if isinstance(data, bytes) else json.dumps(data).encode()
         self.response.iter_content.return_value = [raw]
+
+    def catalog_fixture(self, data, status=200):
+        self.catalog_response.status_code = status
+        self.catalog_response.headers = {"Content-Type": "application/json"}
+        self.catalog_response.iter_content.return_value = [json.dumps(data).encode()]
 
     def call(self, env=None):
         return adapter.TurboRouterPreviewProvider(ENV if env is None else env).draft()
@@ -89,6 +96,46 @@ class PreviewTests(unittest.TestCase):
         self.assertNotIn(ENV["OPENAI_API_KEY"], repr(self.session.post.call_args))
         self.assertNotIn(ENV["GITHUB_TOKEN"], repr(self.session.post.call_args))
 
+    def test_catalog_only_needs_one_secret(self):
+        self.catalog_fixture({"data": [{"id": "gpt-6.1-terra"}, {"id": "other-test"},
+                               {"id": "gpt-6.1-terra"}]})
+        provider = adapter.TurboRouterPreviewProvider(
+            {"TURBOROUTER_API_KEY": ENV["TURBOROUTER_API_KEY"]})
+        self.assertEqual(provider.catalog(), ["gpt-6.1-terra", "other-test"])
+        self.session.get.assert_called_once()
+        args, kw = self.session.get.call_args
+        self.assertEqual(args, (adapter.CATALOG_ENDPOINT,))
+        self.assertFalse(kw["allow_redirects"])
+        self.assertEqual(kw["headers"]["Authorization"], "Bearer " + ENV["TURBOROUTER_API_KEY"])
+        self.session.post.assert_not_called()
+        self.assertFalse(provider.available())
+
+    def test_bad_catalog_or_missing_key_rejected(self):
+        with self.assertRaises(adapter.PreviewError):
+            adapter.TurboRouterPreviewProvider({}).catalog()
+        self.session.get.assert_not_called()
+        for data in ({"data": []}, {"data": [{"id": "malicious\n::warning::payload"}]},
+                     {"data": [{"id": 42}]}, {"error": "untrusted text"}):
+            self.catalog_fixture(data)
+            with self.assertRaises(adapter.PreviewError):
+                adapter.TurboRouterPreviewProvider(ENV).catalog()
+        self.session.post.assert_not_called()
+
+    def test_target_requires_unique_actual_terra_id(self):
+        self.assertEqual("openai/gpt-6.1-terra",
+            adapter.TurboRouterPreviewProvider.select_terra61(
+                ["openai/gpt-6.1-terra", "gpt-6.2-astra"]))
+        for ids in (["gpt-6.2-astra"], ["gpt-6.1-terra-discount"],
+                    ["gpt-6.1-terra", "openai/gpt-6.1-terra"]):
+            with self.subTest(ids=ids):
+                self.catalog_fixture({"data": [{"id": i} for i in ids]})
+                with self.assertRaises(adapter.PreviewError):
+                    self.call()
+        self.catalog_fixture({"data": [{"id": "openai/gpt-6.1-terra"}]})
+        with self.assertRaises(adapter.PreviewError):
+            self.call()
+        self.session.post.assert_not_called()
+
     def test_status_fail_closed_no_retry(self):
         for code in (301, 302, 401, 402, 403, 429, 500):
             with self.subTest(code=code):
@@ -105,7 +152,7 @@ class PreviewTests(unittest.TestCase):
         for finish in ("tool_calls", "function_call", "length", "content_filter"):
             self.blocked(completion(finish=finish))
         self.blocked(completion(model="wrong-model"))
-        self.blocked({"model": "gpt-test", "choices": []})
+        self.blocked({"model": "gpt-6.1-terra", "choices": []})
 
     def test_reject_bad_json_schema_and_size(self):
         self.blocked(b"not json")

@@ -65,12 +65,14 @@ def main() -> None:
     assert published["cat"] == "mil"
     assert build.CATS["mil"] == {"zh": "軍事", "en": "Military"}
     assert build.TAGCLS["mil"] == "tag-accent-2"
-    assert build.L["zh"]["cats"][-2] == "軍事"
-    assert build.L["en"]["cats"][-2] == "Military"
+    # Keep the existing military/feature ordering and the new author column.
+    assert build.L["zh"]["cats"][-3:] == ["軍事", "專欄報導", "筆者專欄"]
+    assert build.L["en"]["cats"][-3:] == ["Military", "Feature", "Author Columns"]
     assert build.CATS["feature"] == {"zh": "專欄報導", "en": "Feature"}
     assert "feature" in build.TAGCLS
-    assert build.L["zh"]["cats"][-1] == "專欄報導"
-    assert build.L["en"]["cats"][-1] == "Feature"
+    assert build.L["zh"]["cats"][-2] == "專欄報導"
+    assert build.L["en"]["cats"][-2] == "Feature"
+    assert build.CATS["column"] == {"zh": "筆者專欄", "en": "Author Column"}
     assert write.validate_draft(valid_draft("feature")) is None
     feature = build.prep_article(
         article("A380機翼設計回顧", category="feature"))

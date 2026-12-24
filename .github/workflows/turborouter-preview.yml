@@ -5,10 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       confirm_zero_charge:
-        description: "Provider confirms this dedicated key cannot incur extra charges; allow ONE synthetic request"
+        description: "Exact selected model has verified zero charge; dedicated key has a hard no-paid-overage limit. Allow ONE synthetic request."
         required: true
         type: boolean
         default: false
+      confirmed_model:
+        description: "Exact GPT-6.1 Terra catalog model ID whose zero-charge terms are verified (blank for catalog-only)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   preview:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_zero_charge
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     environment: turborouter-preview
@@ -34,11 +39,17 @@ jobs:
         run: pip install 'requests>=2.32,<3'
       - name: Offline mock regression
         run: python -B tests/test_turborouter_preview.py
-      - name: One guarded synthetic request only
+      - name: Read advertised models only
+        if: ${{ !inputs.confirm_zero_charge }}
         env:
-          TURBOROUTER_PREVIEW_ENABLED: ${{ vars.TURBOROUTER_PREVIEW_ENABLED }}
-          TURBOROUTER_ZERO_CHARGE_VERIFIED: ${{ vars.TURBOROUTER_ZERO_CHARGE_VERIFIED }}
-          TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED: ${{ vars.TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED }}
-          TURBOROUTER_MODEL: ${{ vars.TURBOROUTER_MODEL }}
           TURBOROUTER_API_KEY: ${{ secrets.TURBOROUTER_API_KEY }}
-        run: python -B pipeline/turborouter_preview.py
+        run: python -B pipeline/turborouter_preview.py catalog
+      - name: One guarded synthetic request only
+        if: ${{ inputs.confirm_zero_charge }}
+        env:
+          TURBOROUTER_PREVIEW_ENABLED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_ZERO_CHARGE_VERIFIED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_PROVIDER_HARD_CAP_VERIFIED: ${{ inputs.confirm_zero_charge }}
+          TURBOROUTER_MODEL: ${{ inputs.confirmed_model }}
+          TURBOROUTER_API_KEY: ${{ secrets.TURBOROUTER_API_KEY }}
+        run: python -B pipeline/turborouter_preview.py draft
