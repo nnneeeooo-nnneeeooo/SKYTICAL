@@ -245,6 +245,102 @@
         }
       ],
       "evidenceVersion": 2
+    },
+    {
+      "id": "a-20261224-1954-qatar-airways-welcomes-specially-liverie",
+      "publishedUtc": "2026-12-24T19:54Z",
+      "cat": "biz",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "卡達航空迎接特別塗裝波音777F 該機經歷14小時交付飛行",
+        "summary": "卡達航空迎接新交付波音777F，塗裝致敬Aerospace產品",
+        "body": [
+          "Simple Flying報導，卡達航空在一趟14小時交付飛行之後迎接一架新交付的波音777F。這趟飛行的時長為14小時，並被描述為交付飛行；卡達航空迎接的正是這架新交付的777F。",
+          "報導指出，該機的特別塗裝向Qatar Airways Cargo的Aerospace產品致意。Aerospace產品是塗裝的致敬對象，而14小時描述交付飛行的時長；新機交付、交付飛行與產品致敬塗裝都指向同一架波音777F。"
+        ]
+      },
+      "en": {
+        "title": "Qatar Airways Welcomes Specially Liveried Boeing 777F After 14-Hour Delivery Flight",
+        "summary": "Qatar Airways welcomes a newly delivered 777F; its livery honors Qatar Airways Cargo's Aerospace product.",
+        "body": [
+          "Simple Flying reports that Qatar Airways welcomed a newly delivered, specially liveried Boeing 777F after a 14-hour delivery flight. The aircraft's livery honors Qatar Airways Cargo's Aerospace product.",
+          "The 14-hour figure refers to the delivery flight, and the Aerospace product is the tribute livery's stated subject. Both details concern the same newly delivered Boeing 777F: Qatar Airways welcomed it after the delivery flight, and its paint scheme specifically honors the named product."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Qatar Airways Welcomes Stunning Specially-Liveried Boeing 7…",
+          "url": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-23T15:16Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Qatar Airways welcomed a specially liveried Boeing 777F.",
+          "sourceQuote": "Qatar Airways Welcomes Stunning Specially-Liveried Boeing 777F",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The welcome followed a 14-hour delivery flight.",
+          "sourceQuote": "Qatar Airways Welcomes Stunning Specially-Liveried Boeing 777F After 14-Hour Delivery Flight",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The newly delivered 777F's livery honors Qatar Airways Cargo's Aerospace product.",
+          "sourceQuote": "The newly delivered 777F livery honors Qatar Airways Cargo's Aerospace product.",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Qatar Airways Cargo"
+        ],
+        "airlines": [
+          "Qatar Airways"
+        ],
+        "aircraft_models": [
+          "Boeing 777F"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Qatar Airways Cargo",
+          "sourceQuote": "Qatar Airways Cargo's Aerospace product",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Qatar Airways",
+          "sourceQuote": "Qatar Airways",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 777F",
+          "sourceQuote": "Boeing 777F",
+          "sourceUrl": "https://simpleflying.com/qatar-airways-special-livery-boeing-777f-delivery-flight/"
+        }
+      ],
+      "evidenceVersion": 2
     }
   ]
 }
