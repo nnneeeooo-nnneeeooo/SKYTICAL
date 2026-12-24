@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "checkedUtc": "2026-12-24T01:46Z",
-      "untilUtc": "2026-12-25T01:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-24T02:52Z",
+      "untilUtc": "2026-12-24T03:42Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T00:36Z",
-      "checkedUtc": "2026-12-23T23:46Z",
+      "untilUtc": "2026-12-24T03:36Z",
+      "checkedUtc": "2026-12-24T02:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -219,19 +219,19 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T01:46Z",
-      "checkedUtc": "2026-12-23T19:46Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "untilUtc": "2026-12-24T03:36Z",
+      "checkedUtc": "2026-12-24T02:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T01:46Z",
-      "checkedUtc": "2026-12-23T19:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2026-12-24T08:46Z",
+      "checkedUtc": "2026-12-24T02:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },

@@ -484,29 +484,6 @@
         }
       ]
     },
-    "e355262f7419773b7c0c35ae": {
-      "sourceUrls": [
-        "https://simpleflying.com/airbus-a350-fuselage-cracking-fix"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-11-24T01:50Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-24T07:50Z",
-      "title": "How Airbus Fixed The A350's Cracking Problem Without A Fleet-Wide Grounding",
-      "items": [
-        {
-          "url": "https://simpleflying.com/airbus-a350-fuselage-cracking-fix/",
-          "title": "How Airbus Fixed The A350's Cracking Problem Without A Fleet-Wide Grounding",
-          "summary": "Fixing a problem affecting hundreds of aircraft globally is no easy task, but Airbus managed to do so without forcing an international grounding.",
-          "publishedUtc": "2026-11-23T17:30Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "69d56d041232225dac1b11ef": {
       "sourceUrls": [
         "https://simpleflying.com/white-house-tiger-team-air-traffic-control-thanksgiving-ground-stop"
@@ -27643,12 +27620,12 @@
         "https://simpleflying.com/delta-air-lines-cuts-68-routes-for-christmas-day-check-the-map-now"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-23T20:22Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-24T02:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-24T02:22Z",
+      "nextRetryUtc": "2026-12-24T08:46Z",
       "title": "Delta Air Lines Cuts 68 Routes For Christmas Day: Check The Map Now",
       "items": [
         {
@@ -27874,49 +27851,28 @@
       "nextRetryUtc": "2026-12-24T01:34Z",
       "title": "Casablanca to host inaugural Global Aviation Africa in March 2027"
     },
-    "ee935dc3e7c64c939f4f68a9": {
-      "sourceUrls": [
-        "https://article.auone.jp/2ef05115-d554-446a-b213-297e93c303d3",
-        "https://trafficnews.jp/post/739866"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-23T23:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-24T01:46Z",
-      "nextRetryUtc": "2026-12-24T07:46Z",
-      "failureClass": "source_insufficient",
-      "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
-      "items": [
-        {
-          "url": "https://trafficnews.jp/post/739866",
-          "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
-          "summary": "",
-          "publishedUtc": "2026-12-23T23:12Z",
-          "source": "乗りものニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "2a4efc3c8d8c56d6bdc9d525": {
       "sourceUrls": [
         "https://simpleflying.com/remains-of-american-wwii-aircraft-on-a-remote-pacific-island"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-24T00:08Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-24T02:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-24T02:08Z",
-      "title": "I Found The Remains Of American WWII Aircraft On A Remote Pacific Island"
+      "nextRetryUtc": "2026-12-24T08:46Z",
+      "title": "I Found The Remains Of American WWII Aircraft On A Remote Pacific Island",
+      "items": [
+        {
+          "url": "https://simpleflying.com/remains-of-american-wwii-aircraft-on-a-remote-pacific-island/",
+          "title": "I Found The Remains Of American WWII Aircraft On A Remote Pacific Island",
+          "summary": "Micronesia's far flung Yap Island is home to lost US fighter, dive bomber, and bomber wrecks side-by-side with WWII Japanese wrecks in the jungle.",
+          "publishedUtc": "2026-12-24T00:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "fb2743e539b1c162447ae01f": {
       "sourceUrls": [
@@ -28076,6 +28032,52 @@
           "summary": "",
           "publishedUtc": "2026-12-24T01:00Z",
           "source": "朝日新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "ee935dc3e7c64c939f4f68a9": {
+      "sourceUrls": [
+        "https://article.auone.jp/2ef05115-d554-446a-b213-297e93c303d3",
+        "https://carview.yahoo.co.jp/news/detail/eb6edce1923bfe2980e038ef2a94d264e5aec8a4?mode=short",
+        "https://trafficnews.jp/post/739866"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-23T23:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-24T01:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-24T02:46Z",
+      "nextRetryUtc": "2026-12-24T08:46Z",
+      "failureClass": "source_insufficient",
+      "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
+      "items": [
+        {
+          "url": "https://carview.yahoo.co.jp/news/detail/eb6edce1923bfe2980e038ef2a94d264e5aec8a4/?mode=short",
+          "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
+          "summary": "",
+          "publishedUtc": "2026-12-23T23:12Z",
+          "source": "carview!",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://trafficnews.jp/post/739866",
+          "title": "羽田の衝突事故から間もなく3年 米国では「周囲の航空機の位置を把握する装置」の搭載要件強化へ 日本の現状は？",
+          "summary": "",
+          "publishedUtc": "2026-12-23T23:12Z",
+          "source": "乗りものニュース",
           "sourceKey": "japansafety"
         }
       ]
