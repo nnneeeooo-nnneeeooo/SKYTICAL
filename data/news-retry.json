@@ -27816,13 +27816,13 @@
       "sourceUrls": [
         "https://simpleflying.com/podcast-315"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-24T11:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-24T18:07Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-24T17:46Z",
+      "nextRetryUtc": "2026-12-24T20:07Z",
       "title": "Episode 315: The Airbus A380 Holiday Special",
       "items": [
         {
@@ -27872,13 +27872,23 @@
         "https://simpleflying.com/honolulu-airport-ranks-next-last-large-us-airports-11-gate-expansion-starts-employee-garage"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-24T12:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-24T18:07Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-24T14:46Z",
-      "title": "Honolulu Airport Ranks Next-To-Last Among Large US Airports & Its 11-Gate Expansion Starts With An Employee Garage"
+      "nextRetryUtc": "2026-12-25T00:07Z",
+      "title": "Honolulu Airport Ranks Next-To-Last Among Large US Airports & Its 11-Gate Expansion Starts With An Employee Garage",
+      "items": [
+        {
+          "url": "https://simpleflying.com/honolulu-airport-ranks-next-last-large-us-airports-11-gate-expansion-starts-employee-garage/",
+          "title": "Honolulu Airport Ranks Next-To-Last Among Large US Airports & Its 11-Gate Expansion Starts With An Employee Garage",
+          "summary": "The airport is embarking on a significant expansion and modernization program.",
+          "publishedUtc": "2026-12-24T12:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     },
     "945c43921611629783a2cb15": {
       "sourceUrls": [
@@ -28126,6 +28136,42 @@
           "sourceKey": "reuters"
         }
       ]
+    },
+    "2106ca647bf88c497af4743e": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-boeing-777-300er-hits-air-new-zealand-777-300er-pushback-vancouver"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-24T18:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-25T00:07Z",
+      "title": "Air Canada Boeing 777-300ER Hits Air New Zealand 777-300ER During Pushback In Vancouver",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-boeing-777-300er-hits-air-new-zealand-777-300er-pushback-vancouver/",
+          "title": "Air Canada Boeing 777-300ER Hits Air New Zealand 777-300ER During Pushback In Vancouver",
+          "summary": "The Air New Zealand jet was parked at its gate when it was hit, and flights to London and Auckland were cancelled.",
+          "publishedUtc": "2026-12-24T18:03Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "f5e0146559c0f4569124680d": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-f-22-raptor-flight-actually-costs-hour"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-24T18:07Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-24T20:07Z",
+      "title": "How Much An F-22 Raptor Flight Actually Costs Per Hour"
     }
   }
 }
