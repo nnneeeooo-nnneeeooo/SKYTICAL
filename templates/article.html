@@ -65,7 +65,8 @@
         {% if a.image.kind == 'illustration' %}<span data-image-kind>{% if html_lang.startswith('zh') %}示意／合成圖，非實景照片{% else %}Illustration / composite; not a documentary photo{% endif %}</span>{% endif %}
         {% if a.image.selectionModel == 'gpt-6-luna' %}<span data-image-model>Image Powered By GPT 6 Luna <span class="nav-beta">BETA</span></span>{% endif %}{% if a.image.selectionModel == 'gpt-6.1-terra' %}<span data-image-model>Image Powered By GPT 6.1 <span class="nav-beta">BETA</span></span>{% endif %}
         {% if a.image.credit %}<span>© {{ a.image.credit }}</span>{% endif %}
-        {% if a.image.license %}<span>{{ a.image.license }}</span>{% endif %}
+        {% if a.image.licenseUrl %}<a href="{{ a.image.licenseUrl }}" target="_blank" rel="noopener">{{ a.image.license }}</a>
+        {% elif a.image.license %}<span>{{ a.image.license }}</span>{% endif %}
         {% if a.image.link %}
         <a href="{{ a.image.link }}" target="_blank" rel="noopener">{{ a.image.provider or t.photoSource }}</a>
         {% elif a.image.provider %}<span>{{ a.image.provider }}</span>{% endif %}
