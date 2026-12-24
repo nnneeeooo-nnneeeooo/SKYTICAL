@@ -26570,29 +26570,6 @@
         }
       ]
     },
-    "fb2743e539b1c162447ae01f": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54b23f23&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 5,
-      "history": [],
-      "updatedUtc": "2026-12-23T21:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-24T03:46Z",
-      "title": "Accident: Trigana AT42 at Kepi on Dec 21st 2026, engine problems, runway excursion",
-      "items": [
-        {
-          "url": "https://avherald.com/h?article=54b23f23&opt=0",
-          "title": "Accident: Trigana AT42 at Kepi on Dec 21st 2026, engine problems, runway excursion",
-          "summary": "",
-          "publishedUtc": "2026-12-21T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        }
-      ]
-    },
     "fda3c0860022802196bbb0d3": {
       "sourceUrls": [
         "https://www.vietnam.vn/ja/kiem-soat-nguy-co-tu-chim-uav-de-giu-vung-an-toan-hang-khong"
@@ -27577,12 +27554,12 @@
         "https://simpleflying.com/delta-launches-rare-16-hour-nonstop-route-in-january"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-23T17:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-24T00:46Z",
+      "failureClass": "provider_failure",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-23T23:46Z",
+      "nextRetryUtc": "2026-12-24T06:46Z",
       "title": "Delta Launches Rare 16-Hour Nonstop Route In January For A Surprising Reason [Map]",
       "items": [
         {
@@ -27967,6 +27944,91 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-24T02:08Z",
       "title": "I Found The Remains Of American WWII Aircraft On A Remote Pacific Island"
+    },
+    "fb2743e539b1c162447ae01f": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54b23f23",
+        "https://avherald.com/h?article=54b23f23&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 5,
+          "updatedUtc": "2026-12-23T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-24T00:46Z",
+      "nextRetryUtc": "2026-12-24T06:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Accident: Trigana AT42 at Kepi on Dec 21st 2026, engine problems, runway excursion",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54b23f23",
+          "title": "Accident: Trigana AT42 at Kepi on Dec 21st 2026, engine problems, runway excursion",
+          "summary": "",
+          "publishedUtc": "2026-12-21T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54b23f23&opt=0",
+          "title": "Accident: Trigana AT42 at Kepi on Dec 21st 2026, engine problems, runway excursion",
+          "summary": "",
+          "publishedUtc": "2026-12-21T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ]
+    },
+    "3fc14dcdd3260cb41a3306b2": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/article/kyodo_1507690312966587123"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-24T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-24T06:46Z",
+      "title": "自動音声警告、26年度中に 滑走路監視支援で国交省",
+      "items": [
+        {
+          "url": "https://news.infoseek.co.jp/article/kyodo_1507690312966587123/",
+          "title": "自動音声警告、26年度中に 滑走路監視支援で国交省",
+          "summary": "",
+          "publishedUtc": "2026-12-21T10:22Z",
+          "source": "Infoseek",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "c933b8818241f8efa9cad631": {
+      "sourceUrls": [
+        "https://news.infoseek.co.jp/article/trafficnews_738705"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-24T00:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-24T06:46Z",
+      "title": "「宅配バンと旅客機が衝突寸前」異常接近の瞬間を捉えた映像を当局が公開 一体なにが発生したのか",
+      "items": [
+        {
+          "url": "https://news.infoseek.co.jp/article/trafficnews_738705/",
+          "title": "「宅配バンと旅客機が衝突寸前」異常接近の瞬間を捉えた映像を当局が公開 一体なにが発生したのか",
+          "summary": "",
+          "publishedUtc": "2026-12-21T07:12Z",
+          "source": "Infoseek",
+          "sourceKey": "japansafety"
+        }
+      ]
     }
   }
 }
