@@ -12,6 +12,7 @@ SPACES = re.compile(rf"(?<=[{CJK}]) +| +(?=[{CJK}])")
 SENTENCE_END = re.compile(r'[。！？][」』”’）)】\]〕〉》]*(?=[^\s。！？!?，,、；;：:．.…」』”’）)】\]〕〉》])')
 BLOCKS = set("html head body address article aside blockquote br button dd details dialog div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol option p section summary table tbody td th thead tr ul".split())
 SKIP = {"script", "style", "pre", "code", "textarea"}
+VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 TEXT_ATTRS = {"alt", "title", "placeholder", "aria-label", "aria-description"}
 META_TEXT = {"description", "og:title", "og:description", "og:image:alt",
              "twitter:title", "twitter:description", "twitter:image:alt"}
@@ -73,14 +74,13 @@ class _DisplaySpacing(HTMLParser):
         self.run.clear()
 
     def handle_starttag(self, tag, attrs):
-        if tag in BLOCKS or tag in SKIP:
+        preserve = any(name == "data-compact-copy" for name, _ in attrs)
+        if tag in BLOCKS or tag in SKIP or preserve:
             self.flush()
-        if self.skipped:
-            if tag in SKIP:
+        if self.skipped or tag in SKIP or preserve:
+            if tag not in VOID:
                 self.skipped.append(tag)
             return
-        if tag in SKIP:
-            self.skipped.append(tag)
         if tag != "meta" and not any(name in TEXT_ATTRS for name, _ in attrs):
             return
         raw = self.get_starttag_text()
@@ -105,8 +105,9 @@ class _DisplaySpacing(HTMLParser):
             self.edits.append((start, start + len(raw), cleaned))
 
     def handle_startendtag(self, tag, attrs):
+        depth = len(self.skipped)
         self.handle_starttag(tag, attrs)
-        if tag in SKIP and self.skipped:
+        if len(self.skipped) > depth:
             self.skipped.pop()
 
     def handle_endtag(self, tag):
