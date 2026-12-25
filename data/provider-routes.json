@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T16:11Z",
-      "checkedUtc": "2026-12-25T10:11Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F1 claim date is not supported by its sourceQuote",
+      "checkedUtc": "2026-12-25T16:46Z",
+      "untilUtc": "2026-12-25T22:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "untilUtc": "2026-12-25T10:46Z",
-      "checkedUtc": "2026-12-24T10:46Z",
+      "untilUtc": "2026-12-26T16:46Z",
+      "checkedUtc": "2026-12-25T16:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T15:46Z",
       "untilUtc": "2026-12-25T16:36Z",
+      "checkedUtc": "2026-12-25T15:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
