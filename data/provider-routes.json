@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T16:46Z",
       "untilUtc": "2026-12-25T22:46Z",
+      "checkedUtc": "2026-12-25T16:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -111,8 +111,8 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T15:46Z",
-      "checkedUtc": "2026-12-25T09:46Z",
+      "untilUtc": "2026-12-25T23:46Z",
+      "checkedUtc": "2026-12-25T17:46Z",
       "failureClass": "unexpected",
       "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
       "probeVersion": 3,
@@ -219,10 +219,10 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T16:11Z",
-      "checkedUtc": "2026-12-25T10:11Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "checkedUtc": "2026-12-25T17:46Z",
+      "untilUtc": "2026-12-25T18:36Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 408",
       "probeVersion": 3,
       "schemaMode": null
     },
