@@ -102,8 +102,8 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T18:06Z",
       "untilUtc": "2026-12-25T18:56Z",
+      "checkedUtc": "2026-12-25T18:06Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -228,10 +228,10 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T16:11Z",
-      "checkedUtc": "2026-12-25T10:11Z",
-      "failureClass": "quota",
-      "diagnostic": "platform cooldown",
+      "checkedUtc": "2026-12-25T18:19Z",
+      "untilUtc": "2026-12-26T00:19Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
