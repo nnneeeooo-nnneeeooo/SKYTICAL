@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-25T04:41Z",
-      "checkedUtc": "2026-12-25T03:51Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2026-12-25T06:46Z",
+      "untilUtc": "2026-12-26T06:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T05:46Z",
       "untilUtc": "2026-12-25T06:36Z",
+      "checkedUtc": "2026-12-25T05:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T04:36Z",
-      "checkedUtc": "2026-12-25T03:46Z",
+      "untilUtc": "2026-12-25T07:36Z",
+      "checkedUtc": "2026-12-25T06:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
