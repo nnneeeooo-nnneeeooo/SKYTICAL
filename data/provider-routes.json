@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T23:19Z",
       "untilUtc": "2026-12-26T00:09Z",
+      "checkedUtc": "2026-12-25T23:19Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -110,13 +110,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-25T23:46Z",
-      "checkedUtc": "2026-12-25T17:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
+      "status": "verified",
+      "untilUtc": "2026-12-26T23:46Z",
+      "checkedUtc": "2026-12-25T23:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T22:36Z",
-      "checkedUtc": "2026-12-25T21:46Z",
+      "checkedUtc": "2026-12-25T23:46Z",
+      "untilUtc": "2026-12-26T00:36Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
