@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T08:54Z",
-      "checkedUtc": "2026-12-25T02:54Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2026-12-25T16:11Z",
+      "checkedUtc": "2026-12-25T10:11Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -65,11 +65,11 @@
       "schemaMode": null
     },
     "groq:qwen/qwen3.8-27b": {
-      "status": "verified",
-      "untilUtc": "2026-12-26T04:46Z",
-      "checkedUtc": "2026-12-25T04:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-25T10:15Z",
+      "untilUtc": "2026-12-25T16:15Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,28 +219,28 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T08:36Z",
-      "checkedUtc": "2026-12-24T07:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 408",
+      "untilUtc": "2026-12-25T16:11Z",
+      "checkedUtc": "2026-12-25T10:11Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T09:36Z",
-      "checkedUtc": "2026-12-24T08:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-25T16:11Z",
+      "checkedUtc": "2026-12-25T10:11Z",
+      "failureClass": "quota",
+      "diagnostic": "platform cooldown",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-24T15:46Z",
-      "checkedUtc": "2026-12-24T09:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "untilUtc": "2026-12-25T16:11Z",
+      "checkedUtc": "2026-12-25T10:11Z",
+      "failureClass": "quota",
+      "diagnostic": "platform cooldown",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T09:46Z",
       "untilUtc": "2026-12-25T10:36Z",
+      "checkedUtc": "2026-12-25T09:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T08:36Z",
-      "checkedUtc": "2026-12-25T07:46Z",
+      "untilUtc": "2026-12-25T11:01Z",
+      "checkedUtc": "2026-12-25T10:11Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
