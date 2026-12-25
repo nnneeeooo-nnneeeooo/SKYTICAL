@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T11:36Z",
-      "checkedUtc": "2026-12-25T10:46Z",
+      "untilUtc": "2026-12-25T14:36Z",
+      "checkedUtc": "2026-12-25T13:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T12:55Z",
       "untilUtc": "2026-12-25T13:45Z",
+      "checkedUtc": "2026-12-25T12:55Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,21 +93,21 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T11:36Z",
-      "checkedUtc": "2026-12-25T10:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
-      "probeVersion": 3,
-      "schemaMode": null
-    },
-    "gemini:gemini-3.5-flash-lite": {
-      "status": "waiting",
-      "untilUtc": "2026-12-25T11:36Z",
-      "checkedUtc": "2026-12-25T10:46Z",
+      "untilUtc": "2026-12-25T14:36Z",
+      "checkedUtc": "2026-12-25T13:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "status": "verified",
+      "checkedUtc": "2026-12-25T13:46Z",
+      "untilUtc": "2026-12-26T13:46Z",
+      "failureClass": null,
+      "diagnostic": null,
+      "probeVersion": 3,
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T11:10Z",
-      "checkedUtc": "2026-12-25T11:09Z",
+      "untilUtc": "2026-12-25T13:47Z",
+      "checkedUtc": "2026-12-25T13:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
