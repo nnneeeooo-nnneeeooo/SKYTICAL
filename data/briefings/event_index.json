@@ -1,22 +1,5 @@
 {
   "events": {
-    "ev-9de2762810bc8a10": {
-      "fingerprint": "9de2762810bc8a101384bdf77a51c9c2a399a7992c27eb05381a1afb0b811d3b",
-      "urls": [
-        "https://www.vietnam.vn/ja/roi-truc-thang-quan-su-tho-nhi-ky-toan-bo-5-nguoi-tren-khoang-tu-vong"
-      ],
-      "section": "aviation_incidents",
-      "cat": "safety",
-      "first_seen": "2026-11-25T07:15:26.870080+00:00",
-      "last_seen": "2026-11-25T23:15:27.808649+00:00",
-      "first_briefing_id": "2026-11-25-afternoon",
-      "article_ids": [
-        "a-turkish-as532-helicopter-crash-eskisehir-20261124"
-      ],
-      "fact_keys": [],
-      "updates": {},
-      "retain_until": "2026-12-25T07:15:26.870080+00:00"
-    },
     "ev-071c482336b0286a": {
       "fingerprint": "071c482336b0286a710f2fb2d48102edaf04841137fe2aa20025bf4b3de5bc40",
       "urls": [
@@ -2007,23 +1990,49 @@
     "ev-6aaa91eab4be3d57": {
       "fingerprint": "6aaa91eab4be3d5728d01dd6fb5da7d4ecee7fbb1b4c72e1a4a2e0a0979305cc",
       "urls": [
+        "https://aerocorner.com/news/delta-dl868-minneapolis-seattle-taxiway-excursion-snow",
+        "https://airlive.net/incident/2026/12/24/delta-a321neo-carrying-196-people-slides-off-icy-taxiway-at-minneapolis-on-christmas-eve",
         "https://simpleflying.com/united-bombardier-crj550-emergency-lands-newark-ice-build-up-16000-feet",
-        "https://www.faa.gov/newsroom/statements/accident_incidents"
+        "https://www.faa.gov/newsroom/statements/accident_incidents",
+        "https://www.mprnews.org/story/2026/12/24/delta-plane-goes-off-taxiway-amid-snowy-conditions-at-msp-airport"
       ],
       "section": "aviation_incidents",
       "cat": "safety",
       "first_seen": "2026-12-18T07:15:32.456406+00:00",
-      "last_seen": "2026-12-18T15:15:29.569938+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
       "first_briefing_id": "2026-12-18-afternoon",
       "article_ids": [
-        "a-20261217-2346-united-express-crj550-emergency-lands-in"
+        "a-20261217-2346-united-express-crj550-emergency-lands-in",
+        "a-20261225-0946-delta-air-lines-airbus-a321neo-slides-of"
       ],
       "fact_keys": [
+        "190 passengers and six crew on board",
+        "a321neo bound for seattle",
+        "alternate aircraft planned",
+        "faa will investigate",
         "faa will investigate.",
         "flight 4457 returned safely to newark liberty.",
+        "flight 868 left pavement while taxiing for departure at msp around 10:20 local december 24",
+        "no injuries were reported",
+        "passengers left by stairs and were bused to the terminal",
+        "snow and winds delayed/canceled other flights",
         "the crew reported a de-icing system issue."
       ],
-      "updates": {},
+      "updates": {
+        "2026-12-25-evening": {
+          "article_id": "a-20261225-0946-delta-air-lines-airbus-a321neo-slides-of",
+          "new_information": [
+            "Flight 868 left pavement while taxiing for departure at MSP around 10:20 local December 24",
+            "Passengers left by stairs and were bused to the terminal",
+            "FAA will investigate",
+            "A321neo bound for Seattle",
+            "190 passengers and six crew on board",
+            "Alternate aircraft planned",
+            "No injuries were reported",
+            "Snow and winds delayed/canceled other flights"
+          ]
+        }
+      },
       "retain_until": "2027-01-17T07:15:32.456406+00:00"
     },
     "ev-831e21b3e4bf83e1": {
@@ -2426,23 +2435,6 @@
       ],
       "updates": {},
       "retain_until": "2027-01-20T23:37:15.513751+00:00"
-    },
-    "ev-77e9a26ff4d3b9b0": {
-      "fingerprint": "77e9a26ff4d3b9b006cfa2c00b467a2b6c3bfd7ef1e8cb5eb93a6906b0d580ce",
-      "urls": [
-        "https://www.prnewswire.com/news-releases/aip-capital-and-jetsmart-complete-financing-agreement-to-support-fleet-expansion-302972616.html"
-      ],
-      "section": "international_aviation",
-      "cat": "biz",
-      "first_seen": "2026-12-22T07:15:31.188922+00:00",
-      "last_seen": "2026-12-22T07:15:31.188922+00:00",
-      "first_briefing_id": "2026-12-22-afternoon",
-      "article_ids": [
-        "a-jetsmart-aip-airbus-pdp-financing-20261221"
-      ],
-      "fact_keys": [],
-      "updates": {},
-      "retain_until": "2026-12-25T07:15:31.188922+00:00"
     },
     "ev-d771ea753aa63102": {
       "fingerprint": "d771ea753aa63102a54d7930aee880cd8e3c89d15d0f5bc4c5168f6f1dc73a41",
@@ -3412,7 +3404,7 @@
       "section": "international_aviation",
       "cat": "biz",
       "first_seen": "2026-12-24T23:15:28.600074+00:00",
-      "last_seen": "2026-12-25T07:15:22.496238+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
       "first_briefing_id": "2026-12-25-morning",
       "article_ids": [
         "a-20261224-2046-alaska-airlines-applied-to-join-atlantic"
@@ -3436,7 +3428,7 @@
       "section": "international_aviation",
       "cat": "feature",
       "first_seen": "2026-12-24T23:15:28.600074+00:00",
-      "last_seen": "2026-12-25T07:15:22.496238+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
       "first_briefing_id": "2026-12-25-morning",
       "article_ids": [
         "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia"
@@ -3464,7 +3456,7 @@
       "section": "aviation_incidents",
       "cat": "safety",
       "first_seen": "2026-12-24T23:15:28.600074+00:00",
-      "last_seen": "2026-12-25T07:15:22.496238+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
       "first_briefing_id": "2026-12-25-morning",
       "article_ids": [
         "a-20261224-1932-safety-roundup-five-independent-aviation"
@@ -3491,7 +3483,7 @@
       "section": "international_aviation",
       "cat": "ops",
       "first_seen": "2026-12-24T23:15:28.600074+00:00",
-      "last_seen": "2026-12-25T07:15:22.496238+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
       "first_briefing_id": "2026-12-25-morning",
       "article_ids": [
         "a-20261224-1610-12-airlines-to-launch-39-new-transatlant"
@@ -3528,6 +3520,38 @@
       ],
       "updates": {},
       "retain_until": "2026-12-27T23:15:28.600074+00:00"
+    },
+    "ev-994433d9cc2ac2e7": {
+      "fingerprint": "994433d9cc2ac2e7d0017988e4f7756bc2e1101ed45ecda043a2bedd1e5734c0",
+      "urls": [
+        "https://news.aa.com/news/news-details/2026/Summer-gets-sweeter-with-new-global-routes-from-American-Airlines-NET-RTS-08",
+        "https://www.aeroroutes.com/eng/260514-aa3q26tij",
+        "https://www.fox10phoenix.com/news/major-airline-abandons-3-key-cities-passengers-face-shrinking-flight-choices",
+        "https://www.ksby.com/santa-maria/santa-maria-airport-ends-flights-to-phoenix",
+        "https://www.qatarairways.com/press-releases/en-WW/266828-qatar-airways-returns-to-philadelphia-with-daily-flights",
+        "https://www.santamariaairport.com/downloads/page/SMX-Inaugural-Press-Release.pdf"
+      ],
+      "section": "international_aviation",
+      "cat": "biz",
+      "first_seen": "2026-12-25T15:15:29.776397+00:00",
+      "last_seen": "2026-12-25T15:15:29.776397+00:00",
+      "first_briefing_id": "2026-12-25-evening",
+      "article_ids": [
+        "a-20261225-0946-american-airlines-to-drop-three-destinat"
+      ],
+      "fact_keys": [
+        "operated by skywest for american",
+        "ord–nrt included",
+        "phoenix–tijuana discontinued in august",
+        "qatar a350-900 deployed",
+        "qatar resumed daily service from august 1",
+        "santa maria to phoenix started october 15 2025",
+        "service ended in may and performance below expectations",
+        "seven new international routes for 2027",
+        "three destinations dropped during 2026"
+      ],
+      "updates": {},
+      "retain_until": "2026-12-28T15:15:29.776397+00:00"
     }
   },
   "grounded_seen": {}
