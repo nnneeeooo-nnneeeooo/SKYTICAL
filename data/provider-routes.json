@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-25T03:26Z",
       "untilUtc": "2026-12-25T04:16Z",
+      "checkedUtc": "2026-12-25T03:26Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2026-12-25T22:17Z",
-      "checkedUtc": "2026-12-24T22:17Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-25T03:51Z",
+      "untilUtc": "2026-12-25T04:41Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T03:36Z",
-      "checkedUtc": "2026-12-25T02:46Z",
+      "untilUtc": "2026-12-25T04:36Z",
+      "checkedUtc": "2026-12-25T03:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T03:36Z",
-      "checkedUtc": "2026-12-25T02:46Z",
+      "untilUtc": "2026-12-25T04:36Z",
+      "checkedUtc": "2026-12-25T03:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-25T03:36Z",
-      "checkedUtc": "2026-12-25T02:46Z",
+      "untilUtc": "2026-12-25T04:36Z",
+      "checkedUtc": "2026-12-25T03:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
