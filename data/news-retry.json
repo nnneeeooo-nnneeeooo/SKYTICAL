@@ -26616,12 +26616,12 @@
         "https://simpleflying.com/honolulu-airport-ranks-next-last-large-us-airports-11-gate-expansion-starts-employee-garage"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-24T18:07Z",
+      "updatedUtc": "2026-12-25T03:26Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-25T00:07Z",
+      "nextRetryUtc": "2026-12-25T09:26Z",
       "title": "Honolulu Airport Ranks Next-To-Last Among Large US Airports & Its 11-Gate Expansion Starts With An Employee Garage",
       "items": [
         {
@@ -26752,12 +26752,12 @@
         "https://simpleflying.com/united-airlines-heathrow-diversion"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-24T20:46Z",
+      "updatedUtc": "2026-12-25T03:26Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-25T02:46Z",
+      "nextRetryUtc": "2026-12-25T09:26Z",
       "title": "80-Minute Flight To Nowhere: United 787 Diverts To London Amid System Failure Indications",
       "items": [
         {
@@ -27042,35 +27042,6 @@
         }
       ]
     },
-    "e66fc7135f496f7c8c1f7e95": {
-      "sourceUrls": [
-        "https://article.auone.jp/c79e2856-61cc-4af0-9894-c2c9d0b6e3bf",
-        "https://news.yahoo.co.jp/articles/5636777876f1eadf5fe5d9edf547e59194af7fbc",
-        "https://www.chiba-tv.com/plus/detail/2026122355087",
-        "https://www.fnn.jp/articles/-/1178365"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-24T11:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-24T15:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-24T23:18Z",
-      "nextRetryUtc": "2026-12-25T01:18Z",
-      "failureClass": "content_validation",
-      "title": "最大9連休の年末年始に強烈寒波 積雪急増の恐れ帰省や観光地に影響か 過去には滑走路閉鎖や車の立ち往生も"
-    },
     "737e409bc2dd1d495ea2f695": {
       "sourceUrls": [
         "https://www.reuters.com/world/africa/libyan-authorities-reopen-tripoli-international-airport-after-12-years-closure-2026-12-24"
@@ -27322,6 +27293,42 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "e66fc7135f496f7c8c1f7e95": {
+      "sourceUrls": [
+        "https://article.auone.jp/c79e2856-61cc-4af0-9894-c2c9d0b6e3bf",
+        "https://news.livedoor.com/article/image_detail/33147528?img_id=58507171",
+        "https://news.yahoo.co.jp/articles/5636777876f1eadf5fe5d9edf547e59194af7fbc",
+        "https://www.chiba-tv.com/plus/detail/2026122355087",
+        "https://www.fnn.jp/articles/-/1178365"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-24T11:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-24T15:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 1,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-24T23:18Z"
+        }
+      ],
+      "updatedUtc": "2026-12-25T03:26Z",
+      "nextRetryUtc": "2026-12-25T05:26Z",
+      "failureClass": "content_validation",
+      "title": "最大9連休の年末年始に強烈寒波 積雪急増の恐れ帰省や観光地に影響か 過去には滑走路閉鎖や車の立ち往生も"
     }
   }
 }
