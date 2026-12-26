@@ -221,6 +221,23 @@ def test_avherald_incidents_become_an_explicit_roundup() -> None:
     assert {item["title"] for item in members} == set(titles)
 
 
+def test_independent_roundup_filters_old_incidents_before_chunking() -> None:
+    urls = [f"https://avherald.com/h?article=54bcfd6{i}" for i in range(8)]
+    notices = [dict(title=f"Incident: Test {i} near Tokyo on Dec 24th 2026",
+                    sourceKey="avherald", url=url, publishedUtc=_stamp(hours=i + 1))
+               for i, url in enumerate(urls)]
+    seen = {url + "&opt=0" for url in urls[:5]}
+    stats = {"skipped_seen_url": 0}
+    group = dedupe._group_with_kind
+    assert group(notices[:5], seen_urls=seen) == []
+    assert group(notices[:6], seen_urls=seen, stats=stats) == [([notices[5]], "event")]
+    assert stats["skipped_seen_url"] == 5
+    alternate = dict(notices[5], url=urls[5] + "&opt=0")
+    assert group(notices + [alternate], seen_urls=seen) == [(notices[5:], "safety_roundup")]
+    other = dict(notices[0], sourceKey="another", url="https://example.org/details")
+    assert group([notices[0], other], seen_urls=seen) == [([notices[0], other], "event")]
+
+
 def test_group_cap_and_recency_order() -> None:
     titles = [
         "Quantum kettle recall expands to blue models",
@@ -494,6 +511,8 @@ def main() -> None:
     tests = [
         test_norm_title_and_tiebreak,
         test_structured_event_matching,
+        test_avherald_incidents_become_an_explicit_roundup,
+        test_independent_roundup_filters_old_incidents_before_chunking,
         test_filtering_grouping_and_ranking,
         test_group_cap_and_recency_order,
         test_taiwan_airline_story_is_reserved_ahead_of_general_cap,

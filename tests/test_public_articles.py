@@ -38,6 +38,18 @@ def verify_published_site():
     assert migrated
     index = json.loads((build.SITE_DIR / "search-index.json").read_text(encoding="utf-8"))
     indexed = {row["id"]: row for row in index["items"]}
+    for article in articles:
+        for old in article.get("redirect_from", []):
+            assert old not in indexed
+            for lang in article["available_languages"]:
+                prefix = "en/" if lang == "en" else ""
+                target = build.page_url(lang, f"news/{article['id']}/")
+                path = build.SITE_DIR / prefix / "news" / old / "index.html"
+                redirect = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+                assert redirect.select_one('meta[name="robots"]')["content"] == "noindex,follow"
+                assert redirect.select_one('link[rel="canonical"]')["href"] == build.SITE_ORIGIN + target
+                assert redirect.select_one('meta[http-equiv="refresh"]')["content"] == "0;url=" + target
+                assert indexed[public_article_id(article["id"])]["url"][lang] == target
     count = 0
     for article in migrated:
         public_id = public_article_id(article["id"])
