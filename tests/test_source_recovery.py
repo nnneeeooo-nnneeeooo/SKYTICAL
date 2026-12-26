@@ -182,3 +182,38 @@ def test_page_dates_ignore_edits_and_honor_first_publication():
                    '<script type="application/ld+json">{"@type":"NewsArticle","dateModified":"2026-11-15T12:00:00Z"}</script>'):
         assert news_search._page_date(BeautifulSoup(markup, "lxml"), now) is None
     assert news_search._page_date(BeautifulSoup(modified + recent, "lxml"), now).hour == 10
+
+
+def test_same_event_feed_requires_fresh_independent_page():
+    now = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+    group = story()
+    lead = dict(group["items"][0], url="https://www.iata.org/news/lead", publishedUtc="2026-12-26T10:00Z")
+    page = dict(lead, fulltext="Verified independent article text. " * 20, discoveredBy="openai:gpt-6-luna+search")
+    old = dict(lead, publishedUtc="2026-12-20T10:00Z")
+    with patch.object(news_search, "fetch_candidate", return_value=page) as fetch:
+        assert not recovery.feed_matches(group, [old, dict(lead, url="https://example.org/a")], now)
+        fetch.assert_not_called()
+        assert recovery.feed_matches(group, [lead], now)
+        fetch.assert_called_once_with(lead["url"], now, max_age=timedelta(hours=48))
+        assert "discoveredBy" not in group["items"][-1]
+        assert "sourceRecoveryModel" not in group["items"][-1]
+        assert group["items"][-1]["fulltext"]
+    with patch.object(news_search, "fetch_candidate", return_value=dict(page, title="Different airport")):
+        assert not recovery.feed_matches(story(), [lead], now)
+
+
+def test_wait_for_changed_evidence_is_bounded_and_survives_restart(tmp_path, monkeypatch):
+    monkeypatch.setattr(news_retry, "DATA_DIR", tmp_path)
+    now = datetime(2026, 12, 26, tzinfo=timezone.utc)
+    ledger = news_retry.RetryLedger(now)
+    g = story()
+    ledger.insufficient(g)
+    ledger.save()
+    ledger = news_retry.RetryLedger(now + timedelta(hours=6))
+    assert ledger.unchanged_evidence(story())
+    g["items"][0]["fulltext"] = "Newly fetched material"
+    assert not ledger.unchanged_evidence(g)
+    ledger.insufficient(story(), deferred=True)
+    ledger.now = now + timedelta(hours=24)
+    assert not ledger.unchanged_evidence(story())
+    assert not ledger.exhausted(story())

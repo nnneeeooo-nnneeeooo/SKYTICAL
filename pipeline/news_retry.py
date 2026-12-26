@@ -6,6 +6,7 @@ are the failure register; a genuinely new source URL reopens a story.
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import timedelta
 
 from common import DATA_DIR, group_has_material, iso_minute, load_json, norm_url, parse_iso, save_json
@@ -20,6 +21,15 @@ def source_urls(group):
     return sorted({norm_url(str(item["url"]))
                    for item in group.get("items", [])
                    if isinstance(item, dict) and not item.get("backgroundCompanion") and item.get("url")})
+
+
+def evidence_digest(group):
+    """Compare current material only, ignoring group IDs and feed ordering."""
+    rows = sorted(tuple(str(item.get(k) or "").strip() for k in
+                        ("url", "title", "summary", "fulltext", "publishedUtc", "source"))
+                  for item in group.get("items", [])
+                  if isinstance(item, dict) and not item.get("backgroundCompanion"))
+    return hashlib.sha256(json.dumps(rows, ensure_ascii=False).encode()).hexdigest()
 
 
 def _discovery_items(group):
@@ -203,11 +213,24 @@ class RetryLedger:
                 "revision": bool(existing),
             }
 
-    def insufficient(self, group):
+    def unchanged_evidence(self, group):
+        _, row = self.state(group)
+        if not row or row.get("failureClass") != "source_insufficient":
+            return False
+        try:
+            until = parse_iso(row["recheckDraftUtc"])
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+        return self.now < until and row.get("evidenceDigest") == evidence_digest(group)
+
+    def insufficient(self, group, *, deferred=False):
         """Missing evidence gets backoff, never terminal content exhaustion."""
         self.failure(group, content=False)
         key, row = self.state(group)
         if row is not None:
+            if not deferred:
+                row["evidenceDigest"] = evidence_digest(group)
+                row["recheckDraftUtc"] = iso_minute(self.now + timedelta(hours=24))
             row["failureClass"] = "source_insufficient"
             row["status"] = "waiting"
             row["nextRetryUtc"] = iso_minute(self.now + timedelta(hours=6))

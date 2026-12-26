@@ -372,3 +372,27 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def test_repeated_probe_failure_is_optional_only_with_healthy_route(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+    cached = providers.GeminiProvider("gemini-3.6-flash")
+    slow = providers.GeminiProvider("gemini-3.5-flash")
+    monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / "routes.json")
+    monkeypatch.setattr(probe, "catalog", lambda p: {p.model})
+    probe.record(cached.label, passed=True, now=now)
+    probe.record(slow.label, failure="timeout", now=now - timedelta(hours=1))
+    probe.save_json(tmp_path / "usage.json", {"recentRuns": [
+        {"workflow": "provider_probe", "startedUtc": probe.iso_minute(now - timedelta(hours=h)),
+         "finalModel": slow.label, "result": "probe_failed"} for h in (2, 1)]})
+    calls = []
+
+    def validate(p, fixture, **kwargs):
+        calls.append(p.label)
+        return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+    assert probe.prepare_routes([cached, slow], now, validate, time_budget=480) == [cached]
+    assert not calls
+    assert probe.prepare_routes([slow], now, validate, time_budget=480) == [slow]
+    assert calls == [slow.label]
+    assert not probe._repeated_failures(now + timedelta(hours=6))

@@ -120,6 +120,20 @@ check("source-bound entities verify", problem is None)
 check("verified entities are retained", clean.get("organizations") == ["KLM"])
 check("evidence rows are persisted-ready", len(evidence) == 3)
 
+metadata = {
+    "entities": {"organizations": ["Fixture", "KLM"]},
+    "entityEvidence": [
+        {"entityType": "organizations", "value": "Fixture", "sourceQuote": "Fixture"},
+        {"entityType": "organizations", "value": "KLM", "sourceQuote": "KLM said it plans A321XLR service."},
+    ],
+}
+clean, evidence, problem = write.verify_entity_evidence(metadata, GROUP, "fixture")
+check("metadata-only publisher is omitted without fabricating evidence",
+      not problem and clean == {"organizations": ["KLM"]} and len(evidence) == 1)
+metadata["entityEvidence"][0]["sourceQuote"] = "Fixture announced a new order"
+check("publisher exemption cannot hide invented quotes",
+      write.verify_entity_evidence(metadata, GROUP, "fixture")[2] is not None)
+
 missing = {
     "entities": {**{key: [] for key in write.ENTITY_KEYS},
                  "organizations": ["KLM"]},

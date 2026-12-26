@@ -120,6 +120,12 @@ never be presented as one occurrence.
 
 ## data/news-retry.json (source-keyed retry ledger)
 
+For missing evidence, optional `evidenceDigest` fingerprints current source fields
+without storing fetched text. `recheckDraftUtc` bounds reuse of a negative result
+to 24 hours. Refresh evidence every six hours as before. New material, priority
+events and legacy rows bypass this delay. Independently recheck matching feed
+pages before use. Automated per-story paid search is reserved for priority events.
+
 A waiting story held after failed draft validation or final review has optional `editorialHold`
 with `groupId`, `reason` (issues or unavailable), `groupKind` and
 `revision`. The two-hour editor uses the current row and original URLs

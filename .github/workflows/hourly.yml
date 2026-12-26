@@ -47,17 +47,8 @@ on:
       - "pipeline/news_backup_*.py"
       - "pipeline/staging_preview_producer.py"
       - "tests/**"
-  push:
-    branches: [main]
-    paths-ignore:
-      - ".github/deploy-trigger" # manual-article-deploy owns editorial-only pushes
-      - "data/**" # bot data commits must not retrigger the workflow
-      # These changes have their own workflow or PR checks. They do not
-      # require another full news collection, writing and publishing cycle.
-      - ".github/workflows/radar-snapshot.yml"
-      - ".github/workflows/schedule-relay.yml"
-      - "pipeline/schedule_relay.py"
-      - "tests/**"
+  # Code pushes rebuild committed data in manual-article-deploy.yml.
+  # Only scheduled and explicitly dispatched runs collect and draft news.
 
 jobs:
   regression:
