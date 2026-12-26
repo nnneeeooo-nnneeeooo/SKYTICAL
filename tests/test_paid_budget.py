@@ -372,3 +372,36 @@ def test_two_dollar_notification_is_not_triggered_under_threshold():
         sync._notify_daily_usage("owner/repo", {}, read(), now=NOW)
     get.assert_not_called()
     post.assert_not_called()
+
+
+@pytest.mark.parametrize("case", ["branch", "identical", "different", "persistent", "forbidden"])
+def test_contents_conflict_rechecks_ledger_before_retry(monkeypatch, case):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GH_TOKEN", "test")
+    seed()
+    budget.save_json(sync.BASE, {"sha": "old", "data": read()})
+    token = budget.reserve(PAYLOAD, now=NOW)
+    get = Mock(status_code=200)
+    get.json.return_value = {"sha": "old"}
+    success = Mock(status_code=200)
+    success.json.return_value = {"content": {"sha": "saved"}}
+    failure = Mock(status_code=403 if case == "forbidden" else 409)
+    failure.raise_for_status.side_effect = sync.requests.HTTPError("conflict")
+
+    def put(url, *, json, **kwargs):
+        assert json["sha"] == "old"
+        if case in {"identical", "different"}:
+            get.json.return_value = {"sha": "saved", "content":
+                                     json["content"] if case == "identical" else "e30="}
+        return success if case == "branch" and send.call_count == 2 else failure
+
+    with patch.object(sync.requests, "get", return_value=get), patch.object(
+            sync.requests, "put", side_effect=put) as send, patch.object(sync.time, "sleep"):
+        if case in {"branch", "identical"}:
+            sync.sync("reserve", reservation=token)
+            assert json.loads(sync.BASE.read_text())["sha"] == "saved"
+        else:
+            with pytest.raises(RuntimeError if case == "different" else sync.requests.HTTPError):
+                sync.sync("reserve", reservation=token)
+            assert json.loads(sync.BASE.read_text())["sha"] == "old"
+        assert send.call_count == {"branch": 2, "persistent": 4}.get(case, 1)

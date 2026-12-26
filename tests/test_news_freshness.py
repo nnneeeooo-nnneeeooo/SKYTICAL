@@ -85,6 +85,14 @@ def main() -> None:
         assert "ref: ${{ github.ref }}" in text, name
     assert briefing.count("group: skytical-pages-publish") == 1
 
+    manual = (ROOT / ".github/workflows/manual-article-deploy.yml").read_text(encoding="utf-8")
+    assert '".github/deploy-trigger"' in hourly.split("paths-ignore:", 1)[1].split("jobs:", 1)[0]
+    assert '".github/deploy-trigger"' in manual.split("  push:", 1)[1].split("jobs:", 1)[0]
+    publishing = manual.split("\n  deploy:\n", 1)[1]
+    assert publishing.index("group: skytical-pages-publish") < publishing.index("ref: ${{ github.ref }}")
+    assert publishing.index("python pipeline/scheduled_news.py") < publishing.index("python pipeline/build.py")
+    assert publishing.index("python pipeline/build.py") < publishing.index("actions/deploy-pages@v5")
+
     print("test_news_freshness: OK")
 
 

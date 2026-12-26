@@ -366,6 +366,21 @@ def publish_site_dir_to_altare(
         if isinstance(slot, str) and slot.strip()
         else slot_id_for_time(datetime.now(timezone.utc))
     )
+    # A paused uploader rejects /current before it can accept any files.
+    # Avoid archiving the entire site on that explicit response. Transient
+    # errors still go through the ordinary authenticated retry/readback path.
+    base = _normalize_url(publish_url if publish_url is not None
+                          else os.environ.get(PUBLISH_URL_ENV, ""), PUBLISH_URL_ENV)
+    token = publish_token if publish_token is not None else os.environ.get(PUBLISH_TOKEN_ENV, "")
+    if isinstance(token, str) and len(token.strip()) >= 32:
+        try:
+            response = (session or requests).request(
+                "GET", f"{base}/current", headers={"Authorization": f"Bearer {token.strip()}"},
+                timeout=min(5, timeout), allow_redirects=False)
+            if response.status_code == 402:
+                raise AltarePublishError("GET /current failed (HTTP 402): mirror paused before packaging")
+        except requests.RequestException:
+            pass
     with tempfile.TemporaryDirectory(prefix="skytical-altare-mirror-") as tmp:
         archive_path = Path(tmp) / "site.zip"
         digest, _, _ = backup_producer.package_audited_site(

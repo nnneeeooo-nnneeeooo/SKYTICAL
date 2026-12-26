@@ -102,6 +102,25 @@ def test_stall_probes_independent_route_before_cached_host_siblings(tmp_path, mo
     assert peer.label not in probe.load_routes()
 
 
+def test_stall_with_cached_route_does_not_wait_eight_minutes(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / "routes.json")
+    cached = providers.GeminiProvider("gemma-4-31b-it")
+    probe.record(cached.label, passed=True, now=now)
+    pending = [providers.GeminiProvider(m) for m in ("gemini-3.6-flash", "gemini-3.5-flash")]
+    monkeypatch.setattr(probe, "catalog", lambda p: {q.model for q in pending})
+    clock = [0]
+    monkeypatch.setattr(probe.time, "monotonic", lambda: clock[0])
+
+    def slow(p, fixture, **kwargs):
+        clock[0] = kwargs["deadline"]
+        raise TimeoutError("simulated slow provider")
+
+    assert probe.prepare_routes([cached, *pending], now, slow, time_budget=480,
+                                recovering=True) == [cached]
+    assert 0 < clock[0] <= probe.ROUTINE_PROBE_BUDGET_SECONDS
+
+
 def test_recovery_repair_stays_in_one_slot_and_requires_evidence(tmp_path, monkeypatch):
     now = datetime.now(timezone.utc)
     route = providers.GroqProvider("openai/gpt-oss-120b")

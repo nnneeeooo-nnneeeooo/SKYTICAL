@@ -243,3 +243,15 @@ def test_known_padding_is_rejected_without_matching_real_event_time():
                  "這篇故事邀請讀者瞭解交付流程。"):
         assert write.editorial_process_error({"zh": {"body": [text]}})
     assert not write.editorial_process_error({"zh": {"body": ["首班航班於12月19日出發。"]}})
+
+
+def test_sole_qualified_reviewer_gets_remaining_window(monkeypatch):
+    import write
+    writer = SimpleNamespace(name="openai", label="openai:luna")
+    reviewer = SimpleNamespace(name="gemini", model="gemini-3.6-flash", label="gemini:other")
+    monkeypatch.setattr(write.time, "monotonic", lambda: 100)
+    result = {"status": "pass", "issues": []}
+    monkeypatch.setattr(editorial, "audit", Mock(return_value=result))
+    with patch.object(write, "draft_timeout") as limit:
+        assert write._editorial_audit(story(), {}, writer, [writer, reviewer], 158, True) == (result, reviewer)
+        limit.assert_called_once_with(58)

@@ -258,3 +258,20 @@ def test_publish_to_altare_runs_readback_on_already_published(tmp_path, monkeypa
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_paused_mirror_avoids_packaging_site(tmp_path, monkeypatch):
+    session = altare_pub.requests.Session()
+    def paused(method, url, **kwargs):
+        assert method == "GET" and url == "https://example.org/current"
+        assert kwargs["allow_redirects"] is False
+        response = altare_pub.requests.Response()
+        response.status_code = 402
+        return response
+
+    monkeypatch.setattr(session, "request", paused)
+    monkeypatch.setattr(altare_pub.backup_producer, "package_audited_site",
+                        lambda *a, **kw: pytest.fail("paused mirror should not package site"))
+    with pytest.raises(altare_pub.AltarePublishError, match="HTTP 402"):
+        altare_pub.publish_site_dir_to_altare(tmp_path, publish_url="https://example.org",
+                                             publish_token=TOKEN, session=session)

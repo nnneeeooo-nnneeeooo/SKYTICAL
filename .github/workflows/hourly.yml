@@ -50,6 +50,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - ".github/deploy-trigger" # manual-article-deploy owns editorial-only pushes
       - "data/**" # bot data commits must not retrigger the workflow
       # These changes have their own workflow or PR checks. They do not
       # require another full news collection, writing and publishing cycle.
