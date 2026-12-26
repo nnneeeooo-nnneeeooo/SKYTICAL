@@ -43,7 +43,7 @@ def _text(response):
     return json.loads("".join(parts))
 
 
-def _ask(content, *, max_output_tokens=2048):
+def _ask(content):
     if not model_route_allowed("openai", MODEL):
         raise RuntimeError("Luna model route is disabled")
     key = os.environ.get("OPENAI_API_KEY")
@@ -52,7 +52,6 @@ def _ask(content, *, max_output_tokens=2048):
     payload = {
         "model": MODEL, "store": False,
         "reasoning": {"effort": "max"},
-        "max_output_tokens": max_output_tokens,
         "input": [{"role": "user", "content": content}],
         "text": {"format": {"type": "json_object"}},
     }
@@ -163,7 +162,7 @@ def find_images(article, usage):
                    json.dumps([{"index": i, "title": c["description"], "year": c["photoYear"]}
                                for i, c in enumerate(chunk)], ensure_ascii=False)}]
         prompt.extend({"type": "input_image", "image_url": c["url"], "detail": "low"} for c in chunk)
-        selection = _ask(prompt, max_output_tokens=2048)
+        selection = _ask(prompt)
         indices = selection.get("indices", [selection.get("index")])
         if not isinstance(indices, list):
             continue

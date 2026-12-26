@@ -32,17 +32,15 @@ def enabled():
 
 
 def policy():
-    """Load pricing, the Taipei daily cap and the usage notification threshold."""
+    """Load pricing, the usage notification threshold and editorial settings."""
     with CONFIG_PATH.open(encoding="utf-8") as stream:
         row = json.load(stream)
-    for key, value in row.items():
+    for value in row.values():
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise BudgetDenied("invalid paid usage accounting configuration")
     for key in ("daily_warning_usd", "input_usd_per_million", "output_usd_per_million"):
         if row.get(key, 0) <= 0:
             raise BudgetDenied("invalid paid usage accounting configuration")
-    if "daily_limit_usd" not in row:
-        raise BudgetDenied("missing paid daily spending cap")
     return row
 
 
@@ -146,10 +144,6 @@ def reserve(payload, purpose="draft", model=OPENAI_DEFAULT_MODEL, now=None):
     day, month = local.date().isoformat(), local.strftime("%Y-%m")
     with _locked() as row:
         daily = row["days"].setdefault(day, {})
-        if daily.get("total", 0) + amount > _micros(cfg["daily_limit_usd"]):
-            raise BudgetDenied(
-                f"OpenAI daily budget cannot cover this request "
-                f"(US${cfg['daily_limit_usd']:.2f}, {day} Taipei)")
         monthly = row["months"].setdefault(month, {})
         token = uuid.uuid4().hex
         row["reservations"][token] = {"day": day, "month": month, "purpose": purpose, "micros": amount}
