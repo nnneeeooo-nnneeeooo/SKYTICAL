@@ -191,7 +191,7 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
     # full verification slot on other candidates this run; full/forced
     # qualification runs without a cached route retain their larger budget.
     # After a stalled run, a cached model is not proof the service can draft.
-    # Use the existing recovery budget until another route actually qualifies.
+    # Keep shorter fallback attempts enabled until a fresh route qualifies.
     routine_short_budget = routine_probe_run and bool(verified_hosts) and not recovering
     # Even after a stall, a previously qualified model can draft while
     # another host is tested within one slot. Preserve the full recovery
