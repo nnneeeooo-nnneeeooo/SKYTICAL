@@ -283,29 +283,6 @@
         }
       ]
     },
-    "7a18fe677c19c1f3b5e47505": {
-      "sourceUrls": [
-        "https://www.reuters.com/business/aerospace-defense/us-airlines-face-higher-costs-proposed-embraer-duty-2026-11-25"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-26T02:47Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-26T08:47Z",
-      "title": "US airlines face higher costs from proposed Embraer duty",
-      "items": [
-        {
-          "url": "https://www.reuters.com/business/aerospace-defense/us-airlines-face-higher-costs-proposed-embraer-duty-2026-11-25/",
-          "title": "US airlines face higher costs from proposed Embraer duty",
-          "summary": "",
-          "publishedUtc": "2026-11-25T23:25Z",
-          "source": "Reuters",
-          "sourceKey": "reuters"
-        }
-      ]
-    },
     "862c7b110544c4eb00a5d2bc": {
       "sourceUrls": [
         "https://simpleflying.com/fedex-mcdonnell-douglas-md-11-overshoots-runway-miami-triggers-ground-stop"
@@ -25575,12 +25552,12 @@
         "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-24-evaair-sports-activist-awards.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 6,
+      "serviceFailures": 7,
       "history": [],
-      "updatedUtc": "2026-12-25T21:07Z",
+      "updatedUtc": "2026-12-26T03:25Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-26T03:07Z",
+      "nextRetryUtc": "2026-12-26T09:25Z",
       "title": "長榮航空再度蟬聯「運動推手獎」《金質獎》和《長期贊助獎》 潘政琮、鄭怡靜、王冠閎",
       "items": [
         {
@@ -25676,8 +25653,8 @@
         "https://www.sanyonews.jp/article/1998232?rct=global_syuyo_c&kw=2025"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -25686,8 +25663,20 @@
           "updatedUtc": "2026-12-22T02:27Z"
         }
       ],
-      "updatedUtc": "2026-12-24T12:09Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-26T03:25Z",
+      "nextRetryUtc": "2026-12-26T09:25Z",
+      "failureClass": "source_insufficient",
+      "title": "副操縦士「ユダヤ人殺害」言及か イスラエル便緊急着陸問題",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1998232?rct=global_syuyo_c&kw=%E9%99%A5%E8%90%BD",
+          "title": "副操縦士「ユダヤ人殺害」言及か イスラエル便緊急着陸問題",
+          "summary": "",
+          "publishedUtc": "2026-12-24T01:00Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "cf5821590495e13a7ae478c9": {
       "sourceUrls": [
@@ -26654,13 +26643,13 @@
       "sourceUrls": [
         "https://simpleflying.com/video/american-airlines-pilots-step-in-to-help-son-make-6-minute-jfk-connection-to-see-dying-mother"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-25T15:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-26T03:25Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-25T21:46Z",
+      "nextRetryUtc": "2026-12-26T09:25Z",
       "title": "American Airlines Pilots Step In To Help Son Make 6-Minute JFK Connection To See Dying Mother",
       "items": [
         {
@@ -27270,6 +27259,29 @@
           "publishedUtc": "2026-12-25T07:12Z",
           "source": "乗りものニュース",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "39c8328df1abef38311bfb6e": {
+      "sourceUrls": [
+        "https://news.futunn.com/en/post/1007903174/hainan-airlines-plans-to-buy-aircraft-aviation-materials-from-related"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-26T03:25Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-26T09:25Z",
+      "title": "Hainan Airlines Plans to Buy Aircraft, Aviation Materials From Related Companies",
+      "items": [
+        {
+          "url": "https://news.futunn.com/en/post/1007903174/hainan-airlines-plans-to-buy-aircraft-aviation-materials-from-related",
+          "title": "Hainan Airlines Plans to Buy Aircraft, Aviation Materials From Related Companies",
+          "summary": "",
+          "publishedUtc": "2026-12-21T05:45Z",
+          "source": "富途牛牛",
+          "sourceKey": "asiaairlinefleet"
         }
       ]
     }
