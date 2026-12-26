@@ -60,6 +60,33 @@ def test_model_typed_url_without_tool_source_is_discarded():
         assert payload["model"] == "gpt-6-luna"
         assert "max_output_tokens" not in payload
         assert payload["tool_choice"] == "required"
+        assert payload["max_tool_calls"] == 4
+        assert payload["stream"] is True
+
+
+def test_recovery_reaches_stream_with_production_accounting(tmp_path, monkeypatch):
+    import paid_budget
+    monkeypatch.setattr(paid_budget, "DATA_DIR", tmp_path)
+    monkeypatch.setenv("AVWIRE_PAID_BUDGET_ENABLED", "true")
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.setattr(recovery, "CACHE_PATH", tmp_path / "cache.json")
+    key = recovery._key(story())
+    recovery.save_json(recovery.CACHE_PATH, {key: {
+        "diagnostics": [{"status": "BudgetDenied"}],
+        "nextRetryUtc": recovery.iso_minute(recovery.now_utc() + timedelta(hours=5))}})
+    data = {"status": "completed", "output": [
+        {"type": "web_search_call", "status": "completed", "action": {"sources": []}},
+        {"type": "message", "content": [{"type": "output_text", "text": '{"urls":[]}'}]}]}
+    event = json.dumps({"type": "response.completed", "response": data})
+    response = SimpleNamespace(status_code=200, headers={"Content-Type": "text/event-stream"},
+                               iter_lines=lambda: [b"data: " + event.encode()], close=lambda: None)
+    with patch("requests.post", return_value=response) as send, patch("usage.record_providers"):
+        assert not recovery.recover(story())
+        assert send.call_count == 1 and send.call_args.kwargs["stream"]
+        assert json.loads(recovery.CACHE_PATH.read_text())[key]["diagnostics"] == []
+        assert not recovery.recover(story())
+        assert send.call_count == 1
 
 
 def test_insufficient_never_exhausts(tmp_path):
