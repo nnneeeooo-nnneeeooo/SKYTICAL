@@ -64,6 +64,29 @@ def main():
         ledger.complete(renewed)
         assert not ledger.rows
 
+        trials = [story(n) for n in range(30, 35)]
+        for group, key in zip(trials, ("a", "a", "b", "c", "d")):
+            group["items"][0]["sourceKey"] = key
+            ledger.insufficient(group)
+        ledger.now += timedelta(hours=6)
+        ledger.insufficient(trials[3])
+        ledger.insufficient(trials[4])
+        chosen, deferred = ledger.plan([trials[3], *trials[:3]], 12)
+        assert chosen == [trials[0], trials[2]] and deferred == [trials[1], trials[3]]
+        ledger.now += timedelta(hours=6)
+        assert ledger.plan(list(reversed(trials)), 12)[0] == [trials[2], trials[1]]
+        trials[3]["items"][0]["summary"] = "The carrier updated the schedule for the summer season."
+        assert news_retry.news_policy(trials[3]).priority == "standard"
+        assert ledger.plan(trials, 12)[0][0] is trials[3]
+        trials[3]["items"][0].pop("summary")
+        trials[-1]["items"][0]["title"] = "SyberJet unveils aircraft mockup"
+        assert len(ledger.plan(trials, 12)[0]) == 2
+        trials[3]["items"][0]["title"] = "SyberJet aircraft crash"
+        assert ledger.plan(trials, 12)[0][0] is trials[3]
+        for g in trials:
+            ledger.complete(g)
+        now = ledger.now
+
         for n in range(5):
             ledger.failure(story(n), content=False)
         ledger.now += timedelta(hours=2)

@@ -262,7 +262,11 @@ def _load_seen(now: datetime) -> tuple[set[str], list[str]]:
 
 def _is_fresh(item: dict, now: datetime, stats: dict) -> bool:
     title = str(item.get("title") or "").strip()
-    if not title:
+    # Google News sometimes emits only a publisher suffix for a login,
+    # feedback or sharing endpoint. Apply this to restored retries too.
+    publisher_only = re.fullmatch(
+        r"[-–—]\s*(?:NTSB(?:\s*\(\.gov\))?|The Aviation Herald|Embraer)", title, re.I)
+    if not title or publisher_only:
         stats["skipped_untitled"] += 1
         return False
     published = _published(item)

@@ -44,8 +44,8 @@ def _allowed(url):
 def _page_date(soup, now, max_age=timedelta(hours=24)):
     values = []
     for meta in soup.find_all('meta'):
-        if str(meta.get('property') or meta.get('name') or '').lower() in {
-                'article:published_time', 'article:modified_time', 'datepublished', 'datemodified'}:
+        if str(meta.get('property') or meta.get('name') or meta.get('itemprop') or '').lower() in {
+                'article:published_time', 'datepublished', 'parsely-pub-date'}:
             values.append(meta.get('content'))
     def dates(node):
         if isinstance(node, list):
@@ -55,7 +55,7 @@ def _page_date(soup, now, max_age=timedelta(hours=24)):
             kind = node.get('@type', [])
             kind = [kind] if isinstance(kind, str) else kind
             if any(x in {'NewsArticle', 'Article', 'ReportageNewsArticle'} for x in kind):
-                values.extend([node.get('datePublished'), node.get('dateModified')])
+                values.append(node.get('datePublished'))
             if '@graph' in node:
                 dates(node['@graph'])
     for script in soup.find_all('script', type='application/ld+json'):
@@ -63,15 +63,22 @@ def _page_date(soup, now, max_age=timedelta(hours=24)):
             dates(json.loads(script.string or ''))
         except (ValueError, TypeError):
             continue
+    # A recent edit must not make an old story look freshly published.
+    # Some publishers expose the original timestamp only in an article time tag.
+    values.extend(tag.get('datetime') for tag in soup.select(
+        'article time[itemprop="datePublished"][datetime], article time[pubdate][datetime]'))
+    published = []
     for value in values:
         try:
             # A bare date or timezone-less string is not verified timing.
             from datetime import datetime
             dt = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
-            if dt.tzinfo and now - max_age <= dt <= now:
-                return dt
+            if dt.tzinfo:
+                published.append(dt)
         except (ValueError, TypeError):
             continue
+    if published and now - max_age <= min(published) and max(published) <= now:
+        return min(published)
     return None
 
 

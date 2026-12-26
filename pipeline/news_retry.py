@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 from datetime import timedelta
 
-from common import DATA_DIR, iso_minute, load_json, norm_url, parse_iso, save_json
+from common import DATA_DIR, group_has_material, iso_minute, load_json, norm_url, parse_iso, save_json
 from editorial_policy import news_policy
 
 MAX_RETRIES_PER_RUN = 2
@@ -19,13 +19,14 @@ RETENTION_DAYS = 30
 def source_urls(group):
     return sorted({norm_url(str(item["url"]))
                    for item in group.get("items", [])
-                   if isinstance(item, dict) and item.get("url")})
+                   if isinstance(item, dict) and not item.get("backgroundCompanion") and item.get("url")})
 
 
 def _discovery_items(group):
     fields = ("url", "title", "summary", "publishedUtc", "source", "sourceKey")
     return [{key: item.get(key) for key in fields}
-            for item in group.get("items") or [] if isinstance(item, dict)]
+            for item in group.get("items") or []
+            if isinstance(item, dict) and not item.get("backgroundCompanion")]
 
 
 class RetryLedger:
@@ -77,6 +78,7 @@ class RetryLedger:
 
     def plan(self, groups, limit):
         fresh, retries, deferred = [], [], []
+        retry_rows = {}
         for group in groups:
             _, row = self.state(group)
             if row is None or not (row["contentFailures"] or row["serviceFailures"]):
@@ -87,6 +89,7 @@ class RetryLedger:
                 deferred.append(group)
             else:
                 retries.append(group)
+                retry_rows[id(group)] = row
         # Reserve up to two slots for the oldest niche stories, including one
         # while regular discovery is busy. Keep the global old-retry cap.
         def policy(g):
@@ -96,6 +99,27 @@ class RetryLedger:
             items = g.get("items", [])
             return min((str(i.get("publishedUtc") or "") for i in items), default="")
 
+        # Preserve evidence-rich candidates ahead of bare headlines. Use
+        # the other retry slot to rotate feeds within the same urgency.
+        def feed(g):
+            first = (g.get("items") or [{}])[0]
+            return first.get("sourceKey") or first.get("source")
+
+        def retry_rank(g):
+            row = retry_rows[id(g)]
+            return (policy(g).priority != "urgent", not group_has_material(g),
+                    row.get("failureClass") == "source_insufficient"
+                    and row["serviceFailures"] > 1)
+
+        retries.sort(key=retry_rank)
+        if retries and feed(retries[0]):
+            first = retries[0]
+            for idx, g in enumerate(retries[1:], 1):
+                if policy(g).priority != policy(first).priority:
+                    continue
+                if feed(g) and feed(g) != feed(first):
+                    retries.insert(1, retries.pop(idx))
+                    break
         candidates = fresh + retries
         retry_ids = {id(g) for g in retries}
         niche = sorted((g for g in candidates if policy(g).priority == "niche"), key=oldest)
@@ -112,6 +136,8 @@ class RetryLedger:
                 continue
             chosen.append(group)
         if (niche and len(chosen) < limit
+                and (id(niche[0]) not in retry_ids or sum(
+                    id(g) in retry_ids for g in chosen) < MAX_RETRIES_PER_RUN)
                 and not any(policy(g).priority == "niche" for g in chosen)):
             chosen.append(niche[0])
         for group in regular + niche:
@@ -130,8 +156,10 @@ class RetryLedger:
         high = [g for g in high if policy(g).priority != "urgent"]
         chosen = urgent + high[:2] + low[:1] + high[2:] + low[1:]
         selected_ids = {id(g) for g in chosen}
-        deferred += [g for g in candidates if id(g) not in selected_ids]
-        return chosen, deferred
+        # Discovery fills its visible queue from this list. Never put
+        # cooling stories in front of due work that missed the retry cap.
+        overflow = [g for g in candidates if id(g) not in selected_ids]
+        return chosen, overflow + deferred
 
     def exhausted(self, group):
         _, row = self.state(group)

@@ -561,6 +561,10 @@ interruptions or achieved full type/commercial-passenger approvals. Persisted
 The retry scheduler used by both dedupe and write reserves an early slot for
 the oldest eligible niche story and caps niche work at two groups per run.
 The existing two-retry cap, 2/6/24-hour backoff and freshness window remain.
+At equal priority, rotate the second retry to another feed when possible.
+With equal urgency and material, repeated evidence shortages rank behind other retries.
+Due overflow precedes cooling rows in pending. Background companions are
+excluded from retry keys, rediscovery and current-event recovery searches.
 When free routes fail or are unavailable, keep the source unseen and queued;
 never age a story into paid eligibility. Free-only drafts reserve no Fallback time.
 All normal evidence, refusal and publication gates still apply. Routine updates

@@ -236,6 +236,16 @@ check("HTTP 429 falls through to the next grounded Gemini model",
       and fallback_shim.model == grounded.GROUNDED_MODELS[1]
       and fallback_shim.http_calls == 2)
 
+model_limit = {"error": {
+    "message": "You exceeded your current quota, please check your plan and billing details.",
+    "details": [{"@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                 "violations": [{"quotaDimensions": {"model": grounded.GROUNDED_MODEL}}]}]}}
+check("explicit model-only quota allows the existing next model",
+      not grounded._hard_quota_exhausted(json.dumps(model_limit), grounded.GROUNDED_MODEL))
+model_limit["error"]["details"][0]["violations"].append({"quotaDimensions": {}})
+check("mixed model and project quotas still stop calls",
+      grounded._hard_quota_exhausted(json.dumps(model_limit), grounded.GROUNDED_MODEL))
+
 hard_quota_calls = []
 
 
