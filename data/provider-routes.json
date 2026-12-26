@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-26T10:01Z",
       "untilUtc": "2026-12-26T10:51Z",
+      "checkedUtc": "2026-12-26T10:01Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,10 +93,10 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T09:36Z",
-      "checkedUtc": "2026-12-26T08:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-26T10:54Z",
+      "checkedUtc": "2026-12-26T10:04Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T08:36Z",
-      "checkedUtc": "2026-12-26T07:46Z",
+      "untilUtc": "2026-12-26T10:54Z",
+      "checkedUtc": "2026-12-26T10:04Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -129,8 +129,8 @@
     },
     "gemini:gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T08:36Z",
-      "checkedUtc": "2026-12-26T07:46Z",
+      "untilUtc": "2026-12-26T10:54Z",
+      "checkedUtc": "2026-12-26T10:04Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T09:59Z",
-      "checkedUtc": "2026-12-26T09:58Z",
+      "checkedUtc": "2026-12-26T10:04Z",
+      "untilUtc": "2026-12-26T10:05Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T09:47Z",
-      "checkedUtc": "2026-12-26T09:46Z",
+      "untilUtc": "2026-12-26T10:05Z",
+      "checkedUtc": "2026-12-26T10:04Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
