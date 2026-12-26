@@ -1813,6 +1813,21 @@ def test_luna_audit_repairs_once_and_revalidates():
               "only a repaired draft passing deterministic gates and re-audit publishes")
 
 
+def test_invalid_draft_reaches_editor_but_refusal_does_not():
+    bad = dict(DRAFT_SAFETY, cat="invalid-category")
+    for outputs, expected in (([bad], True), ([bad, None], False)):
+        _luna_safety_fixture()
+        writer = FakeProvider("gemini", outputs)
+        writer.validation_attempts = 2
+        with patch.dict(os.environ, {"AVWIRE_LUNA_EDITORIAL": "true", "AVWIRE_FREE_FIRST": "true"}), \
+                patch.object(write, "build_providers", return_value=[writer]):
+            write.main()
+        row = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+        assert ("editorialHold" in row) is expected
+        assert row["contentFailures"] == 1
+        assert not all_articles()
+
+
 def test_one_held_story_does_not_block_next_publication():
     reset_data_dir()
     pending = load(FIXTURES / "pending.json")
@@ -1879,6 +1894,7 @@ def main():
              test_stalled_free_writer_recovery,
              test_luna_audit_unavailable_keeps_source_unseen,
              test_luna_audit_repairs_once_and_revalidates,
+             test_invalid_draft_reaches_editor_but_refusal_does_not,
              test_one_held_story_does_not_block_next_publication,
              test_luna_invalid_repair_spends_content_retry_budget]
     crashed = False

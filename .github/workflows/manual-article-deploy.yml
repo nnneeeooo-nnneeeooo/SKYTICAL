@@ -94,6 +94,39 @@ jobs:
           python pipeline/image_selection.py
           python tests/test_recent_image_quality.py
 
+  deploy:
+    needs: build
+    # Wait for validation before holding the shared Pages queue.
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: skytical-pages-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # A newer hourly release may have finished while the tests ran.
+      # Resolve the branch after acquiring the publish lock, not at trigger time.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Recheck publication data at the branch tip
+        run: |
+          python pipeline/scheduled_news.py
+          python pipeline/image_selection.py
+          python tests/test_recent_image_quality.py
+
       - name: Restore published article embeddings
         id: article-embeddings
         uses: actions/cache/restore@v4
@@ -170,21 +203,6 @@ jobs:
           path: site
           include-hidden-files: true
 
-  deploy:
-    needs: build
-    # workflow_dispatch skips chronology. Publish when the build still succeeds.
-    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
-    runs-on: ubuntu-latest
-    concurrency:
-      group: skytical-pages-publish
-      cancel-in-progress: false
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - uses: actions/deploy-pages@v5
         id: deployment
         with:

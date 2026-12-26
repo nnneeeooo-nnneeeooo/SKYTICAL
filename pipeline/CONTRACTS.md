@@ -120,7 +120,7 @@ never be presented as one occurrence.
 
 ## data/news-retry.json (source-keyed retry ledger)
 
-A waiting story held during final review has optional `editorialHold`
+A waiting story held after failed draft validation or final review has optional `editorialHold`
 with `groupId`, `reason` (issues or unavailable), `groupKind` and
 `revision`. The two-hour editor uses the current row and original URLs
 to verify and correct before publication. Never persist failed drafts,

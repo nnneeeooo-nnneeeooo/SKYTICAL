@@ -7,6 +7,7 @@ import argparse
 import base64
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -95,12 +96,14 @@ def sync(mode, reservation=None):
             raise RuntimeError("shared paid usage preflight was not completed")
         if reservation not in current.get("reservations", {}):
             raise RuntimeError("unknown paid API reservation")
-    response = requests.get(url, params={"ref": branch}, headers=headers, timeout=30)
-    if response.status_code == 404:
-        remote = {"sha": None, "content": None}
-    else:
+    def read_remote():
+        response = requests.get(url, params={"ref": branch}, headers=headers, timeout=30)
+        if response.status_code == 404:
+            return {"sha": None, "content": None}
         response.raise_for_status()
-        remote = response.json()
+        return response.json()
+
+    remote = read_remote()
     if mode == "refresh":
         if remote["content"] is None:
             data = {"schemaVersion": 1, "days": {}, "months": {}, "reservations": {}}
@@ -139,10 +142,27 @@ def sync(mode, reservation=None):
                "content": base64.b64encode((json.dumps(outgoing, indent=2) + "\n").encode()).decode("ascii")}
     if baseline["sha"]:
         payload["sha"] = baseline["sha"]
-    written = requests.put(url, json=payload, headers=headers, timeout=30)
-    written.raise_for_status()
-    save_json(BASE, {"sha": written.json()["content"]["sha"],
-                     "data": current})
+    # A concurrent commit to another file can advance the branch during
+    # the Contents API write. Never adopt another writer's budget as our base.
+    for attempt in range(4):
+        written = requests.put(url, json=payload, headers=headers, timeout=30)
+        if written.status_code != 409:
+            written.raise_for_status()
+            saved_sha = written.json()["content"]["sha"]
+            break
+        time.sleep(2 ** attempt)
+        latest = read_remote()
+        if latest.get("sha") != baseline["sha"]:
+            if (latest.get("sha") and latest.get("content")
+                    and base64.b64decode(latest["content"]) == base64.b64decode(payload["content"])):
+                saved_sha = latest["sha"]
+                break
+            raise RuntimeError("shared paid usage changed during retry; refusing overwrite")
+        if attempt == 3:
+            written.raise_for_status()
+            raise RuntimeError("shared paid usage conflict persisted")
+        print("paid API usage: branch moved; retrying with unchanged ledger SHA")
+    save_json(BASE, {"sha": saved_sha, "data": current})
     print("paid API usage: persisted with compare-and-swap")
     if mode == "persist":
         _notify_daily_usage(repo, headers, current)

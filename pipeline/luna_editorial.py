@@ -28,7 +28,11 @@ Traditional Chinese terminology. Do not infer missing evidence from memory or
 recommend stylistic rewrites. A pass is allowed only after checking both
 languages. Every issue MUST quote the exact affected draft field and an exact
 source excerpt demonstrating the discrepancy; the explanation alone is never
-evidence. Do not supply corrected articles. Return the required JSON only."""
+evidence. For each issue, use a single contiguous sourceQuote of at least
+12 characters from sources[sourceIndex].text, and a contiguous draftQuote from
+the exact field named by path. Do not translate, shorten with ellipses or
+combine excerpts. For pass, return an empty issues array. For issues, return
+1-20 verified findings. Do not supply corrected articles. Return the required JSON only."""
 
 SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -153,7 +157,9 @@ def audit(provider, draft, group):
             provider.budget_purpose = "review"
             candidate = extract_json(provider._responses_call(SYSTEM, prompt, SCHEMA, repair=False) or "")
         result = validate(candidate, draft, sources)
-    except Exception:
+    except Exception as exc:
+        # Keep prompt, source excerpts and provider response text out of CI logs.
+        print(f"write: editorial audit unavailable ({type(exc).__name__})")
         result = {"status": "unavailable", "issues": []}
     finally:
         provider.budget_purpose = purpose

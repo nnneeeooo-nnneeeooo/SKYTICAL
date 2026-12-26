@@ -1038,7 +1038,7 @@ class GroqProvider(NvidiaProvider):
         self._response_schema = None
 
     def draft(self, system_prompt, user_prompt, schema):
-        if "status" in schema.get("properties", {}):
+        if "publish_brief" in schema.get("properties", {}).get("status", {}).get("enum", ()):
             # Small hosted models otherwise tend to summarize below the
             # existing publication floor, even after validation feedback.
             system_prompt += (
@@ -1171,7 +1171,7 @@ class CloudflareProvider(GroqProvider):
     key_env = "CLOUDFLARE_API_TOKEN"
 
     def draft(self, system_prompt, user_prompt, schema):
-        if "status" in schema.get("properties", {}):
+        if "publish_brief" in schema.get("properties", {}).get("status", {}).get("enum", ()):
             # Keep the checklist after the source and any validation feedback:
             # these models otherwise confuse envelope metadata with evidence,
             # or shorten an entire replacement draft to a summary on retry.

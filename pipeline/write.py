@@ -441,7 +441,11 @@ EVIDENCE RULES:
   Never borrow a date, number, aircraft/engine code, flight/registration,
   route, status or other detail from another fact.
 - entityEvidence is mandatory for every non-empty value in entities. Use one
-  evidence row per entity value. entityType is the entities key; value MUST
+  evidence row per entity value. Never list a publisher merely because it
+  appears in source metadata or a byline. Keep source attribution in prose.
+  For example, when a report is from Simple Flying, that alone does not make
+  Simple Flying an organization involved in the event.
+  entityType is the entities key; value MUST
   use wording that appears verbatim in its own current SOURCE sourceQuote
   apart from case and whitespace. sourceQuote must itself be a verbatim
   contiguous SOURCE substring. Do not translate, canonicalize or infer an
@@ -1798,11 +1802,14 @@ def _editorial_audit(group, draft, writer, alive, deadline, free_first):
             free = free[:2]
         elif len(free) > 3:
             free = free[:2] + free[-1:]
-        for provider in free:
+        for index, provider in enumerate(free):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
-            with draft_timeout(min(15 if urgent and paid is not None else 20, remaining)):
+            # Share the same deadline. A sole reviewer can use the whole
+            # window instead of timing out after 20s with 40s left idle.
+            slots = len(free) - index + int(urgent and paid is not None)
+            with draft_timeout(min(60, remaining / slots)):
                 result = luna_editorial.audit(provider, draft, group)
             if result["status"] != "unavailable":
                 return result, provider
@@ -3675,6 +3682,7 @@ def main() -> None:
             content_failed = False
             fallback_transport_failed = False
             source_insufficient = False
+            invalid_draft = False
             calls_before = sum(ai_calls.values())
             fallback_repair_used = False
             policy = news_policy(group)
@@ -3733,6 +3741,7 @@ def main() -> None:
                                                         deadline=provider_deadline,
                                                         max_attempt_seconds=attempt_cap)
                 except DraftInvalid as exc:
+                    invalid_draft = True
                     content_failed = True
                     if (source_recovery.needs_evidence(group)
                             and "brief contract" in str(exc)):
@@ -3841,6 +3850,12 @@ def main() -> None:
                 skipped += 1
                 if source_insufficient and not fallback_transport_failed:
                     retry_ledger.insufficient(group)
+                elif (invalid_draft and not stopped_by_refusal and not fallback_transport_failed
+                      and not source_insufficient and luna_editorial.selected(group)):
+                    # A returned draft can fail evidence/format gates before
+                    # the final audit. Give the editor its sources, never its text.
+                    retry_ledger.hold_for_editor(group, "issues", existing=bool(existing))
+                    print(f"write: invalid draft sent for source review {group.get('id')}")
                 elif sum(ai_calls.values()) > calls_before:
                     # A bad earlier draft must not exhaust a story when its
                     # final fallback was interrupted before delivering a draft.

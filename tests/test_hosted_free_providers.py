@@ -49,7 +49,7 @@ def main():
                 assert p.usage['inputTokens'] == 11 and p.usage['outputTokens'] == 3
                 assert 'test-cf' not in str(p.request_log) and 'test-groq' not in str(p.request_log)
             with patch.object(providers.requests, 'post', return_value=good) as post:
-                p.draft('sys', 'user', {'properties': {'status': {}}})
+                p.draft('sys', 'user', {'properties': {'status': {'enum': ['publish_brief']}}})
                 system = post.call_args.kwargs['json']['messages'][0]['content']
                 assert '180-320' in system and '90-150' in system
                 assert 'never pad or repeat' in system
@@ -59,6 +59,15 @@ def main():
                     assert 'metadata, not event evidence' in user
                     assert '110-140 English words' in user
                     assert user.index('user') < user.index('FINAL EDITORIAL CHECK')
+            import luna_editorial
+            with patch.object(providers.requests, 'post', return_value=good) as post:
+                p.draft(luna_editorial.SYSTEM, 'audit payload', luna_editorial.SCHEMA)
+                body = post.call_args.kwargs['json']
+                assert 'Do not supply corrected articles' in body['messages'][0]['content']
+                assert 'Publication length contract' not in str(body)
+                assert 'FINAL EDITORIAL CHECK' not in str(body)
+                assert 'publish_brief' not in str(body)
+                assert 'sourceIndex' in str(body)
             broken = response({'choices': [{'message': {'content': '{"ok":1,,'}}]})
             with patch.object(providers.requests, 'post', side_effect=[broken, good]) as post:
                 assert p.draft('sys', 'user', {}) == {'ok': 1}
