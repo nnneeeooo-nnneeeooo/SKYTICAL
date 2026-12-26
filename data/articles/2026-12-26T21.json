@@ -1,0 +1,181 @@
+{
+  "articles": [
+    {
+      "id": "a-20261226-2106-boeing-has-lost-over-3-billion-on-air-fo",
+      "publishedUtc": "2026-12-26T21:06Z",
+      "cat": "mil",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/1798152928921.png",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "波音VC-25B空軍一號合約虧損逾30億美元 兩架仍未完工",
+        "summary": "波音空軍一號合約虧損逾30億美元，兩架VC-25B仍未完工。",
+        "body": [
+          "Simple Flying報導，波音在價值39億美元的空軍一號合約上已虧損逾30億美元。",
+          "該報導也稱，兩架VC-25B總統專機已延誤多年，至今仍未完工。",
+          "波音的SEC 10-Q申報文件指出，VC-25B計畫重設時程及調整要求的修訂合約條款，於2026年10月16日執行。",
+          "GAO另報導，波音就VC-25B計畫提出的修訂時程，預計兩架飛機分別於2028年年中及2029年年中交付。"
+        ]
+      },
+      "en": {
+        "title": "Boeing Has Lost Over $3 Billion on Air Force One Contract; Two VC-25Bs Remain Unfinished",
+        "summary": "Simple Flying reports that Boeing has lost over $3 billion; two VC-25B jets remain unfinished.",
+        "body": [
+          "Simple Flying reports that Boeing has lost over $3 billion on its $3.9 billion Air Force One contract.",
+          "The report says the two VC-25B presidential jets are years late and still unfinished.",
+          "A Boeing SEC filing said contract terms to reset the VC-25B schedule and adjust requirements were executed on October 16, 2026.",
+          "Separately, GAO reported that Boeing provided a revised schedule that would place the two aircraft in mid-2028 and mid-2029, respectively."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — How Much Boeing Has Lost Building The 2 VC-25B Air Force On…",
+          "url": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/"
+        },
+        {
+          "name": "Archive: The Boeing Company (SEC Form 10-Q) — a-20261218-0446-boeing-faces-3-billion-overruns-and-cert",
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm"
+        },
+        {
+          "name": "Archive: U.S. Government Accountability Office (GAO) — a-20261218-0446-boeing-faces-3-billion-overruns-and-cert",
+          "url": "https://www.gao.gov/assets/gao-26-108457.pdf"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-26T21:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "Boeing has lost over $3 billion on its $3.9 billion Air Force One contract.",
+          "sourceQuote": "Boeing has lost over $3 billion on its $3.9 billion Air Force One contract.",
+          "sourceUrl": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The two VC-25B presidential jets are years late and still unfinished.",
+          "sourceQuote": "Why are the two VC-25B presidential jets years late and still unfinished?",
+          "sourceUrl": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Contract terms to reset the schedule and adjust the requirements were executed on October 16, 2026.",
+          "sourceQuote": "Contract terms to reset the schedule and adjust the requirements were executed on October 16, 2026",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "evidenceScope": "archive",
+          "archiveEventId": "a-20261218-0446-boeing-faces-3-billion-overruns-and-cert",
+          "archiveContext": true
+        },
+        {
+          "factId": "F4",
+          "claim": "A revised schedule would accelerate aircraft delivery to mid-2028 and mid-2029, respectively.",
+          "sourceQuote": "Boeing provided a revised schedule that would accelerate the aircraft delivery, to mid-2028 and mid-2029, respectively",
+          "sourceUrl": "https://www.gao.gov/assets/gao-26-108457.pdf",
+          "evidenceScope": "archive",
+          "archiveEventId": "a-20261218-0446-boeing-faces-3-billion-overruns-and-cert",
+          "archiveContext": true
+        }
+      ],
+      "archiveContext": {
+        "archive_context_version": 1,
+        "context_id": "e348dff9e93fb4b8",
+        "selected_events": [
+          {
+            "event_id": "a-20261218-0446-boeing-faces-3-billion-overruns-and-cert",
+            "relationship_type": "same_aircraft",
+            "relationship_evidence": [
+              "same registration: VC-25B"
+            ],
+            "relationship_tier": 1,
+            "confidence_score": 107,
+            "confidence_reason": "tier 1; 1 deterministic evidence item(s); 8 day(s) apart",
+            "event_date": "2026-12-18",
+            "source_name": "The Boeing Company (SEC Form 10-Q)",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+            "facts": [
+              {
+                "claim": "Boeing’s fixed-price development contract is a $4 billion program to modify two Boeing 747-8 aircraft.",
+                "source_quote": "is a $4 billion program to develop and modify two 747-8 commercial aircraft",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+                "source_name": "The Boeing Company (SEC Form 10-Q)"
+              },
+              {
+                "claim": "The two parties signed modified terms on October 16, 2026 to reset the schedule and adjust requirements.",
+                "source_quote": "Contract terms to reset the schedule and adjust the requirements were executed on October 16, 2026",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+                "source_name": "The Boeing Company (SEC Form 10-Q)"
+              },
+              {
+                "claim": "Boeing increased the estimated contract loss by $312 million in the first nine months of 2026.",
+                "source_quote": "During the nine months ended September 30, 2026, we increased the reach-forward loss by $312",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+                "source_name": "The Boeing Company (SEC Form 10-Q)"
+              },
+              {
+                "claim": "Boeing attributed the increase to higher estimated costs for structural and wiring installation and airworthiness certification.",
+                "source_quote": "due to higher estimated costs required to complete structural and wiring installation and to satisfy air worthiness certification requirements",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+                "source_name": "The Boeing Company (SEC Form 10-Q)"
+              },
+              {
+                "claim": "GAO reported a revised proposal for delivery in mid-2028 and mid-2029.",
+                "source_quote": "Boeing provided a revised schedule that would accelerate the aircraft delivery, to mid-2028 and mid-2029, respectively",
+                "source_url": "https://www.gao.gov/assets/gao-26-108457.pdf",
+                "source_name": "U.S. Government Accountability Office (GAO)"
+              },
+              {
+                "claim": "The interim aircraft supports continued operations pending the arrival of the long-term VC-25B fleet.",
+                "source_quote": "until the long-term Boeing VC-25B enters service",
+                "source_url": "https://www.af.mil/News/Article-Display/Article/4522274/vc-25b-bridge-aircraft-arrives-at-joint-base-andrews-begins-commissioning-fligh/",
+                "source_name": "U.S. Air Force"
+              }
+            ]
+          }
+        ]
+      },
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "Boeing"
+        ],
+        "aircraft_models": [
+          "VC-25B"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "Boeing",
+          "sourceQuote": "Boeing has lost over $3 billion on its $3.9 billion Air Force One contract.",
+          "sourceUrl": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "VC-25B",
+          "sourceQuote": "Why are the two VC-25B presidential jets years late and still unfinished?",
+          "sourceUrl": "https://simpleflying.com/how-much-boeing-lost-building-2-vc-25b-air-force-one-jets/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
