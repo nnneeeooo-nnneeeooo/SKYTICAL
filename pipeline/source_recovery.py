@@ -47,8 +47,7 @@ def _key(group):
 def _search(group):
     if not model_route_allowed("openai", MODEL):
         raise RuntimeError("Luna model route is disabled")
-    from paid_budget import post
-    from providers import OPENAI_HTTP_TIMEOUT, extract_json
+    from providers import OpenAIProvider, ProviderError, extract_json
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise RuntimeError("credentials unavailable")
@@ -57,7 +56,7 @@ def _search(group):
     payload = {
         "model": MODEL, "reasoning": {"effort": "max"}, "store": False,
         "tools": [{"type": "web_search", "search_context_size": "high"}],
-        "tool_choice": "required", "include": ["web_search_call.action.sources"],
+        "tool_choice": "required", "max_tool_calls": 4, "include": ["web_search_call.action.sources"],
         "input": [{"role": "user", "content":
             "為 SKYTICAL 補查以下指定事件的可靠來源，優先原始公告、監管機關、航空公司與可靠新聞媒體。"
             "用數種簡短實體及事件搜尋詞，不要整句標題搜尋。必須與指定事件及日期相符；"
@@ -67,11 +66,14 @@ def _search(group):
             "這些網址將由管線另外擷取正文核驗；不要替代原文編寫事實。指定事件：" +
             json.dumps(seeds, ensure_ascii=False)}],
     }
-    response = post(lambda url, payload, **kw: requests.post(url, json=payload, **kw),
-                    "https://api.openai.com/v1/responses", payload,
-                    purpose="draft", model=MODEL,
-                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                    timeout=OPENAI_HTTP_TIMEOUT)
+    provider = OpenAIProvider(MODEL)
+    try:
+        response = provider._post_json(
+            provider._responses_endpoint(), payload,
+            {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            repair=False)
+    except ProviderError as exc:
+        raise RuntimeError("source search failed") from exc
     if response.status_code != 200:
         raise ValueError(f"search HTTP {response.status_code}")
     data = response.json()
@@ -79,7 +81,7 @@ def _search(group):
     import usage
     usage.record_providers([SimpleNamespace(
         provider="openai", name="openai", model=MODEL, label=f"openai:{MODEL}+search",
-        http_calls=1, usage_recorded=True,
+        http_calls=provider.http_calls, usage_recorded=True,
         usage={"inputTokens": int(meta.get("input_tokens") or 0),
                "outputTokens": int(meta.get("output_tokens") or 0),
                "usageEvents": 1 if meta else 0})])
@@ -109,7 +111,9 @@ def recover(group, *, force=False):
     key = _key(group)
     previous = state.get(key) or {}
     try:
-        if not force and parse_iso(previous["nextRetryUtc"]) > now:
+        # Older requests lacked max_tool_calls and never reached the search API.
+        legacy_denial = previous.get("diagnostics") == [{"status": "BudgetDenied"}]
+        if not force and not legacy_denial and parse_iso(previous["nextRetryUtc"]) > now:
             return False
     except (KeyError, TypeError, ValueError):
         pass
@@ -138,7 +142,7 @@ def recover(group, *, force=False):
             found.append(item)
             diagnostics.append({"url": url, "status": "verified"})
     except (requests.RequestException, RuntimeError, ValueError, KeyError, TypeError) as exc:
-        diagnostics.append({"status": type(exc).__name__})
+        diagnostics.append({"status": type(exc.__cause__ or exc).__name__})
     existing = {norm_url(str(i.get("url") or "")): i for i in group.get("items") or []}
     for item in found:
         existing[norm_url(item["url"])] = item
@@ -149,5 +153,5 @@ def recover(group, *, force=False):
                   "status": "recovered" if found else "waiting", "diagnostics": diagnostics}
     save_json(CACHE_PATH, state)
     print(f"source-recovery: {group.get('id')}: {len(found)} verified page(s); "
-          f"{len(diagnostics)} result(s)")
+          f"{len(diagnostics)} result(s); statuses={sorted({d['status'] for d in diagnostics})}")
     return bool(found)
