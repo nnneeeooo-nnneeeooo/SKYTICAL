@@ -26329,29 +26329,6 @@
       "nextRetryUtc": "2026-12-26T14:46Z",
       "title": "長榮航空禁逾100Wh行動電源上機 2027年起實施"
     },
-    "832c6db3ef6a6d4b8e8a950c": {
-      "sourceUrls": [
-        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59491"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-25T05:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-25T11:46Z",
-      "title": "中共解放軍臺海周邊海、空域動態（115年12月25日）",
-      "items": [
-        {
-          "url": "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59491",
-          "title": "中共解放軍臺海周邊海、空域動態（115年12月25日）",
-          "summary": "",
-          "publishedUtc": "2026-12-25T04:03Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
     "181b99b34171165963bf8bed": {
       "sourceUrls": [
         "https://www.razonysaber.com/ja/articulos/keisei-oshiage-descarrilamiento-tokio-diciembre-2026-ja"
@@ -26759,13 +26736,13 @@
       "sourceUrls": [
         "https://simpleflying.com/how-tampa-international-airport-moves-over-25-million-passengers-year-just-1-main-terminal"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-25T15:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-26T02:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-25T21:46Z",
+      "nextRetryUtc": "2026-12-26T04:46Z",
       "title": "How Tampa International Airport Moves Over 25 Million Passengers A Year With Just 1 Main Terminal",
       "items": [
         {
@@ -26955,13 +26932,13 @@
       "sourceUrls": [
         "https://simpleflying.com/the-4-billion-bet-dallas-fort-worth-american-airlines-putting-new-terminal-f"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-25T23:46Z",
+      "updatedUtc": "2026-12-26T02:46Z",
       "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-26T01:46Z",
+      "nextRetryUtc": "2026-12-26T08:46Z",
       "title": "The $4 Billion Bet Dallas/Fort Worth & American Airlines Are Putting On Their New Terminal F"
     },
     "c80e98ae465d348026064803": {
@@ -27235,6 +27212,64 @@
           "publishedUtc": "2026-12-26T01:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "832c6db3ef6a6d4b8e8a950c": {
+      "sourceUrls": [
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59491",
+        "https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59493",
+        "https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&nid=2615&lang=1"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-25T05:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-26T02:46Z",
+      "nextRetryUtc": "2026-12-26T04:46Z",
+      "failureClass": "content_validation",
+      "title": "116年228連假離島管制航線12月28日上午9時開放訂位"
+    },
+    "3c4fedb3c40327712a2cec96": {
+      "sourceUrls": [
+        "https://simpleflying.com/lockheed-martin-built-195-f-22-raptors-before-congress-ended-production"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-26T02:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-26T04:46Z",
+      "title": "Lockheed Martin Built Only 195 F-22 Raptors Before Congress Ended Production"
+    },
+    "c26e34767d66796a3760645f": {
+      "sourceUrls": [
+        "https://trafficnews.jp/post/740230"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-26T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-26T08:46Z",
+      "title": "空港で旅客機が2回バウンド、主翼は地面に接触寸前 一部始終が映像に なぜSNSではパイロットへの称賛が相次ぐ？",
+      "items": [
+        {
+          "url": "https://trafficnews.jp/post/740230",
+          "title": "空港で旅客機が2回バウンド、主翼は地面に接触寸前 一部始終が映像に なぜSNSではパイロットへの称賛が相次ぐ？",
+          "summary": "",
+          "publishedUtc": "2026-12-25T07:12Z",
+          "source": "乗りものニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
