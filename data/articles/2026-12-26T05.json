@@ -123,6 +123,208 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ]
+    },
+    {
+      "id": "a-20261226-0546-delta-air-lines-airbus-a321neo-returns-t",
+      "publishedUtc": "2026-12-26T05:46Z",
+      "cat": "safety",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/a321_neo_bos-299_cropped.jpg",
+        "link": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+        "provider": "Simple Flying",
+        "subject": "Delta Airbus A321neo at Boston Logan Airport (BOS)",
+        "sourceCaption": "Delta Airbus A321neo at Boston Logan Airport (BOS)",
+        "kind": "file_photo",
+        "matched": "source:caption",
+        "captionSource": "source-image-metadata"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/a321_neo_bos-299_cropped.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "達美航空空中巴士A321neo因發動機問題折返明尼阿波利斯 30分鐘內落地",
+        "summary": "達美航空空中巴士A321neo因發動機問題折返明尼阿波利斯，30分鐘內落地。",
+        "body": [
+          "根據 Simple Flying 於2026年12月25日發布的報導，達美航空（Delta Air Lines）一架原定飛往安克拉治的空中巴士A321neo客機，因發生發動機問題而折返明尼阿波利斯。該架客機隨後於30分鐘內重返地面。",
+          "Simple Flying 同時指出，這起折返事件發生在數小時前另一架達美航空A321neo客機滑出滑行道之後，也是達美航空同一天內發生的第二起相關事件。報導未進一步提供該發動機問題的原因或兩起事件的更多細節。"
+        ]
+      },
+      "en": {
+        "title": "Delta Air Lines Airbus A321neo Returns to Minneapolis After Engine Issue",
+        "summary": "Delta Air Lines Airbus A321neo bound for Anchorage returns to Minneapolis within 30 minutes after engine issue.",
+        "body": [
+          "According to a report published by Simple Flying on December 25, 2026, a Delta Air Lines Airbus A321neo bound for Anchorage suffered an engine issue that prompted a return to Minneapolis. The aircraft was back on the ground within 30 minutes.",
+          "Simple Flying reported that the return occurred hours after another Delta Air Lines A321neo slid off a taxiway, marking two incidents involving the operator's A321neo fleet in one day. No additional details on the cause of the engine issue or the earlier taxiway excursion were provided in the available report."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — 2 In 1 Day: Delta Air Lines Airbus A321neo Suffers Engine I…",
+          "url": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-25T21:22Z",
+      "writer": "gemini:gemini-4-hydrogen",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "A Delta Air Lines Airbus A321neo suffered an engine issue prompting a return to Minneapolis.",
+          "sourceQuote": "Delta Air Lines Airbus A321neo Suffers Engine Issue Prompting Return To Minneapolis",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "The Anchorage-bound jet was back on the ground within 30 minutes.",
+          "sourceQuote": "The Anchorage-bound jet was back on the ground within 30 minutes",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "Hours earlier, another Delta A321neo slid off a taxiway.",
+          "sourceQuote": "hours after another Delta A321neo slid off a taxiway.",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "unconfirmed_or_developing"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "Delta Air Lines",
+          "Delta"
+        ],
+        "aircraft_models": [
+          "Airbus A321neo",
+          "A321neo"
+        ],
+        "locations": [
+          "Minneapolis",
+          "Anchorage"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Delta Air Lines",
+          "sourceQuote": "Delta Air Lines Airbus A321neo Suffers Engine Issue Prompting Return To Minneapolis",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Delta",
+          "sourceQuote": "hours after another Delta A321neo slid off a taxiway.",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Airbus A321neo",
+          "sourceQuote": "Delta Air Lines Airbus A321neo Suffers Engine Issue Prompting Return To Minneapolis",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A321neo",
+          "sourceQuote": "hours after another Delta A321neo slid off a taxiway.",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Minneapolis",
+          "sourceQuote": "Delta Air Lines Airbus A321neo Suffers Engine Issue Prompting Return To Minneapolis",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Anchorage",
+          "sourceQuote": "The Anchorage-bound jet was back on the ground within 30 minutes",
+          "sourceUrl": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/"
+        }
+      ],
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/a321_neo_bos-299_cropped.jpg",
+          "link": "https://simpleflying.com/delta-air-lines-airbus-a321neo-engine-issue-return-minneapolis/",
+          "provider": "Simple Flying",
+          "subject": "Delta Airbus A321neo at Boston Logan Airport (BOS)",
+          "sourceCaption": "Delta Airbus A321neo at Boston Logan Airport (BOS)",
+          "kind": "file_photo",
+          "matched": "source:caption",
+          "captionSource": "source-image-metadata"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Delta_Air_Lines_Airbus_A321neo_N540DE_on_final_approach_to_Boston_July_2026.jpg/1280px-Delta_Air_Lines_Airbus_A321neo_N540DE_on_final_approach_to_Boston_July_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/195435472",
+          "credit": "4300streetcar",
+          "license": "CC BY 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Delta Air Lines A321neo",
+          "subject": "Delta Air Lines A321neo",
+          "description": "Delta Air Lines Airbus A321neo N540DE on final approach to Boston July 2026",
+          "photoYear": 2026,
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Boarding_Delta_Air_Lines_Airbus_A321neo_N503DZ_August_2022.jpg/1280px-Boarding_Delta_Air_Lines_Airbus_A321neo_N503DZ_August_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184220490",
+          "credit": "4300streetcar",
+          "license": "CC BY 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Delta Air Lines A321neo",
+          "subject": "Delta Air Lines A321neo",
+          "description": "Boarding Delta Air Lines Airbus A321neo N503DZ August 2022",
+          "photoYear": 2022,
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Delta_Air_Lines_Airbus_A321neo_N514DE_on_final_approach_to_Boston_July_2026_1.jpg/1280px-Delta_Air_Lines_Airbus_A321neo_N514DE_on_final_approach_to_Boston_July_2026_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/195435470",
+          "credit": "4300streetcar",
+          "license": "CC BY 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Delta Air Lines A321neo",
+          "subject": "Delta Air Lines A321neo",
+          "description": "Delta Air Lines Airbus A321neo N514DE on final approach to Boston July 2026 1",
+          "photoYear": 2026,
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Delta_Air_Lines_Airbus_A321neo_N503DZ_at_Boston_August_2022.jpg/1280px-Delta_Air_Lines_Airbus_A321neo_N503DZ_at_Boston_August_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184220491",
+          "credit": "4300streetcar",
+          "license": "CC BY 4.0",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "Delta Air Lines A321neo",
+          "subject": "Delta Air Lines A321neo",
+          "description": "Delta Air Lines Airbus A321neo N503DZ at Boston August 2022",
+          "photoYear": 2022,
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     }
   ]
 }
