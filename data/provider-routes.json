@@ -39,10 +39,10 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T11:54Z",
-      "checkedUtc": "2026-12-26T11:04Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2026-12-26T14:07Z",
+      "untilUtc": "2026-12-26T20:07Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim adds high-risk atom '13' not present in its own sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-26T13:56Z",
       "untilUtc": "2026-12-26T14:46Z",
+      "checkedUtc": "2026-12-26T13:56Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -102,8 +102,8 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T11:49Z",
-      "checkedUtc": "2026-12-26T10:59Z",
+      "untilUtc": "2026-12-26T14:57Z",
+      "checkedUtc": "2026-12-26T14:07Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,

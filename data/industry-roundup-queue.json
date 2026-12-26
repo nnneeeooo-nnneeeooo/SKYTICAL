@@ -1,6 +1,180 @@
 {
   "lastEdition": "2026-12-24-00",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2026-12-26T14:07Z",
+      "routeReason": "routine_fleet_assets",
+      "sourceGroupId": "g-20261226-1406-3",
+      "eventKey": "",
+      "article": {
+        "id": "a-20261226-1407-qantas-a350-1000ulrs-to-start-taking-ove",
+        "publishedUtc": "2026-12-26T14:07Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": null,
+        "sourceImageCandidates": [
+          {
+            "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/qantas-a380-in-air.png",
+            "sources": [
+              {
+                "url": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/",
+                "name": "Simple Flying"
+              }
+            ]
+          }
+        ],
+        "zh": {
+          "title": "澳洲航空A350-1000ULR將開始接替A380航線",
+          "summary": "報導稱澳洲航空A350-1000ULR將於2027年底前開始接替A380航線",
+          "body": [
+            "Simple Flying報導稱，新款A350-1000ULR將於2027年底前開始接替澳洲航空的A380航線。A380在「down under」的退役，據報會於新機開始接替航線後不久展開。報導將2027年描述為搭乘相關A380航線的可能最後機會；這仍是可能性，並非確定的最後搭乘日期。",
+            "Aerospace Global News曾報導，VH-OQA是澳洲航空於2008年接收的第一架A380。這筆交付紀錄是澳洲航空A380沿革中的較早節點，也提供本次航線交接與後續退役的機隊背景。"
+          ]
+        },
+        "en": {
+          "title": "Qantas A350-1000ULRs to Start Taking Over A380 Routes",
+          "summary": "For Qantas, new A350-1000ULRs will begin taking over A380 routes by the end of 2027.",
+          "body": [
+            "Simple Flying reports that new A350-1000ULRs will begin taking over Qantas A380 routes by the end of 2027. A380 retirements down under are described as beginning soon after the new aircraft start taking over routes. The report presents 2027 as a possible last chance to fly those routes on an A380, not a confirmed final-service date.",
+            "Aerospace Global News reported that VH-OQA was the first A380 Qantas took delivery of in 2008. That delivery is an earlier point in Qantas's A380 history and provides fleet context for the reported route handover and subsequent retirements."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Simple Flying — Qantas Airbus A380 Retirement: 2027 Could Be The Last Chanc…",
+            "url": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/"
+          },
+          {
+            "name": "Archive: Aerospace Global News — Tracking Qantas’ first A380: Six trans-Pacific flights in s... — a-20261129-1646-qantas-first-airbus-a380-completes-six-t",
+            "url": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2026-12-26T14:00Z",
+        "writer": "openai:gpt-6-luna",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "The source summary says new A350-1000ULRs will start taking over A380 routes by the end of 2027.",
+            "sourceQuote": "By the end of 2027, new A350-1000ULRs will start taking over A380 routes",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "The source summary says the superjumbo will start retiring down under soon after A350-1000ULRs begin taking over A380 routes.",
+            "sourceQuote": "A350-1000ULRs will start taking over A380 routes, with the superjumbo starting to retire down under soon after.",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "The headline says 2027 could be the last chance to fly the routes it references.",
+            "sourceQuote": "2027 Could Be The Last Chance To Fly These Routes",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "The headline identifies Qantas and A380 retirement as its topic.",
+            "sourceQuote": "Qantas Airbus A380 Retirement",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F5",
+            "claim": "VH-OQA was the first A380 Qantas took delivery of in 2008.",
+            "sourceQuote": "VH-OQA, the very first A380 Qantas took delivery of in 2008",
+            "sourceUrl": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+            "evidenceScope": "archive",
+            "archiveEventId": "a-20261129-1646-qantas-first-airbus-a380-completes-six-t",
+            "archiveContext": true
+          }
+        ],
+        "archiveContext": {
+          "archive_context_version": 1,
+          "context_id": "4bfcc3fe18f330fe",
+          "selected_events": [
+            {
+              "event_id": "a-20261129-1646-qantas-first-airbus-a380-completes-six-t",
+              "relationship_type": "programme_background",
+              "relationship_evidence": [
+                "same aircraft model: A380, AIRBUS A380",
+                "same named core entity: qantas",
+                "archive predates source by 27 day(s)"
+              ],
+              "relationship_tier": 2,
+              "confidence_score": 91,
+              "confidence_reason": "tier 2; 3 deterministic evidence item(s); 27 day(s) apart",
+              "event_date": "2026-11-29",
+              "source_name": "Aerospace Global News — Tracking Qantas’ first A380: Six trans-Pacific flights in s...",
+              "source_url": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+              "facts": [
+                {
+                  "claim": "VH-OQA was the first A380 Qantas took delivery of in 2008.",
+                  "source_quote": "VH-OQA, the very first A380 Qantas took delivery of in 2008",
+                  "source_url": "https://aerospaceglobalnews.com/news/tracked-qantas-a380-vh-oqa-week/",
+                  "source_name": "Aerospace Global News — Tracking Qantas’ first A380: Six trans-Pacific flights in s..."
+                }
+              ]
+            }
+          ]
+        },
+        "riskFlags": [
+          "unconfirmed_or_developing"
+        ],
+        "eventStatus": "planned",
+        "entities": {
+          "airlines": [
+            "Qantas"
+          ],
+          "aircraft_models": [
+            "Airbus A380",
+            "A350-1000ULR"
+          ],
+          "event_dates": [
+            "By the end of 2027"
+          ]
+        },
+        "entityEvidence": [
+          {
+            "entityType": "airlines",
+            "value": "Qantas",
+            "sourceQuote": "Qantas Airbus A380 Retirement",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "Airbus A380",
+            "sourceQuote": "Qantas Airbus A380 Retirement",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/"
+          },
+          {
+            "entityType": "aircraft_models",
+            "value": "A350-1000ULR",
+            "sourceQuote": "new A350-1000ULRs will start taking over A380 routes",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/"
+          },
+          {
+            "entityType": "event_dates",
+            "value": "By the end of 2027",
+            "sourceQuote": "By the end of 2027, new A350-1000ULRs will start taking over A380 routes",
+            "sourceUrl": "https://simpleflying.com/qantas-a380-retirement-2027-last-chance-routes/"
+          }
+        ],
+        "evidenceVersion": 2
+      },
+      "publishedExcerptId": null
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
