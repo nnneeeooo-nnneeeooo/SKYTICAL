@@ -257,8 +257,20 @@ def _final_text(data: dict) -> str | None:
     return text.strip() or None
 
 
-def _hard_quota_exhausted(response_text: str) -> bool:
+def _hard_quota_exhausted(response_text: str, model: str = "") -> bool:
     """Return True only for billing/project quota exhaustion, not rate limiting."""
+    # The generic billing message may accompany a model-specific quota.
+    # Only switch models when every reported violation names this model.
+    try:
+        details = json.loads(response_text)["error"]["details"]
+        violations = [v for d in details
+                      if str(d.get("@type", "")).endswith("google.rpc.QuotaFailure")
+                      for v in d["violations"]]
+        if model and violations and all(
+                v["quotaDimensions"].get("model") == model for v in violations):
+            return False
+    except (KeyError, ValueError, TypeError, AttributeError):
+        pass
     text = str(response_text or "").casefold()
     return (
         "you exceeded your current quota" in text
@@ -332,7 +344,7 @@ def _call_gemini_grounded(window):
         response_text = str(getattr(resp, "text", ""))
         snippet = response_text[:160].replace("\n", " ")
         failures.append(f"{model}=HTTP {resp.status_code}: {snippet}")
-        if resp.status_code == 429 and _hard_quota_exhausted(response_text):
+        if resp.status_code == 429 and _hard_quota_exhausted(response_text, model):
             print(f"briefing: Gemini project quota exhausted on {model}; "
                   "skipping remaining grounded models")
             break

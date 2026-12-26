@@ -1466,6 +1466,8 @@ def validate_draft(draft, *, announcement: bool = False):
 # spending an API call unless the deterministic major-event retention rule
 # has reserved it for a material retry.
 def has_material(group: dict) -> bool:
+    # Historical context alone cannot qualify a current event for drafting.
+    group = {**group, "items": source_recovery.current_items(group)}
     if group.get("groupKind") == "safety_roundup":
         raw_items = group.get("items") or []
         items = [item for item in raw_items if isinstance(item, dict)]

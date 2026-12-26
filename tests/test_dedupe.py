@@ -193,6 +193,15 @@ def test_structured_event_matching() -> None:
     assert not dedupe.same_event(aerotime, unrelated)
 
 
+def test_publisher_only_pages_never_enter_drafting():
+    stats = {"skipped_untitled": 0}
+    now = datetime.now(timezone.utc)
+    for title in ("- NTSB (.gov)", "- Embraer", "- The Aviation Herald"):
+        assert not dedupe._is_fresh({"title": title}, now, stats)
+    assert stats["skipped_untitled"] == 3
+    assert dedupe._is_fresh({"title": "New recommendation - NTSB (.gov)"}, now, stats)
+
+
 def test_avherald_incidents_become_an_explicit_roundup() -> None:
     """Headline boilerplate never pretends independent notices are one event."""
     titles = [
@@ -511,6 +520,7 @@ def main() -> None:
     tests = [
         test_norm_title_and_tiebreak,
         test_structured_event_matching,
+        test_publisher_only_pages_never_enter_drafting,
         test_avherald_incidents_become_an_explicit_roundup,
         test_independent_roundup_filters_old_incidents_before_chunking,
         test_filtering_grouping_and_ranking,
