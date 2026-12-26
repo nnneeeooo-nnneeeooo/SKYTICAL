@@ -1,4 +1,5 @@
 """Actual Luna routing, migration of stale Terra settings and public credit."""
+import json
 import sys
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -60,3 +61,46 @@ def test_production_workflows_never_restore_the_old_wire_mapping():
         text = path.read_text(encoding="utf-8")
         assert "AVWIRE_OPENAI_API_MODEL:" not in text, path
         assert "openai:gpt-6\n" not in text and "MODEL: gpt-6\n" not in text, path
+
+
+def test_luna_stream_retries_connect_only_and_records_terminal_usage(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "offline")
+    monkeypatch.delenv("AVWIRE_PAID_BUDGET_ENABLED", raising=False)
+    response = Mock(status_code=200, headers={"Content-Type": "text/event-stream"})
+    terminal = {"type": "response.completed", "response": {
+        "status": "completed", "output_text": '{"ok": true}',
+        "usage": {"input_tokens": 7, "output_tokens": 9}}}
+    response.iter_lines.return_value = [
+        b": heartbeat", b'data: {"type":"response.output_text.delta","delta":"partial"}',
+        b"data: " + json.dumps(terminal).encode()]
+    provider = providers.OpenAIProvider()
+    with patch("requests.post", side_effect=[
+            providers.requests.exceptions.ConnectTimeout(), response]) as post, patch("time.sleep"):
+        assert provider.draft("system", "source", {"type": "object"}) == {"ok": True}
+    assert post.call_count == 2 and post.call_args.kwargs["stream"]
+    assert post.call_args.kwargs["json"]["stream"]
+    assert provider.usage["outputTokens"] == 9 and provider.usage["usageEvents"] == 1
+    response.close.assert_called_once()
+
+
+def test_stream_requires_terminal_response():
+    response = Mock(status_code=200, headers={})
+    response.iter_lines.return_value = [b'data: {"type":"response.created"}', b"data: [DONE]"]
+    with pytest.raises(providers.ProviderError, match="ended before completion"):
+        providers._openai_stream(response)
+    response.close.assert_called_once()
+
+
+def test_luna_dropped_stream_is_never_reposted_or_published(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "offline")
+    monkeypatch.delenv("AVWIRE_PAID_BUDGET_ENABLED", raising=False)
+    response = Mock(status_code=200, headers={"Content-Type": "text/event-stream"})
+    response.iter_lines.side_effect = providers.requests.ConnectionError(
+        ConnectionResetError("private input"))
+    with patch("requests.post", return_value=response) as post, pytest.raises(
+            providers.ProviderError, match="reading_stream") as caught:
+        providers.OpenAIProvider().draft("system", "source", {"type": "object"})
+    assert "ConnectionResetError" in str(caught.value)
+    assert "private input" not in str(caught.value)
+    post.assert_called_once()
+    response.close.assert_called_once()

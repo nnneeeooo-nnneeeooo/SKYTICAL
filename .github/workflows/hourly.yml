@@ -97,6 +97,7 @@ jobs:
       guarded: ${{ steps.admission.outputs.guarded }}
       slot: ${{ steps.admission.outputs.slot }}
       artifact_id: ${{ steps.pages.outputs.artifact_id }}
+      stalled: ${{ steps.pipeline.outputs.stalled }}
     concurrency:
       group: skytical-paid-api-${{ github.ref }}
       queue: max
@@ -239,6 +240,7 @@ jobs:
           restore-keys: skytical-article-embeddings-v1-
 
       - name: Run pipeline
+        id: pipeline
         if: steps.admission.outputs.proceed == 'true'
         timeout-minutes: ${{ steps.admission.outputs.guarded == 'true' && 65 || 360 }}
         env:
@@ -296,7 +298,14 @@ jobs:
           timed python pipeline/fetch.py
           timed python pipeline/news_search.py
           timed python pipeline/dedupe.py
+          writer_status() {
+            python -c 'import json; print(json.load(open("data/stats.json")).get("newsWriter", {}).get("status", "idle"))'
+          }
+          previous_writer=$(writer_status)
           timed python pipeline/write.py
+          if [[ "$previous_writer" == stalled && "$(writer_status)" == stalled ]]; then
+            echo "stalled=true" >> "$GITHUB_OUTPUT"
+          fi
           timed python pipeline/summary_guard.py
           timed python pipeline/airport_codes.py
           timed python pipeline/image_captions.py
@@ -493,6 +502,17 @@ jobs:
         env:
           SLOT: ${{ steps.admission.outputs.slot }}
         run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase failed
+
+  writer-health:
+    needs: update
+    if: needs.update.outputs.stalled == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Report consecutive stalled news runs
+        run: |
+          echo "::error::Two consecutive runs left news pending without publication. Check provider and validation logs."
+          exit 1
 
   deploy:
     needs: update

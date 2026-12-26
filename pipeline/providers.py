@@ -46,6 +46,7 @@ import json
 import os
 import re
 import time
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 import requests
@@ -1459,10 +1460,29 @@ class OpenCodeProvider(NvidiaProvider):
         started = time.perf_counter()
         response = None
         try:
-            response = requests.post(
-                url, json=payload, timeout=self.http_timeout, headers=headers)
+            options = {"stream": True} if self.name == "openai" else {}
+            try:
+                response = requests.post(url, json=payload, timeout=self.http_timeout,
+                                         headers=headers, **options)
+            except requests.exceptions.ConnectTimeout:
+                if self.name != "openai":
+                    raise
+                # A connect timeout occurs before the server accepts a request.
+                time.sleep(1)
+                self.http_calls += 1
+                if repair:
+                    self.repair_calls += 1
+                response = requests.post(url, json=payload, timeout=self.http_timeout,
+                                         headers=headers, **options)
+            if self.name == "openai":
+                if response.status_code == 200 and "text/event-stream" in str(
+                        response.headers.get("Content-Type", "")).lower():
+                    return _openai_stream(response)
+                _ = response.text  # Consume non-SSE responses to release the socket.
             return response
         except requests.RequestException as exc:
+            if self.name == "openai" and not isinstance(exc, requests.exceptions.Timeout):
+                raise ProviderError(_transport_failure(exc, started, response)) from exc
             raise ProviderError(type(exc).__name__) from exc
         finally:
             elapsed = max(0, round((time.perf_counter() - started) * 1000))
@@ -1546,6 +1566,8 @@ class OpenCodeProvider(NvidiaProvider):
         self._check_status(response)
         data = response.json()
         self._record_usage(data)
+        if data.get("status") == "failed":
+            raise ProviderError("Responses API generation failed")
         if data.get("status") == "incomplete":
             reason = (data.get("incomplete_details") or {}).get("reason")
             raise ProviderError(f"incomplete response ({reason or 'unknown'})")
@@ -1708,6 +1730,49 @@ class OpenCodeProvider(NvidiaProvider):
                 ) from repair_exc
 
 
+def _openai_stream(response):
+    """Use only the terminal Responses event, never partial JSON or reasoning deltas."""
+    try:
+        for line in response.iter_lines():
+            if not line.startswith(b"data:"):
+                continue
+            raw = line[5:].strip()
+            if raw == b"[DONE]":
+                break
+            try:
+                event = json.loads(raw)
+            except ValueError:
+                raise ProviderError("invalid JSON in OpenAI stream") from None
+            if not isinstance(event, dict):
+                raise ProviderError("invalid OpenAI event")
+            kind = event.get("type")
+            if kind == "error":
+                raise ProviderError("OpenAI stream error")
+            if kind not in ("response.completed", "response.incomplete", "response.failed"):
+                continue
+            data = event.get("response")
+            if not isinstance(data, dict) or data.get("status") != kind.split(".")[1]:
+                raise ProviderError("invalid OpenAI terminal response")
+            return SimpleNamespace(status_code=response.status_code,
+                                   headers=response.headers, json=lambda: data)
+        raise ProviderError("ConnectionError: OpenAI stream ended before completion")
+    finally:
+        response.close()
+
+
+def _transport_failure(exc, started, response):
+    """Expose only exception classes, transport phase and elapsed time."""
+    causes = []
+    current = exc
+    while isinstance(current, BaseException) and len(causes) < 5:
+        causes.append(type(current).__name__)
+        current = (current.__cause__ or getattr(current, "reason", None)
+                   or current.__context__ or next(
+                       (arg for arg in current.args if isinstance(arg, BaseException)), None))
+    phase = "before_headers" if response is None else "reading_stream"
+    return f"ConnectionError ({phase}, {time.perf_counter() - started:.1f}s, {'/'.join(causes)})"
+
+
 class OpenAIProvider(OpenCodeProvider):
     """Direct OpenAI Responses API writer using the repository's REST stack."""
 
@@ -1733,7 +1798,7 @@ class OpenAIProvider(OpenCodeProvider):
                    repair: bool):
         _require_model_route(self.name, self.model, briefing=self.briefing_model)
         # Send the same model ID recorded in the request provenance.
-        payload = {**payload, "model": self.model}
+        payload = {**payload, "model": self.model, "stream": True}
         from paid_budget import BudgetDenied, post
         try:
             return post(super()._post_json, url, payload,

@@ -22,6 +22,12 @@ def source_urls(group):
                    if isinstance(item, dict) and item.get("url")})
 
 
+def _discovery_items(group):
+    fields = ("url", "title", "summary", "publishedUtc", "source", "sourceKey")
+    return [{key: item.get(key) for key in fields}
+            for item in group.get("items") or [] if isinstance(item, dict)]
+
+
 class RetryLedger:
     def __init__(self, now):
         self.now = now
@@ -131,7 +137,7 @@ class RetryLedger:
         _, row = self.state(group)
         return bool(row and row.get("status") == "exhausted")
 
-    def failure(self, group, *, content):
+    def failure(self, group, *, content, transport=False):
         key, row = self.state(group)
         urls = source_urls(group)
         if not urls:
@@ -148,6 +154,10 @@ class RetryLedger:
         row["status"] = "exhausted" if row["contentFailures"] > len(RETRY_HOURS) else "waiting"
         row["nextRetryUtc"] = (None if row["status"] == "exhausted" else
             iso_minute(self.now + timedelta(hours=RETRY_HOURS[min(row[field] - 1, 2)])))
+        if transport and row["status"] == "waiting":
+            row["nextRetryUtc"] = iso_minute(self.now + timedelta(hours=1))
+            row["failureClass"] = "transport"
+            row["items"] = _discovery_items(group)
         row["title"] = str((group.get("items") or [{}])[0].get("title") or "")[:300]
         self.rows[key] = row
 
@@ -161,9 +171,7 @@ class RetryLedger:
             row["nextRetryUtc"] = iso_minute(self.now + timedelta(hours=6))
             # RSS feeds roll over. Keep original discovery metadata so the
             # next dedupe pass can rediscover an unseen retry without its feed.
-            row["items"] = [{k: item.get(k) for k in (
-                "url", "title", "summary", "publishedUtc", "source", "sourceKey")}
-                for item in group.get("items") or [] if isinstance(item, dict)]
+            row["items"] = _discovery_items(group)
 
     def complete(self, group):
         urls = set(source_urls(group))
