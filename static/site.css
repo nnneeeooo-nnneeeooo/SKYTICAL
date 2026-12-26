@@ -537,8 +537,16 @@ html[lang^="zh"] .feed-category {
   background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
   border: 1px solid var(--color-divider);
 }
-.article-caption { font-size: 11.5px; margin-top: 6px; }
-.article-caption--row { display: flex; gap: 10px; flex-wrap: wrap; }
+.article-caption { font-size: 10.5px; margin-top: 6px; }
+/* Keep each slide independently scrollable, including its licence and source. */
+.article-page figcaption:not(.article-gallery-copy),
+.article-gallery-caption > * {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.article-caption--row { display: flex; gap: 6px; }
+.article-caption--row > * { flex: none; }
 .article-caption-subject { font-weight: 800; color: var(--color-text); }
 .article-paragraph { font-size: 16px; line-height: 1.95; margin: 0 0 18px; }
 .article-editorial-note {
