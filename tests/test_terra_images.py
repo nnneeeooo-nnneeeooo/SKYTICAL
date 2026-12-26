@@ -82,3 +82,4 @@ def test_image_requests_use_luna_max(monkeypatch):
     payload = post.call_args.kwargs["json"]
     assert payload["model"] == "gpt-6-luna"
     assert payload["reasoning"] == {"effort": "max"}
+    assert "max_output_tokens" not in payload
