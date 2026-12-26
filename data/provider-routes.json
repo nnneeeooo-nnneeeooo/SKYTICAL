@@ -39,10 +39,10 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T09:25Z",
-      "checkedUtc": "2026-12-26T03:25Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
+      "checkedUtc": "2026-12-26T10:01Z",
+      "untilUtc": "2026-12-26T10:51Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2026-12-26T09:51Z",
       "untilUtc": "2026-12-26T10:41Z",
+      "checkedUtc": "2026-12-26T09:51Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T09:47Z",
-      "checkedUtc": "2026-12-26T09:46Z",
+      "untilUtc": "2026-12-26T09:59Z",
+      "checkedUtc": "2026-12-26T09:58Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
