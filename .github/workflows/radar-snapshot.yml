@@ -36,13 +36,9 @@ on:
       - "pipeline/adsb.py"
       - "pipeline/common.py"
       - "pipeline/radar_snapshot.py"
-      - "pipeline/build.py"
-      - "pipeline/article_schema.py"
-      - "static/radar.js"
-      - "static/radar.css"
-      - "static/radar-aircraft.js"
-      - "static/radar-photos.js"
-      - "templates/radar.html"
+
+# manual-article-deploy owns site publication on code pushes. This workflow
+# refreshes only the JSON feed unless recovery is explicitly requested.
 
 jobs:
   test:
@@ -72,7 +68,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
-      group: skytical-radar-build-${{ (github.event_name == 'push' || inputs.rebuild_site == true) && 'site' || 'feed' }}
+      group: skytical-radar-build-${{ inputs.rebuild_site == true && 'site' || 'feed' }}
       cancel-in-progress: true
     permissions:
       contents: read
@@ -82,9 +78,9 @@ jobs:
       should_deploy: ${{ steps.snapshot.outputs.should_deploy }}
     steps:
       - uses: actions/checkout@v5
-        if: github.event_name == 'push' || inputs.rebuild_site == true
+        if: inputs.rebuild_site == true
       - uses: actions/checkout@v5
-        if: github.event_name != 'push' && inputs.rebuild_site != true
+        if: inputs.rebuild_site != true
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -93,32 +89,32 @@ jobs:
             /pipeline/radar_snapshot.py
 
       - name: Enable GitHub Pages
-        if: github.event_name == 'push' || inputs.rebuild_site == true
+        if: inputs.rebuild_site == true
         uses: actions/configure-pages@v6
         with:
           enablement: true
 
-      - if: github.event_name == 'push' || inputs.rebuild_site == true
+      - if: inputs.rebuild_site == true
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
-      - if: github.event_name == 'push' || inputs.rebuild_site == true
+      - if: inputs.rebuild_site == true
         run: pip install -r requirements.txt
-      - if: github.event_name != 'push' && inputs.rebuild_site != true
+      - if: inputs.rebuild_site != true
         run: python -c "import requests" || python -m pip install requests
 
       - name: Restore published article embeddings
-        if: github.event_name == 'push' || inputs.rebuild_site == true
+        if: inputs.rebuild_site == true
         uses: actions/cache/restore@v4
         with:
           path: .cache/skytical/article-embeddings.json
           key: skytical-article-embeddings-v1-${{ github.run_id }}
           restore-keys: skytical-article-embeddings-v1-
 
-      - name: Build full site for code changes or recovery
-        if: github.event_name == 'push' || inputs.rebuild_site == true
+      - name: Build full site for manual recovery
+        if: inputs.rebuild_site == true
         env:
           AVWIRE_USAGE_TOKEN: ${{ secrets.AVWIRE_USAGE_TOKEN }}
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
@@ -197,13 +193,13 @@ jobs:
             https://skytical-radar-feed.workspace-672550.chatgpt.site/radar.json
 
       - uses: actions/upload-pages-artifact@v5
-        if: steps.snapshot.outputs.should_deploy == 'true' && (github.event_name == 'push' || inputs.rebuild_site == true)
+        if: steps.snapshot.outputs.should_deploy == 'true' && inputs.rebuild_site == true
         with:
           path: site
           include-hidden-files: true
 
   deploy:
-    if: needs.build.outputs.should_deploy == 'true' && (github.event_name == 'push' || inputs.rebuild_site == true)
+    if: needs.build.outputs.should_deploy == 'true' && inputs.rebuild_site == true
     needs: build
     runs-on: ubuntu-latest
     concurrency:
