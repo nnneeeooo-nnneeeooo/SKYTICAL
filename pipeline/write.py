@@ -2246,6 +2246,10 @@ def verify_entity_evidence(draft: dict, group: dict, label: str):
         return {}, [], "every entity requires entityEvidence"
 
     source_fields = _current_source_fields(group)
+    # A publisher label copied verbatim from [source] is attribution,
+    # not an event participant. Omit only that metadata pair; other
+    # organizations and any claims still need independent source evidence.
+    publishers = {_squash(i.get("source")) for i in source_recovery.current_items(group)}
     verified, bound = [], set()
     for row in rows:
         if not isinstance(row, dict):
@@ -2261,6 +2265,11 @@ def verify_entity_evidence(draft: dict, group: dict, label: str):
             None,
         )
         if not matched_url:
+            if (key == "organizations" and (key, value) in listed_set
+                    and quote == _squash(value)
+                    and quote in publishers):
+                listed_set.remove((key, value))
+                continue
             return {}, [], (
                 f"entity evidence quote not found in current source: "
                 f"{key}={value!r}"
@@ -3575,6 +3584,15 @@ def main() -> None:
                     "already_published", "duplicate_existing",
                     article_id=existing["article"]["id"])
                 continue
+            if existing and _is_editorially_managed(existing["article"]):
+                print(f"write: preserving editorial article "
+                      f"{existing['article']['id']}; consuming automatic update")
+                rejected_groups.append(group)
+                rejected_ids.add(group.get("id"))
+                run_traces[id(group)].finish(
+                    "editorial_protected", "editorial_protected",
+                    article_id=existing["article"]["id"])
+                continue
             if existing:
                 model_groups.append(group)
                 continue
@@ -3616,6 +3634,47 @@ def main() -> None:
         groups = model_groups
         previous_writer = load_json(STATS_PATH, {}).get("newsWriter") or {}
         recovering = free_first and previous_writer.get("status") == "stalled"
+        # Resolve evidence before paying for qualification or a draft. Keep
+        # the source refresh cadence even when the previous draft was thin.
+        ready = []
+        feed_items = None
+        for group in groups:
+            if not eligible_providers(group, providers):
+                ready.append(group)
+                continue
+            important = luna_editorial.important(group)
+            if source_recovery.needs_evidence(group, retry_ledger.state(group)[1]):
+                if feed_items is None:
+                    import dedupe
+                    used_urls = {url for row in existing_articles for url in row["urls"]}
+                    used_urls.update(url for g in groups for url in _group_source_urls(g))
+                    feed_items = [item for item in dedupe._load_raw_items()
+                                  if norm_url(str(item.get("url") or "")) not in used_urls]
+                if source_recovery.feed_matches(group, feed_items, now):
+                    # A newly discovered title can identify an existing article.
+                    linked = _match_existing_article(group, existing_articles)
+                    if linked and _is_editorially_managed(linked["article"]):
+                        rejected_groups.append(group)
+                        rejected_ids.add(group.get("id"))
+                        run_traces[id(group)].finish(
+                            "editorial_protected", "editorial_protected",
+                            article_id=linked["article"]["id"])
+                        continue
+            if important:
+                # Retain paid discovery for priority stories only after the
+                # run budget and actual route admission allow work to start.
+                ready.append(group)
+                continue
+            unchanged = retry_ledger.unchanged_evidence(group)
+            if unchanged or not has_material(group):
+                major_deferred += int(is_major_event_story(group))
+                retry_ledger.insufficient(group, deferred=unchanged)
+                deferred_groups.append(group)
+                run_traces[id(group)].finish("retry_pending", "source_insufficient")
+                print(f"write: group {group.get('id')} awaiting new evidence; unchanged={unchanged}")
+                continue
+            ready.append(group)
+        groups = ready
         if groups and any(getattr(p, "requires_verification", False) and is_free_provider(p)
                           for p in providers):
             providers = free_provider_probe.prepare_routes(
@@ -3629,14 +3688,6 @@ def main() -> None:
         for group in groups:
             run_trace = run_traces[id(group)]
             existing = _match_existing_article(group, existing_articles)
-            if existing and _is_editorially_managed(existing["article"]):
-                print(f"write: preserving editorial article "
-                      f"{existing['article']['id']}; consuming automatic update")
-                rejected_groups.append(group)
-                rejected_ids.add(group.get("id"))
-                run_trace.finish("editorial_protected", "editorial_protected",
-                                 article_id=existing["article"]["id"])
-                continue
             story_providers = eligible_providers(group, alive)
             free_count = sum(is_free_provider(p) for p in story_providers) if free_first else 0
             if free_count and time.monotonic() >= draft_deadline:
@@ -3659,14 +3710,6 @@ def main() -> None:
                     retry_ledger.failure(group, content=False)
                 run_trace.finish("no_provider", "retry_pending")
                 continue
-            if source_recovery.needs_evidence(group, retry_ledger.state(group)[1]):
-                recover_sources(group)
-            if not has_material(group):
-                major_deferred += int(is_major_event_story(group))
-                retry_ledger.insufficient(group)
-                print(f"write: group {group.get('id')} needs source evidence; retained for retry")
-                run_trace.finish("retry_pending", "source_insufficient")
-                continue
             if drafted >= MAX_GROUPS_PER_RUN:
                 break  # LLM budget for this run is spent; the rest waits
             unlimited_story = any(getattr(p, "unlimited_processing_time", False) is True
@@ -3677,6 +3720,14 @@ def main() -> None:
                       "retaining remaining groups for retry")
                 run_trace.finish("retry_pending", "retry_pending")
                 break
+            if luna_editorial.important(group) and source_recovery.needs_evidence(
+                    group, retry_ledger.state(group)[1]):
+                recover_sources(group)
+            if not has_material(group):
+                major_deferred += int(is_major_event_story(group))
+                retry_ledger.insufficient(group)
+                run_trace.finish("retry_pending", "source_insufficient")
+                continue
             drafted += 1
             draft, writer, verified = None, None, None
             final_model = None

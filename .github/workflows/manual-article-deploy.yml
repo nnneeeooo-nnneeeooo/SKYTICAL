@@ -20,6 +20,16 @@ on:
     paths:
       - ".github/deploy-trigger"
       - "data/articles/scheduled-*.json"
+      # Publish site changes once, without running another news writer.
+      - "templates/**"
+      - "static/**"
+      - "public/**"
+      - "config/**"
+      - "pipeline/**"
+      - "!pipeline/schedule_relay.py"
+      - "requirements.txt"
+      - ".github/workflows/hourly.yml"
+      - ".github/workflows/manual-article-deploy.yml"
 
 jobs:
   chronology:
@@ -30,14 +40,23 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/scheduled_news.py
+            /data/articles/
+            /data/editorial-overrides/
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Validate publication and image-edit timestamps
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python pipeline/scheduled_news.py --chronology-base "$BASE"
+        run: |
+          # The validator compares two snapshots, even for multi-commit pushes.
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE"
+          python pipeline/scheduled_news.py --chronology-base "$BASE"
 
   build:
     needs: chronology
@@ -207,3 +226,15 @@ jobs:
         id: deployment
         with:
           timeout: 1800000
+
+      - name: Mirror published site to Altare backup host
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          SKYTICAL_ALTARE_PUBLISH_URL: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_URL }}
+          SKYTICAL_ALTARE_PUBLISH_TOKEN: ${{ secrets.SKYTICAL_ALTARE_PUBLISH_TOKEN }}
+          SKYTICAL_NEWS_BACKUP_READBACK_URL: ${{ vars.SKYTICAL_ALTARE_READBACK_URL }}
+        run: |
+          if [[ -n "$SKYTICAL_ALTARE_PUBLISH_URL" && -n "$SKYTICAL_ALTARE_PUBLISH_TOKEN" ]]; then
+            python pipeline/news_backup_altare_publisher.py --from-site site
+          fi

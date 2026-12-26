@@ -86,8 +86,18 @@ def main() -> None:
     assert briefing.count("group: skytical-pages-publish") == 1
 
     manual = (ROOT / ".github/workflows/manual-article-deploy.yml").read_text(encoding="utf-8")
-    assert '".github/deploy-trigger"' in hourly.split("paths-ignore:", 1)[1].split("jobs:", 1)[0]
-    assert '".github/deploy-trigger"' in manual.split("  push:", 1)[1].split("jobs:", 1)[0]
+    assert "\n  push:" not in hourly.split("jobs:", 1)[0]
+    assert 'cron: "45 * * * *"' in hourly and "  workflow_dispatch:" in hourly
+    push = manual.split("  push:", 1)[1].split("jobs:", 1)[0]
+    for path in (".github/deploy-trigger", "data/articles/scheduled-*.json",
+                 "templates/**", "static/**", "public/**", "config/**",
+                 "pipeline/**", "requirements.txt"):
+        assert f'"{path}"' in push
+    assert '"data/**"' not in push
+    assert "pipeline/write.py" not in manual and "pipeline/fetch.py" not in manual
+    assert "OPENAI_API_KEY" not in manual
+    assert 'git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE"' in manual
+    assert 'python pipeline/scheduled_news.py --chronology-base "$BASE"' in manual
     publishing = manual.split("\n  deploy:\n", 1)[1]
     assert publishing.index("group: skytical-pages-publish") < publishing.index("ref: ${{ github.ref }}")
     assert publishing.index("python pipeline/scheduled_news.py") < publishing.index("python pipeline/build.py")

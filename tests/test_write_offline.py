@@ -1307,8 +1307,15 @@ def test_source_insufficient_rejection_and_model_credit():
     group = load(FIXTURES / "pending.json")["groups"][1]
     (DATA / "pending.json").write_text(json.dumps({"groups": [group]}), encoding="utf-8")
     provider = FakeProvider("gemini", [{"status": "reject", "decisionReason": "insufficient verified source facts"}])
-    with patch.object(write, "build_providers", return_value=[provider]):
+    with patch.object(write, "build_providers", return_value=[provider]), \
+            patch.object(write, "recover_sources") as paid_search:
         write.main()
+        paid_search.assert_not_called()
+        check(provider.calls == 1, "first ordinary source receives a drafting attempt")
+        with patch.object(write, "now_utc", return_value=NOW + timedelta(hours=7)):
+            write.main()
+        check(provider.calls == 1, "unchanged insufficient evidence consumes no repeat draft")
+        paid_search.assert_not_called()
     check(len(load(DATA / "pending.json")["groups"]) == 1, "source rejection stays pending")
     check(common.norm_url(group["items"][0]["url"]) not in load(DATA / "seen.json").get("urls", {}),
           "source rejection never marks seen")

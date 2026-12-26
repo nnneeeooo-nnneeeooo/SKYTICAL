@@ -4090,8 +4090,26 @@ def team_paragraph_parts(paragraph: str, artist_links: dict) -> list[dict]:
             for part in re.split(pattern, paragraph) if part]
 
 
+# Repeated article chrome is identical within one build. Only split at
+# block boundaries where the spacing parser already flushes inline runs.
+_compact_shared = lru_cache(maxsize=8)(compact_html)
+
+
+def compact_article_html(source):
+    header = source.find('<div class="header-search-row">')
+    utility = source.find('<div class="utility-bar">')
+    end = source.rfind('</article>')
+    if not 0 < header < utility < end:
+        return compact_html(source)
+    return "".join((compact_html(source[:header]),
+                    _compact_shared(source[header:utility]),
+                    compact_html(source[utility:end]),
+                    _compact_shared(source[end:])))
+
+
 def render(env, template, out_rel, ctx):
-    html = compact_html(env.get_template(template).render(**ctx))
+    source = env.get_template(template).render(**ctx)
+    html = compact_article_html(source) if template == "article.html" else compact_html(source)
     out = SITE_DIR / out_rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8", newline="\n")

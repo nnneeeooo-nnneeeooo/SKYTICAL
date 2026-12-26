@@ -72,3 +72,13 @@ def test_sentence_spacing_across_markup():
 if __name__ == "__main__":
     test_display_spacing()
     test_sentence_spacing_across_markup()
+
+
+def test_shared_article_markup_matches_full_document():
+    import build
+    for title in ("新聞 A", "航班 B", "English article"):
+        source = (f'<html><body><div class="header-search-row">搜尋 JX</div>'
+                  f'<div class="utility-bar">中文 EN</div><article><b>{title}</b> 航空。下一句'
+                  '</article><div>更多 News</div><script>let a = "中文 ABC"</script></body></html>')
+        assert build.compact_article_html(source) == compact_html(source)
+    assert build.compact_article_html("<p>測試 A</p>") == "<p>測試A</p>"

@@ -158,6 +158,32 @@ def _validate_route(provider, fixture, validate, deadline, tries, *, collect_tra
     return provider, failure, diagnostic, traces, time.monotonic() - started
 
 
+def _repeated_failures(now):
+    """A soft delay only. Never admit a route based on usage history."""
+    ledger = load_json(HEALTH_PATH.with_name("usage.json"), {})
+    runs = ledger.get("recentRuns") if isinstance(ledger, dict) else None
+    history = {}
+    for run in runs if isinstance(runs, list) else ():
+        if not isinstance(run, dict) or run.get("workflow") != "provider_probe":
+            continue
+        label = run.get("finalModel")
+        if not isinstance(label, str):
+            continue
+        try:
+            checked = parse_iso(run["startedUtc"])
+            if timedelta(0) <= now - checked < timedelta(hours=12):
+                history.setdefault(label, []).append((checked, run.get("result") == "probe_failed"))
+        except (KeyError, ValueError, TypeError, AttributeError):
+            continue
+    delayed = set()
+    for label, rows in history.items():
+        rows.sort(reverse=True)
+        if (len(rows) >= 2 and rows[0][1] and rows[1][1]
+                and now - rows[0][0] < timedelta(hours=6)):
+            delayed.add(label)
+    return delayed
+
+
 def prepare_routes(providers, now, validate, *, force=False, time_budget=None, parallel=False,
                    recovering=False):
     candidates = [provider for provider in providers
@@ -219,6 +245,20 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
                 print(f"free-probe: {provider.label} waiting until {row['untilUtc']}")
             continue
         pending.append(provider)
+
+    if routine_probe_run and pending:
+        # Spend scarce generation slots on prospects before repeated failures.
+        # With a working route, defer those optional checks. On an outage,
+        # still try them if healthier alternatives have not qualified.
+        delayed = _repeated_failures(now)
+        if verified_hosts and not recovering:
+            keep = [p for p in pending if p.label not in delayed
+                    or p.label not in previous or previous[p.label]["status"] == "verified"]
+            if len(keep) != len(pending):
+                print(f"free-probe: postponed {len(pending) - len(keep)} repeatedly failing routes")
+            pending = keep
+        else:
+            pending.sort(key=lambda p: p.label in delayed)
 
     if recovering and routine_probe_run:
         # Keep oldest-first within each tier. Give a second host a slot even

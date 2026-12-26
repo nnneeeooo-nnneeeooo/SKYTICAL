@@ -1,4 +1,4 @@
-"""Recover thin news with Luna search and independently fetched evidence."""
+"""Recover thin news from fresh feed matches and targeted search."""
 from __future__ import annotations
 
 import json
@@ -111,6 +111,42 @@ def _search(group):
         raise ValueError("search incomplete")
     urls = extract_json("".join(texts)).get("urls") or []
     return list(dict.fromkeys(u for u in urls if isinstance(u, str) and u in retrieved))[:8]
+
+
+def feed_matches(group, candidates, now):
+    """Use feeds as leads only. Verify the actual page and original date again."""
+    from dedupe import same_event
+    from news_search import _allowed, fetch_candidate
+
+    seeds = current_items(group)
+    seen = {norm_url(str(i.get("url") or "")) for i in group["items"]}
+    checked = 0
+    for item in candidates:
+        url = item.get("url")
+        if not isinstance(url, str) or not _allowed(url) or norm_url(url) in seen:
+            continue
+        if urlsplit(url).path.lower().endswith(".pdf"):
+            continue
+        try:
+            stamp = parse_iso(str(item.get("publishedUtc")))
+        except ValueError:
+            continue
+        if not timedelta(0) <= now - stamp <= timedelta(hours=48):
+            continue
+        if not any(same_event(seed, item) for seed in seeds):
+            continue
+        seen.add(norm_url(url))
+        page = fetch_candidate(url, now, max_age=timedelta(hours=48))
+        if (page and not archive_context.source_has_prompt_injection({"items": [page]})
+                and any(same_event(seed, page) for seed in seeds)):
+            page.pop("discoveredBy", None)
+            page["companion"] = True
+            group["items"].append(page)
+            return True
+        checked += 1
+        if checked >= 2:
+            break
+    return False
 
 
 def recover(group, *, force=False):
