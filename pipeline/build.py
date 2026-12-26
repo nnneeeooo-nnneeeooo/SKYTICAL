@@ -1458,6 +1458,7 @@ def prep_article(raw):
 
 def collect_articles():
     arts = []
+    redirects = {}
     if ARTICLES_DIR.is_dir():
         for path in sorted(ARTICLES_DIR.glob("*.json")):
             data = load_json(path, None)
@@ -1467,6 +1468,12 @@ def collect_articles():
                 continue
             for raw in rows:
                 resolved = editorial_article(raw, DATA_DIR)
+                if (isinstance(resolved, dict) and resolved.get("archived") is True
+                        and resolved.get("redirectToArticleId")):
+                    old = resolved.get("id")
+                    if not isinstance(old, str) or not re.fullmatch(r"a-[a-zA-Z0-9_-]+", old):
+                        raise ValueError("invalid archived article ID")
+                    redirects[public_article_id(old)] = resolved["redirectToArticleId"]
                 normalized = normalize_article_record(resolved)
                 if normalized is not None:
                     normalized["_editorial_override"] = resolved is not raw
@@ -1493,6 +1500,11 @@ def collect_articles():
         if public_id in public_ids:
             raise ValueError(f"public article URL collision: {public_id}")
         public_ids[public_id] = internal_id
+    for old, target in redirects.items():
+        if old in public_ids or old in by_id or not isinstance(target, str) or target not in by_id:
+            print(f"build: skipping unavailable archived article redirect: {old}")
+            continue
+        by_id[target].setdefault("redirect_from", []).append(old)
     return sorted(by_id.values(),
                   key=lambda a: (a["news_dt"], a["id"]), reverse=True)
 
@@ -4889,11 +4901,14 @@ def main() -> int:
                 ][:3]
                 render(env, "article.html",
                        rel_path(lang, f"news/{a['id']}/index.html"), ctx)
+                legacy_ids = list(a.get("redirect_from", []))
                 if public_article_id(a["id"]) != a["id"]:
+                    legacy_ids.append(a["id"])
+                for legacy_id in legacy_ids:
                     target = page_url(lang, f"news/{a['id']}/")
                     # Bypass rel_path: the legacy path is a redirect only.
                     legacy_path = (("en/" if lang == "en" else "")
-                                   + f"news/{a['id']}/index.html")
+                                   + f"news/{legacy_id}/index.html")
                     render(env, "article-redirect.html", legacy_path, {
                         "html_lang": "zh-Hant-TW" if lang == "zh" else "en",
                         "target": target,

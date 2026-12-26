@@ -165,6 +165,7 @@ editorial content changes. Image-only changes preserve all article clocks.
                                             // excluded from every public page
       "archivedUtc": "2026-07-27T08:56Z", // OPTIONAL audit timestamp
       "archiveReason": "...",              // OPTIONAL audit reason
+      "redirectToArticleId": "a-...",      // OPTIONAL archived duplicate only, direct link to a live edition
       "zh": {"title": "...", "summary": "...", "body": ["至少4段；合計>=500實質字元"]},
       "en": {"title": "...", "summary": "...", "body": ["at least 4 paragraphs; >=250 words"]},
       "sources": [{"name": "FAA — Statement", "url": "https://..."}],  // >=1, REQUIRED

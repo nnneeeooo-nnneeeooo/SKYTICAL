@@ -359,7 +359,14 @@ def _is_avherald_incident(item: dict) -> bool:
     )
 
 
-def _group_with_kind(items: list[dict]) -> list[tuple[list[dict], str]]:
+def _incident_key(url: str) -> str:
+    # Feed links for one notice can change host spelling or display options.
+    match = re.fullmatch(r"https?://(?:www\.)?avherald\.com/h\?article=([0-9a-f]+)(?:&opt=\d+)?",
+                         norm_url(url), re.I)
+    return "avherald:" + match[1].lower() if match else norm_url(url)
+
+
+def _group_with_kind(items: list[dict], *, seen_urls=(), stats=None) -> list[tuple[list[dict], str]]:
     """Build event groups, then intentionally collect thin safety notices.
 
     Aviation Herald headlines use a repeated ``Incident: ... on Aug ...``
@@ -369,9 +376,21 @@ def _group_with_kind(items: list[dict]) -> list[tuple[list[dict], str]]:
     """
     ordinary: list[tuple[list[dict], str]] = []
     roundup_items: list[dict] = []
+    # Only an independent notice is a roundup component. Keep ordinary
+    # cross-source groups intact so an actual follow-up can revise its story.
+    covered = {_incident_key(url) for url in seen_urls if "avherald.com/" in url}
     for members in _group(items):
-        if len(members) == 1 and _is_avherald_incident(members[0]):
-            roundup_items.extend(members)
+        if all(_is_avherald_incident(item) for item in members):
+            for item in members:
+                url = str(item.get("url") or "").strip()
+                key = _incident_key(url) if url else ""
+                if key and (key in covered or norm_url(url) in seen_urls):
+                    if stats is not None:
+                        stats["skipped_seen_url"] += 1
+                    continue
+                if key:
+                    covered.add(key)
+                roundup_items.append(item)
         else:
             ordinary.append((members, "event"))
 
@@ -421,7 +440,7 @@ def main() -> None:
         tuple[bool, bool, bool, bool, datetime, list[dict], bool, str]
     ] = []
     active_items = 0
-    for members, group_kind in _group_with_kind(eligible):
+    for members, group_kind in _group_with_kind(eligible, seen_urls=seen_urls, stats=stats):
         novelty = [_is_unseen(item, seen_urls, seen_titles) for item in members]
         if not any(is_new for is_new, _matched in novelty):
             stats["skipped_seen_url"] += sum(
