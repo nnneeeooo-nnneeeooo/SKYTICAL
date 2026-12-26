@@ -209,13 +209,13 @@ def _load_raw_items() -> list[dict]:
                 item = dict(raw)
                 item["_recoveryUntilUtc"] = iso_minute(until)
                 items.append(item)
-    # Evidence retries survive rolling feeds. They still pass the normal
+    # Evidence and transport retries survive rolling feeds. They still pass the normal
     # freshness, scope, seen, grouping and retry-scheduling gates below.
     ledger = load_json(DATA_DIR / "news-retry.json", {})
     rows = ledger.get("stories") if isinstance(ledger, dict) else None
     known_urls = {norm_url(str(item.get("url") or "")) for item in items}
     for row in (rows.values() if isinstance(rows, dict) else []):
-        if (not isinstance(row, dict) or row.get("failureClass") != "source_insufficient"
+        if (not isinstance(row, dict) or row.get("failureClass") not in {"source_insufficient", "transport"}
                 or row.get("status") != "waiting"):
             continue
         for item in row.get("items") or []:
@@ -240,6 +240,12 @@ def _load_seen(now: datetime) -> tuple[set[str], list[str]]:
     if not isinstance(seen, dict):
         seen = {}
     urls = {norm_url(str(url)) for url in (seen.get("urls") or {})}
+    # Manual recovery can publish a queued source between hourly runs.
+    for path in (DATA_DIR / "articles").glob("scheduled-*.json"):
+        for article in load_json(path, {}).get("articles", []):
+            if article.get("scheduledNews") and not article.get("archived"):
+                urls.update(norm_url(source["url"]) for source in article.get("sources", [])
+                            if isinstance(source, dict) and source.get("url"))
     cutoff = now - timedelta(days=SEEN_TITLE_DAYS)
     titles: list[str] = []
     for entry in seen.get("titles") or []:

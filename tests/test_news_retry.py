@@ -21,6 +21,16 @@ def main():
     with tempfile.TemporaryDirectory() as tmp, patch.object(news_retry, "DATA_DIR", Path(tmp)):
         ledger = news_retry.RetryLedger(now)
         group = story(1)
+        group["items"][0]["fulltext"] = "private text"
+        ledger.failure(group, content=False, transport=True)
+        ledger.save()
+        assert "private text" not in ledger.path.read_text(encoding="utf-8")
+        assert not ledger.plan([group], 10)[0]
+        ledger = news_retry.RetryLedger(now + timedelta(hours=1))
+        assert ledger.plan([group], 10)[0] == [group]
+        assert ledger.state(group)[1]["contentFailures"] == 0
+        ledger = news_retry.RetryLedger(now)
+        ledger.complete(group)
         for failure, hours in enumerate((2, 6, 24), 1):
             ledger.failure(group, content=True)
             ledger.save()

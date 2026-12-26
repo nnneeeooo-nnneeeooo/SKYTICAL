@@ -1642,9 +1642,12 @@ def _record_transient_platform_failure(provider, exc, alive: list,
     alive[:] = [candidate for candidate in alive
                 if candidate.name != name]
     dead_platforms.add(name)
-    provider_health.mark_failure(name, "transient")
+    # A broken long-running connection should not exclude the only paid
+    # fallback from the following run. Auth and quota cooldowns still apply.
+    if name != "openai":
+        provider_health.mark_failure(name, "transient")
     print(f"write: '{name}' hit {count} consecutive transient failures; "
-          "disabling the platform for this run and cooling it down for 1 hour")
+          "disabling the platform for this run")
     return True
 
 
@@ -3584,6 +3587,7 @@ def main() -> None:
             final_model = None
             stopped_by_refusal = False
             content_failed = False
+            fallback_transport_failed = False
             source_insufficient = False
             calls_before = sum(ai_calls.values())
             fallback_repair_used = False
@@ -3691,8 +3695,8 @@ def main() -> None:
                     run_trace.disable_last_provider()
                     continue
                 except (ProviderError, ProviderCallTimeout) as exc:
-                    # The service returned unusable generated output. These
-                    # are content repairs, unlike transport/quota failures.
+                    if provider.name == "openai" and _is_transient_platform_failure(exc):
+                        fallback_transport_failed = True
                     content_failed |= classify_failure(exc) in {"invalid_json", "truncated"}
                     print(f"write: {provider.label} error on group "
                           f"{group.get('id')}: {exc}; trying next provider")
@@ -3749,10 +3753,13 @@ def main() -> None:
                 continue
             if draft is None:
                 skipped += 1
-                if source_insufficient:
+                if source_insufficient and not fallback_transport_failed:
                     retry_ledger.insufficient(group)
                 elif sum(ai_calls.values()) > calls_before:
-                    retry_ledger.failure(group, content=content_failed)
+                    # A bad earlier draft must not exhaust a story when its
+                    # final fallback was interrupted before delivering a draft.
+                    retry_ledger.failure(group, content=content_failed and not fallback_transport_failed,
+                                         transport=fallback_transport_failed)
                 run_trace.finish(
                     "refused" if stopped_by_refusal else "retry_pending",
                     "refusal" if stopped_by_refusal else

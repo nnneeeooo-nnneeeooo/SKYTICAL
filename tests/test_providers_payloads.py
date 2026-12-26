@@ -569,7 +569,8 @@ def test_openai_responses_api():
               and provider.unlimited_processing_time,
               "GPT 6 has no processing deadline")
 
-        def fake_post(url, json=None, timeout=None, headers=None):
+        def fake_post(url, json=None, timeout=None, headers=None, stream=False):
+            check(stream and json["stream"], "Luna requests a streaming response")
             check(timeout == (10, 1800), "Terra waits at most 30 minutes for a response")
             captured.append((url, json, headers))
             return FakeResponse({
@@ -634,7 +635,7 @@ def test_openai_responses_api():
         check(len(captured) == before + 1 and captured[-1][1]["model"] == "gpt-6-luna",
               "Terra calls the actual model directly without a private mapping")
 
-        def hung_post(url, json=None, timeout=None, headers=None):
+        def hung_post(url, json=None, timeout=None, headers=None, stream=False):
             raise providers.requests.exceptions.ReadTimeout("no response")
 
         try:
