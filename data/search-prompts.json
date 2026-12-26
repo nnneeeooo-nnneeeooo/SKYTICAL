@@ -1,19 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-25T16:51Z",
-  "targetDateTpe": "2026-12-26",
+  "generatedUtc": "2026-12-26T16:03Z",
+  "targetDateTpe": "2026-12-27",
   "sourceWindow": "month_to_date",
-  "generationMode": "deterministic",
-  "provider": null,
+  "generationMode": "llm",
+  "provider": "groq:openai/gpt-oss-120b",
   "sourceArticleIds": [
-    "a-20261225-1646-us-airlines-revive-50seat-jets"
+    "a-20261226-1546-aviation-incident-roundup-four-independe",
+    "a-20261226-1546-hokkaido-snow-affects-taiwan-carriers-st",
+    "a-20261226-1346-emirates-removes-boeing-777x-from-2027-p",
+    "a-20261226-1346-us-navy-cancels-v-22-osprey-review-over",
+    "a-20261226-1246-air-algerie-plans-a-tender-for-up-to-56",
+    "a-20261226-1220-boeing-wants-more-737-max-jets-productio"
   ],
   "prompts": {
     "zh": [
-      "「美國航空重啟50座噴射客機」是怎麼回事？"
+      "四起航空安全事件分別涉及哪些航空公司？",
+      "北海道大雪導致星宇航班改期，具體是哪條航線？",
+      "阿聯酋航空2027年將不接收哪款波音機型？",
+      "美海軍因何問題取消V‑22 Osprey評估？",
+      "Air Algérie計畫招標多少架新機？",
+      "波音737 MAX的月產量上限是多少架？"
     ],
     "en": [
-      "What's the story behind “US airlines revive 50‑seat jets”?"
+      "Which airlines were involved in the four independent aviation incidents?",
+      "Which STARLUX route was rescheduled due to Hokkaido snow?",
+      "Which Boeing model will Emirates not receive in its 2027 fleet plan?",
+      "What issue caused the US Navy to cancel the V-22 Osprey review?",
+      "How many new aircraft does Air Algérie plan to tender?",
+      "What is the monthly production cap for the Boeing 737 MAX?"
     ]
   }
 }
