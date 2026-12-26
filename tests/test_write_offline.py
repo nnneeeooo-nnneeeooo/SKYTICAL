@@ -1813,6 +1813,22 @@ def test_luna_audit_repairs_once_and_revalidates():
               "only a repaired draft passing deterministic gates and re-audit publishes")
 
 
+def test_one_held_story_does_not_block_next_publication():
+    reset_data_dir()
+    pending = load(FIXTURES / "pending.json")
+    common.save_json(DATA / "pending.json", {**pending, "groups": pending["groups"][:2]})
+    writer = FakeProvider("gemini", [DRAFT_SAFETY, DRAFT_BIZ])
+    def review(group, *args):
+        status = "unavailable" if group["id"] == pending["groups"][0]["id"] else "pass"
+        return {"status": status, "issues": []}, writer
+    with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true", "AVWIRE_LUNA_EDITORIAL": "true"}), \
+            patch.object(write, "build_providers", return_value=[writer]), \
+            patch.object(write, "_editorial_audit", side_effect=review):
+        write.main()
+    assert [row["cat"] for row in all_articles()] == ["biz"]
+    assert [g["id"] for g in load(DATA / "pending.json")["groups"]] == [pending["groups"][0]["id"]]
+
+
 def test_luna_invalid_repair_spends_content_retry_budget():
     group, luna = _luna_safety_fixture()
     bad = json.loads(json.dumps(DRAFT_SAFETY))
@@ -1863,6 +1879,7 @@ def main():
              test_stalled_free_writer_recovery,
              test_luna_audit_unavailable_keeps_source_unseen,
              test_luna_audit_repairs_once_and_revalidates,
+             test_one_held_story_does_not_block_next_publication,
              test_luna_invalid_repair_spends_content_retry_budget]
     crashed = False
     for test in tests:

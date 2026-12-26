@@ -215,8 +215,9 @@ def _load_raw_items() -> list[dict]:
     rows = ledger.get("stories") if isinstance(ledger, dict) else None
     known_urls = {norm_url(str(item.get("url") or "")) for item in items}
     for row in (rows.values() if isinstance(rows, dict) else []):
-        if (not isinstance(row, dict) or row.get("failureClass") not in {"source_insufficient", "transport"}
-                or row.get("status") != "waiting"):
+        if (not isinstance(row, dict) or row.get("status") != "waiting"
+                or (row.get("failureClass") not in {"source_insufficient", "transport"}
+                    and not row.get("editorialHold"))):
             continue
         for item in row.get("items") or []:
             if (not isinstance(item, dict) or not item.get("source")
