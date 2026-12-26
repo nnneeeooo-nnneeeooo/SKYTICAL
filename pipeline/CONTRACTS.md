@@ -118,6 +118,16 @@ never be presented as one occurrence.
 }
 ```
 
+## data/news-retry.json (source-keyed retry ledger)
+
+A waiting story held during final review has optional `editorialHold`
+with `groupId`, `reason` (issues or unavailable), `groupKind` and
+`revision`. The two-hour editor uses the current row and original URLs
+to verify and correct before publication. Never persist failed drafts,
+model feedback or fetched bodies here. Match by source URLs across runs,
+not transient group IDs. A later failure replaces the marker and completion
+removes the row. Never republish an existing story as a new one.
+
 ## data/seen.json  (written by write.py ONLY, read by dedupe.py)
 
 Dedupe memory. `urls` maps normalized URL -> ISO date first seen. Only

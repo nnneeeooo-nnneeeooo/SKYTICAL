@@ -147,6 +147,7 @@ class RetryLedger:
             row = {"sourceUrls": urls, "contentFailures": 0,
                    "serviceFailures": 0, "history": []}
         row["sourceUrls"] = sorted(set(row["sourceUrls"]) | set(urls))
+        row.pop("editorialHold", None)
         field = "contentFailures" if content else "serviceFailures"
         row[field] += 1
         row["updatedUtc"] = iso_minute(self.now)
@@ -160,6 +161,19 @@ class RetryLedger:
             row["items"] = _discovery_items(group)
         row["title"] = str((group.get("items") or [{}])[0].get("title") or "")[:300]
         self.rows[key] = row
+
+    def hold_for_editor(self, group, status, *, existing=False):
+        """Share only source metadata with the scheduled prepublication editor."""
+        self.failure(group, content=status == "issues", transport=status == "unavailable")
+        _, row = self.state(group)
+        if row is not None and row["status"] == "waiting":
+            row["items"] = _discovery_items(group)
+            row["editorialHold"] = {
+                "groupId": str(group.get("id") or "")[:160],
+                "reason": status,
+                "groupKind": group.get("groupKind") or "event",
+                "revision": bool(existing),
+            }
 
     def insufficient(self, group):
         """Missing evidence gets backoff, never terminal content exhaustion."""

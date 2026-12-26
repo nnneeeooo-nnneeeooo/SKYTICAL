@@ -22,7 +22,17 @@ def main():
         ledger = news_retry.RetryLedger(now)
         group = story(1)
         group["items"][0]["fulltext"] = "private text"
-        ledger.failure(group, content=False, transport=True)
+        ledger.hold_for_editor(group, "issues", existing=True)
+        ledger.save()
+        held = news_retry.RetryLedger(now).state(group)[1]
+        assert held["editorialHold"] == {
+            "groupId": "1", "groupKind": "event", "revision": True, "reason": "issues"}
+        assert "private text" not in ledger.path.read_text(encoding="utf-8")
+        ledger.insufficient(group)
+        assert "editorialHold" not in ledger.state(group)[1]
+        ledger.complete(group)
+        ledger.hold_for_editor(group, "unavailable")
+        assert ledger.state(group)[1]["editorialHold"]["reason"] == "unavailable"
         ledger.save()
         assert "private text" not in ledger.path.read_text(encoding="utf-8")
         assert not ledger.plan([group], 10)[0]

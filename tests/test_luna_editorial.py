@@ -1,4 +1,4 @@
-"""Offline source-bound audit, stable sampling and adaptive routing."""
+"""Offline source-bound audit, universal review and adaptive routing."""
 import copy
 import json
 import sys
@@ -92,14 +92,13 @@ def test_ordinary_only_grants_luna_not_other_paid_providers():
     niche = story("Airbus completes aircraft flight tests")
     assert news_policy(niche).priority == "niche"
     assert eligible_providers(niche, rows) == [rows[3]]
-    assert not editorial.selected(niche)
+    assert editorial.selected(niche)
 
 
-def test_sampling_is_stable_and_near_seventy_percent():
-    rows = [story(n=n) for n in range(1000)]
-    selected = sum(editorial.selected(row) for row in rows)
-    assert 660 <= selected <= 740
-    assert all(editorial.selected(row) == editorial.selected(copy.deepcopy(row)) for row in rows[:40])
+def test_every_scheduled_story_requires_review(monkeypatch):
+    assert all(editorial.selected(story(n=n)) for n in range(1000))
+    monkeypatch.setenv("AVWIRE_LUNA_EDITORIAL", "false")
+    assert not editorial.selected(story())
 
 
 def audit_fixture():
@@ -207,3 +206,40 @@ def test_luna_ignores_expired_attempt_story_and_run_deadlines(monkeypatch):
     with pytest.raises(ProviderCallTimeout):
         with draft_timeout(0):
             pass
+
+def test_flash_requires_exact_field_and_source():
+    draft, sources, result = audit_fixture()
+    draft["flash"] = {"en": "Five weekly flights", "zh": "每週三班"}
+    result["issues"][0]["path"] = "flash.en"
+    assert editorial.validate(result, draft, sources) == result
+    result["issues"][0]["path"] = "flash.zh"
+    with pytest.raises(ValueError):
+        editorial.validate(result, draft, sources)
+
+
+def test_unavailable_ordinary_audit_never_releases_unchecked_or_failed_repair(monkeypatch):
+    import write
+    writer = SimpleNamespace(name="gemini", model="gemini-3.6-flash", label="gemini:writer")
+    paid = SimpleNamespace(name="openai", label="openai:luna")
+    missing = {"status": "unavailable", "issues": []}
+    draft, _, flagged = audit_fixture()
+    audit = Mock(return_value=missing)
+    monkeypatch.setattr(editorial, "audit", audit)
+    args = (story(), draft, writer, [], [writer, paid], True, {}, None)
+    assert write._review_before_publish(*args)[0] == "unavailable"
+    assert audit.call_args.args[0] is writer
+    audit.side_effect = [flagged, missing]
+    repair = Mock(return_value=({**draft, "status": "publish_brief"}, []))
+    monkeypatch.setattr(write, "_validated_draft", repair)
+    assert write._review_before_publish(*args)[0] == "unavailable"
+    assert repair.call_count == 1
+    assert json.loads(repair.call_args.kwargs["editorial_feedback"])["verifiedIssues"] == flagged["issues"]
+    assert all(call.args[0] is writer for call in audit.call_args_list)
+
+
+def test_known_padding_is_rejected_without_matching_real_event_time():
+    import write
+    for text in ("完整標題為「Why Horizon Air」", "這個時間戳記代表報導刊登時間。",
+                 "這篇故事邀請讀者瞭解交付流程。"):
+        assert write.editorial_process_error({"zh": {"body": [text]}})
+    assert not write.editorial_process_error({"zh": {"body": ["首班航班於12月19日出發。"]}})
