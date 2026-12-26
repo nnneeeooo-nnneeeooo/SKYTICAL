@@ -503,17 +503,6 @@ jobs:
           SLOT: ${{ steps.admission.outputs.slot }}
         run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase failed
 
-  writer-health:
-    needs: update
-    if: needs.update.outputs.stalled == 'true'
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Report consecutive stalled news runs
-        run: |
-          echo "::error::Two consecutive runs left news pending without publication. Check provider and validation logs."
-          exit 1
-
   deploy:
     needs: update
     if: needs.update.outputs.publish == 'true'
@@ -555,3 +544,14 @@ jobs:
         env:
           SLOT: ${{ needs.update.outputs.slot }}
         run: python pipeline/news_run_lock.py advance --slot "$SLOT" --phase publish_failed
+
+  writer-health:
+    needs: update
+    if: needs.update.outputs.stalled == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Report consecutive stalled news runs
+        run: |
+          echo "::error::Two consecutive runs left news pending without publication. Check provider and validation logs."
+          exit 1
