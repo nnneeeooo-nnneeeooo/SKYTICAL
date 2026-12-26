@@ -21484,12 +21484,13 @@
         "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "commons:special-livery-unverified",
+        "commons:license",
         "commons:all-filtered",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-26T03:53:02.138067+00:00",
-      "next_retry_utc": "2026-12-26T04:53:02.138067+00:00"
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T06:03:51.054993+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -21617,6 +21618,80 @@
       ],
       "checked_utc": "2026-12-25T22:11:04.990637+00:00",
       "next_retry_utc": "2026-12-25T23:11:04.990637+00:00"
+    },
+    "a-us-airlines-seek-higher-subsidies-small-town-flights-fuel-costs-20261215": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:empty",
+        "lookup_commons:no-result",
+        "lookup_commons_airline_exterior:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
+    },
+    "a-hermeus-diu-contract-ceiling-115-billion-quarterhorse-20261216": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
+    },
+    "a-dpp-caucus-pla-aircraft-warships-cross-strait-ties-20261216": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
+    },
+    "a-chiang-wan-an-twin-city-forum-aircraft-vessels-confrontation-20261216": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "event:no-verified-photo"
+      ],
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
+    },
+    "a-american-airlines-aadvantage-silverbird-tier-2027-20261216": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/AMERICAN_AIRLINES_BOEING_787-9_N831AA_%2851474177214%29.jpg/1280px-AMERICAN_AIRLINES_BOEING_787-9_N831AA_%2851474177214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176901382",
+        "credit": "simon butler from halesowen, uk",
+        "license": "CC BY 2.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "American Airlines Boeing 787-9",
+        "subject": "American Airlines Boeing 787-9",
+        "description": "AMERICAN AIRLINES BOEING 787-9 N831AA (51474177214)",
+        "photoYear": 2021,
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00"
+    },
+    "a-aer-lingus-cabin-crew-head-office-strike-december-23-20261215": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-26T05:03:51.054993+00:00",
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
     }
   },
   "sources": {
@@ -27310,6 +27385,12 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-25T00:04:01.059111+00:00"
+    },
+    "https://news.aa.com/news/news-details/2026/American-Airlines-launches-AAdvantage-Silverbird-tier-creating-an-easy-path-to-status-and-rewards-AADV-12/default.aspx": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-26T11:03:51.054993+00:00"
     }
   }
 }
