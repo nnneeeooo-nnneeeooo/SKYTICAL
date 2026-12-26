@@ -200,6 +200,96 @@ async function main() {
     env,
   );
   assert.deepEqual(await response.json(), { current: null });
+
+  const priorReleases = [
+    `20261216T1245Z-${"1".repeat(64)}`,
+    `20261216T1145Z-${"2".repeat(64)}`,
+    `20261216T1045Z-${"3".repeat(64)}`,
+    `20261216T0945Z-${"4".repeat(64)}`,
+  ];
+  const failedRelease = priorReleases[2];
+  const deletedRelease = priorReleases[3];
+  const publishValues = new Map([
+    ["current", JSON.stringify({ release: priorReleases[0], sha256: "1".repeat(64) })],
+    ["history", JSON.stringify(priorReleases)],
+  ]);
+  const publishFiles = new Set([
+    `releases/${failedRelease}/about/index.html`,
+    `releases/${deletedRelease}/assets/main.js`,
+    `releases/${priorReleases[1]}/index.html`,
+  ]);
+  const markers = new Map();
+  let failDeletes = true;
+  const publishEnv = {
+    PUBLISH_TOKEN: token,
+    SITE_STATE: {
+      async get(key, type) {
+        const value = publishValues.get(key);
+        return type === "json" && value ? JSON.parse(value) : value ?? null;
+      },
+      async put(key, value) {
+        publishValues.set(key, String(value));
+      },
+    },
+    SITE_FILES: {
+      async get(key) {
+        const release = key.split("/")[1];
+        const marker = markers.get(release);
+        return marker ? { async json() { return marker; } } : null;
+      },
+      async list({ prefix }) {
+        return {
+          objects: [...publishFiles]
+            .filter((key) => key.startsWith(prefix))
+            .map((key) => ({ key })),
+          truncated: false,
+        };
+      },
+      async delete(keys) {
+        if (failDeletes && keys.some((key) => key.startsWith(`releases/${failedRelease}/`))) {
+          throw new Error("simulated deletion failure");
+        }
+        for (const key of keys) publishFiles.delete(key);
+      },
+    },
+  };
+  async function activate(slot, digest) {
+    const release = `${slot.replace(/[-:]/g, "")}-${digest}`;
+    const zipBytes = 123;
+    markers.set(release, { schema: 1, slot, sha256: digest, zipBytes });
+    return uploader.fetch(
+      new Request("https://publisher.example/activate", {
+        method: "POST",
+        headers: { ...auth, "Content-Type": "application/json" },
+        body: JSON.stringify({ schema: 1, release, slot, sha256: digest, zipBytes }),
+      }),
+      publishEnv,
+    );
+  }
+
+  const firstDigest = "a".repeat(64);
+  response = await activate("2026-12-16T13:45Z", firstDigest);
+  assert.equal(response.status, 200);
+  assert.deepEqual(JSON.parse(publishValues.get("history")), [
+    `20261216T1345Z-${firstDigest}`,
+    priorReleases[0],
+    priorReleases[1],
+    failedRelease,
+  ]);
+  assert.equal(publishFiles.has(`releases/${failedRelease}/about/index.html`), true);
+  assert.equal(publishFiles.has(`releases/${deletedRelease}/assets/main.js`), false);
+
+  failDeletes = false;
+  const secondDigest = "b".repeat(64);
+  response = await activate("2026-12-16T14:45Z", secondDigest);
+  assert.equal(response.status, 200);
+  assert.deepEqual(JSON.parse(publishValues.get("history")), [
+    `20261216T1445Z-${secondDigest}`,
+    `20261216T1345Z-${firstDigest}`,
+    priorReleases[0],
+  ]);
+  assert.equal(publishFiles.has(`releases/${failedRelease}/about/index.html`), false);
+  assert.equal(publishFiles.has(`releases/${priorReleases[1]}/index.html`), false);
 }
 
 main().catch((error) => {

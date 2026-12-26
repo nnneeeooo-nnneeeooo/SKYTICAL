@@ -378,23 +378,28 @@ export default {
           const next = [release, ...prev.filter((r) => r !== release)];
           const keep = next.slice(0, MAX_RETAINED_RELEASES);
           const evict = next.slice(MAX_RETAINED_RELEASES);
-          await env.SITE_STATE.put("history", JSON.stringify(keep));
+          const evictFailures: string[] = [];
           for (const oldRelease of evict) {
             if (!RELEASE_RE.test(oldRelease) || oldRelease === release) continue;
-            let cursor: string | undefined;
-            do {
-              const listed = await env.SITE_FILES.list({
-                prefix: `releases/${oldRelease}/`,
-                cursor,
-                limit: 500,
-              });
-              const keys = (listed?.objects || []).map((o: any) => o.key).filter(Boolean);
-              if (keys.length > 0) {
-                await env.SITE_FILES.delete(keys);
-              }
-              cursor = listed?.truncated ? listed.cursor : undefined;
-            } while (cursor);
+            try {
+              let cursor: string | undefined;
+              do {
+                const listed = await env.SITE_FILES.list({
+                  prefix: `releases/${oldRelease}/`,
+                  cursor,
+                  limit: 500,
+                });
+                const keys = (listed?.objects || []).map((o: any) => o.key).filter(Boolean);
+                if (keys.length > 0) {
+                  await env.SITE_FILES.delete(keys);
+                }
+                cursor = listed?.truncated ? listed.cursor : undefined;
+              } while (cursor);
+            } catch {
+              evictFailures.push(oldRelease);
+            }
           }
+          await env.SITE_STATE.put("history", JSON.stringify([...keep, ...evictFailures]));
         } catch {
           // Retention pruning is best-effort and must not fail activation.
         }
