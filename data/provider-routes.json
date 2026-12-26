@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T19:47Z",
-      "checkedUtc": "2026-12-26T18:57Z",
+      "untilUtc": "2026-12-26T21:36Z",
+      "checkedUtc": "2026-12-26T20:46Z",
       "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7038",
+      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7085",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-26T20:30Z",
       "untilUtc": "2026-12-26T21:20Z",
+      "checkedUtc": "2026-12-26T20:30Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T18:33Z",
-      "checkedUtc": "2026-12-26T18:32Z",
+      "untilUtc": "2026-12-26T20:47Z",
+      "checkedUtc": "2026-12-26T20:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T18:33Z",
-      "checkedUtc": "2026-12-26T18:32Z",
+      "untilUtc": "2026-12-26T20:47Z",
+      "checkedUtc": "2026-12-26T20:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T19:22Z",
-      "checkedUtc": "2026-12-26T18:32Z",
+      "checkedUtc": "2026-12-26T20:46Z",
+      "untilUtc": "2026-12-26T21:36Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
