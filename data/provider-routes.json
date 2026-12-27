@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T00:46Z",
-      "checkedUtc": "2026-12-26T00:46Z",
+      "untilUtc": "2026-12-28T00:46Z",
+      "checkedUtc": "2026-12-27T00:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "HTTP 404",
       "probeVersion": 3,
@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T23:42Z",
-      "checkedUtc": "2026-12-26T17:42Z",
+      "untilUtc": "2026-12-27T06:46Z",
+      "checkedUtc": "2026-12-27T00:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T20:48Z",
-      "checkedUtc": "2026-12-26T19:58Z",
+      "checkedUtc": "2026-12-27T00:46Z",
+      "untilUtc": "2026-12-27T01:36Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -228,8 +228,8 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "checkedUtc": "2026-12-27T00:09Z",
       "untilUtc": "2026-12-27T00:59Z",
+      "checkedUtc": "2026-12-27T00:09Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
