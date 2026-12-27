@@ -83,31 +83,31 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "checkedUtc": "2026-12-27T20:46Z",
-      "untilUtc": "2026-12-28T20:46Z",
-      "failureClass": null,
-      "diagnostic": null,
-      "probeVersion": 3,
-      "schemaMode": "prompt"
-    },
-    "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T18:36Z",
-      "checkedUtc": "2026-12-27T17:46Z",
+      "untilUtc": "2026-12-27T22:40Z",
+      "checkedUtc": "2026-12-27T21:50Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
-    "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2026-12-28T19:46Z",
-      "checkedUtc": "2026-12-27T19:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+    "gemini:gemini-3.8-flash": {
+      "status": "waiting",
+      "untilUtc": "2026-12-27T22:36Z",
+      "checkedUtc": "2026-12-27T21:46Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "status": "waiting",
+      "checkedUtc": "2026-12-27T21:50Z",
+      "untilUtc": "2026-12-27T22:40Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "probeVersion": 3,
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
@@ -147,8 +147,8 @@
     },
     "nvidia:z-ai/glm-5.2": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T21:46Z",
-      "checkedUtc": "2026-12-26T21:46Z",
+      "untilUtc": "2026-12-28T21:46Z",
+      "checkedUtc": "2026-12-27T21:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -165,8 +165,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4.1-flash": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T21:46Z",
-      "checkedUtc": "2026-12-26T21:46Z",
+      "untilUtc": "2026-12-28T21:46Z",
+      "checkedUtc": "2026-12-27T21:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -174,8 +174,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4-pro": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T21:46Z",
-      "checkedUtc": "2026-12-26T21:46Z",
+      "untilUtc": "2026-12-28T21:46Z",
+      "checkedUtc": "2026-12-27T21:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -192,8 +192,8 @@
     },
     "nvidia:nvidia/nemotron-3-super-120b-a12b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T21:46Z",
-      "checkedUtc": "2026-12-26T21:46Z",
+      "untilUtc": "2026-12-28T21:46Z",
+      "checkedUtc": "2026-12-27T21:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -201,8 +201,8 @@
     },
     "nvidia:mistralai/mistral-medium-3.5-128b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T21:46Z",
-      "checkedUtc": "2026-12-26T21:46Z",
+      "untilUtc": "2026-12-28T21:46Z",
+      "checkedUtc": "2026-12-27T21:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
