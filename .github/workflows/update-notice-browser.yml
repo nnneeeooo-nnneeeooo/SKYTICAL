@@ -55,29 +55,42 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt playwright
-      - run: python -m playwright install --with-deps chromium
-      - name: Install Chinese fallback fonts
-        run: sudo apt-get install -y fonts-noto-cjk
-      - name: Build committed website
-        run: python pipeline/build.py
-      - name: Check public links and reading layout offline
+      - name: Build site while installing Chromium and Chinese fonts
+        shell: bash
         run: |
-          python pipeline/site_integrity.py
-          node tests/test_analytics.js
-          python tests/browser/reader_check.py
-      - name: Check desktop, mobile, languages and manual announcements
+          python pipeline/build.py &
+          build_pid=$!
+          status=0
+          python -m playwright install --with-deps chromium || status=1
+          sudo apt-get install -y fonts-noto-cjk || status=1
+          wait "$build_pid" || status=1
+          exit "$status"
+      - name: Check links, reading layouts and announcements in parallel
+        shell: bash
         env:
           LIVE_URL: ${{ inputs.live_url }}
         run: |
-          if [ -n "$LIVE_URL" ]; then
+          notice_args=()
+          if [[ -n "$LIVE_URL" ]]; then
             case "$LIVE_URL" in
-              https://skytical.tech|https://skytical.tech/) ;;
+              https://skytical.tech|https://skytical.tech/) notice_args=(--url "$LIVE_URL") ;;
               *) echo 'Unsupported production verification URL'; exit 1 ;;
             esac
-            python tests/browser/notice_check.py --url "$LIVE_URL"
-          else
-            python tests/browser/notice_check.py
           fi
+          # Separate ephemeral ports and browser contexts. Wait for all checks
+          # even on failure so the notice screenshots are ready for upload.
+          python pipeline/site_integrity.py &
+          links=$!
+          python tests/browser/reader_check.py &
+          reader=$!
+          python tests/browser/notice_check.py "${notice_args[@]}" &
+          notice=$!
+          status=0
+          node tests/test_analytics.js || status=1
+          for pid in "$links" "$reader" "$notice"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
       - name: Summarize failed checks
         if: failure()
         run: echo "回歸失敗，請查閱上方失敗步驟中的網址、測試名稱或版面尺寸。" >> "$GITHUB_STEP_SUMMARY"
