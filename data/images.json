@@ -21480,16 +21480,16 @@
       "attempts": 3,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
         "commons:special-livery-unverified",
         "commons:license",
         "commons:all-filtered",
-        "lookup_commons:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-27T04:07:32.472550+00:00",
-      "next_retry_utc": "2026-12-27T05:07:32.472550+00:00"
+      "checked_utc": "2026-12-27T05:55:07.286160+00:00",
+      "next_retry_utc": "2026-12-27T06:55:07.286160+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -21910,6 +21910,21 @@
         "subjectEn": "File photo: United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport"
       },
       "checked_utc": "2026-12-27T01:59:36.214436+00:00"
+    },
+    "a-20261227-0546-republic-airways-26-embraer-e175s-arrivi": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "source-candidate:aircraft-model-mismatch",
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-27T05:55:07.286160+00:00",
+      "next_retry_utc": "2026-12-27T06:55:07.286160+00:00"
     }
   },
   "sources": {
