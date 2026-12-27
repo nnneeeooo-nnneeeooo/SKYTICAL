@@ -33,6 +33,7 @@ import math
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 import adsb
 from common import DATA_DIR, ROOT, load_json, save_json
@@ -302,34 +303,54 @@ def in_bootstrap(history: dict, now: datetime) -> bool:
         return True
 
 
-def _recent(history: dict, days: int, now: datetime, **match) -> int:
-    cutoff = now - timedelta(days=days)
-    count = 0
+class _ArrivalCounts(NamedTuple):
+    combo_180: int
+    reg_365: int
+    combo_30: int
+
+
+def _arrival_counts(ac, operator_icao, icao, history, now) -> _ArrivalCounts:
+    """Count prior arrivals in one pass, including earlier rows from this scan."""
+    operator_cutoff = now - timedelta(days=OPERATOR_WINDOW_DAYS)
+    registration_cutoff = now - timedelta(days=REGISTRATION_WINDOW_DAYS)
+    recent_cutoff = now - timedelta(days=30)
+    aircraft_type = ac.get("aircraft_type")
+    registration = ac.get("registration")
+    combo_180 = reg_365 = combo_30 = 0
     for row in history.get("arrivals") or []:
         try:
             when = parse_ts(row["confirmedUtc"])
         except (KeyError, ValueError):
             continue
-        if when < cutoff:
+        if icao is not None and row.get("airport_icao") != icao:
             continue
-        if all(row.get(k) == v for k, v in match.items() if v is not None):
-            count += 1
-    return count
+        if when >= registration_cutoff and (
+                registration is None or row.get("registration") == registration):
+            reg_365 += 1
+        if ((operator_icao is None or row.get("operator_icao") == operator_icao)
+                and (aircraft_type is None or row.get("aircraft_type") == aircraft_type)):
+            combo_180 += when >= operator_cutoff
+            combo_30 += when >= recent_cutoff
+    return _ArrivalCounts(combo_180, reg_365, combo_30)
+
+
+def _queue_count(prior, days, now):
+    # Previously the queue counted after append and subtracted one. For
+    # nonpositive windows the second-precision new row can miss the cutoff.
+    return prior - int(now.replace(microsecond=0) < now - timedelta(days=days))
 
 
 def rarity(ac: dict, operator_icao, airport: dict, history: dict,
            watchlist: list, now: datetime):
     """(score 0-100, reasons list, watchlisted bool). Explainable only."""
+    counts = _arrival_counts(ac, operator_icao, airport["icao"], history, now)
+    return _score_rarity(ac, operator_icao, airport, watchlist, counts)
+
+
+def _score_rarity(ac, operator_icao, airport, watchlist, counts):
     score, reasons = 0, []
     icao = airport["icao"]
-    combo_180 = _recent(history, OPERATOR_WINDOW_DAYS, now,
-                        airport_icao=icao, operator_icao=operator_icao,
-                        aircraft_type=ac.get("aircraft_type"))
-    reg_365 = _recent(history, REGISTRATION_WINDOW_DAYS, now,
-                      airport_icao=icao, registration=ac.get("registration"))
-    combo_30 = _recent(history, 30, now, airport_icao=icao,
-                       operator_icao=operator_icao,
-                       aircraft_type=ac.get("aircraft_type"))
+    combo_180, reg_365, combo_30 = counts
 
     if operator_icao and operator_icao not in airport["normal_operator_codes"]:
         score += 35
@@ -546,8 +567,9 @@ def main() -> None:
 
         operator_icao, operator_name = operator_from_observation(ac, airlines)
         operator_row = airlines.get(operator_icao) or {}
-        score, reasons, watchlisted = rarity(
-            ac, operator_icao, airport, history, watchlist, now)
+        counts = _arrival_counts(ac, operator_icao, airport["icao"], history, now)
+        score, reasons, watchlisted = _score_rarity(
+            ac, operator_icao, airport, watchlist, counts)
 
         history["arrivals"].append({
             "airport_icao": airport["icao"],
@@ -628,13 +650,8 @@ def main() -> None:
             "rarity": {
                 "score": score, "reasons": reasons,
                 "watchlisted": watchlisted,
-                "combo180": _recent(history, OPERATOR_WINDOW_DAYS, now,
-                                    airport_icao=airport["icao"],
-                                    operator_icao=operator_icao,
-                                    aircraft_type=ac.get("aircraft_type")) - 1,
-                "reg365": _recent(history, REGISTRATION_WINDOW_DAYS, now,
-                                  airport_icao=airport["icao"],
-                                  registration=ac.get("registration")) - 1,
+                "combo180": _queue_count(counts.combo_180, OPERATOR_WINDOW_DAYS, now),
+                "reg365": _queue_count(counts.reg_365, REGISTRATION_WINDOW_DAYS, now),
             },
         })
 
