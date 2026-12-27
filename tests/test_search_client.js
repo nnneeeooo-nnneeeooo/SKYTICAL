@@ -140,6 +140,21 @@ assert.deepStrictEqual(ids(find("ZZ")), []);
 assert.deepStrictEqual(ids(find("new routes missing")), ["recent", "older", "exact"]);
 assert.deepStrictEqual(ids(find("routes missing")), []);
 assert.deepStrictEqual(ids(find("new routes announced")), ["recent", "older"]);
+// A relaxed match should reuse the first scan, including the airline filter.
+{
+  let checks = 0;
+  const items = articles.map(article => {
+    const airlines = [...(article.airlines || [])];
+    airlines.indexOf = key => { checks++; return Array.prototype.indexOf.call(airlines, key); };
+    return { ...article, airlines };
+  });
+  const hits = find("DE new routes missing", "en", items).matches;
+  assert.deepStrictEqual(hits.map(row => [row.record.id, row.titleRank, row.score]),
+    [["recent", 0, 41], ["older", 0, 41]]);
+  assert.strictEqual(checks, items.length);
+}
+assert.deepStrictEqual(ids(find("GPT 6 華航 six missing", "zh", modelArticles)), []);
+assert.deepStrictEqual(ids(find("GPT 8 missing", "en", [{search: "GPT 8"}])), []);
 assert.strictEqual(find("  華航  ", "zh").highlightQuery, "華航");
 for (const query of ["", "   ", "!!!", "。？！", "✈️"]) {
   assert.deepStrictEqual(ids(find(query)), []);
