@@ -102,13 +102,7 @@
     return [metadata, body, normalize((record.models || []).join(" "))].join(" ");
   }
 
-  function scoreRecord(fields, criteria, minimumMatches, titleRank) {
-    var matchedTerms = criteria.matchers.filter(function (matches) {
-      return matches(fields.text);
-    });
-    if (!titleRank && matchedTerms.length < minimumMatches) {
-      return -1;
-    }
+  function scoreRecord(fields, criteria, matchedTerms) {
     var score = 1;
     if (criteria.normalizedQuery && fields.title.includes(criteria.normalizedQuery)) score += 100;
     matchedTerms.forEach(function (matches) {
@@ -119,13 +113,15 @@
   }
 
   function matchingRecords(records, criteria, minimumMatches) {
-    return records.map(function (record) {
+    var strict = [];
+    var fallback = [];
+    records.forEach(function (record) {
       var airlines = Array.isArray(record.airlines) ? record.airlines : [];
       if (criteria.model && (record.models || []).indexOf(criteria.model) === -1) {
-        return { record: record, score: -1 };
+        return;
       }
       if (criteria.airlineKey && airlines.indexOf(criteria.airlineKey) === -1) {
-        return { record: record, score: -1 };
+        return;
       }
       var fields = searchFields.get(record);
       if (!fields || fields.lang !== criteria.lang) {
@@ -143,13 +139,23 @@
       // adjacent numbers differently. Prefer lead phrases over roundup mentions.
       var titleRank = query && title === query ? 2 :
         query.length >= 8 && title.startsWith(query) ? 1 : 0;
-      return {
-        record: record,
-        titleRank: titleRank,
-        score: scoreRecord(fields, criteria, minimumMatches, titleRank)
-      };
-    }).filter(function (row) {
-      return row.score >= 0;
+      var matchedTerms = criteria.matchers.filter(function (matches) {
+        return matches(fields.text);
+      });
+      if (titleRank || matchedTerms.length === criteria.matchers.length) {
+        if (fallback.length) fallback.length = 0;
+        strict.push({ record: record, titleRank: titleRank,
+          score: scoreRecord(fields, criteria, matchedTerms) });
+      } else if (!strict.length && matchedTerms.length >= minimumMatches) {
+        // Keep partial hits only until the first strict match. Defer scoring
+        // so successful strict searches never rank fallback candidates.
+        fallback.push({ record: record, fields: fields, terms: matchedTerms });
+      }
+    });
+    if (strict.length) return strict;
+    return fallback.map(function (hit) {
+      return { record: hit.record, titleRank: 0,
+        score: scoreRecord(hit.fields, criteria, hit.terms) };
     });
   }
 
@@ -191,14 +197,9 @@
       model: modelQuery ? modelQuery.model : "",
       lang: lang
     };
-    var matches = matchingRecords(records, criteria, terms.length);
-    if (!matches.length && terms.length >= 3 && !modelQuery &&
-        !/^gpt[\s-]*\d/i.test(textQuery)) {
-      /* Daily suggestions may paraphrase one phrase from the source title.
-         Keep normal searches strict, then allow one unmatched term only when
-         the strict pass produced nothing. */
-      matches = matchingRecords(records, criteria, terms.length - 1);
-    }
+    // Daily suggestions may paraphrase one phrase from the source title.
+    var allowFallback = terms.length >= 3 && !modelQuery && !/^gpt[\s-]*\d/i.test(textQuery);
+    var matches = matchingRecords(records, criteria, allowFallback ? terms.length - 1 : terms.length);
     matches.sort(function (left, right) {
       if (right.titleRank !== left.titleRank) return right.titleRank - left.titleRank;
       if (right.score !== left.score) return right.score - left.score;
