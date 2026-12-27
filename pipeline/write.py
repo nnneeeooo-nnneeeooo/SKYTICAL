@@ -35,6 +35,7 @@ import json
 import re
 import time
 from collections import Counter
+from collections.abc import Iterator
 from datetime import timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -2806,9 +2807,8 @@ def _article_titles(article: dict) -> list[str]:
     return [_norm_title(title) for title in titles if _norm_title(title)]
 
 
-def _load_existing_articles() -> list[dict]:
-    """Load article locations once for same-event revision matching."""
-    records = []
+def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
+    """Read the current published rows, including editorial overrides."""
     for path in sorted(ARTICLES_DIR.glob("*.json"), reverse=True):
         payload = load_json(path, {})
         rows = payload.get("articles") if isinstance(payload, dict) else None
@@ -2819,17 +2819,24 @@ def _load_existing_articles() -> list[dict]:
             if (not isinstance(article, dict) or not article.get("id") or
                     article.get("archived") is True):
                 continue
-            urls = {
-                norm_url(str(source.get("url") or ""))
-                for source in article.get("sources") or []
-                if isinstance(source, dict) and source.get("url")
-            }
-            records.append({
-                "path": path,
-                "article": article,
-                "urls": urls,
-                "titles": _article_titles(article),
-            })
+            yield path, article
+
+
+def _load_existing_articles() -> list[dict]:
+    """Load article locations once for same-event revision matching."""
+    records = []
+    for path, article in _iter_existing_articles():
+        urls = {
+            norm_url(str(source.get("url") or ""))
+            for source in article.get("sources") or []
+            if isinstance(source, dict) and source.get("url")
+        }
+        records.append({
+            "path": path,
+            "article": article,
+            "urls": urls,
+            "titles": _article_titles(article),
+        })
     return records
 
 
@@ -4010,7 +4017,7 @@ def main() -> None:
 
     # Compile verified, distinct routine events at most once per six hours.
     # Existing published sources (including delayed scheduled imports) win.
-    published_now = [row["article"] for row in _load_existing_articles()]
+    published_now = [article for _, article in _iter_existing_articles()]
     published_now.extend(new_articles)
     collected_published = industry_roundup.collect_published(roundup_state, published_now, now)
     roundup_article = industry_roundup.compile_due(
