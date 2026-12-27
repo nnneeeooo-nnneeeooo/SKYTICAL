@@ -1274,7 +1274,10 @@ def writer_model(writer, writer_models=None):
 
 
 def prep_article(raw, *, originals=None):
-    raw = normalize_article_record(raw)
+    return _prep_normalized_article(normalize_article_record(raw), originals=originals)
+
+
+def _prep_normalized_article(raw, *, originals=None):
     if raw is None:
         return None
     if raw.get("archived") is True:
@@ -1483,7 +1486,7 @@ def collect_articles():
                 normalized = normalize_article_record(resolved)
                 if normalized is not None:
                     normalized["_editorial_override"] = resolved is not raw
-                art = prep_article(normalized, originals=originals)
+                art = _prep_normalized_article(normalized, originals=originals)
                 if art is None:
                     if isinstance(normalized, dict) and normalized.get("archived") is True:
                         archived_count += 1

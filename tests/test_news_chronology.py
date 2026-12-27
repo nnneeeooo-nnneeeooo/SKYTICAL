@@ -40,8 +40,11 @@ def test_news_chronology():
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder / "fixture.json").write_text(json.dumps({"articles": rows}))
-        with patch.object(build, "ARTICLES_DIR", folder):
+        with (patch.object(build, "ARTICLES_DIR", folder),
+              patch.object(build, "normalize_article_record",
+                           wraps=build.normalize_article_record) as normalize):
             collected = build.collect_articles()
+        assert normalize.call_count == len(rows)
     assert [a["id"] for a in collected] == [
         "older-late-generated", "no-source-time", "invalid-source-time",
         "date-only-source", "newer-manual",
