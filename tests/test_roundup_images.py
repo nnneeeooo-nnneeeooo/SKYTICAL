@@ -144,6 +144,36 @@ def test_legacy_published_images_are_inherited_without_repeating_cover(monkeypat
     assert "第 2 則" in build._hero_image_caption(build.prep_article(a)["image"], "zh")
 
 
+def test_collect_reuses_raw_batches_including_later_legacy_sources(tmp_path, monkeypatch):
+    a = roundup()
+    a["roundupItems"][1].pop("imageContext")
+    source = dict(article(2), archived=True, image=photo(2))
+    paths = [tmp_path / "a.json", tmp_path / "z.json"]
+    for path, row in zip(paths, [a, source]):
+        path.write_text(json.dumps({"articles": [row]}), encoding="utf-8")
+    reads = []
+    load = build.load_json
+
+    def counted(path, default):
+        if path in paths:
+            reads.append(path)
+        return load(path, default)
+
+    def no_rescan(_):
+        raise AssertionError("unexpected second scan for original articles")
+
+    monkeypatch.setattr(build, "ARTICLES_DIR", tmp_path)
+    monkeypatch.setattr(build, "load_json", counted)
+    monkeypatch.setattr(build, "is_transport_headline", lambda _: True)
+    monkeypatch.setattr(ri, "_originals", no_rescan)
+    monkeypatch.setattr(build, "editorial_article", lambda row, _:
+                        dict(row, image=photo(9)) if row.get("archived") else row)
+    [prepared] = build.collect_articles()
+    assert sorted(reads) == paths
+    assert prepared["roundup_images"][1]["image"]["url"] == photo(2)["url"]
+    assert all(slot["image"] is None for slot in ri.item_images(a, originals={}))
+
+
 def test_wrong_subject_is_rejected_per_item_and_safety_roundups_stay_excluded():
     a = roundup()
     a["roundupItems"][0]["imageContext"]["zh"]["title"] = "長榮航空波音787客機"

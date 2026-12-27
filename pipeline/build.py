@@ -1273,7 +1273,7 @@ def writer_model(writer, writer_models=None):
     return None
 
 
-def prep_article(raw):
+def prep_article(raw, *, originals=None):
     raw = normalize_article_record(raw)
     if raw is None:
         return None
@@ -1361,7 +1361,7 @@ def prep_article(raw):
                 normalize_search_text(existing) for existing in airline_entities}:
             airline_entities.append(clean)
     from image_selection import prepare_image, rejection_reason
-    roundup_slots = roundup_image_slots(raw)
+    roundup_slots = roundup_image_slots(raw, originals=originals)
     selected_image = prepare_image(raw, raw.get("image"), IMAGE_CAPTIONS)
     if selected_image and rejection_reason(raw, selected_image, IMAGE_CAPTIONS):
         selected_image = None
@@ -1460,8 +1460,13 @@ def collect_articles():
     arts = []
     redirects = {}
     if ARTICLES_DIR.is_dir():
-        for path in sorted(ARTICLES_DIR.glob("*.json")):
-            data = load_json(path, None)
+        from roundup_images import index_originals
+        # Legacy roundups can reference later files. Index the unedited rows
+        # in glob order, then publish in the usual sorted order with overrides.
+        batches = {path: load_json(path, None) for path in ARTICLES_DIR.glob("*.json")}
+        originals = index_originals(batches.values())
+        for path in sorted(batches):
+            data = batches.pop(path)
             rows = data.get("articles") if isinstance(data, dict) else None
             if not isinstance(rows, list):
                 print(f"build: {path.name}: no articles[] — skipped")
@@ -1477,7 +1482,7 @@ def collect_articles():
                 normalized = normalize_article_record(resolved)
                 if normalized is not None:
                     normalized["_editorial_override"] = resolved is not raw
-                art = prep_article(normalized)
+                art = prep_article(normalized, originals=originals)
                 if art is None:
                     reason = ("archived article skipped"
                               if isinstance(normalized, dict)
@@ -1653,13 +1658,13 @@ def article_image_gallery(raw, candidates):
     return result
 
 
-def roundup_image_slots(raw):
+def roundup_image_slots(raw, *, originals=None):
     from roundup_images import is_industry, item_images
     from image_selection import prepare_image, rejection_reason
     if not is_industry(raw):
         return []
     result = []
-    for index, slot in enumerate(item_images(raw)):
+    for index, slot in enumerate(item_images(raw, originals=originals)):
         ctx = slot["context"]
         photo = prepare_image(ctx, slot["image"], IMAGE_CAPTIONS)
         if photo and rejection_reason(ctx, photo, IMAGE_CAPTIONS):
