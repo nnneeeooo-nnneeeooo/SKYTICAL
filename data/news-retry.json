@@ -26212,31 +26212,6 @@
         }
       ]
     },
-    "7d00bdabacb90c35f81e771d": {
-      "sourceUrls": [
-        "https://www.kfb.co.jp/news/article/17168000"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-27T09:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-27T15:46Z",
-      "title": "北海道 大雪で交通に乱れ 空港内で一夜過ごす人も",
-      "evidenceDigest": "2869a2bcbeeed9aa86959c5762330443d98dda0105fde6ffcee555336403d6e4",
-      "recheckDraftUtc": "2026-12-28T03:46Z",
-      "items": [
-        {
-          "url": "https://www.kfb.co.jp/news/article/17168000",
-          "title": "北海道 大雪で交通に乱れ 空港内で一夜過ごす人も",
-          "summary": "",
-          "publishedUtc": "2026-12-27T03:13Z",
-          "source": "KFB福島放送",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "f8344fd44f65fe5f65f7d2db": {
       "sourceUrls": [
         "https://www.vietnam.vn/ja/nga-dong-cua-tam-thoi-tat-ca-cac-san-bay-o-thu-do-moscow-vi-ly-do-nay"
@@ -26651,12 +26626,12 @@
         "https://simpleflying.com/how-much-qantas-project-sunrise-ticket-cost-22-hour-flights-sydney-london"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-27T14:46Z",
+      "updatedUtc": "2026-12-27T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-27T20:46Z",
+      "nextRetryUtc": "2026-12-28T02:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/how-much-qantas-project-sunrise-ticket-cost-22-hour-flights-sydney-london/",
@@ -26939,6 +26914,72 @@
           "publishedUtc": "2026-12-27T01:39Z",
           "source": "Howl.link",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "7d00bdabacb90c35f81e771d": {
+      "sourceUrls": [
+        "https://news.tv-asahi.co.jp/news_society/articles/000558288.html",
+        "https://www.kfb.co.jp/news/article/17168000"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-27T09:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-27T20:46Z",
+      "nextRetryUtc": "2026-12-28T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "北海道 大雪で交通に乱れ 空港内で一夜過ごす人も",
+      "evidenceDigest": "d6f471de927a609f5297c38fcbf2eba31a476f74bdbb928bb978d92e67b9ba5c",
+      "recheckDraftUtc": "2026-12-28T20:46Z",
+      "items": [
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000558288.html",
+          "title": "北海道 大雪で交通に乱れ 空港内で一夜過ごす人も",
+          "summary": "",
+          "publishedUtc": "2026-12-27T03:13Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.kfb.co.jp/news/article/17168000",
+          "title": "北海道 大雪で交通に乱れ 空港内で一夜過ごす人も",
+          "summary": "",
+          "publishedUtc": "2026-12-27T03:13Z",
+          "source": "KFB福島放送",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "0bdcb92cf6cb3423054d30d6": {
+      "sourceUrls": [
+        "https://simpleflying.com/delta-air-lines-boeing-737-900er-forced-return-los-angeles-smoke-fills-cockpit"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-27T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T02:46Z",
+      "title": "Delta Air Lines Boeing 737-900ER Forced To Return To Los Angeles After Smoke Fills Cockpit",
+      "evidenceDigest": "bd5b14037f8dc4953fe55ddba96409a50fc1c998a8d8821ef59f088d81195b2e",
+      "recheckDraftUtc": "2026-12-28T20:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/delta-air-lines-boeing-737-900er-forced-return-los-angeles-smoke-fills-cockpit/",
+          "title": "Delta Air Lines Boeing 737-900ER Forced To Return To Los Angeles After Smoke Fills Cockpit",
+          "summary": "Delta Flight 768 declared an emergency after detecting a smoky odor, returning safely to LAX as 147 passengers awaited a replacement aircraft.",
+          "publishedUtc": "2026-12-27T19:55Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
