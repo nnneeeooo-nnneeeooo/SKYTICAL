@@ -503,8 +503,13 @@
     if (!rows.some((row) => row.key === selectedKey)) selectedKey = null;
 
     function selectFlight(key) {
+      // A list click also fires popupopen. Update each affected row only once,
+      // including any duplicate observations with the same aircraft key.
+      if (key === selectedKey) return;
+      const previousKey = selectedKey;
       selectedKey = key;
       selections.forEach(({ row, marker, item }) => {
+        if (row.key !== previousKey && row.key !== key) return;
         const active = row.key === key;
         item.classList.toggle("selected", active);
         item.setAttribute("aria-pressed", String(active));
@@ -520,6 +525,7 @@
       const visibleCallsign = displayCallsign(row);
       const marker = L.marker([row.lat, row.lon], {
         icon: planeIcon(row),
+        zIndexOffset: row.key === selectedKey ? 1000 : 0,
         keyboard: true,
         title: visibleCallsign || copy.noCallsign,
         alt: visibleCallsign || row.typeCode || copy.noCallsign,
