@@ -411,12 +411,23 @@ def main() -> int:
         assert "Suvarnabhumi Airport (KHH)" not in str(article["en"])
         assert airport_codes.enforce_article(article) == (False, [])
 
+    # Each alias keeps its own spans, even where reviewed names overlap.
+    from unittest.mock import patch
+    aliases = {"大港": "AAA", "港北": "BBB", "Bay.": "CCC"}
+    sample = {"zh": {"title": "大港北"}, "en": {"title": "BAY. open"}}
+    airport_codes._reviewed_alias_patterns.cache_clear()
+    with patch.object(airport_codes, "load_json", return_value={"aliases": aliases}) as load:
+        assert airport_codes._visible_airport_names(sample) == ["Bay.", "大港", "港北"]
+        sample["en"]["title"] = "EastBay. Bay.X Bay!"
+        assert airport_codes._visible_airport_names(sample) == ["大港", "港北"]
+        assert load.call_count == 1
+    airport_codes._reviewed_alias_patterns.cache_clear()
+
     # The CLI must print a review warning when a named
     # airport cannot be verified, even with no extracted airport metadata.
     import contextlib
     import io
     import tempfile
-    from unittest.mock import patch
     with tempfile.TemporaryDirectory() as directory:
         unknown = copy.deepcopy(unrelated)
         unknown["id"] = "unknown-airport-review"

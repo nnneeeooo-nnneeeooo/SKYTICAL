@@ -625,6 +625,18 @@ def _visible_has_code(article: dict, lang: str, code: str) -> bool:
                _slots(article, lang))
 
 
+@lru_cache(maxsize=1)
+def _reviewed_alias_patterns() -> tuple[tuple[str, re.Pattern[str]], ...]:
+    """Compile the raw display aliases once per pipeline process."""
+    cfg = load_json(ROOT / "config" / "airport_iata_aliases.json", {})
+    patterns = []
+    for name in cfg.get("aliases") or {}:
+        pattern = (re.escape(name) if re.search(r"[\u3400-\u9fff]", name)
+                   else r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])")
+        patterns.append((name, re.compile(pattern, re.I)))
+    return tuple(patterns)
+
+
 def _visible_airport_names(article: dict) -> list[str]:
     """Discover names in visible copy independently of extracted metadata.
 
@@ -633,15 +645,12 @@ def _visible_airport_names(article: dict) -> list[str]:
     another airport's code. Resolve suffixes to exclude surrounding prose.
     """
     found = set()
-    cfg = load_json(ROOT / "config" / "airport_iata_aliases.json", {})
-    reviewed = cfg.get("aliases") or {}
+    reviewed = _reviewed_alias_patterns()
     for lang in ("zh", "en"):
         for _key, _index, text in _slots(article, lang):
             known_spans = []
-            for name in reviewed:
-                pattern = (re.escape(name) if re.search(r"[\u3400-\u9fff]", name)
-                           else r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])")
-                for match in re.finditer(pattern, text, re.I):
+            for name, pattern in reviewed:
+                for match in pattern.finditer(text):
                     found.add(name)
                     known_spans.append((match.start(), match.end()))
             candidates = (_ZH_AIRPORT_RE.finditer(text) if lang == "zh"
