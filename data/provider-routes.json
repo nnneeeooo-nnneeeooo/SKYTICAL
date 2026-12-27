@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T14:46Z",
-      "checkedUtc": "2026-12-27T08:46Z",
+      "untilUtc": "2026-12-27T23:46Z",
+      "checkedUtc": "2026-12-27T17:46Z",
       "failureClass": "unexpected",
-      "diagnostic": "no machine-verifiable sourceQuote",
+      "diagnostic": "F1 claim date is not supported by its sourceQuote",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T11:36Z",
-      "checkedUtc": "2026-12-27T10:46Z",
+      "checkedUtc": "2026-12-27T17:49Z",
+      "untilUtc": "2026-12-27T18:39Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T07:33Z",
-      "checkedUtc": "2026-12-27T06:43Z",
+      "untilUtc": "2026-12-27T18:36Z",
+      "checkedUtc": "2026-12-27T17:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -93,17 +93,17 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T09:36Z",
-      "checkedUtc": "2026-12-27T08:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "untilUtc": "2026-12-27T18:36Z",
+      "checkedUtc": "2026-12-27T17:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "checkedUtc": "2026-12-27T16:50Z",
       "untilUtc": "2026-12-27T17:40Z",
+      "checkedUtc": "2026-12-27T16:50Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
