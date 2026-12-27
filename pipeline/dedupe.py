@@ -91,6 +91,40 @@ def _similar(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
 
+class _Title:
+    """Prepare the left side once, without caching headlines between runs."""
+
+    def __init__(self, text: str):
+        self.text = text
+        self.positions = {}
+        # Bound mask sizes even for malformed feed entries.
+        if len(text) <= 512:
+            for i, char in enumerate(text):
+                self.positions[char] = self.positions.get(char, 0) | (1 << i)
+
+    def score(self, other: str, floor: float) -> float:
+        """Return the original ratio, or zero if it cannot reach the floor.
+
+        SequenceMatcher's ordered, non-overlapping matching blocks form a
+        common subsequence. Their combined length cannot exceed the length
+        of a longest common subsequence (LCS). Neither bound proves a match.
+        """
+        required = floor * (len(self.text) + len(other))
+        if 2 * min(len(self.text), len(other)) < required:
+            return 0.0
+        if self.positions:
+            # Bit-parallel LCS: bit i marks an increase at column i of the
+            # current LCS row. Subtraction selects the first available match
+            # in each interval between increases of the previous row.
+            row = 0
+            for char in other:
+                candidates = row | self.positions.get(char, 0)
+                row = candidates & ~(candidates - ((row << 1) | 1))
+            if 2 * row.bit_count() < required:
+                return 0.0
+        return _similar(self.text, other)
+
+
 def _event_tokens(item: dict) -> set[str]:
     """Significant headline tokens plus a short excerpt.
 
@@ -115,15 +149,24 @@ def _identifier_tokens(tokens: set[str]) -> set[str]:
     return {token for token in tokens if any(ch.isdigit() for ch in token)}
 
 
+class _Event:
+    def __init__(self, item: dict):
+        self.title = _Title(norm_title(str(item.get("title") or "")))
+        self.tokens = _event_tokens(item)
+
+
 def same_event(a: dict, b: dict) -> bool:
     """Conservative deterministic event match beyond headline edit distance."""
-    title_a = norm_title(str(a.get("title") or ""))
-    title_b = norm_title(str(b.get("title") or ""))
-    tokens_a, tokens_b = _event_tokens(a), _event_tokens(b)
+    return _same_event(_Event(a), _Event(b))
+
+
+def _same_event(a: _Event, b: _Event) -> bool:
+    tokens_a, tokens_b = a.tokens, b.tokens
     overlap = tokens_a & tokens_b
-    title_similarity = (
-        _similar(title_a, title_b) if title_a and title_b else 0.0
-    )
+    # With fewer than three shared tokens only a strong title match counts.
+    floor = GROUP_TITLE_SIM if len(overlap) >= 3 else 0.75
+    title_similarity = (a.title.score(b.title.text, floor)
+                        if a.title.text and b.title.text else 0.0)
     if title_similarity >= 0.75:
         return True
     if len(overlap) < 3:
@@ -286,6 +329,12 @@ def _is_fresh(item: dict, now: datetime, stats: dict) -> bool:
     return True
 
 
+def _matches_seen(title: str, seen_titles: list[str]) -> bool:
+    prepared = _Title(title)
+    return any(prepared.score(other, SEEN_TITLE_SIM) >= SEEN_TITLE_SIM
+               for other in seen_titles)
+
+
 def _is_unseen(
     item: dict, seen_urls: set[str], seen_titles: list[str],
 ) -> tuple[bool, bool]:
@@ -295,24 +344,13 @@ def _is_unseen(
     article: that is exactly how later cross-source coverage is discovered.
     """
     url = str(item.get("url") or "").strip()
-    if url and norm_url(url) not in seen_urls:
-        normalized = norm_title(str(item.get("title") or ""))
-        return True, bool(
-            normalized and any(
-                _similar(normalized, title) >= SEEN_TITLE_SIM
-                for title in seen_titles
-            )
-        )
-    if url:
+    if url and norm_url(url) in seen_urls:
         return False, False
     normalized = norm_title(str(item.get("title") or ""))
     if not normalized:
-        return False, False
-    matched = any(
-        _similar(normalized, title) >= SEEN_TITLE_SIM
-        for title in seen_titles
-    )
-    return not matched, matched
+        return bool(url), False
+    matched = _matches_seen(normalized, seen_titles)
+    return bool(url) or not matched, matched
 
 
 def _group(items: list[dict]) -> list[list[dict]]:
@@ -331,7 +369,7 @@ def _group(items: list[dict]) -> list[list[dict]]:
             parent[rj] = ri
 
     urls = [norm_url(str(item.get("url") or "")) for item in items]
-    titles = [norm_title(str(item.get("title") or "")) for item in items]
+    events = [_Event(item) for item in items]
 
     first_by_url: dict[str, int] = {}
     for i, url in enumerate(urls):
@@ -343,10 +381,10 @@ def _group(items: list[dict]) -> list[list[dict]]:
             first_by_url[url] = i
 
     for i in range(len(items)):
-        if not titles[i]:
+        if not events[i].title.text:
             continue
         for j in range(i + 1, len(items)):
-            if titles[j] and same_event(items[i], items[j]):
+            if events[j].title.text and _same_event(events[i], events[j]):
                 union(i, j)
 
     grouped: dict[int, list[dict]] = {}
