@@ -30,6 +30,22 @@ def test_public_identity():
                            build.SITE_ORIGIN) == "https://skytical.tech/en/news/a-story/?utm_source=fb#source"
 
 
+def test_archive_log_summary(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(build, "ARTICLES_DIR", tmp_path)
+    assert build.collect_articles() == []
+    assert not capsys.readouterr().out
+
+    rows = [{"archived": True, "id": "a-old", "redirectToArticleId": "a-missing"}, {}]
+    (tmp_path / "first.json").write_text(json.dumps({"articles": rows}))
+    (tmp_path / "second.json").write_text(json.dumps({"articles": [{"archived": True}]}))
+    assert build.collect_articles() == []
+    assert capsys.readouterr().out.splitlines() == [
+        "build: first.json: bad article entry skipped",
+        "build: archived articles skipped: 2",
+        "build: skipping unavailable archived article redirect: a-old",
+    ]
+
+
 def verify_published_site():
     test_public_identity()
     assert build.main() == 0

@@ -1459,6 +1459,7 @@ def prep_article(raw):
 def collect_articles():
     arts = []
     redirects = {}
+    archived_count = 0
     if ARTICLES_DIR.is_dir():
         for path in sorted(ARTICLES_DIR.glob("*.json")):
             data = load_json(path, None)
@@ -1479,15 +1480,16 @@ def collect_articles():
                     normalized["_editorial_override"] = resolved is not raw
                 art = prep_article(normalized)
                 if art is None:
-                    reason = ("archived article skipped"
-                              if isinstance(normalized, dict)
-                              and normalized.get("archived") is True
-                              else "bad article entry skipped")
-                    print(f"build: {path.name}: {reason}")
+                    if isinstance(normalized, dict) and normalized.get("archived") is True:
+                        archived_count += 1
+                    else:
+                        print(f"build: {path.name}: bad article entry skipped")
                 elif not is_transport_headline(normalized):
                     print(f"build: {path.name}: {art['id']}: non-transport headline skipped")
                 else:
                     arts.append(art)
+    if archived_count:
+        print(f"build: archived articles skipped: {archived_count}")
     by_id = {}
     for a in arts:
         prev = by_id.get(a["id"])
