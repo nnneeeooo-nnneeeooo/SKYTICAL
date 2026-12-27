@@ -26739,12 +26739,12 @@
         "https://simpleflying.com/how-many-vip-configured-boeing-747-8s-still-flying-worldwide"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-27T08:46Z",
+      "updatedUtc": "2026-12-27T15:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-27T14:46Z",
+      "nextRetryUtc": "2026-12-27T21:46Z",
       "title": "How Many VIP-Configured Boeing 747-8s Are Still Flying Worldwide?",
       "evidenceDigest": "2d3f46c94fb70b17de05b0dd5529e153b02c504cf9e3727795146fdf3023cefd",
       "recheckDraftUtc": "2026-12-28T08:46Z",
@@ -26812,12 +26812,12 @@
         "https://www.sanyonews.jp/article/1999701?rct=global_syakai_c&kw=43"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-27T09:46Z",
+      "updatedUtc": "2026-12-27T15:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-27T15:46Z",
+      "nextRetryUtc": "2026-12-27T21:46Z",
       "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
       "evidenceDigest": "f212928d1b5482e914c87c7e8edea899509ed7e9e18488500a8300c16f8073da",
       "recheckDraftUtc": "2026-12-28T09:46Z",
@@ -26931,6 +26931,60 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "58ce9ede58a19f2e30340afb": {
+      "sourceUrls": [
+        "https://simpleflying.com/5-worlds-oldest-airlines-still-flying-original-names"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-27T15:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-27T21:46Z",
+      "title": "5 Of The World's Oldest Airlines Still Flying Under Their Original Names",
+      "evidenceDigest": "398d3ddc087860eed31d21695fe42a60f4fec2aa9d6e1bbf269c762a288e813a",
+      "recheckDraftUtc": "2026-12-28T15:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/5-worlds-oldest-airlines-still-flying-original-names/",
+          "title": "5 Of The World's Oldest Airlines Still Flying Under Their Original Names",
+          "summary": "Which airlines still hold on to their original names after so many years of operation?",
+          "publishedUtc": "2026-12-27T15:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "6299c8b815e947480068db6d": {
+      "sourceUrls": [
+        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=31093"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-27T15:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-27T17:46Z",
+      "title": "Embraer Reports Second Quarter 2007 Results",
+      "items": [
+        {
+          "url": "https://www.embraer.com/media-center/en/?mediatype=NEWS&detail=31093",
+          "title": "Embraer Reports Second Quarter 2007 Results",
+          "summary": "",
+          "publishedUtc": "2026-12-27T13:19Z",
+          "source": "Embraer 官方新聞室",
+          "sourceKey": "embraer"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261227-1546-4",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }
