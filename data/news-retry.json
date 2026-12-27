@@ -47,32 +47,6 @@
         }
       ]
     },
-    "623fde24d8c6f2de2fd194f4": {
-      "sourceUrls": [
-        "https://www.cna.com.tw/news/aipl/202611270109.aspx"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-27T08:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-27T14:46Z",
-      "title": "26架次共機越中線配合共艦擾台 國軍嚴密掌握應處"
-    },
-    "1a33775f26b801a2b3a57074": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/boeing-us-air-force-contract-15-kc-46a-pegasus-tankers"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-27T08:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-27T10:46Z",
-      "title": "Boeing wins order for 15 more KC-46 tankers amid debate over USAF refuelling strategy News"
-    },
     "5a3387d1605ff1e96e8ea912": {
       "sourceUrls": [
         "https://simpleflying.com/rolls-royce-tripled-the-time-between-boeing-787-engine-overhauls-1-blade-redesign"
@@ -26262,35 +26236,6 @@
       "evidenceDigest": "8dd34b4336965eb225597d7a99802efab48e461a5f2807bdfcc1be066a6e9e6d",
       "recheckDraftUtc": "2026-12-28T00:09Z"
     },
-    "ea6c383975ce1b1cf359a522": {
-      "sourceUrls": [
-        "https://mna.mnd.gov.tw/news/detail?UserKey=8f328859-67e2-4e2f-953d-9aac40703ca4"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-26T17:42Z",
-      "failureClass": "transport",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-26T18:42Z",
-      "items": [
-        {
-          "url": "https://mna.mnd.gov.tw/news/detail/?UserKey=8f328859-67e2-4e2f-953d-9aac40703ca4",
-          "title": "總統盃無人機競賽 國軍勇奪無人機避障及精準投放雙冠",
-          "summary": "",
-          "publishedUtc": "2026-12-25T12:51Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ],
-      "title": "總統盃無人機競賽 國軍勇奪無人機避障及精準投放雙冠",
-      "editorialHold": {
-        "groupId": "g-20261226-1742-2",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
-    },
     "281815023e40c721ddf4a255": {
       "sourceUrls": [
         "https://mna.mnd.gov.tw/news/detail?UserKey=ca2616e1-d84a-4364-85d5-5df60fa3ccc6"
@@ -26588,12 +26533,12 @@
         "https://simpleflying.com/air-france-boeing-777-loses-takeoff-clearance-miami-missed-atc-calls"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-27T02:46Z",
+      "updatedUtc": "2026-12-27T08:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-27T08:46Z",
+      "nextRetryUtc": "2026-12-27T14:46Z",
       "title": "\"You're Last\": Air France Boeing 777 Misses 9 ATC Calls, Loses Takeoff Clearance In Miami",
       "evidenceDigest": "d0217ef01f8579e726639589247daee3b982283590fca1142bb7f46145afd0a9",
       "recheckDraftUtc": "2026-12-28T02:46Z",
@@ -26924,6 +26869,56 @@
           "publishedUtc": "2026-12-25T08:00Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "e7d20744fc8ff5f1c8554f4d": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/nga-tam-thoi-han-che-hoat-dong-bay-tai-tat-ca-san-bay-o-moskva"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-27T08:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-27T14:46Z",
+      "title": "ロシアはモスクワにあるすべての空港で、一時的に航空便の運航を制限した。",
+      "evidenceDigest": "2fa18b54a50d22ccf7c1bbaa4f988394086fa5b4ac06229dbb4a3a58735bdd22",
+      "recheckDraftUtc": "2026-12-28T08:46Z",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/nga-tam-thoi-han-che-hoat-dong-bay-tai-tat-ca-san-bay-o-moskva",
+          "title": "ロシアはモスクワにあるすべての空港で、一時的に航空便の運航を制限した。",
+          "summary": "",
+          "publishedUtc": "2026-12-27T06:05Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "d5c6f94f88545abf6c7ec39f": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-many-vip-configured-boeing-747-8s-still-flying-worldwide"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-27T08:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-27T14:46Z",
+      "title": "How Many VIP-Configured Boeing 747-8s Are Still Flying Worldwide?",
+      "evidenceDigest": "2d3f46c94fb70b17de05b0dd5529e153b02c504cf9e3727795146fdf3023cefd",
+      "recheckDraftUtc": "2026-12-28T08:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-many-vip-configured-boeing-747-8s-still-flying-worldwide/",
+          "title": "How Many VIP-Configured Boeing 747-8s Are Still Flying Worldwide?",
+          "summary": "The 747-8 has found a welcome home amongst world leaders and sovereign states",
+          "publishedUtc": "2026-12-27T08:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
