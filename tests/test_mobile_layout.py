@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 
 
 def main() -> None:
-    assert build.main() == 0
+    ensure_site(build)
 
     home = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     en_home = (ROOT / "site" / "en" / "index.html").read_text(encoding="utf-8")

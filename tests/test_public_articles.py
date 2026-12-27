@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 import build
+from site_snapshot import ensure_site, shared_start
 from public_article import public_article_id, public_asset_url, public_site_url
 
 
@@ -48,7 +49,7 @@ def test_archive_log_summary(tmp_path, monkeypatch, capsys):
 
 def verify_published_site():
     test_public_identity()
-    assert build.main() == 0
+    ensure_site(build)
     articles = build.collect_articles()
     migrated = [a for a in articles if public_article_id(a["id"]) != a["id"]]
     assert migrated
@@ -105,6 +106,8 @@ def verify_published_site():
 
 
 def main():
+    if shared_start() is not None:
+        return verify_published_site()
     original_site = build.SITE_DIR
     with tempfile.TemporaryDirectory() as directory:
         try:

@@ -9,7 +9,6 @@ import xml.etree.ElementTree as ET
 from datetime import timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from unittest.mock import patch
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -20,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 from text_spacing import compact_text
 
 
@@ -84,11 +84,8 @@ def _check_archives(lang, pages, locations):
 def main() -> None:
     assert build.SITE_ORIGIN == "https://skytical.tech"
     assert build.BASE_PATH == ""
-    # Production uses its build-start clock for the two-day News sitemap.
-    # Freeze that instant; a long build and RSS checks may cross the cutoff.
-    build_started = build.now_utc()
-    with patch.object(build, "now_utc", return_value=build_started):
-        assert build.main() == 0
+    # Use the same clock as the build for the two-day News sitemap.
+    build_started = ensure_site(build)
 
     verification = ROOT / "site" / "google83f7fe8f9aeba973.html"
     assert verification.read_text(encoding="utf-8").strip() == (

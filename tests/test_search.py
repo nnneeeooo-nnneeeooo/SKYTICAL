@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 from text_spacing import compact_text
 
 
@@ -153,7 +154,7 @@ def main() -> None:
     assert "中華航空" not in build.expand_search_aliases(
         "The local calendar was updated.", aliases)
 
-    assert build.main() == 0
+    ensure_site(build)
     payload = json.loads(
         (ROOT / "site" / "search-index.json").read_text(encoding="utf-8"))
     alias_payload = json.loads(

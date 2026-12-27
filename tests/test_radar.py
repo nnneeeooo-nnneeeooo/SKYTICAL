@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 
 
 def main() -> None:
@@ -31,7 +32,7 @@ def main() -> None:
     assert all(build.writer_model(model) for model in build.MODEL_ORDER)
     assert build.writer_model("unknown:model") is None
 
-    assert build.main() == 0
+    ensure_site(build)
 
     zh = (ROOT / "site" / "radar" / "index.html").read_text(encoding="utf-8")
     en = (ROOT / "site" / "en" / "radar" / "index.html").read_text(
