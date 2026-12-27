@@ -1,0 +1,126 @@
+{
+  "articles": [
+    {
+      "id": "a-20261227-1946-aviation-incident-roundup-two-independen",
+      "publishedUtc": "2026-12-27T19:46Z",
+      "cat": "safety",
+      "primarySource": "The Aviation Herald",
+      "sourceImageCandidates": [],
+      "zh": {
+        "title": "兩起獨立航空事件彙整：Transat煙霧指示、Delta引擎問題",
+        "summary": "Transat在瓦倫西亞出現煙霧指示；Delta在明尼阿波利斯出現引擎問題",
+        "body": [
+          "本則航空安全彙整列出兩起彼此獨立的事件，現有資料未指出兩者之間存在關聯。",
+          "1. 2026年12月26日，Transat的空中巴士A321neo（ICAO機型代碼A21N）在瓦倫西亞發生煙霧指示事件。",
+          "2. 2026年12月24日，Delta的空中巴士A321neo（ICAO機型代碼A21N）在明尼阿波利斯發生引擎問題事件。"
+        ]
+      },
+      "en": {
+        "title": "Aviation incident roundup: two independent events—Transat smoke indication, Delta engine problem",
+        "summary": "Transat's Airbus A321neo had a smoke indication at Valencia; Delta's A321neo had an engine problem at Minneapolis.",
+        "body": [
+          "This safety roundup presents two independent aviation events as separate entries. No relationship between them is stated in the supplied reports.",
+          "1. The Transat event occurred at Valencia on Dec. 26, 2026, and is described as a smoke indication involving an Airbus A321neo (ICAO type code A21N).",
+          "2. The Delta event occurred at Minneapolis on Dec. 24, 2026, and is described as an engine problem involving an Airbus A321neo (ICAO type code A21N)."
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Aviation Herald — Incident: Transat A21N at Valencia on Dec 26th 2026, smoke…",
+          "url": "https://avherald.com/h?article=54c3ecd1&opt=0"
+        },
+        {
+          "name": "The Aviation Herald — Incident: Delta A21N at Minneapolis on Dec 24th 2026, engin…",
+          "url": "https://avherald.com/h?article=54c14cb9&opt=0"
+        }
+      ],
+      "articleFormat": "roundup",
+      "sourcePublishedUtc": "2026-12-26T08:00Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "An incident involving Transat A21N at Valencia on Dec. 26, 2026 was described as a smoke indication.",
+          "sourceQuote": "Incident: Transat A21N at Valencia on Dec 26th 2026, smoke indication",
+          "sourceUrl": "https://avherald.com/h?article=54c3ecd1&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "An incident involving Delta A21N at Minneapolis on Dec. 24, 2026 was described as an engine problem.",
+          "sourceQuote": "Incident: Delta A21N at Minneapolis on Dec 24th 2026, engine problem",
+          "sourceUrl": "https://avherald.com/h?article=54c14cb9&opt=0",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "Transat",
+          "Delta"
+        ],
+        "aircraft_models": [
+          "A21N"
+        ],
+        "locations": [
+          "Valencia",
+          "Minneapolis"
+        ],
+        "event_dates": [
+          "Dec 26th 2026",
+          "Dec 24th 2026"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "Transat",
+          "sourceQuote": "Transat",
+          "sourceUrl": "https://avherald.com/h?article=54c3ecd1&opt=0"
+        },
+        {
+          "entityType": "airlines",
+          "value": "Delta",
+          "sourceQuote": "Delta",
+          "sourceUrl": "https://avherald.com/h?article=54c14cb9&opt=0"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "A21N",
+          "sourceQuote": "A21N",
+          "sourceUrl": "https://avherald.com/h?article=54c3ecd1&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Valencia",
+          "sourceQuote": "Valencia",
+          "sourceUrl": "https://avherald.com/h?article=54c3ecd1&opt=0"
+        },
+        {
+          "entityType": "locations",
+          "value": "Minneapolis",
+          "sourceQuote": "Minneapolis",
+          "sourceUrl": "https://avherald.com/h?article=54c14cb9&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 26th 2026",
+          "sourceQuote": "Dec 26th 2026",
+          "sourceUrl": "https://avherald.com/h?article=54c3ecd1&opt=0"
+        },
+        {
+          "entityType": "event_dates",
+          "value": "Dec 24th 2026",
+          "sourceQuote": "Dec 24th 2026",
+          "sourceUrl": "https://avherald.com/h?article=54c14cb9&opt=0"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
