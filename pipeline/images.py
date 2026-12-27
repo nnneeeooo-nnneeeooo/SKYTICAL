@@ -441,9 +441,16 @@ def _aircraft_types_in_text(text: str, models=()) -> list[str]:
     candidates = []
     for hit in re.finditer(r"(?<![A-Za-z0-9])(?:C-390|KC-130H|DA42(?:NG)?)(?![A-Za-z0-9])", text, re.I):
         candidates.append((hit.start(), -len(hit.group()), hit.group().upper()))
+    # Skip impossible ASCII literals before scanning the text for word
+    # boundaries. Python re.I also matches four non-ASCII letters against
+    # [a-z]; leave those texts and all non-ASCII models to the original regex.
+    lowered = None if any(ch in text for ch in "İıſK") else text.lower()
     for value in list(models) + list(_types.values()) + list(_types):
         value = str(value or "").strip()
-        if not value or value.lower() in {"aircraft", "airplane", "unknown"}:
+        needle = value.lower()
+        if not needle or needle in {"aircraft", "airplane", "unknown"}:
+            continue
+        if lowered is not None and value.isascii() and needle not in lowered:
             continue
         hit = re.search(
             rf"(?<![A-Za-z0-9]){re.escape(value)}(?![A-Za-z0-9])", text, re.I)

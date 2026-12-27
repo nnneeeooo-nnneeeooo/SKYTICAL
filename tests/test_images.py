@@ -184,6 +184,15 @@ check("aircraft family match never over-claims a sub-variant",
 check("ICAO type code A359 maps to its display name",
       images.find_aircraft_type(make_article(
           "a", "DAL flight, type A359, arrived")) == "Airbus A350-900")
+check("Unicode case equivalences survive ASCII aircraft filtering",
+      images._aircraft_types_in_text("A35K") == ["Airbus A350-1000"]
+      and all(images._aircraft_types_in_text(name, ["IST"]) == ["IST"]
+              for name in ("İST", "ıST", "IſT")))
+check("non-ASCII model aliases keep regex case equivalences",
+      images._aircraft_types_in_text("Σ 測試", ["ς", "測試"]) == ["ς", "測試"])
+check("mixed case, boundaries, overlapping models and order are preserved",
+      images._aircraft_types_in_text("XB738 B738Z b789 b738 b789", ["B738 B789"])
+      == ["Boeing 787-9", "B738 B789", "Boeing 737-800"])
 luna_story = make_article(
     "a-luna", "Rheinmetall LUNA NG drone receives military certification")
 luna_story["en"]["body"].append(
