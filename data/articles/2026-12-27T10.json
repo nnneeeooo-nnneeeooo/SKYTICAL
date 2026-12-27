@@ -1,0 +1,94 @@
+{
+  "articles": [
+    {
+      "id": "a-20261227-1046-usaf-is-acquiring-as-many-used-boeing-74",
+      "publishedUtc": "2026-12-27T10:46Z",
+      "cat": "mil",
+      "primarySource": "Simple Flying",
+      "image": null,
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/442-air-china-boeing-747-8-vytautas-kielaitis-_-shutterstock.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "USAF正盡可能收購二手波音747-8",
+        "summary": "USAF正收購二手747-8；僅3家航空公司仍飛客運型波音747-8",
+        "body": [
+          "Simple Flying報導，USAF正盡可能收購二手747-8。報導將收購規模描述為USAF能取得的最大數量，而非固定的飛機架數。",
+          "Simple Flying另稱，僅有3家航空公司仍飛航客運型波音747-8。這裡的3計算的是航空公司，而非飛機架數；客運型機的營運者數量不能用來推算USAF正收購多少架二手747-8，兩者是不同的計數項目。"
+        ]
+      },
+      "en": {
+        "title": "USAF is acquiring as many used Boeing 747-8s as it can",
+        "summary": "Simple Flying says USAF is acquiring used Boeing 747-8s; only three airlines still fly passenger versions.",
+        "body": [
+          "Simple Flying reports that the USAF is acquiring as many used 747-8s as it can. The report describes the scale as the maximum number the USAF can obtain, rather than a fixed aircraft total.",
+          "Separately, Simple Flying says only three airlines still fly passenger Boeing 747-8s. This is a count of airline operators, not individual aircraft; it describes passenger operations and cannot be used to calculate how many used 747-8s the USAF is acquiring."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — Only 3 Airlines Still Fly Passenger Boeing 747-8s: The US M…",
+          "url": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-27T10:30Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "The USAF is acquiring as many used 747-8s as it can.",
+          "sourceQuote": "The USAF is acquiring as many used 747-8s as it can.",
+          "sourceUrl": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Only three airlines still fly passenger Boeing 747-8s.",
+          "sourceQuote": "Only 3 Airlines Still Fly Passenger Boeing 747-8s",
+          "sourceUrl": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [
+        "financial_or_order_claim"
+      ],
+      "eventStatus": "confirmed",
+      "entities": {
+        "organizations": [
+          "USAF"
+        ],
+        "aircraft_models": [
+          "Boeing 747-8s"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "organizations",
+          "value": "USAF",
+          "sourceQuote": "The USAF is acquiring as many used 747-8s as it can.",
+          "sourceUrl": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 747-8s",
+          "sourceQuote": "Only 3 Airlines Still Fly Passenger Boeing 747-8s",
+          "sourceUrl": "https://simpleflying.com/3-airlines-fly-boeing-747-8-us-military-wants-all/"
+        }
+      ],
+      "evidenceVersion": 2
+    }
+  ]
+}
