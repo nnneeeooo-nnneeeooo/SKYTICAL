@@ -54,6 +54,10 @@ jobs:
   regression:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [rendered, other]
     permissions:
       contents: read
     steps:
@@ -63,10 +67,20 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt pytest
-      - name: Run complete isolated Python regression suite
-        run: python -m pytest -q
+      - name: Run isolated Python suites
+        shell: bash
+        run: |
+          # Only readers of the same unmodified site use the shared build.
+          # Default discovery in the other job still picks up new tests.
+          rendered=(tests/test_{home_sidebar,incident_navigation,logo_assets,mobile_layout,public_articles,radar,search,seo}.py)
+          if [[ "${{ matrix.suite }}" == rendered ]]; then
+            python tests/site_snapshot.py "${rendered[@]}"
+          else
+            python -m pytest -q --durations=10 "${rendered[@]/#/--ignore=}"
+          fi
 
       - name: Run all JavaScript regression suites
+        if: matrix.suite == 'other'
         run: |
           for test in tests/test_*.js; do
             node "$test"
@@ -76,6 +90,7 @@ jobs:
           done
 
       - name: Validate committed publication data
+        if: matrix.suite == 'other'
         run: |
           python pipeline/image_selection.py
           python tests/test_recent_image_quality.py

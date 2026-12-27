@@ -1,6 +1,17 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-12-22
+更新日期：2026-12-27
+
+## PR 回歸測試並行（2026-12-27）
+
+| 專案 | 最近推送／Stars | 語言／授權 | 評估 |
+| --- | --- | --- | --- |
+| [T3 Code](https://github.com/pingdotgg/t3code/blob/main/.github/workflows/release.yml) | 2026-12-27／113,565 | TypeScript／MIT | 借鑑獨立工作並行、測試矩陣與下游等待相依工作的做法。本站把網站輸出檢查與其餘測試放在兩台標準 runner，各自保有檔案系統。 |
+| [pytest-xdist](https://github.com/pytest-dev/pytest-xdist) | 2026-12-25／1,947 | Python／MIT | 可分散 pytest 工作，但多個程序同時清除同一份 site/ 會互相干擾。保留現有子程序隔離，只讓讀取相同輸出的測試共用當次建站結果。 |
+| [setup-uv](https://github.com/astral-sh/setup-uv) | 2026-12-24／942 | TypeScript／MIT | 可加速 Python 依賴安裝。最近 15 次成功回歸安裝中位數約 7 秒，先保留 setup-python 與 pip 快取。 |
+| [checkout](https://github.com/actions/checkout) | 2026-12-04／9,101 | TypeScript／MIT | 回歸測試需要完整文章、模板與靜態資產，取出程式碼中位數約 3 秒，保留現有設定。 |
+
+未搬用外部程式或新增第三方依賴。公開儲存庫的標準 GitHub runner 免費，未將測試或發布權限轉交其他供應商。
 
 ## AI 搜尋與來源追溯（2026-12-22）
 

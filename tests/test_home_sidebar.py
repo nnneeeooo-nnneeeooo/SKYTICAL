@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 import build
+from site_snapshot import ensure_site
 
 
 def test_taiwan_sidebar_selection():
@@ -51,7 +52,7 @@ def test_mobile_feed_date_uses_taipei_publication_day():
 
 
 def test_rendered_sidebar():
-    assert build.main() == 0
+    ensure_site(build)
     for lang, prefix in (("zh", ""), ("en", "en/")):
         path = build.SITE_DIR / prefix / "index.html"
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")

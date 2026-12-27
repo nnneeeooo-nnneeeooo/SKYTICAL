@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 sys.path.insert(0, str(ROOT / "docs" / "brand"))
 from generate_classic_logo import png_pixels, logo_svg  # noqa: E402
 
@@ -48,7 +49,7 @@ def test_classic_logo_alpha_preserves_master_pixels():
 
 def main() -> None:
     test_classic_logo_alpha_preserves_master_pixels()
-    assert build.main() == 0
+    ensure_site(build)
 
     master = ROOT / "docs" / "brand" / "SKYTICAL-master.svg"
     spec_path = ROOT / "docs" / "brand" / "SKYTICAL-LOGO-SPEC.md"

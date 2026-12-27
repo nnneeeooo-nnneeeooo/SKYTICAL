@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import build  # noqa: E402
+from site_snapshot import ensure_site
 
 
 def main() -> None:
-    assert build.main() == 0
+    ensure_site(build)
 
     stats = json.loads(
         (ROOT / "data" / "stats.json").read_text(encoding="utf-8"))
