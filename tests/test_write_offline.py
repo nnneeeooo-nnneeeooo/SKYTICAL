@@ -1698,8 +1698,11 @@ def test_reworded_scheduled_source_is_not_republished():
     check(write._match_existing_article(different_event, [record]) is None,
           "unrelated headline cannot match a scheduled story by URL alone")
     provider = FakeProvider("gemini", [providers.ProviderError("must not call")])
-    with patch.object(write, "build_providers", return_value=[provider]):
+    with (patch.object(write, "build_providers", return_value=[provider]),
+          patch.object(write, "_article_titles", wraps=write._article_titles) as titles):
         write.main()
+    check(titles.call_count == 1,
+          "only revision matching builds titles, not the roundup refresh")
     check(provider.calls == 0 and all_articles() == [article] and
           not load(DATA / "pending.json")["groups"],
           "reworded scheduled source is consumed without a duplicate article")
