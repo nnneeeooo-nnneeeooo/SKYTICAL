@@ -2,6 +2,7 @@
 
 Pass an unmodified dedupe.py from the same checkout revision. Both versions
 read the current snapshot. Redirect pending and retry writes to temporary files.
+Use --history-factor 10 --rounds 1 for one replay with ten times the history.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -21,12 +22,20 @@ import news_retry
 import news_search
 
 
-def replay(module, now):
+def replay(module, now, history_factor=1):
     original = module._is_unseen
     group = module._group
+    load_seen = module._load_seen
     decisions = []
     seconds = 0.0
     group_seconds = 0.0
+
+    def history(at):
+        urls, titles = load_seen(at)
+        if history_factor > 1:
+            extra = [f"{title} {i}" for i in range(history_factor - 1) for title in titles]
+            titles = extra + titles
+        return urls, titles
 
     def timed(item, urls, titles):
         nonlocal seconds
@@ -48,6 +57,7 @@ def replay(module, now):
             common.save_json(Path(tmp) / path.name, obj)
 
         with (patch.object(module, "_is_unseen", timed),
+              patch.object(module, "_load_seen", history),
               patch.object(module, "_group", timed_group),
               patch.object(module, "now_utc", lambda: now),
               patch.object(news_search, "now_utc", lambda: now),
@@ -66,20 +76,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--history-factor", type=int, default=1)
     args = parser.parse_args()
-    if args.rounds < 1:
-        parser.error("--rounds must be positive")
+    if args.rounds < 1 or args.history_factor < 1:
+        parser.error("--rounds and --history-factor must be positive")
     spec = spec_from_file_location("before", args.baseline)
     before = module_from_spec(spec)
     spec.loader.exec_module(before)
     now = common.parse_iso(common.load_json(common.DATA_DIR / "pending.json", {})["generatedUtc"])
-    print("snapshot:", now, "recent titles:", len(dedupe._load_seen(now)[1]))
+    print("snapshot:", now, "recent titles:", len(dedupe._load_seen(now)[1]) * args.history_factor)
     versions = [before, dedupe]
     results = {module: [] for module in versions}
     reference = None
     for _ in range(args.rounds):
         for module in versions:
-            timings, output = replay(module, now)
+            timings, output = replay(module, now, args.history_factor)
             if reference is None:
                 reference = output
                 print(output[1], "novelty checks:", len(output[0]))

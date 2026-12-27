@@ -11,6 +11,7 @@ data/seen.json is READ-ONLY here — write.py owns it (see CONTRACTS.md).
 from __future__ import annotations
 
 import re
+from collections import Counter
 from news_retry import RetryLedger
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -329,14 +330,41 @@ def _is_fresh(item: dict, now: datetime, stats: dict) -> bool:
     return True
 
 
-def _matches_seen(title: str, seen_titles: list[str]) -> bool:
-    prepared = _Title(title)
-    return any(prepared.score(other, SEEN_TITLE_SIM) >= SEEN_TITLE_SIM
-               for other in seen_titles)
+def _ascii_counts(text: str) -> int:
+    """Encode each ASCII character's frequency as up to 16 consecutive ones.
+
+    XOR then counts unmatched occurrences. Ignoring non-ASCII characters
+    and capping each count can only lower that bound, keeping the mask
+    within 128 * 16 bits even for pathological feed entries.
+    """
+    width = 16
+    mask = 0
+    for char, count in Counter(text).items():
+        if char.isascii():
+            mask |= ((1 << min(count, width)) - 1) << (width * ord(char))
+    return mask
+
+
+class _SeenTitles:
+    """Keep the historical counts in input order for one run only."""
+
+    def __init__(self, titles: list[str]):
+        self.entries = [(title, _ascii_counts(title)) for title in titles]
+
+    def matches(self, title: str) -> bool:
+        prepared = _Title(title)
+        counts = _ascii_counts(title)
+        for other, other_counts in self.entries:
+            unmatched = (counts ^ other_counts).bit_count()
+            if unmatched > (1 - SEEN_TITLE_SIM) * (len(title) + len(other)):
+                continue
+            if prepared.score(other, SEEN_TITLE_SIM) >= SEEN_TITLE_SIM:
+                return True
+        return False
 
 
 def _is_unseen(
-    item: dict, seen_urls: set[str], seen_titles: list[str],
+    item: dict, seen_urls: set[str], seen_titles: list[str] | _SeenTitles,
 ) -> tuple[bool, bool]:
     """Return (is_new_evidence, title_matches_seen).
 
@@ -349,7 +377,9 @@ def _is_unseen(
     normalized = norm_title(str(item.get("title") or ""))
     if not normalized:
         return bool(url), False
-    matched = _matches_seen(normalized, seen_titles)
+    if not isinstance(seen_titles, _SeenTitles):
+        seen_titles = _SeenTitles(seen_titles)
+    matched = seen_titles.matches(normalized)
     return bool(url) or not matched, matched
 
 
@@ -462,7 +492,8 @@ def _best_first(members: list[dict]) -> list[dict]:
 def main() -> None:
     now = now_utc()
     raw_items = _load_raw_items()
-    seen_urls, seen_titles = _load_seen(now)
+    seen_urls, titles = _load_seen(now)
+    seen_titles = _SeenTitles(titles)
     stats = {key: 0 for key in (
         "skipped_untitled", "skipped_seen_url", "skipped_too_old",
         "skipped_future_date", "skipped_seen_title")}
