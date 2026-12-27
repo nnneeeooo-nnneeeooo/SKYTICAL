@@ -139,19 +139,6 @@
         }
       ]
     },
-    "273412951364acc260d03068": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/aeromexico-to-revamp-b787-fleet-with-new-premier-one-suites-premium-economy"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-27T22:47Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-28T00:47Z",
-      "title": "Aeroméxico to revamp B787 fleet with new Premier One suites, Premium Economy"
-    },
     "efb0ecd5d7f27d46d2c13c05": {
       "sourceUrls": [
         "https://simpleflying.com/real-reason-boeing-never-believed-gear-doors-best-selling-jet"
@@ -26486,12 +26473,12 @@
         "https://simpleflying.com/how-many-vip-configured-boeing-747-8s-still-flying-worldwide"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-27T15:46Z",
+      "updatedUtc": "2026-12-27T23:19Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-27T21:46Z",
+      "nextRetryUtc": "2026-12-28T05:19Z",
       "title": "How Many VIP-Configured Boeing 747-8s Are Still Flying Worldwide?",
       "evidenceDigest": "2d3f46c94fb70b17de05b0dd5529e153b02c504cf9e3727795146fdf3023cefd",
       "recheckDraftUtc": "2026-12-28T08:46Z",
@@ -26696,29 +26683,6 @@
         }
       ]
     },
-    "6299c8b815e947480068db6d": {
-      "sourceUrls": [
-        "https://www.embraer.com/media-center/en?mediatype=NEWS&detail=31093"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-27T17:46Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-27T19:46Z",
-      "title": "Embraer Reports Second Quarter 2007 Results",
-      "items": [
-        {
-          "url": "https://www.embraer.com/media-center/en/?mediatype=NEWS&detail=31093",
-          "title": "Embraer Reports Second Quarter 2007 Results",
-          "summary": "",
-          "publishedUtc": "2026-12-27T13:19Z",
-          "source": "Embraer 官方新聞室",
-          "sourceKey": "embraer"
-        }
-      ]
-    },
     "596046ba2eea4d49982cef39": {
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/boeing-aircraft-ending-production-2027"
@@ -26804,8 +26768,8 @@
         "https://www.sanyonews.jp/article/1997469?kw=83"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -26814,8 +26778,22 @@
           "updatedUtc": "2026-12-27T07:46Z"
         }
       ],
-      "updatedUtc": "2026-12-27T18:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-27T23:19Z",
+      "nextRetryUtc": "2026-12-28T05:19Z",
+      "failureClass": "source_insufficient",
+      "title": "副操縦士が機長刺したか イスラエル行き旅客機の緊急着陸",
+      "evidenceDigest": "5693e6a0a5223d289425993b4a789c8d9ae1b204fcc908bfd659bccf17c59c9d",
+      "recheckDraftUtc": "2026-12-28T23:19Z",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1997469?kw=83",
+          "title": "副操縦士が機長刺したか イスラエル行き旅客機の緊急着陸",
+          "summary": "",
+          "publishedUtc": "2026-12-27T05:28Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "ae01ebf2f05425bdb71aad3b": {
       "sourceUrls": [
@@ -27034,6 +27012,31 @@
           "publishedUtc": "2026-12-27T22:30Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "9b07659b8feeb98a647a2eb8": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1962801?kw=G"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-27T23:19Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T05:19Z",
+      "title": "九州新幹線が運転見合わせ 熊本空港は滑走路一時閉鎖",
+      "evidenceDigest": "3920c5085ec477c8f8e669c6755433cd9e02a72eeb0702eba7c3277c5acb41e7",
+      "recheckDraftUtc": "2026-12-28T23:19Z",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1962801?kw=G",
+          "title": "九州新幹線が運転見合わせ 熊本空港は滑走路一時閉鎖",
+          "summary": "",
+          "publishedUtc": "2026-12-27T20:28Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
         }
       ]
     }
