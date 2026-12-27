@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T00:57Z",
-      "checkedUtc": "2026-12-26T18:57Z",
+      "untilUtc": "2026-12-27T07:46Z",
+      "checkedUtc": "2026-12-27T01:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (free-tier quota exhausted?)",
       "probeVersion": 3,
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T20:13Z",
-      "checkedUtc": "2026-12-26T19:23Z",
+      "untilUtc": "2026-12-27T02:36Z",
+      "checkedUtc": "2026-12-27T01:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -120,8 +120,8 @@
     },
     "gemini:gemma-4-31b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T20:13Z",
-      "checkedUtc": "2026-12-26T19:23Z",
+      "checkedUtc": "2026-12-27T01:46Z",
+      "untilUtc": "2026-12-27T02:36Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-27T00:46Z",
       "untilUtc": "2026-12-27T01:36Z",
+      "checkedUtc": "2026-12-27T00:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2026-12-27T01:46Z",
-      "checkedUtc": "2026-12-26T01:46Z",
+      "untilUtc": "2026-12-28T01:46Z",
+      "checkedUtc": "2026-12-27T01:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -210,10 +210,10 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2026-12-27T00:57Z",
-      "checkedUtc": "2026-12-26T18:57Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2026-12-27T07:46Z",
+      "checkedUtc": "2026-12-27T01:46Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },

@@ -1,0 +1,139 @@
+{
+  "articles": [
+    {
+      "id": "a-20261227-0146-united-airlines-passengers-stuck-8-hours",
+      "publishedUtc": "2026-12-27T01:46Z",
+      "cat": "ops",
+      "primarySource": "Simple Flying",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/United_Airlines_Boeing_777-200ER_%28N795UA%29_at_Frankfurt_Airport.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_777-200ER_(N795UA)_at_Frankfurt_Airport.jpg",
+        "provider": "Wikimedia Commons",
+        "credit": "tjdarmstadt",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "kind": "file_photo",
+        "photoYear": 2017,
+        "description": "United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport",
+        "matched": "archive:commons",
+        "subject": "資料照：United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport",
+        "subjectEn": "File photo: United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport"
+      },
+      "sourceImageCandidates": [
+        {
+          "url": "https://static0.simpleflyingimages.com/wordpress/wp-content/uploads/2026/12/ua-773-gemini-1.jpg",
+          "sources": [
+            {
+              "url": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/",
+              "name": "Simple Flying"
+            }
+          ]
+        }
+      ],
+      "zh": {
+        "title": "聯合航空乘客滯留八小時 波音777因額外燃油過重無法滑行",
+        "summary": "聯合航空乘客滯留八小時；香港回程航段原訂晚間出發，延至翌晨。",
+        "body": [
+          "Simple Flying報導稱，聯合航空乘客滯留八小時。報導指出，額外燃油使一架波音777過重，因而無法在地面滑行。",
+          "Simple Flying另稱，回程航段也受影響：原訂晚間較晚時段自香港出發的班次，延至翌日早晨。這項安排的時間僅以晚間與翌晨兩個寬泛時段表述，沒有確切鐘點，因此無法確定原訂與更新後出發時間之間的實際延誤總時數。"
+        ]
+      },
+      "en": {
+        "title": "United Airlines Passengers Stuck 8 Hours After Extra Fuel Made Boeing 777 Too Heavy to Taxi",
+        "summary": "United Airlines passengers were stuck 8 hours; the return leg's Hong Kong departure moved to the next morning.",
+        "body": [
+          "Simple Flying reported that United Airlines passengers were stuck for eight hours. It said extra fuel made a Boeing 777 too heavy to taxi.",
+          "Simple Flying also reported that the return leg was affected: its scheduled Hong Kong departure was pushed from late evening to the next morning. The timing is given only in broad periods, with no exact clock time or total delay in hours stated for that scheduled departure."
+        ]
+      },
+      "sources": [
+        {
+          "name": "Simple Flying — United Airlines Passengers Stuck For 8 Hours After Extra Fu…",
+          "url": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/"
+        }
+      ],
+      "articleFormat": "brief",
+      "sourcePublishedUtc": "2026-12-26T18:53Z",
+      "writer": "openai:gpt-6-luna",
+      "facts": [
+        {
+          "factId": "F1",
+          "claim": "United Airlines passengers were stuck for 8 hours.",
+          "sourceQuote": "United Airlines Passengers Stuck For 8 Hours",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F2",
+          "claim": "Extra fuel made a Boeing 777 too heavy to taxi.",
+          "sourceQuote": "Extra Fuel Made Boeing 777 Too Heavy To Taxi",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        },
+        {
+          "factId": "F3",
+          "claim": "The return leg was also affected, with its scheduled Hong Kong departure pushed from late evening to the next morning.",
+          "sourceQuote": "The return leg was also affected, with its scheduled Hong Kong departure pushed from late evening to the next morning.",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/",
+          "evidenceScope": "source",
+          "archiveEventId": null,
+          "archiveContext": false
+        }
+      ],
+      "riskFlags": [],
+      "eventStatus": "confirmed",
+      "entities": {
+        "airlines": [
+          "United Airlines"
+        ],
+        "aircraft_models": [
+          "Boeing 777"
+        ],
+        "locations": [
+          "Hong Kong"
+        ]
+      },
+      "entityEvidence": [
+        {
+          "entityType": "airlines",
+          "value": "United Airlines",
+          "sourceQuote": "United Airlines Passengers Stuck For 8 Hours",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/"
+        },
+        {
+          "entityType": "aircraft_models",
+          "value": "Boeing 777",
+          "sourceQuote": "Boeing 777 Too Heavy To Taxi",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/"
+        },
+        {
+          "entityType": "locations",
+          "value": "Hong Kong",
+          "sourceQuote": "scheduled Hong Kong departure",
+          "sourceUrl": "https://simpleflying.com/united-airlines-passengers-stuck-8-hours-extra-fuel-boeing-777-too-heavy-taxi/"
+        }
+      ],
+      "evidenceVersion": 2,
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/United_Airlines_Boeing_777-200ER_%28N795UA%29_at_Frankfurt_Airport.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_777-200ER_(N795UA)_at_Frankfurt_Airport.jpg",
+          "provider": "Wikimedia Commons",
+          "credit": "tjdarmstadt",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "kind": "file_photo",
+          "photoYear": 2017,
+          "description": "United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport",
+          "matched": "archive:commons",
+          "subject": "資料照：United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport",
+          "subjectEn": "File photo: United Airlines Boeing 777-200ER (N795UA) at Frankfurt Airport"
+        }
+      ]
+    }
+  ]
+}
