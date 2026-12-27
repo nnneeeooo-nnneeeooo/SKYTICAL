@@ -21,23 +21,34 @@ def is_industry(article):
     return article.get("articleFormat") == "roundup" and article.get("roundupKind") == "industry"
 
 
-@lru_cache(maxsize=4)
-def _originals(directory):
+def index_originals(batches):
     result = {}
-    for path in Path(directory).glob("*.json"):
-        payload = load_json(path, {})
+    for payload in batches:
         if isinstance(payload, dict) and isinstance(payload.get("articles"), list):
-            result.update({a.get("id"): a for a in payload["articles"] if isinstance(a, dict)})
+            for article in payload["articles"]:
+                if isinstance(article, dict) and not isinstance(article.get("id"), (dict, list)):
+                    result[article.get("id")] = article
     return result
 
 
-def context(article, item, index):
+@lru_cache(maxsize=4)
+def _originals(directory):
+    return index_originals(load_json(path, {}) for path in Path(directory).glob("*.json"))
+
+
+def _original(item, originals):
+    if originals is None:
+        originals = _originals(str(ARTICLES_DIR))
+    return originals.get(item.get("articleId")) or {}
+
+
+def context(article, item, index, *, originals=None):
     """Read frozen evidence, or reconstruct legacy editions from their own copy."""
     saved = item.get("imageContext")
     if isinstance(saved, dict):
         result = deepcopy(saved)
     else:
-        original = _originals(str(ARTICLES_DIR)).get(item.get("articleId")) or {}
+        original = _original(item, originals)
         urls = {norm_url(u) for u in item.get("sourceUrls", [])}
         original_urls = {norm_url(s.get("url", "")) for s in original.get("sources", [])
                          if isinstance(s, dict)}
@@ -59,7 +70,7 @@ def context(article, item, index):
     return result
 
 
-def item_images(article):
+def item_images(article, *, originals=None):
     """Return slots without mutating stored data, including legacy images."""
     from image_selection import image_key, rejection_reason
     rows = article.get("roundupItems") or []
@@ -67,15 +78,15 @@ def item_images(article):
     slots = []
     legacy = article.get("image")
     for index, item in enumerate(rows):
-        ctx = context(article, item, index)
+        ctx = context(article, item, index, originals=originals)
         image = item.get("image")
         if not image and not ctx["editorialImageLocked"]:
-            original = _originals(str(ARTICLES_DIR)).get(item.get("articleId")) or {}
+            original = _original(item, originals)
             candidate = original.get("image")
             bound = {norm_url(u) for u in item.get("sourceUrls", [])}
-            originals = {norm_url(s.get("url", "")) for s in original.get("sources", [])
-                         if isinstance(s, dict)}
-            if candidate and bound & originals and not rejection_reason(ctx, candidate):
+            original_urls = {norm_url(s.get("url", "")) for s in original.get("sources", [])
+                             if isinstance(s, dict)}
+            if candidate and bound & original_urls and not rejection_reason(ctx, candidate):
                 image = deepcopy(candidate)
         slots.append({"context": ctx, "image": image, "item": item})
     number = legacy.get("roundupItemNumber") if isinstance(legacy, dict) else None
