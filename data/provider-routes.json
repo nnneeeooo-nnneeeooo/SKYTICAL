@@ -228,17 +228,17 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-26T14:46Z",
-      "checkedUtc": "2026-12-26T08:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "checkedUtc": "2026-12-27T00:09Z",
+      "untilUtc": "2026-12-27T00:59Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-20b": {
       "status": "waiting",
-      "checkedUtc": "2026-12-26T23:46Z",
       "untilUtc": "2026-12-27T05:46Z",
+      "checkedUtc": "2026-12-26T23:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-26T22:46Z",
-      "checkedUtc": "2026-12-25T22:46Z",
+      "untilUtc": "2026-12-28T00:09Z",
+      "checkedUtc": "2026-12-27T00:09Z",
       "failureClass": "model_unavailable",
       "diagnostic": "HTTP 404",
       "probeVersion": 4,
