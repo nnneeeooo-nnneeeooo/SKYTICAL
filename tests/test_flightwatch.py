@@ -159,6 +159,33 @@ def test_cross_check():
     print("test_cross_check: done")
 
 
+def test_arrival_counts():
+    from unittest.mock import patch
+
+    now = NOW.replace(microsecond=0)
+    ac = {"aircraft_type": "A359", "registration": "N501DN"}
+    def arrival(days, **changes):
+        row = dict(ac, airport_icao="RCKH", operator_icao="DAL",
+                   confirmedUtc=flightwatch.iso(now - timedelta(days=days)))
+        return dict(row, **changes)
+
+    rows = [arrival(d) for d in (-1, 30, 31, 180, 181, 365, 366)]
+    rows += [arrival(1, airport_icao="RCTP"), arrival(1, registration=""),
+             arrival(1, operator_icao=""), {}, {"confirmedUtc": "bad"}]
+    history = {"arrivals": rows}
+    with patch.object(flightwatch, "parse_ts", wraps=flightwatch.parse_ts) as parse:
+        assert flightwatch._arrival_counts(ac, "DAL", "RCKH", history, now) == (5, 7, 3)
+        assert parse.call_count == len(rows) - 1
+    rows.append(arrival(0))
+    assert flightwatch._arrival_counts(ac, "DAL", "RCKH", history, now) == (6, 8, 4)
+    assert flightwatch._arrival_counts({}, None, "RCKH", history, now) == (7, 9, 5)
+    assert flightwatch._arrival_counts({"registration": ""}, "", "RCKH", history, now) == (1, 1, 1)
+    assert flightwatch._queue_count(3, 180, now) == 3
+    assert flightwatch._queue_count(3, -1, now) == 2
+    assert flightwatch._queue_count(3, 0, now) == 3
+    assert flightwatch._queue_count(3, 0, now.replace(microsecond=1)) == 2
+
+
 def test_rarity_and_bootstrap():
     old_history = {"firstRunUtc": flightwatch.iso(NOW - timedelta(days=90)),
                    "arrivals": []}
@@ -590,6 +617,7 @@ def main():
         test_parse_and_sanitize,
         test_arrival_state_machine,
         test_cross_check,
+        test_arrival_counts,
         test_rarity_and_bootstrap,
         test_event_identity_and_config,
         test_source_assembly_privacy,
