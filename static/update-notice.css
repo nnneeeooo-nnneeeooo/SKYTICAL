@@ -23,6 +23,15 @@ html:has(#site-update-notice[open]){overflow:hidden}
 #site-update-notice .neo-signature>span:nth-child(1){color:#c31122}
 #site-update-notice .neo-signature>span:nth-child(2){color:#eb6328}
 #site-update-notice .neo-signature>span:nth-child(3){color:#f8c139}
+#site-update-notice .station-brand{display:inline-block;font:800 1em/1.2 Archivo,system-ui,sans-serif;letter-spacing:-.035em;color:var(--note-heading)}
+#site-update-notice .station-signoff{display:inline-block;position:relative;margin:8px 0 4px 2px;font:700 italic 1.65em/1.35 "Segoe Script","Bradley Hand","Apple Chancery",cursive;letter-spacing:-.08em;color:var(--note-heading);transform:rotate(-6deg)}
+#site-update-notice .station-signoff::after{content:"";position:absolute;left:-3%;bottom:0;width:123%;height:4px;border-top:2px solid #eb6328;border-radius:50%;transform:rotate(-5deg)}
+@supports (background-clip:text){
+  #site-update-notice .station-brand{background-image:linear-gradient(100deg,#c31122 8%,#e34b20 53%,#c67b05 94%);background-clip:text;color:transparent}
+  :is([data-theme=dark],[data-theme="8bit"]) #site-update-notice .station-brand{background-image:linear-gradient(100deg,#ff8279,#ff9950,#ffcf5b)}
+}
+@media(forced-colors:active){#site-update-notice .station-brand{color:CanvasText}}
+#site-update-notice .station-note.station-photo-fit .station-portrait img{object-position:50% 45%}
 #site-update-notice .station-portrait{float:right;width:104px;margin:1.7px 0 6.8px 17px}
 #site-update-notice .station-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
 #site-update-notice .station-portrait figcaption{font-size:11px;line-height:1.5;text-align:center;color:var(--detail);margin-top:5.1px}
