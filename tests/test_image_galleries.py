@@ -111,6 +111,32 @@ def test_manual_upload_provider_keeps_existing_public_label():
     assert build.prep_article(a)["image"]["provider"] == "SKYTICAL"
 
 
+def test_combined_stages_read_once_and_pass_on_repaired_covers(monkeypatch, tmp_path):
+    a = dict(story(), image=stock(1, "A350-900"))
+    locked = dict(story(), id="locked", image=photo(8), editorialImageLocked=True)
+    original = deepcopy(locked)
+    batch = {"articles": [a, locked]}
+    path = tmp_path / "batch.json"
+    reader = Mock(return_value=[(path, batch, batch["articles"])])
+    monkeypatch.setattr(images, "_recent_batches", reader)
+    monkeypatch.setattr(images, "CACHE_PATH", tmp_path / "cover.json")
+    monkeypatch.setattr(galleries, "CACHE_PATH", tmp_path / "gallery.json")
+    monkeypatch.setattr(images, "source_cache_key", lambda article: None)
+    monkeypatch.setattr(images, "approved_stock_bank", lambda directory: [])
+    monkeypatch.setattr(images, "resolve_image", lambda article, **kwargs: stock(2))
+
+    def collect(article, usage):
+        assert article["image"]["url"] == stock(2)["url"]
+        return [stock(2), stock(3)]
+
+    monkeypatch.setattr(galleries, "collect", collect)
+    assert images.run_with_galleries() == 0
+    reader.assert_called_once_with()
+    saved, untouched = json.loads(path.read_text(encoding="utf8"))["articles"]
+    assert saved["images"] == [stock(2), stock(3)] and saved["image"] == stock(2)
+    assert untouched == original
+
+
 def test_locked_gallery_is_not_overwritten_by_automatic_job(monkeypatch, tmp_path):
     a = dict(story(), images=[photo(1), photo(2)], image=photo(1), editorialImageLocked=True)
     batch = {"articles": [a]}

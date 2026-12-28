@@ -3530,9 +3530,6 @@ def main() -> None:
         except Exception as exc:
             print(f"write: PLA series enrichment skipped "
                   f"({type(exc).__name__}: {exc})")
-        # Verified historical context is local and deterministic: load the
-        # archive once, then retrieve at most three events per current group.
-        prepared_archive = archive_context.prepare_archive(archive_context.load_archive_articles())
         safe_groups = []
         run_traces = {}
         for group in groups:
@@ -3549,21 +3546,6 @@ def main() -> None:
                 rejected_groups.append(group)
                 rejected_ids.add(group_id)
                 continue
-            archive_started = time.perf_counter()
-            retrieval = archive_context.retrieve_archive_context(
-                group, prepared=prepared_archive)
-            run_trace.add_duration("archiveRetrieval", archive_started)
-            group["archiveContext"] = {
-                "archive_context_version":
-                    retrieval["archive_context_version"],
-                "retrieval_status": retrieval["retrieval_status"],
-                "selected_events": retrieval["selected_events"],
-            }
-            group["_archiveDebug"] = retrieval["excluded_candidates"]
-            if retrieval["selected_events"]:
-                print(f"write: group {group.get('id')} archive context "
-                      f"selected {len(retrieval['selected_events'])} "
-                      "event(s)")
             safe_groups.append(group)
             run_traces[id(group)] = run_trace
         groups = safe_groups
@@ -3682,6 +3664,31 @@ def main() -> None:
                 continue
             ready.append(group)
         groups = ready
+        # Only model drafts consume archive context. Avoid qualifying the
+        # entire archive for duplicate, rule-only and evidence-starved runs.
+        prepared_archive = None
+        for group in groups:
+            if not eligible_providers(group, providers):
+                continue
+            if prepared_archive is None:
+                prepared_archive = archive_context.prepare_archive(
+                    archive_context.load_archive_articles())
+            run_trace = run_traces[id(group)]
+            archive_started = time.perf_counter()
+            retrieval = archive_context.retrieve_archive_context(
+                group, prepared=prepared_archive)
+            run_trace.add_duration("archiveRetrieval", archive_started)
+            group["archiveContext"] = {
+                "archive_context_version":
+                    retrieval["archive_context_version"],
+                "retrieval_status": retrieval["retrieval_status"],
+                "selected_events": retrieval["selected_events"],
+            }
+            group["_archiveDebug"] = retrieval["excluded_candidates"]
+            if retrieval["selected_events"]:
+                print(f"write: group {group.get('id')} archive context "
+                      f"selected {len(retrieval['selected_events'])} "
+                      "event(s)")
         if groups and any(getattr(p, "requires_verification", False) and is_free_provider(p)
                           for p in providers):
             providers = free_provider_probe.prepare_routes(
@@ -3730,9 +3737,12 @@ def main() -> None:
             if luna_editorial.important(group) and source_recovery.needs_evidence(
                     group, retry_ledger.state(group)[1]):
                 recover_sources(group)
-            if not has_material(group):
+            # Priority stories still get fresh source discovery. Recheck the
+            # digest afterwards without sliding the original 24h deadline.
+            unchanged = retry_ledger.unchanged_evidence(group)
+            if unchanged or not has_material(group):
                 major_deferred += int(is_major_event_story(group))
-                retry_ledger.insufficient(group)
+                retry_ledger.insufficient(group, deferred=unchanged)
                 run_trace.finish("retry_pending", "source_insufficient")
                 continue
             drafted += 1

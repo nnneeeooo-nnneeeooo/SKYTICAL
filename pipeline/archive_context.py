@@ -281,10 +281,12 @@ def _status_terms(text: str) -> set[str]:
     def has_any(terms) -> bool:
         for term in terms:
             needle = term.casefold()
+            if needle not in low:
+                continue
             if needle.isascii() and re.fullmatch(r"[a-z ]+", needle):
                 if re.search(rf"(?<![a-z]){re.escape(needle)}(?![a-z])", low):
                     return True
-            elif needle in low:
+            else:
                 return True
         return False
 

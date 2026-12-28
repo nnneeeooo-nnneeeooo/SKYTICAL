@@ -81,6 +81,34 @@ def test_draft_503_retires_only_the_failed_cached_route(tmp_path, monkeypatch):
     assert providers.classify_failure(providers.ProviderBudgetError("local limit")) == "budget_denied"
 
 
+def test_optional_checks_wait_only_with_two_recent_independent_hosts(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+    a = providers.GeminiProvider("gemini-3.6-flash")
+    b = providers.GroqProvider("openai/gpt-oss-120b")
+    other = providers.GeminiProvider("gemma-4-31b-it")
+    for index, (age, recovery, force, wait) in enumerate([
+            (0, False, False, True), (6, False, False, False),
+            (0, True, False, False), (0, False, True, False)]):
+        monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / f"{index}.json")
+        probe.record(a.label, passed=True, now=now, schema_mode="prompt")
+        probe.record(b.label, passed=True, now=now)
+        before = probe.load_routes()
+        calls = []
+
+        def validate(provider, *args, **kwargs):
+            calls.append(provider.label)
+            return {"status": "publish_brief"}, [{"factId": "F1"}]
+
+        with patch.object(probe, "catalog", return_value={a.model, b.model, other.model}) as catalog:
+            result = probe.prepare_routes([a, other, b], now + timedelta(hours=age),
+                                          validate, time_budget=480, recovering=recovery, force=force)
+        if wait:
+            assert result == [a, b] and a.json_schema_mode == "prompt"
+            assert not calls and not catalog.called and probe.load_routes() == before
+        else:
+            assert other.label in calls and other in result
+
+
 def test_stall_probes_independent_route_before_cached_host_siblings(tmp_path, monkeypatch):
     now = datetime.now(timezone.utc)
     monkeypatch.setattr(probe, "HEALTH_PATH", tmp_path / "routes.json")

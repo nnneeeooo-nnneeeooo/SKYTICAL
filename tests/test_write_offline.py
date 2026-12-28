@@ -1312,8 +1312,10 @@ def test_source_insufficient_rejection_and_model_credit():
         write.main()
         paid_search.assert_not_called()
         check(provider.calls == 1, "first ordinary source receives a drafting attempt")
-        with patch.object(write, "now_utc", return_value=NOW + timedelta(hours=7)):
+        with patch.object(write, "now_utc", return_value=NOW + timedelta(hours=7)), \
+                patch.object(write.archive_context, "load_archive_articles") as archive:
             write.main()
+        archive.assert_not_called()
         check(provider.calls == 1, "unchanged insufficient evidence consumes no repeat draft")
         paid_search.assert_not_called()
     check(len(load(DATA / "pending.json")["groups"]) == 1, "source rejection stays pending")
@@ -1724,6 +1726,33 @@ def _luna_safety_fixture():
     return group, luna
 
 
+def test_priority_rechecks_sources_before_repeating_a_draft():
+    group, _ = _luna_safety_fixture()
+    provider = FakeProvider("gemini", [
+        {"status": "reject", "decisionReason": "insufficient verified source facts"},
+        DRAFT_SAFETY,
+    ])
+    with patch.object(write, "build_providers", return_value=[provider]), \
+            patch.object(write, "recover_sources") as recover:
+        write.main()
+        row = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+        with patch.object(write, "now_utc", return_value=NOW + timedelta(hours=7)):
+            write.main()
+        assert provider.calls == 1 and recover.called
+        retry = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+        assert row["recheckDraftUtc"] == retry["recheckDraftUtc"]
+        assert load(DATA / "pending.json")["groups"][0]["id"] == group["id"]
+
+        def refreshed(story):
+            story["items"][0]["fulltext"] = story["items"][0]["summary"]
+            return True
+
+        recover.side_effect = refreshed
+        with patch.object(write, "now_utc", return_value=NOW + timedelta(hours=14)):
+            write.main()
+        assert provider.calls == 2 and len(all_articles()) == 1
+
+
 def test_luna_important_early_audit():
     group, luna = _luna_safety_fixture()
     first = FakeProvider("gemini", [providers.ProviderError("HTTP 503")])
@@ -1899,6 +1928,7 @@ def main():
              test_major_title_only_is_retained_for_material_retry,
              test_all_providers_auth_dead,
              test_no_api_key_end_to_end,
+             test_priority_rechecks_sources_before_repeating_a_draft,
              test_luna_important_early_audit,
              test_important_free_first_story_tries_all_free_routes_before_luna,
              test_stalled_free_writer_recovery,

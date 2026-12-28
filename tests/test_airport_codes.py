@@ -411,6 +411,9 @@ def main() -> int:
         assert "Suvarnabhumi Airport (KHH)" not in str(article["en"])
         assert airport_codes.enforce_article(article) == (False, [])
 
+    assert "Singapore Changi Airport" in airport_codes._visible_airport_names(
+        {"en": {"title": "SİNGAPORE CHANGı AIRPORT"}})
+
     # Each alias keeps its own spans, even where reviewed names overlap.
     from unittest.mock import patch
     aliases = {"大港": "AAA", "港北": "BBB", "Bay.": "CCC"}
