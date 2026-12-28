@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-28T12:46Z",
-      "checkedUtc": "2026-12-28T06:46Z",
+      "untilUtc": "2026-12-28T19:07Z",
+      "checkedUtc": "2026-12-28T13:07Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "untilUtc": "2026-12-29T06:46Z",
-      "checkedUtc": "2026-12-28T06:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-28T13:10Z",
+      "untilUtc": "2026-12-28T14:00Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-28T12:40Z",
       "untilUtc": "2026-12-28T13:30Z",
+      "checkedUtc": "2026-12-28T12:40Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-28T05:47Z",
-      "checkedUtc": "2026-12-28T05:46Z",
+      "untilUtc": "2026-12-28T13:08Z",
+      "checkedUtc": "2026-12-28T13:07Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-28T05:47Z",
-      "checkedUtc": "2026-12-28T05:46Z",
+      "untilUtc": "2026-12-28T13:08Z",
+      "checkedUtc": "2026-12-28T13:07Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-28T06:36Z",
-      "checkedUtc": "2026-12-28T05:46Z",
+      "untilUtc": "2026-12-28T13:57Z",
+      "checkedUtc": "2026-12-28T13:07Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,

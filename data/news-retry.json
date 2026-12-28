@@ -26796,12 +26796,12 @@
         "https://simpleflying.com/kc-135-stratotanker-refueled-air-force-jets-69-years"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T06:46Z",
+      "updatedUtc": "2026-12-28T13:07Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T12:46Z",
+      "nextRetryUtc": "2026-12-28T19:07Z",
       "title": "The KC-135 Stratotanker Has Refueled Air Force Jets For 69 Years",
       "evidenceDigest": "af854ded70406ff78131107ba9194b5ab956d85091bebef30ffa520dc959ce00",
       "recheckDraftUtc": "2026-12-29T06:46Z",
@@ -26838,40 +26838,6 @@
           "publishedUtc": "2026-12-28T05:47Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "1754f96866c92de255c70ef3": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/c3e5e342cc48870dfbd468ea57905eaffd4494cc",
-        "https://topics.smt.docomo.ne.jp/article/japanesejoins/world/japanesejoins-359615?page=3"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-28T08:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-28T14:46Z",
-      "title": "真相究明は停滞、空港は2年間運航停止…遺族「政府が被害者同士の対立に向かわせた」 ［務安チェジュ航空惨事から2年］",
-      "evidenceDigest": "f40f598cb0392804b6c4e6662e14e4a55e078b174281581538cc3cbd472e3a01",
-      "recheckDraftUtc": "2026-12-29T08:46Z",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/c3e5e342cc48870dfbd468ea57905eaffd4494cc",
-          "title": "真相究明は停滞、空港は2年間運航停止…遺族「政府が被害者同士の対立に向かわせた」 ［務安チェジュ航空惨事から2年］",
-          "summary": "",
-          "publishedUtc": "2026-12-28T04:42Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://topics.smt.docomo.ne.jp/article/japanesejoins/world/japanesejoins-359615?page=3",
-          "title": "真相究明は停滞、空港は2年間運航停止…遺族「政府が被害者同士の対立に向かわせた」 ［務安チェジュ航空惨事から2年］",
-          "summary": "",
-          "publishedUtc": "2026-12-28T04:41Z",
-          "source": "ｄメニューニュース",
-          "sourceKey": "japansafety"
         }
       ]
     },
@@ -27004,13 +26970,13 @@
       "sourceUrls": [
         "https://aerospaceglobalnews.com/news/military-aircraft-entering-service-2027"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-28T10:51Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-28T13:07Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T11:51Z",
+      "nextRetryUtc": "2026-12-28T15:07Z",
       "items": [
         {
           "url": "https://aerospaceglobalnews.com/news/military-aircraft-entering-service-2027",
@@ -27023,8 +26989,8 @@
       ],
       "title": "Four new military aircraft to watch in 2027 as the next generation takes shape News",
       "editorialHold": {
-        "groupId": "g-20261228-1051-3",
-        "reason": "unavailable",
+        "groupId": "g-20261228-1307-11",
+        "reason": "issues",
         "groupKind": "event",
         "revision": false
       }
@@ -27165,6 +27131,105 @@
       "status": "waiting",
       "nextRetryUtc": "2026-12-28T14:40Z",
       "title": "Inside US Airlines’ Long-Haul Expansion in 2026"
+    },
+    "1754f96866c92de255c70ef3": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/c3e5e342cc48870dfbd468ea57905eaffd4494cc",
+        "https://news.yahoo.co.jp/articles/c3e5e342cc48870dfbd468ea57905eaffd4494cc/images/000",
+        "https://topics.smt.docomo.ne.jp/article/japanesejoins/world/japanesejoins-359615?page=3"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-28T08:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-28T13:07Z",
+      "nextRetryUtc": null
+    },
+    "5abd0acfd57439510c858c7a": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/americas/skies-over-cuba-empty-after-us-strikes-airspace-bans-2026-12-28"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T13:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T19:07Z",
+      "title": "Skies over Cuba empty after US strikes, airspace bans",
+      "evidenceDigest": "0e8cb6b139ff1b8fa6f99a221d8c9814a99d6c4d2d30c5ac39f06284d35f9646",
+      "recheckDraftUtc": "2026-12-29T13:07Z",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/americas/skies-over-cuba-empty-after-us-strikes-airspace-bans-2026-12-28/",
+          "title": "Skies over Cuba empty after US strikes, airspace bans",
+          "summary": "",
+          "publishedUtc": "2026-12-28T12:09Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "8a4f9785a427f2d330199ed5": {
+      "sourceUrls": [
+        "https://simpleflying.com/top-longest-range-usaf-fighter-jets-2026"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T13:07Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T19:07Z",
+      "title": "The Top 5 Fighter Jets With The Longest Combat Range In Active USAF Service In 2026",
+      "evidenceDigest": "d8e808ad8c027efd9cf3113f21c49b738514744ccd3d1dbf2ef38513b7368d65",
+      "recheckDraftUtc": "2026-12-29T13:07Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/top-longest-range-usaf-fighter-jets-2026/",
+          "title": "The Top 5 Fighter Jets With The Longest Combat Range In Active USAF Service In 2026",
+          "summary": "While combat ranges are very fuzzy, the F-15EX arguably has the longest in-service range with the incoming F-47 set to increase this significantly.",
+          "publishedUtc": "2026-12-28T13:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "93d3633f072ddcc3be428fd9": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/usaf-f35-fighter-jets-strike-cuba-havana-shipyard"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T13:07Z",
+      "failureClass": "transport",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T14:07Z",
+      "items": [
+        {
+          "url": "https://www.aerotime.aero/articles/usaf-f35-fighter-jets-strike-cuba-havana-shipyard",
+          "title": "US F-35 fighter jets strike naval shipyard in Cuba, FAA restricts flights",
+          "summary": "US F-35 fighter jets struck a naval shipyard in the Port of Havana during the early hours of… The post US F-35 fighter jets strike naval shipyard in Cuba, FAA restricts flights appeared first on AeroTime .",
+          "publishedUtc": "2026-12-28T11:23Z",
+          "source": "AeroTime",
+          "sourceKey": "aerotime"
+        }
+      ],
+      "title": "US F-35 fighter jets strike naval shipyard in Cuba, FAA restricts flights",
+      "editorialHold": {
+        "groupId": "g-20261228-1307-2",
+        "reason": "unavailable",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }
