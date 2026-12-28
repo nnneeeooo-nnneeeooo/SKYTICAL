@@ -47,29 +47,6 @@
         }
       ]
     },
-    "8514dc970b71d72a60fb52a5": {
-      "sourceUrls": [
-        "https://simpleflying.com/cargolux-approval-fly-boeing-747-freighters-airport-most-flyers-never-heard-of"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-28T22:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-29T00:46Z",
-      "title": "Why Cargolux Won Approval To Fly Boeing 747 Freighters To An Airport Most Flyers Have Never Heard Of",
-      "items": [
-        {
-          "url": "https://simpleflying.com/cargolux-approval-fly-boeing-747-freighters-airport-most-flyers-never-heard-of/",
-          "title": "Why Cargolux Won Approval To Fly Boeing 747 Freighters To An Airport Most Flyers Have Never Heard Of",
-          "summary": "Cargolux is betting that this airport is the best kept secret in Central Asia",
-          "publishedUtc": "2026-11-27T21:00Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ]
-    },
     "c89ea11da5af6c6210987680": {
       "sourceUrls": [
         "https://simpleflying.com/lawmakers-criticize-faa-deploying-new-untested-ai-tool-days-before-nationwide-grounding"
@@ -339,19 +316,6 @@
           "sourceKey": "simpleflying"
         }
       ]
-    },
-    "f4f20885ad04ca601cfe8ca2": {
-      "sourceUrls": [
-        "https://simpleflying.com/delta-air-lines-airbus-a319-aborts-landing-52-magnitude-earthquake-jolts-lax"
-      ],
-      "contentFailures": 2,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-11-28T22:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-29T04:46Z",
-      "title": "Delta Air Lines Airbus A319 Aborts Landing After 5.2 Magnitude Earthquake Jolts LAX"
     },
     "c5e1ecb84901e0198633dfb4": {
       "sourceUrls": [
@@ -27211,12 +27175,12 @@
         "https://simpleflying.com/american-airlines-diverts-cancun-cancels-cuba-flights-airspace-ban"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-28T21:46Z",
+      "updatedUtc": "2026-12-28T22:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": "2026-12-28T23:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/american-airlines-diverts-cancun-cancels-cuba-flights-airspace-ban/",
@@ -27229,7 +27193,7 @@
       ],
       "title": "American Airlines Diverts 3 Jets To Cancun & Cancels All 24 Cuba Flights After FAA Airspace Ban",
       "editorialHold": {
-        "groupId": "g-20261228-2146-10",
+        "groupId": "g-20261228-2246-11",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
@@ -27423,12 +27387,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 0,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2026-12-28T21:46Z",
+      "updatedUtc": "2026-12-28T22:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": "2026-12-28T23:46Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -27441,21 +27405,44 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261228-2146-11",
+        "groupId": "g-20261228-2246-12",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
       }
     },
+    "4923fe7001da9560477cdeef": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54c67f34&opt=0",
+        "https://avherald.com/h?article=54c68f50&opt=0",
+        "https://avherald.com/h?article=54c69ac2",
+        "https://avherald.com/h?article=54c69ac2&opt=0",
+        "https://avherald.com/h?article=54c6b897&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-28T21:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": null
+    },
     "e7177b5a697534b9a0d05f99": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
+        "https://www.sanyonews.jp/article/2024273?kw=%E7%A6%8F%E7%A5%88",
         "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC",
         "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
+      "serviceFailures": 0,
+      "status": "ready",
       "history": [
         {
           "status": "waiting",
@@ -27468,96 +27455,95 @@
           "contentFailures": 0,
           "serviceFailures": 2,
           "updatedUtc": "2026-12-27T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-28T21:46Z"
         }
       ],
-      "updatedUtc": "2026-12-28T21:46Z",
-      "nextRetryUtc": "2026-12-29T03:46Z",
-      "failureClass": "source_insufficient",
-      "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-      "evidenceDigest": "42a0b00282c08298c451cfa3963aadd6e81f7bfc26409cca7bfa7a8401ab796f",
-      "recheckDraftUtc": "2026-12-29T21:46Z",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF",
-          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-          "summary": "",
-          "publishedUtc": "2026-12-28T16:50Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC",
-          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-          "summary": "",
-          "publishedUtc": "2026-12-26T00:54Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
-          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-          "summary": "",
-          "publishedUtc": "2026-12-24T19:42Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
+      "updatedUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": null
     },
-    "4923fe7001da9560477cdeef": {
+    "1c54486af25d6208db30f4e9": {
       "sourceUrls": [
-        "https://avherald.com/h?article=54c67f34&opt=0",
-        "https://avherald.com/h?article=54c68f50&opt=0",
-        "https://avherald.com/h?article=54c69ac2",
-        "https://avherald.com/h?article=54c6b897&opt=0"
+        "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands"
       ],
       "contentFailures": 0,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-28T21:46Z",
+      "updatedUtc": "2026-12-28T22:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": "2026-12-28T23:46Z",
       "items": [
         {
-          "url": "https://avherald.com/h?article=54c68f50&opt=0",
-          "title": "Incident: Skywest CRJ2 at Denver on Dec 27th 2026, loss of nose gear steering",
-          "summary": "",
-          "publishedUtc": "2026-12-27T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        },
-        {
-          "url": "https://avherald.com/h?article=54c69ac2",
-          "title": "Incident: Dolomiti E195 at Kosice on Dec 27th 2026, bird strike on approach",
-          "summary": "",
-          "publishedUtc": "2026-12-27T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        },
-        {
-          "url": "https://avherald.com/h?article=54c67f34&opt=0",
-          "title": "Incident: Delta BCS3 near Wichita on Dec 27th 2026, near collision with businessjet",
-          "summary": "",
-          "publishedUtc": "2026-12-27T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        },
-        {
-          "url": "https://avherald.com/h?article=54c6b897&opt=0",
-          "title": "Incident: Skywest CRJ2 near Cincinnati on Dec 26th 2026, cracked windshield",
-          "summary": "",
-          "publishedUtc": "2026-12-26T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
+          "url": "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands/",
+          "title": "Nearly 50% Of Singapore Airlines A380 Fleet Hit By Christmas Chaos As Diversions & Cancellations Disrupt Thousands",
+          "summary": "Five of Singapore Airlines' 12 superjumbos experienced disruption over Christmas, with four simultaneously on the ground in Sydney.",
+          "publishedUtc": "2026-12-28T22:36Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ],
-      "title": "Incident: Skywest CRJ2 at Denver on Dec 27th 2026, loss of nose gear steering",
+      "title": "Nearly 50% Of Singapore Airlines A380 Fleet Hit By Christmas Chaos As Diversions & Cancellations Disrupt Thousands",
       "editorialHold": {
-        "groupId": "g-20261228-2146-2",
+        "groupId": "g-20261228-2246-1",
         "reason": "unavailable",
-        "groupKind": "safety_roundup",
+        "groupKind": "event",
         "revision": false
       }
+    },
+    "a265ace6a3b40779d43c3e0b": {
+      "sourceUrls": [
+        "https://simpleflying.com/northop-grumman-built-21-b-2-spirit-bombers-us-air-force-still-flies-19"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T22:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T04:46Z",
+      "title": "Northrop Grumman Built Just 21 B-2 Spirit Bombers & The US Air Force Still Flies 19",
+      "evidenceDigest": "1b4e6e93d71c777b835cb111b32f8185f9a7977dfb8a43f21aa0ab0e12632e40",
+      "recheckDraftUtc": "2026-12-29T22:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/northop-grumman-built-21-b-2-spirit-bombers-us-air-force-still-flies-19/",
+          "title": "Northrop Grumman Built Just 21 B-2 Spirit Bombers & The US Air Force Still Flies 19",
+          "summary": "How the USAF's iconic stealth bomber became its rarest and what comes next.",
+          "publishedUtc": "2026-12-28T22:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "fe6d465b26e3669c97a56438": {
+      "sourceUrls": [
+        "https://simpleflying.com/diverted-british-airways-strands-50-passengers-500-miles-low-oxygen"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T22:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T04:46Z",
+      "title": "Diverted British Airways Flight Strands 50 Passengers 500 Miles From Vancouver After Plane Ran Low On Oxygen",
+      "evidenceDigest": "34f8a0b9ce3b357d9bd540ee3694043565a76b707a3ad73ebcc4e6b487e754c6",
+      "recheckDraftUtc": "2026-12-29T22:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/diverted-british-airways-strands-50-passengers-500-miles-low-oxygen/",
+          "title": "Diverted British Airways Flight Strands 50 Passengers 500 Miles From Vancouver After Plane Ran Low On Oxygen",
+          "summary": "A medical diversion depleted the aircraft's portable oxygen supplies, preventing British Airways from carrying all booked passengers to London.",
+          "publishedUtc": "2026-12-28T21:56Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
