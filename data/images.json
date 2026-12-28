@@ -22429,6 +22429,18 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-28T16:07:40.385273+00:00"
+    },
+    "a-20261228-2323-secret-study-finds-us-air-force-unprepar": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-28T23:35:44.923117+00:00",
+      "next_retry_utc": "2026-12-29T05:35:44.923117+00:00"
     }
   },
   "sources": {
@@ -28160,6 +28172,12 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-28T22:07:40.385273+00:00"
+    },
+    "https://www.aerotime.aero/articles/us-air-force-iran-war-secret-rand-study": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-29T05:35:44.923117+00:00"
     }
   }
 }

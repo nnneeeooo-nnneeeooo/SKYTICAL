@@ -26269,12 +26269,12 @@
         "https://www.cna.com.tw/newsworld/article/20261228n006"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-28T16:46Z",
+      "updatedUtc": "2026-12-28T23:23Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T22:46Z",
+      "nextRetryUtc": "2026-12-29T05:23Z",
       "title": "長榮行動電源新規元旦上路 4大國籍航空限制一次看",
       "evidenceDigest": "630132a7158019c7a40ff792b46a7ae3890eb71a540983ca7550cd09618a4e77",
       "recheckDraftUtc": "2026-12-29T09:46Z",
@@ -27204,12 +27204,12 @@
         "https://simpleflying.com/jetblue-cancels-1-in-10-flights-noreaster-northeast-hubs"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T18:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-28T23:23Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T19:46Z",
+      "nextRetryUtc": "2026-12-29T05:23Z",
       "items": [
         {
           "url": "https://simpleflying.com/jetblue-cancels-1-in-10-flights-noreaster-northeast-hubs/",
@@ -27221,12 +27221,8 @@
         }
       ],
       "title": "JetBlue Cancels 1 In 10 Flights & Delays Over 200 More As Nor'easter Pummels Northeast Hubs",
-      "editorialHold": {
-        "groupId": "g-20261228-1846-2",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "d36411c3d5ffb73119f592dbe0eb9fefaa2223201120e2e3c259ab21ee13db36",
+      "recheckDraftUtc": "2026-12-29T23:23Z"
     },
     "c1620d6c1044b93311ca0c2f": {
       "sourceUrls": [
@@ -27411,28 +27407,6 @@
         "revision": false
       }
     },
-    "4923fe7001da9560477cdeef": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54c67f34&opt=0",
-        "https://avherald.com/h?article=54c68f50&opt=0",
-        "https://avherald.com/h?article=54c69ac2",
-        "https://avherald.com/h?article=54c69ac2&opt=0",
-        "https://avherald.com/h?article=54c6b897&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-28T21:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-28T22:46Z",
-      "nextRetryUtc": null
-    },
     "e7177b5a697534b9a0d05f99": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
@@ -27542,6 +27516,31 @@
           "publishedUtc": "2026-12-28T21:56Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "9a63410709b0af691f38b39f": {
+      "sourceUrls": [
+        "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T23:23Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T05:23Z",
+      "title": "179人死亡・韓国航空機事故2年で追悼式典 遺族と政府に深まる溝、責任追及実現せず",
+      "evidenceDigest": "22295dca9cdb5fbcf5ab1b7d3aa1b75863418871f879214f4dc15a21404c03e2",
+      "recheckDraftUtc": "2026-12-29T23:23Z",
+      "items": [
+        {
+          "url": "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/",
+          "title": "179人死亡・韓国航空機事故2年で追悼式典 遺族と政府に深まる溝、責任追及実現せず",
+          "summary": "",
+          "publishedUtc": "2026-12-28T21:48Z",
+          "source": "産経ニュース",
+          "sourceKey": "japansafety"
         }
       ]
     }
