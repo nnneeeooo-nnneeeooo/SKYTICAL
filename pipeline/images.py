@@ -1247,14 +1247,18 @@ def _lookup_budget(articles, entries, now) -> int:
     return min(MAX_LOOKUPS_PER_RUN, max(base, demand))
 
 
-def main() -> int:
+def main(*, recent=None) -> int:
     if not ARTICLES_DIR.is_dir():
         print("images: no articles yet")
         return 0
-    enforce_recent()
+    if recent is None:
+        enforce_recent()
+        recent = list(_recent_batches())
+    else:
+        enforce_recent(batches=recent)
     from roundup_images import expand_batches
     recent_batches = [(p, b, adapter.articles, adapter)
-                      for p, b, adapter in expand_batches(list(_recent_batches()))]
+                      for p, b, adapter in expand_batches(recent)]
     usage = stock_usage([a for _, _, aa, _ in recent_batches for a in aa])
     cache = load_json(CACHE_PATH, {})
     entries = cache.get("articles")
@@ -1267,7 +1271,7 @@ def main() -> int:
     lookup_budget = _lookup_budget(
         [a for _, _, aa, _ in recent_batches for a in aa], entries, now)
     lookups = source_lookups = filled = replaced = 0
-    bank = None
+    bank = captions = None
 
     for path, batch, articles, adapter in recent_batches:
         changed = False
@@ -1293,8 +1297,10 @@ def main() -> int:
             # still has to identify this article's primary visual subject.
             for candidate in (article.get("sourceImageCandidates") or []) if can_upgrade(article) else []:
                 bound = dict(article, sources=candidate.get("sources") or [])
-                source_image = prepare_image(bound, candidate.get("url"))
-                reason = rejection_reason(bound, candidate.get("url"))
+                if captions is None:
+                    captions = load_json(DATA_DIR / "image-captions.json", {}).get("images", {})
+                source_image = prepare_image(bound, candidate.get("url"), captions)
+                reason = rejection_reason(bound, candidate.get("url"), captions)
                 if reason:
                     rejection_reasons.append(f"source-candidate:{reason}")
                 if (source_image and not reason
@@ -1441,11 +1447,16 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
+def run_with_galleries() -> int:
+    """Read one snapshot. Rebuild adapters after each stage syncs its edits."""
     from image_galleries import main as gallery_main
+    recent = list(_recent_batches())
+    result = main(recent=recent)
+    return result or gallery_main(recent=recent)
+
+
+if __name__ == "__main__":
     with lookup_session() as responses:
-        result = main()
-        if result == 0:
-            result = gallery_main()
+        result = run_with_galleries()
         print(f"images: {len(responses)} distinct Commons/source request(s)")
     sys.exit(result)

@@ -123,10 +123,10 @@ def collect(article, usage=None):
     return photos
 
 
-def main():
+def main(*, recent=None):
     import images
     from roundup_images import expand_batches
-    batches = expand_batches(list(images._recent_batches()))
+    batches = expand_batches(images._recent_batches() if recent is None else recent)
     cache = load_json(CACHE_PATH, {})
     covers = load_json(images.CACHE_PATH, {}).get("articles", {})
     now = now_utc()

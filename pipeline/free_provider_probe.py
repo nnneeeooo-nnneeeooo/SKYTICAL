@@ -246,6 +246,21 @@ def prepare_routes(providers, now, validate, *, force=False, time_budget=None, p
             continue
         pending.append(provider)
 
+    # With two independently qualified hosts, defer optional discovery for
+    # at most six hours after a pass. Never extend a lease, admit an unchecked
+    # model, or reduce recovery, forced or near-expiry validation coverage.
+    if routine_probe_run and pending and not recovering and len(verified_hosts) >= 2:
+        window = timedelta(hours=6)
+        durable_hosts = {p.name for p in admitted if p.name in verified_hosts
+                         and getattr(p, "requires_verification", False)
+                         and parse_iso(previous[p.label]["untilUtc"]) > now + window}
+        if len(durable_hosts) >= 2 and any(
+                p.name in durable_hosts and getattr(p, "requires_verification", False)
+                and parse_iso(previous[p.label]["untilUtc"]) > now + timedelta(hours=18)
+                for p in admitted):
+            print(f"free-probe: deferred {len(pending)} optional checks; two verified hosts")
+            pending.clear()
+
     if routine_probe_run and pending:
         # Spend scarce generation slots on prospects before repeated failures.
         # With a working route, defer those optional checks. On an outage,

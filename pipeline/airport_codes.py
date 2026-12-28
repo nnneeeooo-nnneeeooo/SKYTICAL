@@ -177,6 +177,7 @@ def _strip_iata_annotation(value: str) -> str:
     return text.strip()
 
 
+@lru_cache(maxsize=2048)
 def _identity_name(value: str) -> str:
     # JFK is part of the reviewed name "New York JFK", not a removable
     # annotation that would make the city "New York" an airport alias.
@@ -645,7 +646,14 @@ def _visible_airport_names(article: dict) -> list[str]:
     another airport's code. Resolve suffixes to exclude surrounding prose.
     """
     found = set()
-    reviewed = _reviewed_alias_patterns()
+    # Filter only impossible literals. Keep individual regexes for overlapping
+    # names and boundaries. Python re.I also pairs ASCII i with İ and ı.
+    visible = "\n".join(text for lang in ("zh", "en")
+                        for _, _, text in _slots(article, lang))
+    folded = visible.replace("İ", "i").replace("ı", "i").casefold()
+    reviewed = [(name, pattern) for name, pattern in _reviewed_alias_patterns()
+                if not name.isascii() and not re.fullmatch(r"[\u3400-\u9fff]+", name)
+                or name.casefold() in folded]
     for lang in ("zh", "en"):
         for _key, _index, text in _slots(article, lang):
             known_spans = []
@@ -788,10 +796,10 @@ def validate_article(article: dict) -> list[str]:
 
     for item in resolved:
         for lang in ("zh", "en"):
+            patterns = (_airport_patterns(item["entity"], item["row"])
+                        if lang == "en" else
+                        _zh_identity_patterns(item["entity"], item["row"]))
             for key, index, text in _slots(article, lang):
-                patterns = (_airport_patterns(item["entity"], item["row"])
-                            if lang == "en" else
-                            _zh_identity_patterns(item["entity"], item["row"]))
                 for pattern in patterns:
                     for match in pattern.finditer(text):
                         annotation = re.match(r"\s*[（(]\s*([A-Z]{3})\s*[)）]",

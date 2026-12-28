@@ -509,7 +509,7 @@ def stock_usage(articles):
     return usage
 
 
-def enforce_recent(articles_dir=None, cache_path=None):
+def enforce_recent(articles_dir=None, cache_path=None, *, batches=None):
     """Repair every fresh image before budgets; invalidate rejected cache entries."""
     import images
     from common import DATA_DIR, load_json, save_json
@@ -518,10 +518,9 @@ def enforce_recent(articles_dir=None, cache_path=None):
     cache = load_json(cache_path, {})
     entries = cache.setdefault("articles", {})
     previous_count = len(entries)
-    if articles_dir is None:
-        batches = list(images._recent_batches())
-    else:
-        batches = list(images._recent_batches(articles_dir))
+    if batches is None:
+        batches = list(images._recent_batches() if articles_dir is None
+                       else images._recent_batches(articles_dir))
     from roundup_images import expand_batches
     adapters = expand_batches(batches)
     rows = []
