@@ -329,29 +329,6 @@
         }
       ]
     },
-    "e4388b71a6468024286bd085": {
-      "sourceUrls": [
-        "https://www.embraer.com/landing-pages"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-28T11:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-28T17:46Z",
-      "title": "Landing Pages - Embraer",
-      "items": [
-        {
-          "url": "https://www.embraer.com/landing-pages",
-          "title": "Landing Pages - Embraer",
-          "summary": "",
-          "publishedUtc": "2026-11-28T01:24Z",
-          "source": "Embraer 官方新聞室",
-          "sourceKey": "embraer"
-        }
-      ]
-    },
     "1dceea385dfb4d07d8d5daa6": {
       "sourceUrls": [
         "https://simpleflying.com/how-much-does-an-ultralight-aircraft-cost-in-the-us"
@@ -26620,13 +26597,13 @@
       "sourceUrls": [
         "https://simpleflying.com/striking-cabin-differences-american-delta-united-boeing-737-800s"
       ],
-      "contentFailures": 1,
+      "contentFailures": 2,
       "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T05:46Z",
-      "failureClass": "provider_failure",
+      "updatedUtc": "2026-12-28T11:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T11:46Z",
+      "nextRetryUtc": "2026-12-28T17:46Z",
       "title": "The Striking Cabin Differences Between American, Delta & United Airlines' Boeing 737-800s",
       "items": [
         {
@@ -26637,7 +26614,13 @@
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
-      ]
+      ],
+      "editorialHold": {
+        "groupId": "g-20261228-1146-9",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
     },
     "4e6d03be0262d8c05987781e": {
       "sourceUrls": [
@@ -26650,7 +26633,7 @@
         "https://www.mnd.gov.tw/news/plaact/88580"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -26684,8 +26667,8 @@
           "updatedUtc": "2026-12-27T19:12Z"
         }
       ],
-      "updatedUtc": "2026-12-28T02:46Z",
-      "nextRetryUtc": "2026-12-28T08:46Z",
+      "updatedUtc": "2026-12-28T11:46Z",
+      "nextRetryUtc": "2026-12-28T17:46Z",
       "failureClass": "source_insufficient",
       "title": "全球資訊網 - 新聞與公告 - 區域動態 - 中共解放軍臺海周邊海、空域動態",
       "evidenceDigest": "0f44edc822ee7d798081c0a7fd8e85cd50a19e8be76d01164c7bb30409d71719",
@@ -27070,6 +27053,61 @@
         "groupKind": "event",
         "revision": false
       }
+    },
+    "7c4912b2b20d224fae431cd3": {
+      "sourceUrls": [
+        "https://www.cna.com.tw/news/ahel/202612280259.aspx"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-28T11:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T13:46Z",
+      "title": "長榮航空年終獎金6個月 工會：失望",
+      "items": [
+        {
+          "url": "https://www.cna.com.tw/news/ahel/202612280259.aspx",
+          "title": "長榮航空年終獎金6個月 工會：失望",
+          "summary": "長榮航空企業工會,長榮航空,年終獎金,調薪",
+          "publishedUtc": "2026-12-28T11:09Z",
+          "source": "中央社 CNA 國籍航空",
+          "sourceKey": "cnataiwanairlines"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261228-1146-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "a705c14e0db99ae794b4ee91": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-f-35-pilots-earn-compared-f-22-pilots"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T13:46Z",
+      "title": "How Much Do F-35 Pilots Earn Compared To F-22 Pilots In 2026?"
+    },
+    "76b20b429ba5944f49082ab9": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-boy-wheelchair-pulled-off-flight-missing-battery-key"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T11:46Z",
+      "failureClass": "provider_failure",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T13:46Z",
+      "title": "American Airlines Accused Of Pulling Boy In Wheelchair Off Flight Over Missing Battery Key"
     }
   }
 }
