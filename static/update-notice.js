@@ -5,7 +5,21 @@
   function unread(version, read) {
     return Boolean(version) && version !== read;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {unread, KEY};
+  // Keep names in the copy as plain text. Aircraft names such as A320neo
+  // must not acquire the editor's name styling.
+  function noticeTokens(text, station = false) {
+    const signoff = station && /(?:^|\n)[ \t]*neo\s*$/.exec(text);
+    const last = signoff ? signoff.index + signoff[0].indexOf('neo') : -1;
+    const tokens = [];
+    for (const match of text.matchAll(/\b(?:SKYTICAL|neo)\b/g)) {
+      const at = match.index;
+      if (/[@/]/.test(text[at - 1] || '') || /^(?:@|\.[a-z])/i.test(text.slice(at + match[0].length))) continue;
+      const kind = at === last ? 'signoff' : match[0] === 'neo' ? 'name' : 'brand';
+      tokens.push({at, text: match[0], kind});
+    }
+    return tokens;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = {unread, KEY, noticeTokens};
   if (typeof document === 'undefined') return;
   const dialog = document.getElementById('site-update-notice');
   const source = document.getElementById('site-update-data');
@@ -51,6 +65,37 @@
     syncRead();
     document.dispatchEvent(new Event('notice-open'));
   }
+  function appendCopy(target, text, {station = false, label, href} = {}) {
+    const tokens = noticeTokens(text, station);
+    const at = label && href ? text.indexOf(label) : -1;
+    if (at >= 0) {
+      tokens.unshift({at, text: label, kind: 'link'});
+      tokens.sort((a, b) => a.at - b.at);
+    }
+    let pos = 0;
+    for (const token of tokens) {
+      if (token.at < pos) continue;
+      target.append(text.slice(pos, token.at));
+      const node = document.createElement(token.kind === 'link' ? 'a' : 'span');
+      if (token.kind === 'link') {
+        node.href = href;
+        node.textContent = token.text;
+      } else if (token.kind === 'name') {
+        node.className = 'neo-signature';
+        for (const letter of token.text) {
+          const glyph = document.createElement('span');
+          glyph.textContent = letter;
+          node.append(glyph);
+        }
+      } else {
+        node.className = token.kind === 'brand' ? 'station-brand' : 'station-signoff';
+        node.textContent = token.text;
+      }
+      target.append(node);
+      pos = token.at + token.text.length;
+    }
+    target.append(text.slice(pos));
+  }
   for (const item of data.items) {
     if (!item || typeof item.title !== 'string' || typeof item.copy !== 'string') continue;
     const article = document.createElement('article'); article.className = 'update';
@@ -59,42 +104,20 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
       const date = document.createElement('time'); date.className = 'update-date'; date.dateTime = item.date; date.textContent = item.date.slice(5).replace('-', '/'); heading.append(date);
     }
-    const title = document.createElement('h3'); title.textContent = item.title; heading.append(title);
+    const title = document.createElement('h3'); appendCopy(title, item.title); heading.append(title);
     const copy = document.createElement('p');
     const message = item.copy.startsWith(item.title + '，') ? item.copy.slice(item.title.length + 1) : item.copy;
     const {label, href} = item.link || {};
-    const linkStart = typeof label === 'string' && label ? message.indexOf(label) : -1;
-    if (linkStart >= 0 && typeof href === 'string' && /^https:\/\/[^/\s]/i.test(href)) {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = label;
-      copy.append(message.slice(0, linkStart), link, message.slice(linkStart + label.length));
-    } else copy.textContent = message;
+    const valid = typeof label === 'string' && typeof href === 'string' && /^https:\/\/[^/\s]/i.test(href);
+    appendCopy(copy, message, valid ? {label, href} : {});
     article.append(heading, copy); dialog.querySelector('[data-notice-items]').append(article);
   }
   if (data.station && typeof data.station.message === 'string' && data.station.message.trim()) {
     const message = data.station.message;
     const target = dialog.querySelector('[data-station-message]');
-    const parts = [];
-    const tokens = [
-      {at: message.indexOf('neo'), text: 'neo', kind: 'name'},
-      {at: message.indexOf(data.ui.emailLabel), text: data.ui.emailLabel, kind: 'email'}
-    ].filter(token => token.at >= 0).sort((a, b) => a.at - b.at);
-    let position = 0;
-    for (const token of tokens) {
-      if (token.at < position) continue;
-      parts.push(document.createTextNode(message.slice(position, token.at)));
-      if (token.kind === 'name') {
-        const name = document.createElement('span'); name.className = 'neo-signature';
-        for (const letter of 'neo') {const glyph = document.createElement('span'); glyph.textContent = letter; name.append(glyph);}
-        parts.push(name);
-      } else if (/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(data.station.email || '')) {
-        const link = document.createElement('a'); link.href = 'mailto:' + data.station.email; link.textContent = token.text; parts.push(link);
-      } else parts.push(document.createTextNode(token.text));
-      position = token.at + token.text.length;
-    }
-    parts.push(document.createTextNode(message.slice(position)));
-    target.replaceChildren(...parts);
+    const email = data.station.email;
+    const href = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email || '') ? 'mailto:' + email : '';
+    appendCopy(target, message, {station: true, label: data.ui.emailLabel, href});
     dialog.querySelector('.station-note').hidden = false;
   }
   if (!dialog.querySelector('.update') && dialog.querySelector('.station-note').hidden) return;

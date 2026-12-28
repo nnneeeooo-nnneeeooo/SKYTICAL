@@ -2,8 +2,96 @@
   "schemaVersion": 1,
   "repository": "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL",
   "historyStart": "2026-07-26",
-  "updatedThrough": "2026-12-16",
+  "updatedThrough": "2026-12-28",
   "entries": [
+    {
+      "date": "2026-12-28",
+      "kind": "system",
+      "commit": null,
+      "zh": "配圖時，照片審核、封面選圖和圖集共用同一批文章資料。優先處理的新聞若曾因資料不足退回，補查後仍沒有新證據，就等到原訂時間再試寫。",
+      "en": "Photo checks, cover selection and galleries now use a single snapshot of recent stories. If a priority story lacked evidence and a fresh source check turns up nothing new, the next drafting attempt waits until its scheduled review."
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "fix",
+      "commit": null,
+      "zh": "事故彙整有了涵蓋原有事件的新版後，舊連結會帶你到新版。",
+      "en": "When a new incident roundup replaces an earlier edition and covers all its events, the old link opens the new edition."
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "design",
+      "commit": null,
+      "zh": "照片下方的圖說可以左右滑\n圖說、攝影者和授權資訊排在同一行。手機螢幕放不下整行文字時，往左滑動圖說就能看完。",
+      "en": "Swipe to read the full photo credit\nCaptions, photo credits and licensing details now share one line. If the text runs off the screen, swipe left on the caption to read the rest.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "照片下方的圖說可以左右滑",
+          "en": "Swipe to read the full photo credit"
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "feature",
+      "commit": null,
+      "zh": "按日期找新聞和快報\n記得哪天看到那則新聞，卻忘了標題？到「全部新聞」頁底展開「依日期跳頁」，選取涵蓋那天的日期範圍。找舊快報時，到「歷期航空快報」展開月份，再選日期和期別。",
+      "en": "Find news and briefings by date\nRemember when you read a story but not the headline? Open “Browse news by date” at the bottom of All news and choose a date range. For past briefings, expand a month in the Aviation briefing archive and choose a date and edition.",
+      "notice": {
+        "importance": "major",
+        "standalone": true,
+        "title": {
+          "zh": "按日期找新聞和快報",
+          "en": "Find news and briefings by date"
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "feature",
+      "commit": null,
+      "zh": "在事故清單裡查看飛行階段\n打開事故資料庫的「顯示詳情」，每筆紀錄下方就會列出機型、營運人和事發時的飛行階段，方便逐筆對照。",
+      "en": "Compare incidents in the list\nTurn on “Details” in the incident database to compare aircraft types, operators and phases of flight without opening each report.",
+      "notice": {
+        "importance": "minor",
+        "standalone": true,
+        "title": {
+          "zh": "在事故清單裡查看飛行階段",
+          "en": "Compare incidents in the list"
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "design",
+      "commit": null,
+      "zh": "手機版頂端保留「全部新聞」、「快報」、「航班雷達」和「事故資料庫」。切換語言、調整明暗模式或查看新聞來源，請打開「更多選項」。",
+      "en": "The mobile navigation bar now shows All news, Briefings, Radar and Incidents. Open More options to switch languages, change the theme or view news sources."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "feature",
+      "commit": null,
+      "zh": "六個航空主題都能單獨訂閱\n只想追臺灣航空新聞？在「臺灣航空新聞」頁面點「訂閱RSS」，把連結貼進RSS閱讀器就行了。每個主題都有中文和英文兩種訂閱連結。",
+      "en": "Subscribe to a single topic\nJust want news about aviation in Taiwan? Open Taiwan Aviation News, select “Subscribe via RSS” and paste the feed link into your RSS reader. Each of the six topics has separate Chinese and English feeds.",
+      "notice": {
+        "importance": "major",
+        "standalone": true,
+        "title": {
+          "zh": "六個航空主題都能單獨訂閱",
+          "en": "Subscribe to a single topic"
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "fix",
+      "commit": null,
+      "zh": "分享事故資料庫的網址時，對方會看到你選的篩選條件。選回「全部」就會清除網址中的篩選條件。",
+      "en": "Shared incident database links now keep your selected filter. Choosing All removes the filter from the URL."
+    },
     {
       "date": "2026-12-16",
       "kind": "fix",

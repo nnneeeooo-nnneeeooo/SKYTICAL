@@ -1,9 +1,17 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {unread, KEY} = require('../static/update-notice.js');
+const {unread, KEY, noticeTokens} = require('../static/update-notice.js');
 assert.equal(unread('edition-a', null), true);
 assert.equal(unread('edition-a', 'edition-a'), false);
 assert.equal(unread('edition-b', 'edition-a'), true);
 assert.equal(unread('', 'edition-a'), false);
 assert.equal(KEY, 'skytical:update-notice:read:v1');
+const styles = (text, station = true) => noticeTokens(text, station).map(t => t.kind);
+assert.deepEqual(styles('我是neo。SKYTICAL陪你讀新聞。SKYTICAL與neo\nneo'), ['name', 'brand', 'brand', 'name', 'signoff']);
+assert.deepEqual(styles('Thanks for reading SKYTICAL!\r\nneo'), ['brand', 'signoff']);
+assert.deepEqual(styles('A320neo A321neo neo@example.com https://skytical.tech/neo SKYTICAL.tech'), []);
+assert.deepEqual(styles('我是neo。'), ['name']);
+assert.deepEqual(styles('致讀者\nneo', false), ['name']);
+assert.deepEqual(styles('neo'), ['signoff']);
+assert.deepEqual(styles('neo\n還有下文'), ['name']);
 console.log('test_update_notice: OK');
