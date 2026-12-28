@@ -24683,47 +24683,6 @@
         }
       ]
     },
-    "e7177b5a697534b9a0d05f99": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
-        "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-24T23:18Z"
-        }
-      ],
-      "updatedUtc": "2026-12-27T03:46Z",
-      "nextRetryUtc": "2026-12-27T09:46Z",
-      "failureClass": "source_insufficient",
-      "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC",
-          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-          "summary": "",
-          "publishedUtc": "2026-12-26T00:54Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
-          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
-          "summary": "",
-          "publishedUtc": "2026-12-24T19:42Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ],
-      "evidenceDigest": "ae6efca7653730d1b5d89cdecf84318e836ea4382e99ab243cf350ceab1b041b",
-      "recheckDraftUtc": "2026-12-28T03:46Z"
-    },
     "c02d92a4586ce6ba088386ec": {
       "sourceUrls": [
         "https://www.reuters.com/world/asia-pacific/indonesia-denies-planning-buy-s-400-air-defence-turkey-2026-12-26"
@@ -27220,8 +27179,8 @@
         "https://news.tv-asahi.co.jp/news_society/articles/photos/900207687.html?img=img_292b95bff7abdb3dc085ba0d217f065c111866"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27230,20 +27189,34 @@
           "updatedUtc": "2026-12-28T09:46Z"
         }
       ],
-      "updatedUtc": "2026-12-28T18:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-28T21:46Z",
+      "nextRetryUtc": "2026-12-29T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "新千歳空港150便超欠航 約3900人空港で一夜 大雪が帰省直撃 道路ではスリップ続出",
+      "evidenceDigest": "442ddbc54cb4f38d1c1e65796897c2624bcc6da0fa53d55dadc76fc5ce3cd773",
+      "recheckDraftUtc": "2026-12-29T21:46Z",
+      "items": [
+        {
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/900207687.html",
+          "title": "新千歳空港150便超欠航 約3900人空港で一夜 大雪が帰省直撃 道路ではスリップ続出",
+          "summary": "",
+          "publishedUtc": "2026-12-28T06:21Z",
+          "source": "テレ朝NEWS",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "409339c08072d1f2498b98ad": {
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-diverts-cancun-cancels-cuba-flights-airspace-ban"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-28T20:46Z",
+      "updatedUtc": "2026-12-28T21:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T21:46Z",
+      "nextRetryUtc": "2026-12-28T22:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/american-airlines-diverts-cancun-cancels-cuba-flights-airspace-ban/",
@@ -27256,7 +27229,7 @@
       ],
       "title": "American Airlines Diverts 3 Jets To Cancun & Cancels All 24 Cuba Flights After FAA Airspace Ban",
       "editorialHold": {
-        "groupId": "g-20261228-2046-11",
+        "groupId": "g-20261228-2146-10",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
@@ -27450,12 +27423,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T20:46Z",
+      "updatedUtc": "2026-12-28T21:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T21:46Z",
+      "nextRetryUtc": "2026-12-28T22:46Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -27468,9 +27441,121 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261228-2046-3",
+        "groupId": "g-20261228-2146-11",
         "reason": "unavailable",
         "groupKind": "event",
+        "revision": false
+      }
+    },
+    "e7177b5a697534b9a0d05f99": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
+        "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC",
+        "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-24T23:18Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-27T03:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-28T21:46Z",
+      "nextRetryUtc": "2026-12-29T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+      "evidenceDigest": "42a0b00282c08298c451cfa3963aadd6e81f7bfc26409cca7bfa7a8401ab796f",
+      "recheckDraftUtc": "2026-12-29T21:46Z",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF",
+          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+          "summary": "",
+          "publishedUtc": "2026-12-28T16:50Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%85%A8%E7%84%BC",
+          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+          "summary": "",
+          "publishedUtc": "2026-12-26T00:54Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sanyonews.jp/article/2024273?kw=%E7%82%B9",
+          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+          "summary": "",
+          "publishedUtc": "2026-12-24T19:42Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "4923fe7001da9560477cdeef": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54c67f34&opt=0",
+        "https://avherald.com/h?article=54c68f50&opt=0",
+        "https://avherald.com/h?article=54c69ac2",
+        "https://avherald.com/h?article=54c6b897&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T21:46Z",
+      "failureClass": "transport",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-28T22:46Z",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54c68f50&opt=0",
+          "title": "Incident: Skywest CRJ2 at Denver on Dec 27th 2026, loss of nose gear steering",
+          "summary": "",
+          "publishedUtc": "2026-12-27T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54c69ac2",
+          "title": "Incident: Dolomiti E195 at Kosice on Dec 27th 2026, bird strike on approach",
+          "summary": "",
+          "publishedUtc": "2026-12-27T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54c67f34&opt=0",
+          "title": "Incident: Delta BCS3 near Wichita on Dec 27th 2026, near collision with businessjet",
+          "summary": "",
+          "publishedUtc": "2026-12-27T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54c6b897&opt=0",
+          "title": "Incident: Skywest CRJ2 near Cincinnati on Dec 26th 2026, cracked windshield",
+          "summary": "",
+          "publishedUtc": "2026-12-26T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ],
+      "title": "Incident: Skywest CRJ2 at Denver on Dec 27th 2026, loss of nose gear steering",
+      "editorialHold": {
+        "groupId": "g-20261228-2146-2",
+        "reason": "unavailable",
+        "groupKind": "safety_roundup",
         "revision": false
       }
     }
