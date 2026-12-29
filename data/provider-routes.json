@@ -12,8 +12,8 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T07:46Z",
-      "checkedUtc": "2026-12-29T01:46Z",
+      "untilUtc": "2026-12-29T13:46Z",
+      "checkedUtc": "2026-12-29T07:46Z",
       "failureClass": "quota",
       "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-29T06:49Z",
       "untilUtc": "2026-12-29T07:39Z",
+      "checkedUtc": "2026-12-29T06:49Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -102,8 +102,8 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T05:37Z",
-      "checkedUtc": "2026-12-29T04:47Z",
+      "checkedUtc": "2026-12-29T07:48Z",
+      "untilUtc": "2026-12-29T08:38Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T06:46Z",
-      "checkedUtc": "2026-12-29T00:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim adds high-risk atom '10' not present in its own sourceQuote",
+      "untilUtc": "2026-12-29T08:36Z",
+      "checkedUtc": "2026-12-29T07:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
