@@ -24,7 +24,8 @@
     "body": [
       "受古巴局勢與空域限制影響，路透社12月29日整理各航空公司的最新航班調整。美國航空表示，取消往返古巴的航班至2027年1月1日；該公司原有每日22至24班邁阿密與古巴之間的航班。",
       "西班牙歐羅巴航空取消12月28、29日的古巴航班；加勒比海航空暫停千里達至哈瓦那航班。巴拿馬航空取消28日三班及29日上午的哈瓦那航班，旗下低成本航空Wingo也取消28日的班機。",
-      "美國聯邦航空總署（FAA）公告A0061/26將受規範美國業者的古巴空域限制延長至12月29日19:00 UTC；歐洲航空安全總署（EASA）亦發布避飛建議。邁阿密國際機場（MIA）提醒加勒比海旅客留意航班取消或延誤。後續航班仍以航空公司最新公告為準。"
+      "美國聯邦航空總署（FAA）公告A0061/26將受規範美國業者的古巴空域限制延長至12月29日19:00 UTC；歐洲航空安全總署（EASA）亦發布避飛建議。邁阿密國際機場（MIA）提醒加勒比海旅客留意航班取消或延誤。後續航班仍以航空公司最新公告為準。",
+      "FAA於12月29日另發布A0062/26，自當日18:43 UTC起將限制範圍縮小至古巴部分空域，新公告有效至12月30日19:00 UTC（臺灣時間31日03:00）。這不代表所有古巴航班立即恢復，旅客仍須確認各航空公司的公告。"
     ]
   },
   "en": {
@@ -33,7 +34,8 @@
     "body": [
       "Reuters reported on December 29 that multiple carriers had adjusted Cuba services amid airspace restrictions. American Airlines said it had cancelled flights to Cuba through January 1, 2027; it normally operates 22–24 daily flights between Miami and Cuba.",
       "Air Europa cancelled its December 28 and 29 Cuba services. Caribbean Airlines temporarily suspended Trinidad–Havana flights. Copa cancelled three Havana flights on December 28 and its December 29 morning services; its low-cost affiliate Wingo also cancelled its December 28 service.",
-      "FAA notice A0061/26 extended the restriction for covered US operators until 19:00 UTC on December 29. EASA also advised operators to avoid the airspace. Miami International Airport (MIA) warned Caribbean travellers of potential cancellations and delays. Travellers should consult the latest airline updates."
+      "FAA notice A0061/26 extended the restriction for covered US operators until 19:00 UTC on December 29. EASA also advised operators to avoid the airspace. Miami International Airport (MIA) warned Caribbean travellers of potential cancellations and delays. Travellers should consult the latest airline updates.",
+      "The FAA subsequently issued A0062/26, narrowing the restriction to portions of Cuban airspace from 18:43 UTC on December 29 until 19:00 UTC on December 30. This does not establish that all Cuba flights have resumed; passengers should check airline updates."
     ]
   },
   "sources": [
@@ -48,6 +50,10 @@
     {
       "name": "FAA NOTAM A0061/26",
       "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0061_26_MUFH.pdf"
+    },
+    {
+      "name": "FAA NOTAM A0062/26",
+      "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf"
     }
   ],
   "articleFormat": "brief",
@@ -89,6 +95,15 @@
       "evidenceScope": "source",
       "archiveEventId": null,
       "archiveContext": false
+    },
+    {
+      "factId": "F5",
+      "claim": "A0062/26 restricts portions of Cuban airspace until December 30 19:00 UTC.",
+      "sourceQuote": "SFC - UNL: 29 DEC 1843 UTC 2026 UNTIL 30 DEC 1900 UTC 2026.",
+      "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf",
+      "evidenceScope": "source",
+      "archiveEventId": null,
+      "archiveContext": false
     }
   ],
   "riskFlags": [
@@ -116,8 +131,8 @@
   },
   "entityEvidence": [],
   "evidenceVersion": 2,
-  "updatedUtc": "2026-12-29T18:00:47Z",
-  "checkedUtc": "2026-12-29T18:00:47Z",
+  "updatedUtc": "2026-12-29T19:59:55Z",
+  "checkedUtc": "2026-12-29T19:59:55Z",
   "writerModels": [
     "ChatGPT"
   ],
