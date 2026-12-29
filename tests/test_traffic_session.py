@@ -32,8 +32,11 @@ def test_private_route_and_token_free_app_asset(monkeypatch):
     app = template.render(**pages[2][1])
     assert 'http-equiv="refresh"' not in entry
     assert f'href="{url}" target="_blank" rel="noopener noreferrer"' in entry
-    assert 'GA4 備用連線設定' in entry
-    assert 'https://accounts.google.com/gsi/client' in entry
+    assert "使用 Google 帳號登入" in entry and 'href="draft/"' in entry
+    assert "<input" not in entry and "traffic-dashboard.js" not in entry
+    for page in (entry, app):
+        for removed in ("client-id", "property-id", "accounts.google.com/gsi/client"):
+            assert removed not in page
     assert 'data-traffic-transport="apps-script"' in app
     assert "開啟 Google 私人儀表板" not in app
     assert 'https://accounts.google.com/gsi/client' not in app
@@ -50,7 +53,11 @@ def test_private_route_and_token_free_app_asset(monkeypatch):
     "https://script.google.com/macros/s/test/exec?token=unexpected",
     "https://script.google.com/macros/s/test/exec#fragment", "",
 ])
-def test_untrusted_or_missing_backend_preserves_browser_oauth(monkeypatch, url):
+def test_untrusted_or_missing_backend_disables_login(monkeypatch, url):
     pages = capture_pages(monkeypatch, url)
     assert pages[1][1]["traffic_app_url"] == ""
     assert pages[2][1]["traffic_app_url"] == ""
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
+    entry = env.get_template("traffic-dashboard.html").render(**pages[1][1])
+    assert "私人登入服務尚未設定" in entry
+    assert "google-login" not in entry and "<input" not in entry

@@ -3994,8 +3994,7 @@ def render_manual_workbench(env, build) -> int:
             "SKYTICAL_COPILOT_ENABLED", "false").strip().lower()
             in {"1", "true", "yes", "on"},
     })
-    # Google-managed owner sessions are optional; the legacy browser OAuth path
-    # remains available until a private Apps Script deployment is configured.
+    # Only link to a validated Google deployment. Missing configuration disables login.
     traffic_app_url = os.environ.get("SKYTICAL_TRAFFIC_APP_URL", "").strip()
     if not re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", traffic_app_url):
         traffic_app_url = ""
