@@ -26599,13 +26599,13 @@
       "sourceUrls": [
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 15,
       "history": [],
-      "updatedUtc": "2026-12-29T20:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-29T22:04Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T21:46Z",
+      "nextRetryUtc": "2026-12-30T00:04Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -26618,8 +26618,8 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261229-2046-12",
-        "reason": "unavailable",
+        "groupId": "g-20261229-2203-12",
+        "reason": "issues",
         "groupKind": "event",
         "revision": false
       }
@@ -27902,12 +27902,12 @@
         "https://simpleflying.com/1-week-to-qatar-airways-a321lr-debut-doored-suites-on-3-routes-with-a-catch"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-29T15:47Z",
+      "updatedUtc": "2026-12-29T22:04Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T21:47Z",
+      "nextRetryUtc": "2026-12-30T04:04Z",
       "title": "1 Week To Qatar Airways A321LR Debut: Doored Suites On 3 Routes (With A Catch)",
       "evidenceDigest": "35eb7adabcd465a6cf94e7877f3735ff2f4c585da302bbf2c82ba5fa35ae1936",
       "recheckDraftUtc": "2026-12-30T15:47Z",
@@ -27950,47 +27950,6 @@
         "groupKind": "event",
         "revision": false
       }
-    },
-    "db1b77896680c45629068b10": {
-      "sourceUrls": [
-        "https://www.asahi.com/articles/ASVDY4FLCVDYUHBI00WM.html",
-        "https://www.asahi.com/sp/articles/photo/AS20261229003926.html"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-29T14:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-29T16:46Z",
-      "nextRetryUtc": "2026-12-29T22:46Z",
-      "failureClass": "source_insufficient",
-      "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
-      "evidenceDigest": "847c972a851c0304132faf050a856ee19edc9b6812eed78937a332ed7b12be4f",
-      "recheckDraftUtc": "2026-12-30T16:46Z",
-      "items": [
-        {
-          "url": "https://www.asahi.com/articles/ASVDY4FLCVDYUHBI00WM.html",
-          "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
-          "summary": "",
-          "publishedUtc": "2026-12-29T14:13Z",
-          "source": "朝日新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.asahi.com/sp/articles/photo/AS20261229003926.html",
-          "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
-          "summary": "",
-          "publishedUtc": "2026-12-29T14:13Z",
-          "source": "朝日新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "004f28175bcea4009a180e7a": {
       "sourceUrls": [
@@ -28346,6 +28305,112 @@
         "groupKind": "event",
         "revision": false
       }
+    },
+    "db1b77896680c45629068b10": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/f7bbc11e10d223501e7ac8b27f0fc623f6dae834/images/000",
+        "https://www.asahi.com/articles/ASVDY4FLCVDYUHBI00WM.html",
+        "https://www.asahi.com/sp/articles/photo/AS20261229003926.html"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-29T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-29T16:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-29T22:04Z",
+      "nextRetryUtc": "2026-12-30T04:04Z",
+      "failureClass": "source_insufficient",
+      "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
+      "evidenceDigest": "bfcdbaa67721e191b925258bfb3c1edee49d9aa84a6853b3d8b7b7f0003f8f19",
+      "recheckDraftUtc": "2026-12-30T22:04Z",
+      "items": [
+        {
+          "url": "https://www.asahi.com/articles/ASVDY4FLCVDYUHBI00WM.html",
+          "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
+          "summary": "",
+          "publishedUtc": "2026-12-29T14:13Z",
+          "source": "朝日新聞",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/f7bbc11e10d223501e7ac8b27f0fc623f6dae834/images/000",
+          "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める (朝日新聞)",
+          "summary": "",
+          "publishedUtc": "2026-12-29T14:13Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.asahi.com/sp/articles/photo/AS20261229003926.html",
+          "title": "韓国の旅客機着陸事故から2年 遺族ら真相究明と責任者の処罰求める",
+          "summary": "",
+          "publishedUtc": "2026-12-29T14:13Z",
+          "source": "朝日新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "43adc654514acf9e4ad5e997": {
+      "sourceUrls": [
+        "https://simpleflying.com/boeing-777-1st-jetliner-designed-entirely-computer"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T22:04Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T04:04Z",
+      "title": "The Boeing 777 Was The 1st Jetliner Designed Entirely On Computer",
+      "evidenceDigest": "b13b3a0d5d4e9ff707d5580e048e69d84f3eac3bd3e58ded8f20a5d8621e4bd2",
+      "recheckDraftUtc": "2026-12-30T22:04Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/boeing-777-1st-jetliner-designed-entirely-computer/",
+          "title": "The Boeing 777 Was The 1st Jetliner Designed Entirely On Computer",
+          "summary": "How Boeing's big twinjet upended the aviation industry before it even left the drawing board.",
+          "publishedUtc": "2026-12-29T22:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "431c118b86fbcc56e04baadb": {
+      "sourceUrls": [
+        "https://simpleflying.com/miami-air-france-boeing-777-intercepted-us-f-16-fighters-security-incident"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T22:04Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T04:04Z",
+      "title": "Miami-Bound Air France Boeing 777 Intercepted By US F-16 Fighters After Reported “Security Incident”",
+      "evidenceDigest": "15d0e92154383290825234b0ff5051a5c9def854baf0d6fa6e6e7f6debb41b05",
+      "recheckDraftUtc": "2026-12-30T22:04Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/miami-air-france-boeing-777-intercepted-us-f-16-fighters-security-incident/",
+          "title": "Miami-Bound Air France Boeing 777 Intercepted By US F-16 Fighters After Reported “Security Incident”",
+          "summary": "A reported security threat prompted a Miami ground stop, fighter escort claims, and extensive screening after the Boeing 777 landed.",
+          "publishedUtc": "2026-12-29T21:44Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
