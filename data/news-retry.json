@@ -26631,12 +26631,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 0,
-      "serviceFailures": 14,
+      "serviceFailures": 15,
       "history": [],
-      "updatedUtc": "2026-12-29T15:47Z",
+      "updatedUtc": "2026-12-29T20:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T16:47Z",
+      "nextRetryUtc": "2026-12-29T21:46Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -26649,7 +26649,7 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261229-1546-12",
+        "groupId": "g-20261229-2046-12",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
@@ -27432,31 +27432,6 @@
         "revision": false
       }
     },
-    "241a880146979f0908d14c88": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54c96b48&opt=0"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-29T17:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-29T23:46Z",
-      "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
-      "evidenceDigest": "d5db2e50d57bf522b83b29c62177697082bd4d53a27d60b9d74fb0cdf89ce0c2",
-      "recheckDraftUtc": "2026-12-30T11:46Z",
-      "items": [
-        {
-          "url": "https://avherald.com/h?article=54c96b48&opt=0",
-          "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
-          "summary": "",
-          "publishedUtc": "2026-12-29T11:39Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        }
-      ]
-    },
     "87b6a1ab10a63a068a778b34": {
       "sourceUrls": [
         "https://simpleflying.com/american-airlines-737-pilots-extreme-turbulence-washington-dc"
@@ -27505,31 +27480,6 @@
       ],
       "updatedUtc": "2026-12-29T12:46Z",
       "nextRetryUtc": null
-    },
-    "793bd809e2a127c1db575761": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-29T12:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-29T18:46Z",
-      "title": "韓国・務安空港事故から2年 中間報告書公表も主な原因分析見送り",
-      "evidenceDigest": "837c55fa1a4e94475c18d238f6e3b74567ab2e40c3aa9112622ec523da513f38",
-      "recheckDraftUtc": "2026-12-30T12:46Z",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70",
-          "title": "韓国・務安空港事故から2年 中間報告書公表も主な原因分析見送り",
-          "summary": "",
-          "publishedUtc": "2026-12-29T10:36Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "302e6db21042e39a7f2a0562": {
       "sourceUrls": [
@@ -27794,12 +27744,12 @@
         "https://simpleflying.com/why-do-pilots-use-term-pan-pan"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-29T14:16Z",
+      "updatedUtc": "2026-12-29T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T20:16Z",
+      "nextRetryUtc": "2026-12-30T02:46Z",
       "title": "Why Do Pilots Use The Term Pan-Pan?",
       "evidenceDigest": "3e6c64693e64530e2cb93b6a2d01ecea7b64182d05f61d5ad1b1c5e136ec6723",
       "recheckDraftUtc": "2026-12-30T14:16Z",
@@ -28259,6 +28209,91 @@
         "groupKind": "event",
         "revision": false
       }
+    },
+    "241a880146979f0908d14c88": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54c96b48",
+        "https://avherald.com/h?article=54c96b48&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-29T17:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-29T20:46Z",
+      "nextRetryUtc": "2026-12-30T02:46Z",
+      "failureClass": "source_insufficient",
+      "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
+      "evidenceDigest": "b70a59a1952645145ff105b99f7c7872a17018995dd3c723a5e93f53daa2cb8e",
+      "recheckDraftUtc": "2026-12-30T20:46Z",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54c96b48",
+          "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
+          "summary": "",
+          "publishedUtc": "2026-12-29T11:39Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54c96b48&opt=0",
+          "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
+          "summary": "",
+          "publishedUtc": "2026-12-29T11:39Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ]
+    },
+    "793bd809e2a127c1db575761": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70",
+        "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70/images/000"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-29T12:46Z"
+        }
+      ],
+      "updatedUtc": "2026-12-29T20:46Z",
+      "nextRetryUtc": null
+    },
+    "5a3ae3ec2ede6c9f1427032b": {
+      "sourceUrls": [
+        "https://simpleflying.com/flight-review-korean-air-boeing-777-300er-prestige-class-from-seoul-to-london"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T02:46Z",
+      "title": "Flight Review: Korean Air Boeing 777-300ER Prestige Class From Seoul To London",
+      "evidenceDigest": "68daa4ead1d3d50254d80801006d78e9fb8e22c19ff69070859cd47ae30a6397",
+      "recheckDraftUtc": "2026-12-30T20:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/flight-review-korean-air-boeing-777-300er-prestige-class-from-seoul-to-london/",
+          "title": "Flight Review: Korean Air Boeing 777-300ER Prestige Class From Seoul To London",
+          "summary": "A long-haul trip that won't be forgotten!",
+          "publishedUtc": "2026-12-29T20:22Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }

@@ -22613,14 +22613,14 @@
     },
     "a-taiwan-mnd-pla-activity-seven-aircraft-six-ships-20261229": {
       "status": "none",
-      "attempts": 1,
+      "attempts": 2,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-29T14:39:25.330407+00:00",
-      "next_retry_utc": "2026-12-29T20:39:25.330407+00:00"
+      "checked_utc": "2026-12-29T21:07:36.001922+00:00",
+      "next_retry_utc": "2026-12-30T03:07:36.001922+00:00"
     },
     "a-singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228": {
       "status": "matched",
@@ -22701,14 +22701,14 @@
     },
     "a-russia-third-production-mc-21-second-sj-100-maiden-flights-20261229": {
       "status": "none",
-      "attempts": 1,
+      "attempts": 2,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-29T15:03:31.971883+00:00",
-      "next_retry_utc": "2026-12-29T21:03:31.971883+00:00"
+      "checked_utc": "2026-12-29T21:07:36.001922+00:00",
+      "next_retry_utc": "2026-12-30T03:07:36.001922+00:00"
     },
     "a-russia-sj-100-import-substitute-approval-273-test-flights-20261229": {
       "status": "matched",
@@ -22837,6 +22837,47 @@
         "photoYear": 2020
       },
       "checked_utc": "2026-12-29T18:58:10.032078+00:00"
+    },
+    "a-united-houston-caracas-flights-resume-january-2027-20261229": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-29T21:07:36.001922+00:00",
+      "next_retry_utc": "2026-12-29T22:07:36.001922+00:00"
+    },
+    "a-ukraine-drone-strikes-reduce-russian-crimea-military-use-20261229": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-29T21:07:36.001922+00:00",
+      "next_retry_utc": "2026-12-30T03:07:36.001922+00:00"
+    },
+    "a-munich-german-airports-dogs-new-year-fireworks-refuge-20261229": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/An_A380_at_Munich_airport%2C_2012.jpg/1280px-An_A380_at_Munich_airport%2C_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22468009",
+        "credit": "High Contrast",
+        "license": "CC BY 3.0 de",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "Munich Airport",
+        "subject": "Munich Airport",
+        "description": "An A380 at Munich airport, 2012",
+        "photoYear": 2012
+      },
+      "checked_utc": "2026-12-29T21:07:36.001922+00:00"
     }
   },
   "sources": {
@@ -28618,6 +28659,12 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-30T00:58:10.032078+00:00"
+    },
+    "https://www.aerotime.aero/articles/munich-airport-and-other-german-hubs-offer-dogs-refuge-from-new-years-fireworks": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-30T03:07:36.001922+00:00"
     }
   }
 }
