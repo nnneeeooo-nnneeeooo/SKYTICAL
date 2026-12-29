@@ -27504,13 +27504,13 @@
       "sourceUrls": [
         "https://simpleflying.com/video/end-of-an-era-swiss-schedules-its-final-airbus-a340-flights-to-2-us-cities"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-29T21:37Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-29T22:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T22:37Z",
+      "nextRetryUtc": "2026-12-30T00:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/video/end-of-an-era-swiss-schedules-its-final-airbus-a340-flights-to-2-us-cities/",
@@ -27523,8 +27523,8 @@
       ],
       "title": "End Of An Era: SWISS Schedules Its Final Airbus A340 Flights To 2 US Cities",
       "editorialHold": {
-        "groupId": "g-20261229-2137-11",
-        "reason": "unavailable",
+        "groupId": "g-20261229-2246-11",
+        "reason": "issues",
         "groupKind": "event",
         "revision": false
       }
@@ -27852,21 +27852,21 @@
         "https://www.reuters.com/world/us/miami-airport-flags-caribbean-travel-disruption-following-us-attacks-cuba-2026-12-29"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-29T14:46Z",
+      "updatedUtc": "2026-12-29T22:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T20:46Z",
-      "title": "Miami airport flags Caribbean travel disruption following US attacks on Cuba",
-      "evidenceDigest": "acf2d21c8a4cb8674d6bed1379b99eb9a8ba8c193aadc7ac876ebc30bab7843b",
-      "recheckDraftUtc": "2026-12-30T14:46Z",
+      "nextRetryUtc": "2026-12-30T04:46Z",
+      "title": "FAA extends Cuba airspace ban for US airlines after military strikes",
+      "evidenceDigest": "5c973ba6ea8db92af647a4513649b41dd31ec0c6fda4a370ad291bef4b603772",
+      "recheckDraftUtc": "2026-12-30T22:46Z",
       "items": [
         {
           "url": "https://www.reuters.com/world/us/miami-airport-flags-caribbean-travel-disruption-following-us-attacks-cuba-2026-12-29/",
-          "title": "Miami airport flags Caribbean travel disruption following US attacks on Cuba",
+          "title": "FAA extends Cuba airspace ban for US airlines after military strikes",
           "summary": "",
-          "publishedUtc": "2026-12-29T11:45Z",
+          "publishedUtc": "2026-12-29T16:29Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
@@ -28185,8 +28185,8 @@
         "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70/images/000"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -28195,8 +28195,30 @@
           "updatedUtc": "2026-12-29T12:46Z"
         }
       ],
-      "updatedUtc": "2026-12-29T20:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-29T22:46Z",
+      "nextRetryUtc": "2026-12-30T04:46Z",
+      "failureClass": "source_insufficient",
+      "title": "韓国・務安空港事故から2年 中間報告書公表も主な原因分析見送り",
+      "evidenceDigest": "3c2ba501c39d97635163f922ab6fc37a08819c9cf696ce622ce339d4aee7794e",
+      "recheckDraftUtc": "2026-12-30T22:46Z",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70",
+          "title": "韓国・務安空港事故から2年 中間報告書公表も主な原因分析見送り",
+          "summary": "",
+          "publishedUtc": "2026-12-29T10:36Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/d34a24f8a0f241765dd2234930624ce1612f6f70/images/000",
+          "title": "韓国・務安空港事故から2年 中間報告書公表も主な原因分析見送り",
+          "summary": "",
+          "publishedUtc": "2026-12-29T10:36Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "5a3ae3ec2ede6c9f1427032b": {
       "sourceUrls": [
@@ -28411,6 +28433,60 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "46c14dd77060d967e98d264d": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/us/two-f-16-fighter-jets-collide-arizona-runway-pilots-safe-kvoa-reports-2026-12-29"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T22:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T04:46Z",
+      "title": "Two Arizona Air National Guard fighter jets collide on Tucson runway",
+      "evidenceDigest": "2ecc291b4a5a3faabc57f0225e54df54ad0e73bd3b33a5e8fbca645312aa17b6",
+      "recheckDraftUtc": "2026-12-30T22:46Z",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/us/two-f-16-fighter-jets-collide-arizona-runway-pilots-safe-kvoa-reports-2026-12-29/",
+          "title": "Two Arizona Air National Guard fighter jets collide on Tucson runway",
+          "summary": "",
+          "publishedUtc": "2026-12-29T21:52Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "4b01dff646c44e2362f3ff66": {
+      "sourceUrls": [
+        "https://simpleflying.com/faa-lifts-cuba-flight-ban-eastern-cuba-off-limits"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-29T22:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T00:46Z",
+      "title": "FAA Lifts Most Of Its Cuba Flight Ban, But Eastern Cuba Stays Off-Limits Until Wednesday",
+      "items": [
+        {
+          "url": "https://simpleflying.com/faa-lifts-cuba-flight-ban-eastern-cuba-off-limits/",
+          "title": "FAA Lifts Most Of Its Cuba Flight Ban, But Eastern Cuba Stays Off-Limits Until Wednesday",
+          "summary": "US airlines can fly through Havana's airspace again, but eastern Cuba stays closed and an American 737 has been stuck at Santa Clara for four days.",
+          "publishedUtc": "2026-12-29T22:26Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261229-2246-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }

@@ -111,8 +111,8 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "verified",
-      "checkedUtc": "2026-12-29T22:04Z",
       "untilUtc": "2026-12-30T22:04Z",
+      "checkedUtc": "2026-12-29T22:04Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T16:37Z",
-      "checkedUtc": "2026-12-29T15:47Z",
+      "checkedUtc": "2026-12-29T22:46Z",
+      "untilUtc": "2026-12-29T23:36Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -282,10 +282,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T15:36Z",
-      "checkedUtc": "2026-12-29T14:46Z",
-      "failureClass": "connection",
-      "diagnostic": "ConnectionError",
+      "untilUtc": "2026-12-30T04:46Z",
+      "checkedUtc": "2026-12-29T22:46Z",
+      "failureClass": "truncated",
+      "diagnostic": "response truncated (length)",
       "probeVersion": 3,
       "schemaMode": null
     },
