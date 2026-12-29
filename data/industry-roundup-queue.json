@@ -2,91 +2,155 @@
   "lastEdition": "2026-12-29-06",
   "items": [
     {
-      "enqueuedUtc": "2026-12-29T15:47Z",
+      "enqueuedUtc": "2026-12-29T16:46Z",
       "routeReason": "published_short_excerpt",
       "sourceGroupId": "",
       "eventKey": "",
       "article": {
-        "id": "a-american-airlines-a321xlr-philadelphia-copenhagen-2027-20261228",
+        "id": "a-singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228",
         "cat": "ops",
-        "articleFormat": "full",
+        "articleFormat": "brief",
         "availableLanguages": [
           "zh",
           "en"
         ],
         "publishedUtc": "2026-12-29T14:05:16Z",
-        "checkedUtc": "2026-12-29T14:05:16Z",
-        "updatedUtc": "2026-12-29T14:05:16Z",
-        "sourcePublishedUtc": "2026-12-28T20:05:00Z",
-        "sortUtc": "2026-12-28T20:05:00Z",
+        "checkedUtc": "2026-12-29T16:08:36Z",
+        "updatedUtc": "2026-12-29T16:08:36Z",
+        "sourcePublishedUtc": "2026-12-28T22:36:00Z",
+        "sortUtc": "2026-12-28T22:36:00Z",
         "sortDateOnly": false,
         "sourceDateOnly": false,
         "primarySource": "Simple Flying",
         "sources": [
           {
             "name": "Simple Flying",
-            "url": "https://simpleflying.com/american-airlines-adds-a321xlr-to-9-hour-europe-route-what-changes-for-passengers/"
+            "url": "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands/"
+          },
+          {
+            "name": "Trip.com — SQ222 flight history",
+            "url": "https://www.trip.com/flights/status-sq222/"
+          },
+          {
+            "name": "Trip.com — SQ232 flight history",
+            "url": "https://www.trip.com/flights/status-sq232/"
+          },
+          {
+            "name": "AIRLIVE — SQ406 return",
+            "url": "https://airlive.net/news/2026/12/26/singapore-airlines-a380-returns-to-changi-with-gear-door-fault-then-its-replacement-is-dented-by-a-catering-trolley/"
+          },
+          {
+            "name": "Flightradar24 — SQ319 diversion",
+            "url": "https://www.flightradar24.com/data/playback/4323492f"
+          },
+          {
+            "name": "Flightradar24 — SQ228 flight record",
+            "url": "https://www.flightradar24.com/data/aircraft/9v-sks"
           }
         ],
         "entities": {
           "aircraft": [
-            "Airbus A321XLR",
-            "Boeing 787-8"
+            "Airbus A380",
+            "Airbus A350-900"
           ],
           "organizations": [
-            "American Airlines"
+            "Singapore Airlines"
           ]
         },
-        "image": null,
-        "writer": "scheduled:Meta Muse",
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%28SGP-Singapore%29_Singapore_Airlines_Airbus_A380-841_9V-SKN_%40_WSSS_2026-09-03.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Airbus_A380-841_9V-SKN_@_WSSS_2026-09-03.jpg",
+          "credit": "S5A-0043",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "matched": "editorial:verified-file-photo",
+          "subject": "資料照：2026年9月新加坡航空A380（9V-SKN），非此次異常航班。",
+          "subjectEn": "File photo: Singapore Airlines A380 9V-SKN in September 2026, not the December disruptions.",
+          "description": "File photo: Singapore Airlines A380 9V-SKN in September 2026, not the December disruptions.",
+          "photoYear": 2026,
+          "curated": true
+        },
+        "writer": "editorial:ChatGPT",
         "writerModels": [
-          "Meta Muse"
+          "ChatGPT"
         ],
         "scheduledNews": {
           "version": 1,
-          "eventKey": "american-airlines-a321xlr-philadelphia-copenhagen-2027-20261228",
-          "checkedUtc": "2026-12-29T14:05:16Z",
+          "eventKey": "singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228",
+          "checkedUtc": "2026-12-29T16:08:36Z",
           "modelAttribution": {
-            "kind": "user_requested_label",
+            "kind": "editorial_correction",
             "verifiedRuntimeModel": false
           },
           "facts": [
             {
-              "claim": "American will replace the 787-8 with the A321XLR on Philadelphia-Copenhagen in summer 2027, cutting seats from 234 to 155.",
-              "sourceUrl": "https://simpleflying.com/american-airlines-adds-a321xlr-to-9-hour-europe-route-what-changes-for-passengers/"
+              "claim": "SQ222 cancelled Dec 25 and regular SQ222 arrived Dec 26.",
+              "sourceUrl": "https://www.trip.com/flights/status-sq222/",
+              "sourceQuote": "Fri, Dec 25 Sydney (SYD) Singapore (SIN) 388 -- -- Cancelled"
             },
             {
-              "claim": "Main Cabin falls from 186 to 123 seats and Premium Economy from 28 to 12, while Flagship Business stays at 20.",
-              "sourceUrl": "https://simpleflying.com/american-airlines-adds-a321xlr-to-9-hour-europe-route-what-changes-for-passengers/"
+              "claim": "SQ232 cancelled Dec 26.",
+              "sourceUrl": "https://www.trip.com/flights/status-sq232/",
+              "sourceQuote": "Sat, Dec 26 Sydney (SYD) Singapore (SIN) 388 -- -- Cancelled"
             },
             {
-              "claim": "The daily service is set to restart on May 27, 2027 as AA744/AA745.",
-              "sourceUrl": "https://simpleflying.com/american-airlines-adds-a321xlr-to-9-hour-europe-route-what-changes-for-passengers/"
+              "claim": "SQ406 returned with landing gear door problem.",
+              "sourceUrl": "https://airlive.net/news/2026/12/26/singapore-airlines-a380-returns-to-changi-with-gear-door-fault-then-its-replacement-is-dented-by-a-catering-trolley/",
+              "sourceQuote": "the crew reported a technical problem with a landing gear door and turned back to Changi."
             },
             {
-              "claim": "American will operate the A321XLR on eight transatlantic markets in summer 2027.",
-              "sourceUrl": "https://simpleflying.com/american-airlines-adds-a321xlr-to-9-hour-europe-route-what-changes-for-passengers/"
+              "claim": "SQ319 diverted to Baku.",
+              "sourceUrl": "https://www.flightradar24.com/data/playback/4323492f",
+              "sourceQuote": "diverted to Baku (GYD)"
+            },
+            {
+              "claim": "SQ228 Dec 26 departure reported 23:55 versus 16:20.",
+              "sourceUrl": "https://www.flightradar24.com/data/aircraft/9v-sks",
+              "sourceQuote": "26 Dec 2026"
             }
           ]
         },
         "zh": {
-          "title": "美國航空2027年夏季費城至哥本哈根航線改用A321XLR　每班座位減少79個",
-          "summary": "Simple Flying12月28日報導，美國航空2027年北半球夏季將以空中巴士A321XLR取代波音787-8執飛費城至哥本哈根航線，每班座位由234個減至155個，商務艙維持20個。",
+          "title": "新加坡航空A380聖誕期間多班航班取消、轉降及延誤",
+          "summary": "航班追蹤顯示新加坡航空聖誕期間兩班雪梨航班取消，另有德里返航、倫敦航班轉降巴庫及墨爾本航班延誤；機隊受影響總數與人數尚待確認。",
           "body": [
-            "Simple Flying12月28日報導，美國航空將在費城國際機場至哥本哈根機場（CPH）航線首度投入空中巴士A321XLR，取代原用的波音787-8，座位數減少約33%。這條季節性夏季航線過去以787-8寬體客機每日執飛，返美航班表定飛行時間8小時35分鐘；2027年北半球夏季改用A321XLR後，每班座位由234個減至155個。經濟艙座位由186個減至123個，豪華經濟艙由28個減至12個，商務艙則維持20個不變。依班表申報，費城至哥本哈根每日航班預定2027年5月27日復航，AA744航班晚間9時50分自費城出發，翌日上午11時35分抵達哥本哈根；AA745航班下午3時20分自哥本哈根出發，下午5時55分抵達費城。",
-            "報導指出，換機後該航線每週單程座位減少553個，30天約減少2,370個，旅客也將由雙走道寬體客機改搭單走道窄體客機，腹艙可載運的棧板貨物大幅減少。此舉是美國航空擴大歐洲航網的一環，包括新增波多與維也納等航點並依目的地調整運能。2027年夏季，美國航空將以A321XLR執飛8條跨大西洋航線，目的地包括阿姆斯特丹、巴黎戴高樂、愛丁堡、尼斯、哥本哈根、波多、香農與維也納，歐洲航線僅自紐約與費城出發。美國航空首架A321XLR於2025年10月交付，同年12月18日首度載客執飛洛杉磯至紐約航線。"
+            "新加坡航空在聖誕期間出現多起A380營運異常。Trip.com航班歷史顯示，12月25日雪梨金斯福德史密斯機場（SYD）飛往新加坡樟宜機場（SIN）的SQ222取消，隔日SQ232亦列為取消；12月26日另一班正常表定的SQ222則飛抵新加坡。兩次取消的確切原因與替代航班安排，尚未獲航空公司公開確認。",
+            "此外，AIRLIVE報導，12月24日SQ406由新加坡飛往德里英迪拉甘地國際機場（DEL）途中因起落架艙門問題返航，替代飛機經檢查後續飛。Flightradar24資料也顯示，12月26日倫敦希斯洛機場（LHR）出發的SQ319途中轉降巴庫海達爾阿利耶夫國際機場（GYD），同日墨爾本機場（MEL）出發的SQ228較表定時間延誤逾7小時。",
+            "各次異常未獲證實由同一原因造成。原報導涉及多架飛機及近5,000個座位的估計，現有獨立資料不足以確認該總數或實際受影響旅客人數。"
           ]
         },
         "en": {
-          "title": "American Airlines to switch Philadelphia-Copenhagen flights to A321XLR in summer 2027, cutting 79 seats",
-          "summary": "Simple Flying reported on December 28 that American Airlines will replace the Boeing 787-8 with the Airbus A321XLR on Philadelphia-Copenhagen in the 2027 northern summer, cutting seats per flight from 234 to 155 while keeping 20 business-class seats.",
+          "title": "Singapore Airlines A380 services face Christmas cancellations, diversions and delays",
+          "summary": "Flight records show two Sydney cancellations, a Delhi-bound return, a London flight diverted to Baku and a lengthy Melbourne delay. The full fleet-wide impact and passenger total remain unverified.",
           "body": [
-            "American Airlines will debut the Airbus A321XLR on its Philadelphia International Airport (PHL) to Copenhagen Airport (CPH) service, replacing the Boeing 787-8 with an aircraft offering about 33% fewer seats, Simple Flying reported on December 28. The seasonal summer route has historically been flown daily with the 787-8 widebody, with an eight-hour 35-minute block time to the United States; in the 2027 northern summer the A321XLR will offer 155 seats per flight instead of 234. Main Cabin falls from 186 seats to 123 and Premium Economy from 28 to 12, while Flagship Business stays at 20. Schedule filings show the daily service restarting on May 27, 2027, with AA744 departing Philadelphia at 9:50 pm and arriving in Copenhagen at 11:35 am, and AA745 leaving Copenhagen at 3:20 pm and reaching Philadelphia at 5:55 pm.",
-            "The change removes 553 one-way seats per week, or about 2,370 over a 30-day month, and moves passengers from a twin-aisle widebody to a single-aisle aircraft whose belly holds substantially less palletized freight. It forms part of American's broader European push, including adding Porto and Vienna while right-sizing capacity by destination. In summer 2027 American will operate the A321XLR on eight transatlantic markets — Amsterdam, Paris Charles de Gaulle (CDG), Edinburgh, Nice, Copenhagen, Porto, Shannon and Vienna — with European services only from New York and Philadelphia. American took delivery of its first A321XLR in October 2025, and its first commercial flight operated between Los Angeles and New York on December 18 that year."
+            "Singapore Airlines experienced a series of A380 disruptions around Christmas. Trip.com flight histories list SQ222 from Sydney Kingsford Smith Airport (SYD) to Singapore Changi Airport (SIN) as cancelled on December 25 and SQ232 as cancelled the next day; the regular SQ222 on December 26 reached Singapore. The precise cancellation reasons and replacement arrangements have not been publicly confirmed by the airline.",
+            "AIRLIVE reported that SQ406 bound for Delhi Indira Gandhi International Airport (DEL) returned to Singapore on December 24 with a landing gear door issue and continued on a replacement aircraft after inspection. Flightradar24 records also show SQ319 from London Heathrow (LHR) diverted to Baku Heydar Aliyev International Airport (GYD) on December 26; SQ228 from Melbourne Airport (MEL) departed more than seven hours behind schedule on the same date.",
+            "No common cause has been established. Independent evidence does not establish the original report’s fleet-wide count, its estimate of nearly 5,000 scheduled seats, or the actual number of passengers affected."
           ]
-        }
+        },
+        "images": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%28SGP-Singapore%29_Singapore_Airlines_Airbus_A380-841_9V-SKN_%40_WSSS_2026-09-03.jpg",
+            "link": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Airbus_A380-841_9V-SKN_@_WSSS_2026-09-03.jpg",
+            "credit": "S5A-0043",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "provider": "Wikimedia Commons",
+            "kind": "file_photo",
+            "matched": "editorial:verified-file-photo",
+            "subject": "資料照：2026年9月新加坡航空A380（9V-SKN），非此次異常航班。",
+            "subjectEn": "File photo: Singapore Airlines A380 9V-SKN in September 2026, not the December disruptions.",
+            "description": "File photo: Singapore Airlines A380 9V-SKN in September 2026, not the December disruptions.",
+            "photoYear": 2026,
+            "curated": true
+          }
+        ],
+        "editorialImageLocked": true,
+        "sourceImageCandidates": []
       },
-      "publishedExcerptId": "a-american-airlines-a321xlr-philadelphia-copenhagen-2027-20261228"
+      "publishedExcerptId": "a-singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228"
     }
   ],
   "history": [
@@ -488,6 +552,11 @@
     {
       "articleId": "a-american-airlines-a321xlr-philadelphia-copenhagen-2027-20261228",
       "atUtc": "2026-12-29T14:46Z",
+      "reason": "invalid_published_excerpt"
+    },
+    {
+      "articleId": "a-american-airlines-a321xlr-philadelphia-copenhagen-2027-20261228",
+      "atUtc": "2026-12-29T16:46Z",
       "reason": "invalid_published_excerpt"
     }
   ]
