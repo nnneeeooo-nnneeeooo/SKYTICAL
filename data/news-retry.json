@@ -27225,12 +27225,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 0,
-      "serviceFailures": 4,
+      "serviceFailures": 5,
       "history": [],
-      "updatedUtc": "2026-12-28T23:46Z",
+      "updatedUtc": "2026-12-29T02:48Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T00:46Z",
+      "nextRetryUtc": "2026-12-29T03:48Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -27243,7 +27243,7 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261228-2346-9",
+        "groupId": "g-20261229-0248-10",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
@@ -27301,12 +27301,12 @@
         "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands"
       ],
       "contentFailures": 1,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T23:46Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-29T02:48Z",
+      "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T01:46Z",
+      "nextRetryUtc": "2026-12-29T03:48Z",
       "items": [
         {
           "url": "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands/",
@@ -27319,8 +27319,8 @@
       ],
       "title": "Nearly 50% Of Singapore Airlines A380 Fleet Hit By Christmas Chaos As Diversions & Cancellations Disrupt Thousands",
       "editorialHold": {
-        "groupId": "g-20261228-2346-8",
-        "reason": "issues",
+        "groupId": "g-20261229-0248-9",
+        "reason": "unavailable",
         "groupKind": "event",
         "revision": false
       }
@@ -27552,8 +27552,8 @@
         "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/photo/AMUHYH2NUFMYHOPCMV5NUNK3FM"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27562,8 +27562,30 @@
           "updatedUtc": "2026-12-28T23:46Z"
         }
       ],
-      "updatedUtc": "2026-12-29T01:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-29T02:48Z",
+      "nextRetryUtc": "2026-12-29T08:48Z",
+      "failureClass": "source_insufficient",
+      "title": "韓国・務安国際空港で旅客機事故現場を調べる合同調査団関係者ら＝2025年1月（聯合＝共同）",
+      "evidenceDigest": "b6a4e4e677a89c8fb8f0b95570ada7a9124e33755f0106b4bd0065e5c877224a",
+      "recheckDraftUtc": "2026-12-30T02:48Z",
+      "items": [
+        {
+          "url": "https://www.iza.ne.jp/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/photo/AMUHYH2NUFMYHOPCMV5NUNK3FM/",
+          "title": "韓国・務安国際空港で旅客機事故現場を調べる合同調査団関係者ら＝2025年1月（聯合＝共同）",
+          "summary": "",
+          "publishedUtc": "2026-12-28T21:48Z",
+          "source": "イザ！",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/photo/AMUHYH2NUFMYHOPCMV5NUNK3FM/",
+          "title": "韓国・務安国際空港で旅客機事故現場を調べる合同調査団関係者ら＝2025年1月（聯合＝共同）",
+          "summary": "",
+          "publishedUtc": "2026-12-28T21:48Z",
+          "source": "産経ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "304fff9656e0602fa72d108e": {
       "sourceUrls": [
@@ -27639,6 +27661,60 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "53ff9b302427b276158f82bc": {
+      "sourceUrls": [
+        "https://jp.yna.co.kr/view/PYH20261229029600882?section=image%2Fphotos"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T02:48Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T08:48Z",
+      "title": "179人犠牲の旅客機事故から2年",
+      "evidenceDigest": "a34b08d4d542afbc160b8925653eeb9b4d1f3ec9f9fc9bdad55506d672d676c4",
+      "recheckDraftUtc": "2026-12-30T02:48Z",
+      "items": [
+        {
+          "url": "https://jp.yna.co.kr/view/PYH20261229029600882?section=image/photos",
+          "title": "179人犠牲の旅客機事故から2年",
+          "summary": "",
+          "publishedUtc": "2026-12-29T01:01Z",
+          "source": "聯合ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "3ef1b6fc0399d6200d930148": {
+      "sourceUrls": [
+        "https://aerospaceglobalnews.com/news/iconic-quadjet-can-you-still-fly-airbus-a340-2027"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-29T02:48Z",
+      "failureClass": "transport",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T03:48Z",
+      "items": [
+        {
+          "url": "https://aerospaceglobalnews.com/news/iconic-quadjet-can-you-still-fly-airbus-a340-2027",
+          "title": "Iconic quadjet: Can you still fly an Airbus A340 in 2027? News",
+          "summary": "",
+          "publishedUtc": "2026-12-28T00:00Z",
+          "source": "Aerospace Global News",
+          "sourceKey": "aerospaceglobalnews"
+        }
+      ],
+      "title": "Iconic quadjet: Can you still fly an Airbus A340 in 2027? News",
+      "editorialHold": {
+        "groupId": "g-20261229-0248-5",
+        "reason": "unavailable",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }
