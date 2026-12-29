@@ -116,60 +116,6 @@
         }
       ]
     },
-    "2e84a6befb5b9e3950faf6f8": {
-      "sourceUrls": [
-        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12240",
-        "https://news.infoseek.co.jp/amp/article/globalnewsasia_12241",
-        "https://news.infoseek.co.jp/article/globalnewsasia_12240",
-        "https://news.nicovideo.jp/watch/nw20035689?news_ref=top_newComments",
-        "https://news.nicovideo.jp/watch/nw20036555?news_ref=search_search"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-11-26T20:48Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-11-28T03:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-11-28T06:46Z"
-        }
-      ],
-      "updatedUtc": "2026-11-28T23:46Z",
-      "nextRetryUtc": "2026-11-29T05:46Z",
-      "failureClass": "source_insufficient",
-      "title": "タイ首都の石油基地で大爆発、2大国際空港の燃料供給網に懸念 航空インフラ中枢が緊急停止",
-      "items": [
-        {
-          "url": "https://news.infoseek.co.jp/article/globalnewsasia_12240/",
-          "title": "タイ首都の石油基地で大爆発、2大国際空港の燃料供給網に懸念 航空インフラ中枢が緊急停止",
-          "summary": "",
-          "publishedUtc": "2026-11-26T12:00Z",
-          "source": "Infoseek",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://news.nicovideo.jp/watch/nw20036555?news_ref=search_search",
-          "title": "バンコク石油基地が大爆発 2大空港への燃料パイプライン直撃、年末の空の大動脈に異変",
-          "summary": "",
-          "publishedUtc": "2026-11-26T18:15Z",
-          "source": "ニコニコニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "1e6c510f5f129f12d8620b03": {
       "sourceUrls": [
         "https://simpleflying.com/why-delta-air-lines-oldest-airbuses-tail-numbers-airline-doesnt-exist"
@@ -27383,12 +27329,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 0,
-      "serviceFailures": 3,
+      "serviceFailures": 4,
       "history": [],
-      "updatedUtc": "2026-12-28T22:46Z",
+      "updatedUtc": "2026-12-28T23:46Z",
       "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T23:46Z",
+      "nextRetryUtc": "2026-12-29T00:46Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -27401,7 +27347,7 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261228-2246-12",
+        "groupId": "g-20261228-2346-9",
         "reason": "unavailable",
         "groupKind": "event",
         "revision": false
@@ -27415,8 +27361,8 @@
         "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27437,20 +27383,34 @@
           "updatedUtc": "2026-12-28T21:46Z"
         }
       ],
-      "updatedUtc": "2026-12-28T22:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-28T23:46Z",
+      "nextRetryUtc": "2026-12-29T05:46Z",
+      "failureClass": "source_insufficient",
+      "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+      "evidenceDigest": "f9e32c2f26e9fd56dcc4d449a73ca8ac5db9cdd1f999852df3f7100adcd4f5af",
+      "recheckDraftUtc": "2026-12-29T23:46Z",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF",
+          "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
+          "summary": "",
+          "publishedUtc": "2026-12-28T16:50Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "1c54486af25d6208db30f4e9": {
       "sourceUrls": [
         "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-28T22:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-28T23:46Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T23:46Z",
+      "nextRetryUtc": "2026-12-29T01:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/singapore-airlines-a380-christmas-chaos-diversions-cancellations-disrupt-thousands/",
@@ -27463,8 +27423,8 @@
       ],
       "title": "Nearly 50% Of Singapore Airlines A380 Fleet Hit By Christmas Chaos As Diversions & Cancellations Disrupt Thousands",
       "editorialHold": {
-        "groupId": "g-20261228-2246-1",
-        "reason": "unavailable",
+        "groupId": "g-20261228-2346-8",
+        "reason": "issues",
         "groupKind": "event",
         "revision": false
       }
@@ -27543,6 +27503,60 @@
           "sourceKey": "japansafety"
         }
       ]
+    },
+    "7fa8dbb276a242a4afad59f9": {
+      "sourceUrls": [
+        "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/photo/AMUHYH2NUFMYHOPCMV5NUNK3FM"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T05:46Z",
+      "title": "韓国・務安国際空港で旅客機事故現場を調べる合同調査団関係者ら＝2025年1月（聯合＝共同）",
+      "evidenceDigest": "8a9da8cd8ce46c29c5cb628119e324e3b4d5bb998ad6a68b28c4c06e0337f421",
+      "recheckDraftUtc": "2026-12-29T23:46Z",
+      "items": [
+        {
+          "url": "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA/photo/AMUHYH2NUFMYHOPCMV5NUNK3FM/",
+          "title": "韓国・務安国際空港で旅客機事故現場を調べる合同調査団関係者ら＝2025年1月（聯合＝共同）",
+          "summary": "",
+          "publishedUtc": "2026-12-28T21:48Z",
+          "source": "産経ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "b0fed2f3cd4e0a4d1c99324f": {
+      "sourceUrls": [
+        "https://www.aerotime.aero/articles/lufthansa-cabin-crew-reject-labor-deal-1000-jobs"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-28T23:46Z",
+      "failureClass": "transport",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-29T00:46Z",
+      "items": [
+        {
+          "url": "https://www.aerotime.aero/articles/lufthansa-cabin-crew-reject-labor-deal-1000-jobs",
+          "title": "Lufthansa cabin crew reject labor deal despite promise of 1,000 new jobs",
+          "summary": "Lufthansa flight attendants have overwhelmingly rejected a proposed labor agreement that would have guaranteed the creation of at… The post Lufthansa cabin crew reject labor deal despite promise of 1,000 new jobs appeared first on AeroTime .",
+          "publishedUtc": "2026-12-28T23:04Z",
+          "source": "AeroTime",
+          "sourceKey": "aerotime"
+        }
+      ],
+      "title": "Lufthansa cabin crew reject labor deal despite promise of 1,000 new jobs",
+      "editorialHold": {
+        "groupId": "g-20261228-2346-1",
+        "reason": "unavailable",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }
