@@ -47,13 +47,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-29T14:51Z",
-      "checkedUtc": "2026-12-29T14:01Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "untilUtc": "2026-12-30T15:47Z",
+      "checkedUtc": "2026-12-29T15:47Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T15:06Z",
-      "checkedUtc": "2026-12-29T14:16Z",
+      "checkedUtc": "2026-12-29T15:47Z",
+      "untilUtc": "2026-12-29T16:37Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -300,8 +300,8 @@
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "status": "waiting",
-      "checkedUtc": "2026-12-29T14:46Z",
       "untilUtc": "2026-12-29T14:47Z",
+      "checkedUtc": "2026-12-29T14:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
