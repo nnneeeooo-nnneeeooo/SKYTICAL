@@ -1,10 +1,6 @@
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const CLIENT_KEY = "skytical-ga4-oauth-client-v1";
-  const PROPERTY_KEY = "skytical-ga4-property-v1";
-  const SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
-  const API = "https://analyticsdata.googleapis.com/v1beta/properties/";
   const REFRESH_INTERVAL = 10 * 60 * 1000;
   const serverMode = Boolean(document.documentElement && document.documentElement.dataset.trafficTransport === "apps-script");
   const DAY = 86400000;
@@ -13,14 +9,11 @@
   const dateFmt = new Intl.DateTimeFormat("zh-TW", {timeZone:"UTC", month:"numeric", day:"numeric"});
   const fullDateFmt = new Intl.DateTimeFormat("zh-TW", {timeZone:"UTC", year:"numeric", month:"2-digit", day:"2-digit"});
   const metrics = {sessions:"工作階段", screenPageViews:"頁面瀏覽量", activeUsers:"活躍使用者"};
-  let tokenClient = null, accessToken = "", tokenExpires = 0;
   let refreshBusy = false, refreshAgain = false, revision = 0;
   let days = 7, custom = null, snapshot = null, chartRows = [], chartIndex = 0;
   let sourceExpanded = false, pagesExpanded = false, chartGeometry = null;
   let lastGood = "";
 
-  function readSaved(key) { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } }
-  function save(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* optional */ } }
   function numeric(value) { const n = Number(value); return Number.isFinite(n) ? Math.max(0, n) : 0; }
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -32,7 +25,6 @@
   function authState(message, connected) {
     $("auth-state").textContent = message;
     $("auth-state").classList.toggle("connected", Boolean(connected));
-    $("auth-action").textContent = connected ? "連線設定" : "連接 Google";
     $("refresh").disabled = !connected || refreshBusy;
   }
   function utcDate(iso) { return new Date(iso + "T00:00:00Z"); }
@@ -232,49 +224,23 @@
     }
     return rows;
   }
-  async function runReport(propertyId, body) {
-    if (serverMode) {
-      return new Promise(function (resolve, reject) {
-        if (!window.google || !window.google.script || !window.google.script.run) {
-          reject(Error("請從私人入口開啟 Google 保護的儀表板。")); return;
-        }
-        const timeout = setTimeout(() => reject(Error("Google 報表回應逾時，請稍後按更新重試。")), 45000);
-        window.google.script.run.withSuccessHandler(function (result) {
-          clearTimeout(timeout); resolve(result);
-        }).withFailureHandler(function (error) {
-          clearTimeout(timeout);
-          reject(Error(error.message || "Google 報表讀取失敗，請稍後按更新重試。"));
-        }).runTrafficReport(body);
-      });
-    }
-    const requestToken = accessToken;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
-    let response;
-    try {
-      response = await fetch(API + propertyId + ":runReport", {
-        method:"POST", headers:{"Authorization":"Bearer " + accessToken, "Content-Type":"application/json"}, body:JSON.stringify(body), cache: "no-store", signal:controller.signal
-      });
-    } catch (err) {
-      throw Error(err.name === "AbortError" ? "GA4 回應逾時，請稍後按更新重試。" : "無法連接 GA4，請確認網路後按更新重試。");
-    } finally { clearTimeout(timeout); }
-    if (requestToken !== accessToken) throw Error("授權已變更");
-    if (!response.ok) {
-      if (response.status === 401) {
-        accessToken = ""; authState("授權逾期", false);
-        throw Error("Google 授權已過期，請按「連接 Google」重新登入。");
+  async function runReport(body) {
+    return new Promise(function (resolve, reject) {
+      if (!window.google || !window.google.script || !window.google.script.run) {
+        reject(Error("請從私人入口開啟 Google 保護的儀表板。")); return;
       }
-      if (response.status === 429 || response.status >= 500) {
-        throw Error("GA4 暫時忙碌或已達配額，請稍後再試。");
-      }
-      const result = await response.json().catch(() => ({}));
-      throw Error("GA4 讀取失敗：" + (result.error && result.error.message || "HTTP " + response.status) + "。請確認資源 ID、帳戶權限後再按更新。");
-    }
-    return response.json();
+      const timeout = setTimeout(() => reject(Error("Google 報表回應逾時，請稍後按更新重試。")), 45000);
+      window.google.script.run.withSuccessHandler(function (result) {
+        clearTimeout(timeout); resolve(result);
+      }).withFailureHandler(function (error) {
+        clearTimeout(timeout);
+        reject(Error(error.message || "Google 報表讀取失敗，請稍後按更新重試。"));
+      }).runTrafficReport(body);
+    });
   }
   const metric = name => ({name:name});
   const dimension = name => ({name:name});
-  // Load one breakdown at a time. Both transports use the same report definitions.
+  // Load one breakdown at a time.
   const totals = ["activeUsers", "newUsers", "sessions", "screenPageViews", "engagedSessions",
     "engagementRate", "bounceRate", "userEngagementDuration", "eventCount"];
   const totalLabels = ["活躍使用者", "新使用者", "工作階段", "瀏覽量", "有效互動工作階段",
@@ -369,15 +335,10 @@
     if (!snapshot?.extended || analysisBusy || refreshBusy) return;
     const {kind,segment} = analysisConfig();
     const range = snapshot.range;
-    const owner = $("property-id").value.trim();
-    if (owner !== snapshot.owner || (!serverMode && (!accessToken || Date.now() >= tokenExpires))) {
-      $("analysis-status").textContent = "請先更新總覽或重新連接 Google。";
-      return;
-    }
     const version = ++analysisVersion;
     const period = revision;
     const current = () => version === analysisVersion && period === revision &&
-      snapshot?.range === range && owner === $("property-id").value.trim();
+      snapshot?.range === range;
     const filter = segments[kind] || segments[segment] || (segment && fixedFilter("deviceCategory",segment));
     const warnings = new Set();
     let asOf = Date.now();
@@ -386,10 +347,10 @@
       if (group) Object.assign(body,{dimensions:[dimension(group)], limit:100,
         orderBys:[{metric:{metricName:names[0]},desc:true}]});
       if (condition) body.dimensionFilter = condition;
-      const cacheKey = JSON.stringify([owner,body]);
+      const cacheKey = JSON.stringify(body);
       let item = breakdownCache.get(cacheKey);
       if (!item || Date.now() - item.at >= 300000) {
-        const result = await runReport(owner,body);
+        const result = await runReport(body);
         if (!current()) throw Error("日期已變更");
         item = {result,at:Date.now()};
         if (breakdownCache.size >= 24) breakdownCache.delete(breakdownCache.keys().next().value);
@@ -482,30 +443,24 @@
 
   async function refresh() {
     if (refreshBusy) { refreshAgain = true; return; }
-    if (!accessToken && !serverMode) return;
-    if (!serverMode && Date.now() >= tokenExpires) {
-      accessToken = ""; authState("授權逾期", false); alertMessage("授權已過期，請按「連接 Google」重新登入。"); return;
-    }
-    const property = $("property-id").value.trim();
-    if (!serverMode && !/^[0-9]{5,20}$/.test(property)) { alertMessage("請輸入 GA4 的數字資源 ID，非 G- 開頭的測量 ID。"); $("setup").open = true; $("property-id").focus(); return; }
     const range = selectedRange(), requestedRevision = revision;
     refreshBusy = true; $("refresh").disabled = true; $("report").setAttribute("aria-busy", "true");
     $("last-updated").textContent = "正在讀取 GA4…"; alertMessage("");
     const dateFilters = {dateRanges:[{startDate:range.start, endDate:range.end}]};
     try {
       const [overview, trend, sources, facebook, pages] = await Promise.all([
-        runReport(property, {...dateFilters, metrics:["activeUsers","sessions","screenPageViews","engagementRate"].map(metric)}),
-        runReport(property, {...dateFilters, dimensions:[dimension("date")], metrics:["sessions","screenPageViews","activeUsers"].map(metric), orderBys:[{dimension:{dimensionName:"date"}}], limit:366}),
-        runReport(property, {...dateFilters, dimensions:[dimension("sessionSourceMedium")], metrics:[metric("sessions")], orderBys:[{metric:{metricName:"sessions"}, desc:true}], limit:20}),
-        runReport(property, {...dateFilters, metrics:[metric("sessions")], dimensionFilter:{filter:{fieldName:"sessionSource", stringFilter:{matchType:"PARTIAL_REGEXP", value:"facebook|(^|[.])fb([./]|$)", caseSensitive:false}}}}),
-        runReport(property, {...dateFilters, dimensions:[dimension("pagePath")], metrics:[metric("screenPageViews")], orderBys:[{metric:{metricName:"screenPageViews"}, desc:true}], limit:100})
+        runReport({...dateFilters, metrics:["activeUsers","sessions","screenPageViews","engagementRate"].map(metric)}),
+        runReport({...dateFilters, dimensions:[dimension("date")], metrics:["sessions","screenPageViews","activeUsers"].map(metric), orderBys:[{dimension:{dimensionName:"date"}}], limit:366}),
+        runReport({...dateFilters, dimensions:[dimension("sessionSourceMedium")], metrics:[metric("sessions")], orderBys:[{metric:{metricName:"sessions"}, desc:true}], limit:20}),
+        runReport({...dateFilters, metrics:[metric("sessions")], dimensionFilter:{filter:{fieldName:"sessionSource", stringFilter:{matchType:"PARTIAL_REGEXP", value:"facebook|(^|[.])fb([./]|$)", caseSensitive:false}}}}),
+        runReport({...dateFilters, dimensions:[dimension("pagePath")], metrics:[metric("screenPageViews")], orderBys:[{metric:{metricName:"screenPageViews"}, desc:true}], limit:100})
       ]);
       // A slower previous request must never overwrite a newly selected period.
       if (requestedRevision !== revision) return;
       const v = overview.rows && overview.rows[0] ? overview.rows[0].metricValues : [];
       const get = i => v[i] ? numeric(v[i].value) : 0;
       const fb = facebook.rows && facebook.rows[0] ? numeric(facebook.rows[0].metricValues[0].value) : 0;
-      snapshot = {range:range, owner:property, extended:!serverMode || overview.trafficVersion >= 2, sessions:get(1), views:get(2),
+      snapshot = {range:range, extended:overview.trafficVersion >= 2, sessions:get(1), views:get(2),
         sources:(sources.rows || []).map(r => ({label:r.dimensionValues[0].value, count:numeric(r.metricValues[0].value)})),
         pages:(pages.rows || []).map(r => ({path:safePath(r.dimensionValues[0].value), count:numeric(r.metricValues[0].value)})).filter(r => r.path)};
       $("kpi-users").textContent = fmt.format(get(0)); $("kpi-sessions").textContent = fmt.format(get(1));
@@ -531,54 +486,10 @@
         $("last-updated").textContent = lastGood ? "更新失敗；上次成功 " + lastGood : "讀取失敗，請重新更新";
       }
     } finally {
-      refreshBusy = false; $("refresh").disabled = !serverMode && !accessToken; $("report").setAttribute("aria-busy", "false");
+      refreshBusy = false; $("refresh").disabled = false; $("report").setAttribute("aria-busy", "false");
       if (refreshAgain) { refreshAgain = false; refresh(); }
     }
   }
-  function clearReports() {
-    revision++;
-    analysisVersion++;
-    breakdownCache.clear();
-    snapshot = null;
-    lastGood = "";
-    analysisRows = [];
-    chartRows = [];
-    chartGeometry = null;
-    $("analysis-load").disabled = true;
-    $("analysis-search").value = "";
-    $("chart-day").disabled = true;
-    for (const id of ["analysis-body","analysis-head","sources-list","pages-list","daily-rows","chart-readout"]) {
-      $(id).replaceChildren();
-    }
-    for (const id of ["finding","analysis-caption","analysis-status","pages-summary","report-period",
-                      "last-updated","facebook-share","kpi-users","kpi-sessions","kpi-views","kpi-facebook","kpi-engagement"]) {
-      $(id).textContent = "";
-    }
-    drawTrend();
-  }
-  function connect() {
-    alertMessage("");
-    const clientId = $("client-id").value.trim(), property = $("property-id").value.trim();
-    function invalid(message, field) { alertMessage(message); $("setup").open = true; $(field).focus(); }
-    if (!/^[0-9]{5,20}$/.test(property)) { invalid("GA4 資源 ID 必須是純數字，請從 GA4 管理 → 資源詳細資料取得。", "property-id"); return; }
-    if (!/^[0-9]+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(clientId)) { invalid("請填入有效的 Google OAuth 2.0 網頁用戶端 ID。", "client-id"); return; }
-    if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) { alertMessage("Google 登入服務尚未載入，請確認網路後重新整理頁面。"); return; }
-    save(CLIENT_KEY,clientId); save(PROPERTY_KEY,property);
-    try {
-      tokenClient = window.google.accounts.oauth2.initTokenClient({client_id:clientId, scope:SCOPE,
-        callback:function (response) {
-          if (response.error || !response.access_token) { alertMessage("Google 登入未完成：" + (response.error || "請重試")); return; }
-          clearReports();
-          accessToken = response.access_token; tokenExpires = Date.now() + (numeric(response.expires_in) || 3500) * 1000 - 30000;
-          authState("已連接 GA4", true); $("setup").classList.toggle("configured", true); $("setup").open = false; refresh();
-        },
-        error_callback:function () { alertMessage("Google 登入視窗遭到關閉或被阻擋，請按「連接 Google」重試。"); }
-      });
-      tokenClient.requestAccessToken({prompt:""});
-    } catch (err) { alertMessage("Google OAuth 初始化失敗：" + (err.message || "請檢查用戶端設定")); }
-  }
-  $("client-id").value = readSaved(CLIENT_KEY); $("property-id").value = readSaved(PROPERTY_KEY);
-  if ($("client-id").value && $("property-id").value) $("setup").open = false;
   function restoreFilters(params) {
     if ([1,7,28,90].includes(Number(params.get("days")))) days = Number(params.get("days"));
     if (params.has("start") && params.has("end") && !rangeError(params.get("start"), params.get("end"))) {
@@ -591,11 +502,6 @@
   restoreFilters(new URLSearchParams(location.search));
   $("start-date").max = today(); $("end-date").max = today();
   updatePeriodButtons(); drawTrend();
-  $("connect").addEventListener("click", connect);
-  $("auth-action").addEventListener("click", function () {
-    if (accessToken) { $("setup").open = !$("setup").open; return; }
-    connect();
-  });
   $("refresh").addEventListener("click", refresh);
   document.querySelectorAll("[data-days]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -628,7 +534,6 @@
   window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawTrend, 100); });
   setInterval(function () { if (!document.hidden) refresh(); }, REFRESH_INTERVAL);
   if (serverMode) {
-    $("setup").hidden = true; $("auth-action").hidden = true;
     if (!window.google || !window.google.script || !window.google.script.run) {
       authState("請使用私人入口", false);
       alertMessage("請從原本的私人入口開啟 Google 保護的儀表板。");

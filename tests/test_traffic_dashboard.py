@@ -16,22 +16,19 @@ def main() -> None:
     assert '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">' in template
     assert '<meta name="referrer" content="no-referrer">' in template
     assert "frame-ancestors 'none'" in template
-    assert "https://accounts.google.com/gsi/client" in template
-    assert "https://analyticsdata.googleapis.com" in template
+    assert "https://accounts.google.com/gsi/client" not in template
+    assert "https://analyticsdata.googleapis.com" not in template
     assert "traffic-dashboard.css" in template and "traffic-dashboard.js" in template
     assert 'type="password"' not in template  # no stored cloud credentials
     assert "G-J45CLL0ZVY" not in template  # analytics collection tag isn't data access
-    assert "analytics.readonly" in js
-    assert "initTokenClient" in js
+    assert "initTokenClient" not in js
+    assert "runTrafficReport" in js
     assert "runReport" in js
     for label in ("activeUsers", "sessions", "screenPageViews",
                   "engagementRate", "sessionSource", "pagePath"):
         assert label in js
     assert "REFRESH_INTERVAL = 10 * 60 * 1000" in js
-    assert "localStorage.setItem(key, value)" in js
-    assert "accessToken =" in js
-    assert "localStorage.setItem(CLIENT_KEY" not in js or "accessToken" not in js.split("save(CLIENT_KEY")[1].split(";")[0]
-    assert 'cache: "no-store"' in js
+    assert "localStorage" not in js and "accessToken" not in js
     assert "textContent" in js
     assert "innerHTML" not in js
     assert "kpi-facebook" in template and "kpi-facebook" in js

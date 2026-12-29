@@ -33,17 +33,14 @@ h2{font-size:16px;font-weight:600;line-height:1.5;text-wrap:balance}
 .subtitle{color:var(--muted);margin-top:5px;text-wrap:pretty}
 .muted,.help,.footnote{color:var(--muted)}
 .help{font-size:12px;line-height:1.7}
-.setup{border:1px solid var(--border);border-radius:8px;margin-bottom:20px;background:var(--soft)}
-.setup.configured:not([open]){display:none}
+.sign-in{text-align:center;padding:clamp(32px,8vw,96px) 0}
+.google-login{display:inline-block;margin:24px 0 12px;padding:12px 24px;border-radius:6px;background:var(--text);color:#fff;font-weight:600;text-decoration:none}
+.google-login:hover{background:#3b454e;color:#fff}
 summary{cursor:pointer}
-.setup>summary{padding:12px 16px;font-weight:600}
-.summary-note{float:right;font-size:12px;color:var(--muted);font-weight:400}
-.setup-content{padding:0 16px 16px}
-.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
-.setup-grid label{font-weight:600;font-size:13px;min-width:0}
+
 input:not([type=range]){display:block;width:100%;min-width:0;min-height:40px;border:1px solid var(--control);border-radius:6px;background:#fff;padding:8px 10px;margin-top:6px;font-variant-numeric:tabular-nums}
 input::placeholder{color:var(--muted)}
-.setup-grid small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:5px}
+
 .actions{display:flex;align-items:center;gap:16px}
 .actions .help{max-width:700px}
 code{font:inherit;overflow-wrap:anywhere}
@@ -122,8 +119,8 @@ th:last-child,td:last-child{padding-right:0}
 @media(min-width:1400px){.shell{margin-left:32px;margin-right:32px}}
 @media(min-width:1441px){.shell{margin-left:auto;margin-right:auto}}
 @media(max-width:1000px){.shell{margin:0 12px 16px;padding:24px}.app-bar{padding:12px 24px}.layout{grid-template-columns:minmax(0,1fr) minmax(270px,.8fr)}.kpi{padding:0 14px}.kpi small{font-size:11px}.panel{padding:16px}.section-heading{gap:8px}.sources .section-heading{flex-wrap:wrap}}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.stories{grid-column:auto}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}.kpi.lead{grid-column:1/-1;border:0;padding:0 0 18px;border-bottom:1px solid var(--rule)}.kpi:nth-child(2){border-left:0;padding-left:0}.setup-grid{grid-template-columns:1fr;gap:16px}.actions{align-items:start;flex-direction:column}.summary-note{display:none}.workspace{display:none}}
-@media(max-width:600px){body{font-size:14px}.app-bar{min-height:64px;padding:10px 16px}.brand{font-size:16px}.brand svg{width:24px;height:24px}.account{gap:10px}.account .status{font-size:11px}.account button{font-size:12px;padding:8px;min-height:40px}.shell{margin:0;border-radius:0;border-left:0;border-right:0;padding:20px 16px}.header{gap:12px;align-items:start;margin-bottom:20px}h1{font-size:24px}.subtitle{font-size:13px}.header>button{font-size:12px;min-height:44px;padding:8px 10px}.header>button svg{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}.kpi{padding:0 16px}.kpi:nth-child(4){padding-left:0;border-left:0}.kpi small{font-size:12px}.kpi strong{font-size:24px}.kpi.lead strong{font-size:34px}.segmented{width:100%;gap:0}.segmented button{flex:1;min-height:44px;padding:6px 8px;font-size:12px}.toolbar{gap:10px}.custom-range{gap:12px}.custom-range label{min-width:0;flex:1;flex-basis:40%}.range-separator{display:none}.custom-range button{min-height:44px}.custom-range>.help{padding:0}.panel{padding:16px}.plot-wrap{height:190px}.chart-cursor{align-items:start;flex-direction:column;gap:4px}.chart-cursor input{width:100%;min-height:32px;flex:auto}.daily-details summary{min-height:44px;display:flex;align-items:center;gap:8px}.daily-details summary:before{content:"+"}.daily-details[open] summary:before{content:"−"}.stories .rank-row{grid-template-columns:20px minmax(0,1fr) 64px;gap:8px}.section-heading>.muted{font-size:11px}.metric-select select{min-height:44px}.text-button{min-height:44px}.footer{flex-direction:column;gap:12px}.setup>summary{min-height:44px}.actions button{min-height:44px}.table-scroll{margin-right:-4px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stories{grid-column:auto}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}.kpi.lead{grid-column:1/-1;border:0;padding:0 0 18px;border-bottom:1px solid var(--rule)}.kpi:nth-child(2){border-left:0;padding-left:0}.actions{align-items:start;flex-direction:column}.workspace{display:none}}
+@media(max-width:600px){body{font-size:14px}.app-bar{min-height:64px;padding:10px 16px}.brand{font-size:16px}.brand svg{width:24px;height:24px}.account{gap:10px}.account .status{font-size:11px}.account button{font-size:12px;padding:8px;min-height:40px}.shell{margin:0;border-radius:0;border-left:0;border-right:0;padding:20px 16px}.header{gap:12px;align-items:start;margin-bottom:20px}h1{font-size:24px}.subtitle{font-size:13px}.header>button{font-size:12px;min-height:44px;padding:8px 10px}.header>button svg{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}.kpi{padding:0 16px}.kpi:nth-child(4){padding-left:0;border-left:0}.kpi small{font-size:12px}.kpi strong{font-size:24px}.kpi.lead strong{font-size:34px}.segmented{width:100%;gap:0}.segmented button{flex:1;min-height:44px;padding:6px 8px;font-size:12px}.toolbar{gap:10px}.custom-range{gap:12px}.custom-range label{min-width:0;flex:1;flex-basis:40%}.range-separator{display:none}.custom-range button{min-height:44px}.custom-range>.help{padding:0}.panel{padding:16px}.plot-wrap{height:190px}.chart-cursor{align-items:start;flex-direction:column;gap:4px}.chart-cursor input{width:100%;min-height:32px;flex:auto}.daily-details summary{min-height:44px;display:flex;align-items:center;gap:8px}.daily-details summary:before{content:"+"}.daily-details[open] summary:before{content:"−"}.stories .rank-row{grid-template-columns:20px minmax(0,1fr) 64px;gap:8px}.section-heading>.muted{font-size:11px}.metric-select select{min-height:44px}.text-button{min-height:44px}.footer{flex-direction:column;gap:12px}.actions button{min-height:44px}.table-scroll{margin-right:-4px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .analysis { margin-block: 2rem; border-top: 1px solid currentColor; padding-top: 1rem; min-width: 0; }
