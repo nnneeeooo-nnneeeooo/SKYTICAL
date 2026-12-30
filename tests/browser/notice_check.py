@@ -14,6 +14,100 @@ INTERVAL = 10_800_000
 START = 1_794_787_200_000
 
 
+def check_stack(ctx, url, width, count):
+    """Exercise real template markup even when this edition has only one photo."""
+    from jinja2 import Environment, FileSystemLoader
+    page = ctx.new_page()
+    mobile = width < 600
+    path = "en/" if mobile else ""
+    page.goto(url + path)
+    data = page.locator("#site-update-data").evaluate("e=>JSON.parse(e.textContent)")
+    # Use a real published image, with unique labels to track each position.
+    data["station"] = data.get("station") or {"message": "A note from neo", "email": ""}
+    data["station"]["photos"] = [
+        {"file": "neo-year-end.jpg", "alt": str(i)} for i in range(count)
+    ]
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
+    markup = env.get_template("_update_notice.html").render(
+        update_notice=data, base=url.rstrip("/"), asset_version="test", changelog_url="#")
+    def fixture(route):
+        html = (ROOT / "site" / path / "index.html").read_text(encoding="utf8")
+        start = html.index('<script id="site-update-data"')
+        end = html.index("</dialog>", start) + len("</dialog>")
+        route.fulfill(content_type="text/html", body=html[:start] + markup + html[end:])
+    page.route(url + path, fixture)
+    page.reload()
+    page.locator("[data-notice-open]").click()
+    stack = page.locator(".station-photo-window")
+    page.wait_for_selector(".station-photo-fit")
+    assert "/" not in page.locator(".station-portrait figcaption").inner_text()
+    front = stack.locator("[data-side=front]")
+    def verify(index):
+        actual = front.get_attribute("alt")
+        assert actual == str(index % count), (width, count, index % count, actual)
+        front.evaluate("img=>img.decode()")
+    verify(0)
+    box = stack.bounding_box()
+    x, y = box["x"] + box["width"]/2, box["y"] + box["height"]/2
+    session = ctx.new_cdp_session(page)
+    def swipe(dx, dy=0):
+        if mobile:
+            def touch(kind, scale):
+                points = [] if kind == "touchEnd" else [{"x": x+dx*scale, "y": y+dy*scale}]
+                session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+            touch("touchStart", 0)
+            touch("touchMove", .5)
+            touch("touchMove", 1)
+            touch("touchEnd", 1)
+        else:
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x+dx, y+dy, steps=6)
+            page.mouse.up()
+        page.wait_for_timeout(60)
+    swipe(-48)
+    verify(1)
+    moving = stack.evaluate("s=>s.getAnimations({subtree:true}).length")
+    assert bool(moving) == (count > 2)
+    page.wait_for_timeout(400)
+    swipe(48)
+    verify(0)
+    page.wait_for_timeout(400)
+    swipe(2, -42)
+    verify(0)
+    page.wait_for_timeout(400)
+    stack.scroll_into_view_if_needed()
+    for side, expected in ([("left", -1), ("right", 0)] if count > 2 else [("right", 1)]):
+        # Find an exposed area of the actual photo outside the arrow buttons.
+        point = stack.locator("[data-side="+side+"]").evaluate("""img=>{
+          const r=img.getBoundingClientRect();
+          // Require a hit well inside the card after integer touch rounding.
+          for(let y=Math.ceil(r.top)+6;y<r.bottom-5;y+=2)
+            for(let x=Math.ceil(r.left)+6;x<r.right-5;x+=2)
+              if([-5,0,5].every(dx=>[-5,0,5].every(dy=>
+                document.elementFromPoint(x+dx,y+dy)===img)))return [x,y];
+        }""")
+        assert point, (width, side)
+        (page.touchscreen.tap if mobile else page.mouse.click)(*point)
+        page.wait_for_timeout(400)
+        verify(expected)
+    stack.locator('[data-step="1"]').click()
+    verify(expected+1)
+    stack.locator('[data-step="-1"]').click()
+    verify(expected)
+    stack.locator('[data-step="-1"]').press("ArrowLeft")
+    verify(expected-1)
+    if not mobile:
+        page.mouse.move(x, y)
+        page.mouse.wheel(60, 0)
+        page.mouse.wheel(40, 0)
+        page.wait_for_timeout(100)
+        verify(expected)
+    page.close()
+
+
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url")
@@ -42,6 +136,12 @@ def main():
                     route.continue_()
             ctx.route("**/*", resource)
             return ctx
+        if not args.url:
+            for width, count in ((1440, 5), (390, 3), (320, 2), (768, 2)):
+                ctx = context(width, 820, has_touch=width < 600,
+                              reduced_motion="reduce" if count == 2 else "no-preference")
+                check_stack(ctx, url, width, count)
+                ctx.close()
         def ready(page, path=""):
             page.goto(url + path, wait_until="load")
             page.locator('[data-notice-open]').wait_for(state='visible')
@@ -88,11 +188,11 @@ def main():
                 if image.count():
                     image.first.evaluate('(el)=>el.decode()')
                 if image.count() > 1:
-                    stack = page.locator('.station-photo-window')
+                    stack = page.locator('.station-photo-window [data-step="1"]')
                     order = image.evaluate_all("imgs=>imgs.map(i=>[i.src,i.alt])")
                     for expected in order[1:] + order[:1]:
                         stack.press("Enter")
-                        check(f"{lang}/{width} next photo", image.first.evaluate("async i=>{await i.decode();return [i.src,i.alt]}") == expected)
+                        check(f"{lang}/{width} next photo", page.locator('.station-cards [data-side=front]').evaluate("async i=>{await i.decode();return [i.src,i.alt]}") == expected)
                 metrics = page.evaluate("""()=>{const d=document.querySelector('#site-update-notice');const r=d.getBoundingClientRect();const x=d.querySelector('.notice-close').getBoundingClientRect();const f=d.querySelector('.notice-footer').getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth||d.scrollWidth>d.clientWidth,inside:r.left>=0&&r.right<=innerWidth,close:x.top>=0&&x.bottom<=innerHeight,footer:f.bottom<=innerHeight,dates:[...d.querySelectorAll('time')].every(t=>/^\\d{2}\\/\\d{2}$/.test(t.textContent)),oldDate:!!d.querySelector('.edition')};}""")
                 check(f"{lang}/{width} responsive dialog and controls", not metrics['overflow'] and metrics['inside'] and metrics['close'] and metrics['footer'])
                 check(f"{lang}/{width} short per-item dates", metrics['dates'] and not metrics['oldDate'])
