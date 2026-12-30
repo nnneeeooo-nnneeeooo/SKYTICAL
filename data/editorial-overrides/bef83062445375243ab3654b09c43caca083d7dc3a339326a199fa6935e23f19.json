@@ -3,7 +3,7 @@
   "cat": "reg",
   "publishedUtc": "2026-12-29T23:23:11Z",
   "checkedUtc": "2026-12-29T23:58:53Z",
-  "updatedUtc": "2026-12-29T23:58:53Z",
+  "updatedUtc": "2026-12-30T20:03:54Z",
   "sourcePublishedUtc": "2026-12-29T22:26:00Z",
   "sortUtc": "2026-12-29T22:26:00Z",
   "sourceDateOnly": false,
@@ -15,6 +15,10 @@
   ],
   "primarySource": "FAA official A0062/26",
   "sources": [
+    {
+      "name": "FAA official A0064/26",
+      "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf"
+    },
     {
       "name": "FAA official A0062/26",
       "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf"
@@ -48,27 +52,29 @@
     "ChatGPT"
   ],
   "zh": {
-    "title": "FAA縮小古巴空域限制範圍　美國航空仍暫停古巴航班至元旦",
-    "summary": "FAA新公告A0062/26將原先較廣泛的古巴空域限制縮小至部分空域，有效至12月30日19:00 UTC；美國航空仍表示停飛至2027年1月1日。",
+    "title": "FAA延長古巴部分空域限制至2027年1月1日",
+    "summary": "FAA最新公告A0064/26將部分古巴空域限制延至2027年1月1日19:00 UTC；實際航班仍以航空公司通知為準。",
     "body": [
       "美國聯邦航空總署（FAA）12月29日發布飛航公告A0062/26，自當日18:43 UTC起將先前較廣泛的古巴空域限制縮小至部分空域，有效至12月30日19:00 UTC（臺灣時間31日03:00）。FAA說明，此限制是因當地軍事活動帶來的飛安風險。",
       "公告適用美國航空運送業者、商業營運者、部分持FAA證照的飛行員及美國註冊民用航空器營運者，對外國航空公司營運、經核准的飛航及飛安緊急狀況設有例外。限制範圍縮小不代表所有航線立即恢復，也不代表所有營運者均受同樣規範。",
-      "路透社12月29日報導，美國航空宣布取消往返古巴航班至2027年1月1日。Aviacionline引述公司說法指出，預計1月2日恢復，但仍取決於空域情勢與公司安全評估。旅客應查詢航空公司最新航班資訊。"
+      "路透社12月29日報導，美國航空宣布取消往返古巴航班至2027年1月1日。Aviacionline引述公司說法指出，預計1月2日恢復，但仍取決於空域情勢與公司安全評估。旅客應查詢航空公司最新航班資訊。",
+      "FAA於12月30日再發布A0064/26，公告自當日16:03 UTC生效，期限為2027年1月1日19:00 UTC（臺灣時間1月2日03:00）。新公告仍僅適用於指定空域及公告所列營運者；不能據此推定航班何時恢復。"
     ]
   },
   "en": {
-    "title": "FAA narrows Cuba airspace restrictions; American Airlines retains suspension through New Year’s Day",
-    "summary": "FAA notice A0062/26 narrows the earlier restrictions to portions of Cuban airspace until 19:00 UTC on December 30, while American Airlines says Cuba flights remain suspended through January 1, 2027.",
+    "title": "FAA extends partial Cuban airspace restrictions through January 1, 2027",
+    "summary": "FAA notice A0064/26 extends restrictions on portions of Cuban airspace through 19:00 UTC on January 1, 2027; flight operations remain subject to airline updates.",
     "body": [
       "The Federal Aviation Administration issued notice A0062/26 on December 29, narrowing earlier Cuban airspace restrictions to portions of the airspace from 18:43 UTC that day until 19:00 UTC on December 30. The FAA cited flight-safety risks associated with ongoing military activity.",
       "The notice covers US air carriers and commercial operators, certain FAA-certificated pilots and operators of US-registered civil aircraft, with exceptions for foreign air carrier operations, authorized operations and flight-safety emergencies. A narrower restriction does not establish that all passenger flights have resumed, nor that every operator is subject to identical rules.",
-      "Reuters reported on December 29 that American Airlines cancelled Cuba flights through January 1, 2027. Aviacionline reported that the carrier expected to resume on January 2, subject to airspace conditions and its safety assessment. Passengers should consult current airline notices."
+      "Reuters reported on December 29 that American Airlines cancelled Cuba flights through January 1, 2027. Aviacionline reported that the carrier expected to resume on January 2, subject to airspace conditions and its safety assessment. Passengers should consult current airline notices.",
+      "The FAA issued A0064/26 on December 30, effective from 16:03 UTC that day through 19:00 UTC on January 1, 2027. The notice applies to specified airspace and operators, and does not establish when individual flights will resume."
     ]
   },
   "scheduledNews": {
     "version": 1,
     "eventKey": "faa-lifts-most-cuba-airspace-ban-eastern-restriction-20261229",
-    "checkedUtc": "2026-12-29T23:58:53Z",
+    "checkedUtc": "2026-12-30T20:03:54Z",
     "modelAttribution": {
       "kind": "editorial_correction",
       "verifiedRuntimeModel": false
@@ -89,6 +95,11 @@
       {
         "claim": "Expected January 2 resumption is conditional.",
         "sourceUrl": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/central-america-and-caribbean/caribbean/american-airlines-assesses-the-risks-of-flying-to-cuba-and-expects-to-resume-operations-on-january-2_a6b33d42f5854ea63b18c7b5c"
+      },
+      {
+        "claim": "A0064/26 effective December 30 16:03 UTC through January 1 19:00 UTC.",
+        "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf",
+        "sourceQuote": "30 DEC 1603 UTC 2026 UNTIL 01 JAN 1900 UTC 2027."
       }
     ]
   },
