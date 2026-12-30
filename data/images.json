@@ -21478,19 +21478,18 @@
     },
     "a-20261224-1954-qatar-airways-welcomes-specially-liverie": {
       "status": "none",
-      "attempts": 5,
+      "attempts": 6,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
         "commons:special-livery-unverified",
         "commons:license",
         "commons:all-filtered",
+        "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
-      "next_retry_utc": "2026-12-30T21:10:33.879579+00:00"
+      "checked_utc": "2026-12-30T21:56:52.233150+00:00",
+      "next_retry_utc": "2026-12-31T21:56:52.233150+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -23237,18 +23236,35 @@
     },
     "a-united-airlines-ua2496-chicago-ohare-airport-device-fire-flight-20261230": {
       "status": "none",
-      "attempts": 0,
+      "attempts": 1,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:airline-mismatch",
+        "commons:all-filtered",
         "lookup_commons:no-result",
         "commons:empty",
-        "commons:all-filtered",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T20:55:38.751964+00:00",
-      "next_retry_utc": "2026-12-30T21:55:38.751964+00:00"
+      "checked_utc": "2026-12-30T21:56:52.233150+00:00",
+      "next_retry_utc": "2026-12-31T03:56:52.233150+00:00"
+    },
+    "a-20261230-2146-swiss-tentatively-schedules-final-airbus": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Lufthansa_Airbus_A340-300_%28D-AIGM%29_at_Frankfurt_Airport.jpg/1280px-Lufthansa_Airbus_A340-300_%28D-AIGM%29_at_Frankfurt_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/61529936",
+        "credit": "tjdarmstadt",
+        "license": "CC BY 2.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "intitle:\"Airbus A340-300\"",
+        "subject": "Airbus A340-300",
+        "description": "Lufthansa Airbus A340-300 (D-AIGM) at Frankfurt Airport",
+        "photoYear": 2017,
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "checked_utc": "2026-12-30T21:56:52.233150+00:00"
     }
   },
   "sources": {
