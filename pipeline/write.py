@@ -2058,11 +2058,14 @@ _MONTH_NAMES = {
 _MONTH_TO_NUM = {
     name: number for number, names in _MONTH_NAMES.items() for name in names
 }
+_MONTH_TEXT = "|".join(sorted(_MONTH_TO_NUM, key=len, reverse=True))
+_DAY_TEXT = r"(?P<d>3[01]|[12]\d|0?[1-9])(?:st|nd|rd|th)?(?!\d)"
+_MONTH_WORD = rf"\b(?P<mon>{_MONTH_TEXT})\b\.?"
 _DATE_PATTERNS = (
-    re.compile(r"(?P<y>20\d{2})[-/.](?P<m>0?[1-9]|1[0-2])[-/.](?P<d>0?[1-9]|[12]\d|3[01])"),
-    re.compile(r"(?P<y>20\d{2})年(?P<m>0?[1-9]|1[0-2])月(?P<d>0?[1-9]|[12]\d|3[01])日"),
-    re.compile(r"(?P<d>0?[1-9]|[12]\d|3[01])\s+(?P<mon>January|February|March|April|May|June|July|August|September|October|November|December)\s+(?P<y>20\d{2})", re.I),
-    re.compile(r"(?P<mon>January|February|March|April|May|June|July|August|September|October|November|December)\s+(?P<d>0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?[,]?\s+(?P<y>20\d{2})", re.I),
+    re.compile(r"(?<!\d)(?P<y>20\d{2})[-/.](?P<m>0?[1-9]|1[0-2])[-/.](?P<d>0?[1-9]|[12]\d|3[01])(?!\d)"),
+    re.compile(r"(?<!\d)(?:(?P<y>20\d{2})年)?(?P<m>0?[1-9]|1[0-2])月(?P<d>0?[1-9]|[12]\d|3[01])日"),
+    re.compile(rf"(?<!\d){_DAY_TEXT}\s+{_MONTH_WORD}(?:\s+(?P<y>20\d{{2}})(?!\d))?", re.I),
+    re.compile(rf"{_MONTH_WORD}\s+{_DAY_TEXT}(?:,?\s+(?P<y>20\d{{2}})(?!\d))?", re.I),
 )
 _TECH_ATOM_RE = re.compile(
     r"(?<![A-Za-z0-9])(?=[A-Za-z0-9-]*[A-Za-z])(?=[A-Za-z0-9-]*\d)"
@@ -2134,7 +2137,7 @@ def _date_rows(text: str):
             try:
                 gd = match.groupdict()
                 month = int(gd["m"]) if gd.get("m") else _MONTH_TO_NUM[gd["mon"].casefold()]
-                rows.append(((int(gd["y"]), month, int(gd["d"])), match.span()))
+                rows.append(((int(gd["y"]) if gd["y"] else None, month, int(gd["d"])), match.span()))
             except (KeyError, TypeError, ValueError):
                 continue
     rows.sort(key=lambda row: row[1][0])
@@ -2143,16 +2146,9 @@ def _date_rows(text: str):
 
 def _date_supported(date_value, quote: str) -> bool:
     year, month, day = date_value
-    q = str(quote or "").casefold()
-    if str(year) not in q:
-        return False
-    if not re.search(rf"(?<!\d)0?{day}(?:st|nd|rd|th)?(?!\d)", q):
-        return False
-    month_names = _MONTH_NAMES.get(month, ())
-    return (
-        any(re.search(rf"\b{re.escape(name)}\b", q) for name in month_names)
-        or re.search(rf"(?:^|\D)0?{month}(?:\D|$)", q) is not None
-    )
+    # Never stitch a year, month and day from unrelated numbers in a quote.
+    return any((month, day) == (m, d) and (year is None or year == y)
+               for (y, m, d), _ in _date_rows(quote))
 
 
 def _normalized_atom(value: str) -> str:
@@ -2405,6 +2401,15 @@ def _evidence_binding_problem(draft: dict, facts: list[dict]) -> str | None:
     ids = [str(fact.get("factId") or "") for fact in facts]
     expected = [f"F{i}" for i in range(1, len(ids) + 1)]
     if ids != expected:
+        # A gap after quote verification is an evidence problem. Renumbering
+        # the same unsupported claim will only waste the single repair.
+        missing = [f"F{i}" for i in range(1, len(draft.get("facts") or []) + 1)
+                   if f"F{i}" not in ids]
+        if missing:
+            return (f"Source verification failed for {', '.join(missing)}. "
+                    "Recopy an exact supporting sourceQuote from the correct scope "
+                    "or remove the unsupported facts and dependent claims in both languages. "
+                    "Then renumber F1..Fn and rebuild headlineSupportedBy and summarySupportedBy.")
         return "verified factId values must be sequential F1..Fn"
     by_id = {fact["factId"]: fact for fact in facts}
     source_count = sum(fact.get("evidenceScope") == "source"
@@ -3390,6 +3395,7 @@ def main() -> None:
     transient_failure_counts: dict = {}
     ai_calls: dict = {}
     skipped = 0
+    missing_reviewer = False
 
     # Scope is checked in code before enrichment or an API call.  This also
     # consumes out-of-scope groups so a broad feed cannot spend tokens on the
@@ -3764,6 +3770,7 @@ def main() -> None:
             # chain so that a run deadline cannot move Luna ahead of a route.
             group_deadline = (float("inf") if unlimited_story or free_count else min(
                 draft_deadline, time.monotonic() + group_budget))
+            review_blocked = False
             preferred_started = time.monotonic() if luna_editorial.enabled() else None
             for provider in luna_editorial.routes(group, story_providers, alive):
                 if time.monotonic() >= group_deadline:
@@ -3773,6 +3780,14 @@ def main() -> None:
                     # Removed mid-group by a platform-level auth/quota
                     # death earlier in this same iteration.
                     continue
+                # Free routes may have been quarantined during this very story.
+                # Ordinary paid drafts cannot pass _editorial_audit without one.
+                if (free_first and provider.name == "openai"
+                        and luna_editorial.selected(group)
+                        and not luna_editorial.important(group)
+                        and not any(is_free_provider(p) for p in alive)):
+                    review_blocked = missing_reviewer = True
+                    break
                 is_fallback = _is_fallback_provider(provider)
                 fallback_reserve = _fallback_reserve_seconds(
                     [p for p in story_providers if p in alive])
@@ -3918,6 +3933,11 @@ def main() -> None:
                 continue
             if draft is None:
                 skipped += 1
+                if review_blocked:
+                    retry_ledger.hold_for_editor(group, "unavailable", existing=bool(existing))
+                    run_trace.finish("retry_pending", "editorial_audit_held")
+                    print(f"write: {group.get('id')} held before paid draft: no eligible reviewer")
+                    continue
                 if source_insufficient and not fallback_transport_failed:
                     retry_ledger.insufficient(group)
                 elif (invalid_draft and not stopped_by_refusal and not fallback_transport_failed
@@ -4069,7 +4089,7 @@ def main() -> None:
 
     refresh_stats(now)
     remaining_count = len(remaining)
-    stalled = bool((ai_calls or (groups and not providers)) and remaining_count
+    stalled = bool((ai_calls or missing_reviewer or (groups and not providers)) and remaining_count
                    and not new_articles and not roundup_groups
                    and not updated_articles)
     stats = load_json(STATS_PATH, {})

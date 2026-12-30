@@ -20,6 +20,21 @@ def main():
     now = datetime(2026, 10, 1, tzinfo=timezone.utc)
     with tempfile.TemporaryDirectory() as tmp, patch.object(news_retry, "DATA_DIR", Path(tmp)):
         ledger = news_retry.RetryLedger(now)
+        # Overlapping rows must retain the oldest tie and track new aliases
+        # even when all source URLs were known before the group was joined.
+        a, b = story(200), story(201)
+        joined = {"items": a["items"] + b["items"]}
+        ledger.failure(a, content=True)
+        ledger.failure(b, content=True)
+        first_key = ledger.state(a)[0]
+        assert ledger.state(joined)[0] == first_key
+        ledger.failure(joined, content=True)
+        assert ledger.state(b)[0] == first_key
+        ledger.save()
+        ledger = news_retry.RetryLedger(now)
+        assert ledger.state(b)[0] == first_key
+        ledger.complete(b)
+        assert not ledger.rows and ledger.state(a) == (None, None)
         group = story(1)
         group["items"][0]["fulltext"] = "private text"
         ledger.hold_for_editor(group, "issues", existing=True)

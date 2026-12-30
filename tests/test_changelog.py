@@ -21,8 +21,11 @@ def main() -> None:
     assert raw["schemaVersion"] == 1
     assert raw["repository"] == "https://github.com/nnneeeooo-nnneeeooo/SKYTICAL"
     assert raw["historyStart"] == "2026-07-26"
-    assert raw["updatedThrough"] == "2026-12-28"
-    assert len(raw["entries"]) == 140
+    # A new bilingual notice must not stop the hourly writer. Lock the
+    # historical snapshot separately and validate every new entry below.
+    assert raw["updatedThrough"] == max(row["date"] for row in raw["entries"])
+    baseline = [row for row in raw["entries"] if row["date"] <= "2026-12-28"]
+    assert len(baseline) == 140
     notices_by_title = {row["zh"].splitlines()[0]: row for row in raw["entries"]}
     assert notices_by_title["直接開始閱讀新聞"]["notice"]["title"]["en"] == "Start reading right away"
     image_notice = notices_by_title["改善航空新聞配圖"]
@@ -108,7 +111,7 @@ def main() -> None:
     assert len(historical) == 118
     assert len(set(historical)) == len(historical)
     assert all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in historical)
-    assert sum(row["commit"] is None for row in raw["entries"]) == 22
+    assert sum(row["commit"] is None for row in baseline) == 22
     assert next(row for row in raw["entries"] if row["date"] == "2026-10-19" and row["commit"] is None) == {
         "date": "2026-10-19", "kind": "feature", "commit": None,
         "zh": "新增彩蛋。",
@@ -193,12 +196,14 @@ def main() -> None:
         == sorted(set(dates), reverse=True)
     for lang, view in (("zh", zh), ("en", en)):
         dated = {g["date"]: [e["title"] for e in g["entries"]] for g in view["groups"]}
-        assert dated["2026-12-28"] == [raw["entries"][0][lang]]
-        assert dated["2026-12-16"] == [raw["entries"][7][lang], notices_by_title["直接開始閱讀新聞"][lang]]
+        for day in set(dates):
+            assert dated[day] == [row[lang] for row in raw["entries"] if row["date"] == day]
+        assert dated["2026-12-28"] == [baseline[0][lang]]
+        assert dated["2026-12-16"] == [baseline[7][lang], notices_by_title["直接開始閱讀新聞"][lang]]
         assert dated["2026-12-11"] == [image_notice[lang], mobile_notice[lang]]
         assert dated["2026-12-02"][0].startswith(
             "航班雷達與新聞可分開更新" if lang == "zh" else "Flight radar and news now update independently")
-        for i, row in enumerate(raw["entries"][:8]):
+        for i, row in enumerate(baseline[:8]):
             if i in (2, 3, 4, 6):
                 assert row["notice"]["title"][lang] == row[lang].splitlines()[0]
             else:
