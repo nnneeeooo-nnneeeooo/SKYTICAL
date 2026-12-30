@@ -611,29 +611,6 @@
         }
       ]
     },
-    "88ecb9ba38971e67d17af26e": {
-      "sourceUrls": [
-        "https://article.auone.jp/2bb8dd59-4832-4cff-bf76-765ab47233cf"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-29T23:47Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-30T05:47Z",
-      "title": "神戸空港で「空の日」イベント 普段は立ち入れないエリアへバスツアー",
-      "items": [
-        {
-          "url": "https://article.auone.jp/2bb8dd59-4832-4cff-bf76-765ab47233cf",
-          "title": "神戸空港で「空の日」イベント 普段は立ち入れないエリアへバスツアー",
-          "summary": "",
-          "publishedUtc": "2026-11-29T21:36Z",
-          "source": "au Webポータル",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "b58200656dae036d9f183044": {
       "sourceUrls": [
         "https://simpleflying.com/why-pilots-sometimes-land-hard-on-purpose"
@@ -654,29 +631,6 @@
           "publishedUtc": "2026-11-30T00:30Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "1da0eec5d994ebaa8c9de70b": {
-      "sourceUrls": [
-        "https://news.nicovideo.jp/watch/nw20045310?news_ref=watch_20_nw19993762"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-11-30T00:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-30T06:46Z",
-      "title": "航空機最優先のなかで重要作業をこなす！ 空港の特殊車両が徹底する「速度制限」と「エンジン周辺」の安全ルール",
-      "items": [
-        {
-          "url": "https://news.nicovideo.jp/watch/nw20045310?news_ref=watch_20_nw19993762",
-          "title": "航空機最優先のなかで重要作業をこなす！ 空港の特殊車両が徹底する「速度制限」と「エンジン周辺」の安全ルール",
-          "summary": "",
-          "publishedUtc": "2026-11-29T21:21Z",
-          "source": "ニコニコニュース",
-          "sourceKey": "japansafety"
         }
       ]
     },
@@ -27437,8 +27391,8 @@
         "https://topics.smt.docomo.ne.jp/article/japanesejoins/world/japanesejoins-359621"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27447,8 +27401,22 @@
           "updatedUtc": "2026-12-29T07:46Z"
         }
       ],
-      "updatedUtc": "2026-12-29T12:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-30T00:52Z",
+      "nextRetryUtc": "2026-12-30T06:52Z",
+      "failureClass": "source_insufficient",
+      "title": "【社説】責任を取る人が誰もいない韓国・務安チェジュ航空惨事から2年（中央日報日本語版）",
+      "evidenceDigest": "6a449e6d0b757c2a8370db6016eafd70181c023567cd5753bb6f4ce8aed1cdf6",
+      "recheckDraftUtc": "2026-12-31T00:52Z",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/46f1a65a1b429fae89443d132b85361973ad8afb",
+          "title": "【社説】責任を取る人が誰もいない韓国・務安チェジュ航空惨事から2年（中央日報日本語版）",
+          "summary": "",
+          "publishedUtc": "2026-12-29T02:34Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "302e6db21042e39a7f2a0562": {
       "sourceUrls": [
@@ -28250,12 +28218,12 @@
         "https://simpleflying.com/8-hours-on-a-boeing-737-max-alaska-airlines-bold-new-nonstop-asia-route"
       ],
       "contentFailures": 1,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-29T21:37Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-30T00:52Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T23:37Z",
+      "nextRetryUtc": "2026-12-30T06:52Z",
       "title": "8+ Hours On A Boeing 737 MAX? Inside Alaska Airlines' Bold New Nonstop Asia Route",
       "items": [
         {
@@ -28267,12 +28235,8 @@
           "sourceKey": "simpleflying"
         }
       ],
-      "editorialHold": {
-        "groupId": "g-20261229-2137-1",
-        "reason": "issues",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "cf735fdfcc0794df858fab43cb8f5dbb611f8e49d40c88ea00750fb3bbcd42c2",
+      "recheckDraftUtc": "2026-12-31T00:52Z"
     },
     "9ba01699d638339f8d88e33f": {
       "sourceUrls": [
@@ -28541,6 +28505,60 @@
       ],
       "editorialHold": {
         "groupId": "g-20261229-2346-2",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "a0681ae9502e42ffda75e7c4": {
+      "sourceUrls": [
+        "https://simpleflying.com/a-10-warthot-30mm-cannon-fires-3900-rounds-minute"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-30T00:52Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T06:52Z",
+      "title": "The A-10 Warthog's 30mm Cannon Fires 3,900 Rounds Per Minute",
+      "evidenceDigest": "a015f5480a0508f739d827985041c316711f5d6ee09b56d7dea68bc4d30edb89",
+      "recheckDraftUtc": "2026-12-31T00:52Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/a-10-warthot-30mm-cannon-fires-3900-rounds-minute/",
+          "title": "The A-10 Warthog's 30mm Cannon Fires 3,900 Rounds Per Minute",
+          "summary": "Why the Air Force built an entire plane around one massive autocannon.",
+          "publishedUtc": "2026-12-30T00:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "8faa69c45283d15e289a3222": {
+      "sourceUrls": [
+        "https://embraer.com/media-center/en?mediatype=NEWS&detail=31768"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-30T00:52Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T02:52Z",
+      "title": "Embraer Reports Exceptional Performance in 1999",
+      "items": [
+        {
+          "url": "https://embraer.com/media-center/en/?mediatype=NEWS&detail=31768",
+          "title": "Embraer Reports Exceptional Performance in 1999",
+          "summary": "",
+          "publishedUtc": "2026-12-29T18:24Z",
+          "source": "Embraer 官方新聞室",
+          "sourceKey": "embraer"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261230-0051-2",
         "reason": "issues",
         "groupKind": "event",
         "revision": false
