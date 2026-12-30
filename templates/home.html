@@ -1,6 +1,20 @@
 {% extends "base.html" %}
 {% from "_summary.html" import notification_summary, summary_switch, feed_content %}
 {% block page_class %} page--home{% endblock %}
+{% block head_extra %}
+<script>
+  if (Date.now() >= Date.parse('2026-12-30T00:00:00+08:00') &&
+      Date.now() < Date.parse('2027-01-04T00:00:00+08:00')) {
+    const theme = document.createElement('link');
+    theme.rel = 'stylesheet';
+    theme.href = '{{ base }}/assets/new-year-2027.css?v=1';
+    document.head.append(theme);
+  }
+</script>
+{% endblock %}
+{% block body_scripts %}
+<script src="{{ base }}/assets/new-year-2027.js?v=1" defer></script>
+{% endblock %}
 {% block content %}
   <h1 class="sr-only">{{ title }}</h1>
   {% if hero_candidates %}
