@@ -217,8 +217,8 @@ def main() -> None:
         ".hero-controls > #hero-prev + #hero-dots + #hero-next"
     )
     assert re.search(
-        r"\.hero-controls \.hero-nav\{[^}]*position:static;width:44px;height:44px;[^}]*background:none",
-        mobile_css,
+        r"#hero-carousel \.hero-controls \.hero-nav\{[^}]*position:static;width:44px;height:44px;[^}]*background:none",
+        css,
     )
     assert 'aria-roledescription="carousel"' in home_template
     assert 'aria-label="{% if html_lang.startswith(\'zh\') %}頭條新聞輪播' in home_template

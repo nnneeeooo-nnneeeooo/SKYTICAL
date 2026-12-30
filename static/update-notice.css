@@ -32,9 +32,19 @@ html:has(#site-update-notice[open]){overflow:hidden}
 }
 @media(forced-colors:active){#site-update-notice .station-brand{color:CanvasText}}
 #site-update-notice .station-note.station-photo-fit .station-portrait img{object-position:50% 45%}
-#site-update-notice .station-portrait{float:right;width:104px;margin:1.7px 0 6.8px 17px}
+#site-update-notice .station-portrait{container-type:inline-size;float:right;width:104px;margin:1.7px 0 6.8px 17px}
 #site-update-notice .station-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
-#site-update-notice .station-portrait figcaption{font-size:11px;line-height:1.5;text-align:center;color:var(--detail);margin-top:5.1px}
+#site-update-notice .station-portrait figcaption{
+  font-size:11px;font-size:clamp(11px,11.5cqi,16px);line-height:1.5;letter-spacing:.065em;
+  text-align:center;color:var(--detail);margin-top:clamp(4px,4cqi,7px);white-space:nowrap;
+}
+#site-update-notice .station-portrait:lang(en) figcaption{font-size:clamp(9px,10cqi,14px);letter-spacing:0}
+#site-update-notice :is(.station-photo-window,.station-photo-window img,.station-signoff){
+  -webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;
+}
+@media print{
+  #site-update-notice :is(.station-portrait,.station-signoff){display:none!important}
+}
 #site-update-notice .update{padding:20px 0;border-bottom:1px solid var(--notice-rule)}
 #site-update-notice .update:last-child{border-bottom:0}
 #site-update-notice .update-heading{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -58,6 +68,7 @@ html:has(#site-update-notice[open]){overflow:hidden}
 [data-theme="8bit"] #site-update-notice{--notice-surface:#122039;--notice-muted:#c3d3e7;--notice-rule:#405a7a;--notice-ink:#f1edd7;--note-bg:#1b3050;--note-heading:#ffd36d;--date-bg:#3d3529;--date-ink:#ffd36d;--feature:#ffd36d;--feature-bg:#3d3529;--footer-bg:#1b3050;--detail:#c3d3e7;border-top-color:#ffd36d;box-shadow:6px 6px 0 #080f1e}
 [data-theme="8bit"] #site-update-notice .notice-primary{background:#ffd36d;color:#122039}
 [data-theme="8bit"] #site-update-notice,[data-theme="8bit"] #site-update-notice button{font-family:"Fusion Pixel TW","Noto Sans TC",monospace}
+[data-theme="8bit"] #site-update-notice .station-portrait figcaption{letter-spacing:0;line-height:1.6}
 [data-theme="8bit"] #site-update-notice .station-note{border-left-color:#75d8fa}
 [data-theme="8bit"] #site-update-notice .neo-signature{font-family:"Fusion Pixel TW",monospace}
 [data-theme="8bit"] #site-update-notice .neo-signature>span{color:inherit}

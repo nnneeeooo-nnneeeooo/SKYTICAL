@@ -164,6 +164,20 @@ def main():
         page.locator('[data-notice-open]').click()
         check("manual open", dialog.is_visible())
         check("close button initially focused", page.locator('[data-notice-close]').first.evaluate('(el)=>el===document.activeElement'))
+        protected = page.locator(".station-photo-window img, .station-signoff")
+        check("scoped save restrictions", page.evaluate("""()=>{
+            const allowed = (el,type)=>el.dispatchEvent(new Event(type,{bubbles:true,cancelable:true}));
+            const note = document.querySelector('.station-note');
+            return [...note.querySelectorAll('.station-photo-window img,.station-signoff')].every(el=>
+                !allowed(el,'contextmenu') && !allowed(el,'dragstart') && getComputedStyle(el).userSelect==='none')
+                && allowed(note.querySelector('a'),'contextmenu')
+                && ['ctrlKey','metaKey'].every(mod=>!document.activeElement.dispatchEvent(
+                    new KeyboardEvent('keydown',{key:'s',[mod]:true,bubbles:true,cancelable:true})));
+        }"""))
+        page.emulate_media(media="print")
+        check("print hides portrait and signoff", protected.evaluate_all(
+            "els=>els.every(el=>!el.getClientRects().length)"))
+        page.emulate_media(media="screen")
         other.locator(pending).wait_for(state="detached")
         check("English tab shares read version", not other.locator('#site-update-notice').is_visible())
         page.locator('.notice-primary').click()
@@ -187,6 +201,9 @@ def main():
                 image = page.locator('#site-update-notice .station-portrait img')
                 if image.count():
                     image.first.evaluate('(el)=>el.decode()')
+                    caption = page.locator('.station-portrait figcaption')
+                    check(f"{lang}/{width} caption fits", caption.evaluate(
+                        "el=>el.scrollWidth<=el.clientWidth+1 && el.textContent===JSON.parse(document.querySelector('#site-update-data').textContent).ui.photoCaption"))
                 if image.count() > 1:
                     stack = page.locator('.station-photo-window [data-step="1"]')
                     order = image.evaluate_all("imgs=>imgs.map(i=>[i.src,i.alt])")
