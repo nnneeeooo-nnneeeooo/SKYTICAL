@@ -48,8 +48,8 @@
     },
     "gemini:gemini-3.5-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-30T05:46Z",
       "untilUtc": "2026-12-30T06:36Z",
+      "checkedUtc": "2026-12-30T05:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -282,10 +282,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T04:46Z",
-      "checkedUtc": "2026-12-29T22:46Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "checkedUtc": "2026-12-30T06:46Z",
+      "untilUtc": "2026-12-30T07:36Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
