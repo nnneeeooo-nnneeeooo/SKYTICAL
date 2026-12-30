@@ -19,12 +19,18 @@
         {% if update_notice.station and update_notice.station.photos %}
         {% set multiple = update_notice.station.photos|length > 1 %}
         <figure class="station-portrait">
-          <button type="button" class="station-photo-window" {% if multiple %}aria-label="{{ update_notice.ui.nextPhoto }}"{% else %}disabled{% endif %}>
+          <div class="station-photo-window"{% if multiple %} data-stack{% endif %}>
+            {% if multiple %}
+            <button type="button" data-step="-1" aria-label="{{ update_notice.ui.prevPhoto }}"></button>
+            <button type="button" data-step="1" aria-label="{{ update_notice.ui.nextPhoto }}"></button>
+            {% endif %}
+            <div class="station-cards" aria-live="polite">
             {% for photo in update_notice.station.photos %}
-            <img src="{{ base }}/assets/{{ photo.file }}?v={{ asset_version }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"{% if not loop.first %} aria-hidden="true"{% endif %}>
+              <img draggable="false" src="{{ base }}/assets/{{ photo.file }}?v={{ asset_version }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"{% if not loop.first %} aria-hidden="true"{% endif %}>
             {% endfor %}
-          </button>
-          <figcaption>{{ update_notice.ui.photoCaption }}{% if multiple %} <span aria-live="polite">1 / {{ update_notice.station.photos|length }}</span>{% endif %}</figcaption>
+            </div>
+          </div>
+          <figcaption>{{ update_notice.ui.photoCaption }}</figcaption>
         </figure>
         {% endif %}
         <p data-station-message></p>
