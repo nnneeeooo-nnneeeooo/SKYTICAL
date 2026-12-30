@@ -423,6 +423,15 @@ a.flash-row:hover .flash-text { color: var(--color-accent); }
   width: 8px; height: 8px; padding: 0; border: 1px solid var(--color-text);
   border-radius: 50%; background: transparent; cursor: pointer;
 }
+/* Homepage controls sit below the story at every width. Gallery arrows stay over the image. */
+#hero-carousel .hero-controls{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}
+#hero-carousel .hero-controls .hero-dots{margin:0}
+#hero-carousel .hero-controls .hero-nav{position:static;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--color-text);font-size:0}
+#hero-carousel .hero-controls .hero-nav:is(:hover,:focus-visible){color:var(--color-accent)}
+#hero-carousel .hero-controls .hero-nav::before,#hero-carousel .hero-controls .hero-nav::after{content:"";grid-area:1/1}
+#hero-carousel .hero-controls .hero-nav::before{width:27px;height:27px;border:1px solid var(--color-divider);border-radius:50%}
+#hero-carousel .hero-controls .hero-nav::after{width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateX(-1px) rotate(45deg)}
+#hero-carousel .hero-controls .hero-nav--prev::after{transform:translateX(1px) rotate(225deg)}
 .hero-dot.active { background: var(--color-accent); border-color: var(--color-accent); }
 
 .feed-divider { margin: 20px 0 0; }

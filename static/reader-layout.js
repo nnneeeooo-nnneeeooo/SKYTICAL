@@ -127,6 +127,7 @@
   let frame;
   function queueFit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(fitPortrait);}
   new MutationObserver(queueFit).observe(dialog,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(queueFit).observe(root,{attributes:true,attributeFilter:['data-theme']});
   window.addEventListener('resize',queueFit);
   document.fonts.ready.then(queueFit);
   document.fonts.addEventListener('loadingdone',()=>{lastFit='';queueFit();});

@@ -118,7 +118,23 @@
     const email = data.station.email;
     const href = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email || '') ? 'mailto:' + email : '';
     appendCopy(target, message, {station: true, label: data.ui.emailLabel, href});
-    dialog.querySelector('.station-note').hidden = false;
+    const note = dialog.querySelector('.station-note');
+    // Discourage casual saving only. Public assets and screen pixels remain accessible.
+    if (location.protocol === 'file:') {
+      note.querySelectorAll('.station-portrait, .station-signoff').forEach(el => el.remove());
+    }
+    for (const type of ['contextmenu', 'dragstart']) {
+      note.addEventListener(type, event => {
+        if (event.target.closest('.station-photo-window, .station-signoff')) event.preventDefault();
+      });
+    }
+    dialog.addEventListener('keydown', event => {
+      if (dialog.open && (event.ctrlKey || event.metaKey) && !event.altKey &&
+          event.key.toLowerCase() === 's' && note.querySelector('.station-portrait, .station-signoff')) {
+        event.preventDefault();
+      }
+    });
+    note.hidden = false;
   }
   if (!dialog.querySelector('.update') && dialog.querySelector('.station-note').hidden) return;
   document.querySelectorAll('[data-notice-open]').forEach(button => {
