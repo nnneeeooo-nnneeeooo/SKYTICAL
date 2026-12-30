@@ -1,6 +1,10 @@
 # SKYTICAL Open-source Scouting
 
-更新日期：2026-12-27
+更新日期：2026-12-30
+
+## 公告相片堆疊（2026-12-30）
+
+GitHub 查核的三個專案皆採 MIT 授權。採用 [daisyUI Stack](https://github.com/saadeghi/daisyui/blob/c20d12c92c51cefb5f26c95a9449ae3e9c3c4b11/packages/daisyui/src/components/stack.css)（12/10 更新，約 4.3 萬星）的五軌網格及前三層排序，將 Tailwind 指令展開為原生 CSS，加入白框與扇形角度。授權保留在 reader-layout.css。點擊時沿用 [The Art of Web 的 DOM 輪替做法](https://www.the-art-of-web.com/css/photo-rotator/)，不複製照片。[Swiper](https://github.com/nolimits4web/swiper)（12/29，約 4.2 萬星）的 Creative Effect 與 [Embla](https://github.com/davidjerleke/embla-carousel)（12/28，約 8,700 星）的拖曳輪播皆需額外 JavaScript，這次不引入。
 
 ## PR 回歸測試並行（2026-12-27）
 
