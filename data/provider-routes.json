@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "unavailable",
-      "untilUtc": "2026-12-30T01:46Z",
-      "checkedUtc": "2026-12-29T01:46Z",
-      "failureClass": "model_unavailable",
-      "diagnostic": "HTTP 404",
+      "status": "waiting",
+      "untilUtc": "2026-12-30T08:17Z",
+      "checkedUtc": "2026-12-30T02:17Z",
+      "failureClass": "unexpected",
+      "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
       "schemaMode": null
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T01:46Z",
-      "checkedUtc": "2026-12-29T19:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "verified factId values must be sequential F1..Fn",
+      "untilUtc": "2026-12-30T08:17Z",
+      "checkedUtc": "2026-12-30T02:17Z",
+      "failureClass": "invalid_request",
+      "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "checkedUtc": "2026-12-30T01:46Z",
       "untilUtc": "2026-12-31T01:46Z",
+      "checkedUtc": "2026-12-30T01:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-29T23:36Z",
-      "checkedUtc": "2026-12-29T22:46Z",
+      "checkedUtc": "2026-12-30T02:17Z",
+      "untilUtc": "2026-12-30T03:07Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2026-12-30T01:46Z",
-      "checkedUtc": "2026-12-29T01:46Z",
+      "untilUtc": "2026-12-31T02:17Z",
+      "checkedUtc": "2026-12-30T02:17Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -362,11 +362,11 @@
       "schemaMode": null
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
-      "status": "unavailable",
-      "untilUtc": "2026-12-30T01:46Z",
-      "checkedUtc": "2026-12-29T01:46Z",
-      "failureClass": "model_unavailable",
-      "diagnostic": "HTTP 404",
+      "status": "waiting",
+      "untilUtc": "2026-12-30T08:17Z",
+      "checkedUtc": "2026-12-30T02:17Z",
+      "failureClass": "unexpected",
+      "diagnostic": "F1 claim adds high-risk atom 'H140' not present in its own sourceQuote",
       "probeVersion": 4,
       "schemaMode": null
     }

@@ -26485,12 +26485,12 @@
         "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption"
       ],
       "contentFailures": 1,
-      "serviceFailures": 15,
+      "serviceFailures": 16,
       "history": [],
-      "updatedUtc": "2026-12-29T22:04Z",
-      "failureClass": "content_validation",
+      "updatedUtc": "2026-12-30T02:17Z",
+      "failureClass": "transport",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-30T00:04Z",
+      "nextRetryUtc": "2026-12-30T03:17Z",
       "items": [
         {
           "url": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
@@ -26503,8 +26503,8 @@
       ],
       "title": "FAA extends Cuba flight ban as disruption spreads across Caribbean",
       "editorialHold": {
-        "groupId": "g-20261229-2203-12",
-        "reason": "issues",
+        "groupId": "g-20261230-0217-10",
+        "reason": "unavailable",
         "groupKind": "event",
         "revision": false
       }
@@ -28249,35 +28249,6 @@
         "revision": false
       }
     },
-    "39d3288bcf033ed00f97760e": {
-      "sourceUrls": [
-        "https://simpleflying.com/40-boeing-757-200-mandatory-faa-inspections-cracks-wing-separation"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-29T23:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-30T01:46Z",
-      "title": "40 Boeing 757-200s Face Mandatory FAA Inspections Over Cracks That Could Cause Wing Separation",
-      "items": [
-        {
-          "url": "https://simpleflying.com/40-boeing-757-200-mandatory-faa-inspections-cracks-wing-separation/",
-          "title": "40 Boeing 757-200s Face Mandatory FAA Inspections Over Cracks That Could Cause Wing Separation",
-          "summary": "The new directive could affect United Airlines' entire Boeing 757-200 fleet as the carrier begins introducing its replacement.",
-          "publishedUtc": "2026-12-29T23:17Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        }
-      ],
-      "editorialHold": {
-        "groupId": "g-20261229-2346-1",
-        "reason": "issues",
-        "groupKind": "event",
-        "revision": false
-      }
-    },
     "24c169e35843964f04068181": {
       "sourceUrls": [
         "https://simpleflying.com/ge9x-fan-diameter-breakthrough"
@@ -28371,8 +28342,8 @@
         "https://news.yahoo.co.jp/articles/552a0557454f6317182a808c87e6f945fbae2356?source=rss"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -28399,8 +28370,46 @@
           "updatedUtc": "2026-12-29T16:46Z"
         }
       ],
-      "updatedUtc": "2026-12-30T01:45Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-30T02:17Z",
+      "nextRetryUtc": "2026-12-30T08:17Z",
+      "failureClass": "source_insufficient",
+      "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+      "evidenceDigest": "7eb5ea2821f578f090dd2a929ab631a07bdcdeca8660d69bbe408d2ae37814b0",
+      "recheckDraftUtc": "2026-12-31T02:17Z",
+      "items": [
+        {
+          "url": "https://jp.yna.co.kr/view/AJP20261229001400882?section=politics/index",
+          "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+          "summary": "",
+          "publishedUtc": "2026-12-29T05:47Z",
+          "source": "聯合ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://jp.yna.co.kr/view/PYH20261229029600882?section=image/photos",
+          "title": "179人犠牲の旅客機事故から2年",
+          "summary": "",
+          "publishedUtc": "2026-12-29T01:01Z",
+          "source": "聯合ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/552a0557454f6317182a808c87e6f945fbae2356?source=rss",
+          "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+          "summary": "",
+          "publishedUtc": "2026-12-29T05:47Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://news.yahoo.co.jp/articles/552a0557454f6317182a808c87e6f945fbae2356/images/000",
+          "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+          "summary": "",
+          "publishedUtc": "2026-12-29T05:47Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "a77f9e67d9883125e1cad192": {
       "sourceUrls": [
