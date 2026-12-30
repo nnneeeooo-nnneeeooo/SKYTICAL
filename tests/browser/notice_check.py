@@ -43,7 +43,8 @@ def check_stack(ctx, url, width, count):
     assert "/" not in page.locator(".station-portrait figcaption").inner_text()
     front = stack.locator("[data-side=front]")
     def verify(index):
-        assert front.get_attribute("alt") == str(index % count)
+        actual = front.get_attribute("alt")
+        assert actual == str(index % count), (width, count, index % count, actual)
         front.evaluate("img=>img.decode()")
     verify(0)
     box = stack.bounding_box()
@@ -75,12 +76,16 @@ def check_stack(ctx, url, width, count):
     swipe(2, -42)
     verify(0)
     page.wait_for_timeout(400)
+    stack.scroll_into_view_if_needed()
     for side, expected in ([("left", -1), ("right", 0)] if count > 2 else [("right", 1)]):
         # Find an exposed area of the actual photo outside the arrow buttons.
         point = stack.locator("[data-side="+side+"]").evaluate("""img=>{
           const r=img.getBoundingClientRect();
-          for(let y=r.top+5;y<r.bottom;y+=3)for(let x=r.left+3;x<r.right;x+=3)
-            if(document.elementFromPoint(x,y)===img)return [x,y];
+          // Require a hit well inside the card after integer touch rounding.
+          for(let y=Math.ceil(r.top)+6;y<r.bottom-5;y+=2)
+            for(let x=Math.ceil(r.left)+6;x<r.right-5;x+=2)
+              if([-5,0,5].every(dx=>[-5,0,5].every(dy=>
+                document.elementFromPoint(x+dx,y+dy)===img)))return [x,y];
         }""")
         assert point, (width, side)
         (page.touchscreen.tap if mobile else page.mouse.click)(*point)
