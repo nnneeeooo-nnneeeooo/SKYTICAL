@@ -316,19 +316,6 @@
         }
       ]
     },
-    "5416684045e8fc1bd357422d": {
-      "sourceUrls": [
-        "https://simpleflying.com/london-heathrow-moves-83-million-passengers-year-2-runways"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-11-30T17:39Z",
-      "failureClass": "provider_failure",
-      "status": "waiting",
-      "nextRetryUtc": "2026-11-30T23:39Z",
-      "title": "How London Heathrow Moves 83 Million Passengers A Year On Just 2 Runways"
-    },
     "c66b43f515f7fbd74e11b4a6": {
       "sourceUrls": [
         "https://simpleflying.com/the-53-billion-program-turning-2-stored-boeing-747-8s-into-americas-next-air-force-one"
@@ -28039,12 +28026,12 @@
         "https://simpleflying.com/transavia-boeing-737-flight-review"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-30T16:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-30T17:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-30T17:46Z",
+      "nextRetryUtc": "2026-12-30T23:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/transavia-boeing-737-flight-review/",
@@ -28056,12 +28043,8 @@
         }
       ],
       "title": "40 Minutes Waiting Outside & Crew Stuck In Traffic: My Transavia Boeing 737 Flight",
-      "editorialHold": {
-        "groupId": "g-20261230-1646-5",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "9c4ae2a2caca2efe330596fb8d1dd5667a6d07f11a32d95a5e709f4d4c2caa01",
+      "recheckDraftUtc": "2026-12-31T17:46Z"
     },
     "3f598ed060d984db9be0b04b": {
       "sourceUrls": [
@@ -28091,6 +28074,81 @@
         "groupKind": "event",
         "revision": false
       }
+    },
+    "241a880146979f0908d14c88": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54c96b48&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-30T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T23:46Z",
+      "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
+      "evidenceDigest": "d5db2e50d57bf522b83b29c62177697082bd4d53a27d60b9d74fb0cdf89ce0c2",
+      "recheckDraftUtc": "2026-12-31T17:46Z",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54c96b48&opt=0",
+          "title": "Crash: XEJet E145 at Owerri on Dec 28th 2026, crashed on approach",
+          "summary": "",
+          "publishedUtc": "2026-12-29T11:39Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ]
+    },
+    "c1171864d4fce1fe91ae2626": {
+      "sourceUrls": [
+        "https://simpleflying.com/what-are-the-benefits-of-flying-in-emirates-business-class-on-the-worlds-largest-commercial-aircraft"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-30T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T23:46Z",
+      "title": "What Are The Benefits Of Flying In Emirates' Business Class On The World’s Largest Commercial Aircraft?",
+      "evidenceDigest": "2ca8968e9271847bec0aab194c956754ca5d0e01e6256dac54d5062359682a28",
+      "recheckDraftUtc": "2026-12-31T17:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/what-are-the-benefits-of-flying-in-emirates-business-class-on-the-worlds-largest-commercial-aircraft/",
+          "title": "What Are The Benefits Of Flying In Emirates' Business Class On The World’s Largest Commercial Aircraft?",
+          "summary": "From private pods to onboard lounges, Emirates' A380 business class is the epitome of luxury.",
+          "publishedUtc": "2026-12-30T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "ec9353902385d1e236379681": {
+      "sourceUrls": [
+        "https://simpleflying.com/canada-2-airlines-flying-widebodies-north-america-asia"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-30T17:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-30T23:46Z",
+      "title": "Canada Has Just 2 Airlines Flying Widebodies Between North America & Asia",
+      "evidenceDigest": "50eb486ed34140bed3e93eabfb9f13fed3f5df6973295c994d1a2fd74be434a7",
+      "recheckDraftUtc": "2026-12-31T17:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/canada-2-airlines-flying-widebodies-north-america-asia/",
+          "title": "Canada Has Just 2 Airlines Flying Widebodies Between North America & Asia",
+          "summary": "Which airlines are flying the flag for Canada in Asia?",
+          "publishedUtc": "2026-12-30T17:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
