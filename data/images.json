@@ -21481,16 +21481,16 @@
       "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
-        "lookup_commons:no-result",
         "commons:special-livery-unverified",
         "commons:license",
         "commons:all-filtered",
+        "lookup_commons:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T17:27:14.682437+00:00",
-      "next_retry_utc": "2026-12-30T18:27:14.682437+00:00"
+      "checked_utc": "2026-12-30T18:28:19.333525+00:00",
+      "next_retry_utc": "2026-12-30T19:28:19.333525+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -23146,6 +23146,38 @@
       ],
       "checked_utc": "2026-12-30T18:13:53.549199+00:00",
       "next_retry_utc": "2026-12-30T19:13:53.549199+00:00"
+    },
+    "a-20261230-1817-british-airways-to-cease-operations-at-f": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg/1280px-British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202435175",
+        "credit": "Acroterion",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "British Airways Boeing 787-10",
+        "subject": "British Airways Boeing 787-10",
+        "description": "British Airways Boeing 787-10 G-ZBLF MD1",
+        "photoYear": 2026,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-30T18:28:19.333525+00:00"
+    },
+    "a-20261230-1817-faa-extends-us-flight-ban-in-cuban-airsp": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Recently-Saved-1-of-1-1-2-1200x675.jpeg",
+        "link": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
+        "subject": "American Airlines",
+        "sourceCaption": "FlightAware.com",
+        "credit": "FlightAware.com",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-30T18:28:19.333525+00:00"
     }
   },
   "sources": {
@@ -28961,6 +28993,22 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-30T17:05:57.031589+00:00"
+    },
+    "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Recently-Saved-1-of-1-1-2-1200x675.jpeg",
+        "link": "https://www.aerotime.aero/articles/faa-extends-cuba-flight-ban-caribbean-travel-disruption",
+        "subject": "American Airlines",
+        "sourceCaption": "FlightAware.com",
+        "credit": "FlightAware.com",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-31T00:28:19.333525+00:00"
     }
   }
 }
