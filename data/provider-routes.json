@@ -3,8 +3,8 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T08:17Z",
-      "checkedUtc": "2026-12-30T02:17Z",
+      "untilUtc": "2026-12-30T16:46Z",
+      "checkedUtc": "2026-12-30T10:46Z",
       "failureClass": "unexpected",
       "diagnostic": "verified factId values must be sequential F1..Fn",
       "probeVersion": 3,
@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T08:17Z",
-      "checkedUtc": "2026-12-30T02:17Z",
-      "failureClass": "invalid_request",
-      "diagnostic": "HTTP 400 code=invalid_request_error",
+      "untilUtc": "2026-12-30T16:46Z",
+      "checkedUtc": "2026-12-30T10:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T07:36Z",
-      "checkedUtc": "2026-12-30T06:46Z",
+      "checkedUtc": "2026-12-30T10:46Z",
+      "untilUtc": "2026-12-30T11:36Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T03:47Z",
-      "checkedUtc": "2026-12-30T03:46Z",
+      "untilUtc": "2026-12-30T10:47Z",
+      "checkedUtc": "2026-12-30T10:46Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "verified",
-      "checkedUtc": "2026-12-30T09:56Z",
       "untilUtc": "2026-12-31T09:56Z",
+      "checkedUtc": "2026-12-30T09:56Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 4,

@@ -21488,8 +21488,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T09:51:03.288092+00:00",
-      "next_retry_utc": "2026-12-30T10:51:03.288092+00:00"
+      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
+      "next_retry_utc": "2026-12-30T12:05:57.031589+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -22235,7 +22235,7 @@
       "attempts": 4,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_airline_exterior:no-result",
         "commons:license",
@@ -22243,8 +22243,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-29T10:50:20.032785+00:00",
-      "next_retry_utc": "2026-12-30T10:50:20.032785+00:00"
+      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
+      "next_retry_utc": "2026-12-30T12:05:57.031589+00:00"
     },
     "a-moscow-airports-temporary-flight-restrictions-rosaviatsia-20261227": {
       "status": "none",
@@ -22614,14 +22614,14 @@
     },
     "a-taiwan-mnd-pla-activity-seven-aircraft-six-ships-20261229": {
       "status": "none",
-      "attempts": 3,
+      "attempts": 4,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T04:11:34.210961+00:00",
-      "next_retry_utc": "2026-12-30T10:11:34.210961+00:00"
+      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
+      "next_retry_utc": "2026-12-31T11:05:57.031589+00:00"
     },
     "a-singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228": {
       "status": "matched",
@@ -22705,14 +22705,14 @@
     },
     "a-russia-third-production-mc-21-second-sj-100-maiden-flights-20261229": {
       "status": "none",
-      "attempts": 3,
+      "attempts": 4,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T04:11:34.210961+00:00",
-      "next_retry_utc": "2026-12-30T10:11:34.210961+00:00"
+      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
+      "next_retry_utc": "2026-12-31T11:05:57.031589+00:00"
     },
     "a-russia-sj-100-import-substitute-approval-273-test-flights-20261229": {
       "status": "matched",
@@ -23050,6 +23050,21 @@
       ],
       "checked_utc": "2026-12-30T06:55:10.960984+00:00",
       "next_retry_utc": "2026-12-30T12:55:10.960984+00:00"
+    },
+    "a-20261230-1046-two-taiwanese-f-16s-collided-while-taxii": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Taiwan-F-16-Block-20-1-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/taiwanese-f-16-fighters-collide-fire-tucson-airport",
+        "subject": "F-16 Fighting Falcons",
+        "sourceCaption": "Voice of America Chinese / Creative Commons",
+        "credit": "Voice of America Chinese / Creative Commons",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-30T11:05:57.031589+00:00"
     }
   },
   "sources": {
@@ -28849,6 +28864,22 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-30T11:13:25.262336+00:00"
+    },
+    "https://www.aerotime.aero/articles/taiwanese-f-16-fighters-collide-fire-tucson-airport": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Taiwan-F-16-Block-20-1-1200x675.jpg",
+        "link": "https://www.aerotime.aero/articles/taiwanese-f-16-fighters-collide-fire-tucson-airport",
+        "subject": "F-16 Fighting Falcons",
+        "sourceCaption": "Voice of America Chinese / Creative Commons",
+        "credit": "Voice of America Chinese / Creative Commons",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-30T17:05:57.031589+00:00"
     }
   }
 }
