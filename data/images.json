@@ -21480,15 +21480,16 @@
       "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
         "commons:special-livery-unverified",
         "commons:license",
         "commons:all-filtered",
-        "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-29T05:20:25.496001+00:00",
-      "next_retry_utc": "2026-12-30T05:20:25.496001+00:00"
+      "checked_utc": "2026-12-30T06:04:26.412257+00:00",
+      "next_retry_utc": "2026-12-30T07:04:26.412257+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -23023,6 +23024,21 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "checked_utc": "2026-12-30T05:13:25.262336+00:00"
+    },
+    "a-air-france-af90-miami-airport-security-threat-screening-20261228": {
+      "status": "matched",
+      "image": {
+        "url": "https://t.plnspttrs.net/45886/1960543_6c37f0c94d_280.jpg",
+        "link": "https://www.planespotters.net/photo/1960543/f-gsqv-air-france-boeing-777-328er?utm_source=api",
+        "credit": "VernierLabQuest",
+        "license": null,
+        "provider": "Planespotters.net",
+        "kind": "airframe_photo",
+        "matched": "F-GSQV",
+        "subject": "註冊號 F-GSQV",
+        "description": ""
+      },
+      "checked_utc": "2026-12-30T06:04:26.412257+00:00"
     }
   },
   "sources": {
