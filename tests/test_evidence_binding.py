@@ -75,6 +75,13 @@ check(
 )
 
 for claim, quote, accepted in (
+    ("2026-12-28", "Dec 28th 2026", True),
+    ("2026-12-28", "Dec 2, 2026", False),
+    ("12月28日", "On December 28, 2026", True),
+    ("2026年12月28日", "28 Dec. 2026", True),
+    ("2026年12月28日", "28 Dec.", False),
+    ("2026年12月28日", "December 2, 2026 and 28 flights", False),
+    ("12月28日", "Dec. 29, 2026", False),
     ("The flight departed at 17:27 local time.", "The flight departed at 17.27 local time.", True),
     ("The flight departed at 17:28 local time.", "The flight departed at 17.27 local time.", False),
     ("The flight departed at 17:27 local time.", "The value was 17.27 percent.", False),

@@ -578,6 +578,11 @@ class FakeProvider:
 
 
 def test_extract_json_and_validate_draft():
+    gap = write._evidence_binding_problem(
+        {"facts": [{"factId": "F1"}, {"factId": "F2"}, {"factId": "F3"}]},
+        [{"factId": "F1"}, {"factId": "F3"}])
+    check(gap and "failed for F2" in gap and "sourceQuote" in gap
+          and "headlineSupportedBy" in gap, "repair identifies the unverifiable quote, not just numbering")
     ej = providers.extract_json
     check(ej('{"a": 1}') == {"a": 1}, "plain JSON object parses")
     check(ej('```json\n{"a": 1}\n```') == {"a": 1}, "fenced JSON parses")
@@ -1867,6 +1872,25 @@ def test_invalid_draft_reaches_editor_but_refusal_does_not():
         assert not all_articles()
 
 
+def test_ordinary_paid_draft_requires_an_available_reviewer():
+    reset_data_dir()
+    pending = load(FIXTURES / "pending.json")
+    group = pending["groups"][1]
+    common.save_json(DATA / "pending.json", {**pending, "groups": [group]})
+    luna = FakeProvider("openai", [DRAFT_BIZ])
+    luna.model = "gpt-6-luna"
+    with patch.dict(os.environ, {"AVWIRE_FREE_FIRST": "true", "AVWIRE_LUNA_EDITORIAL": "true"}), \
+            patch.object(write, "build_providers", return_value=[luna]), \
+            patch.object(write.luna_editorial, "important", return_value=False):
+        write.main()
+    assert luna.calls == 0 and not all_articles()
+    assert load(DATA / "stats.json")["newsWriter"]["status"] == "stalled"
+    row = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+    assert row["editorialHold"]["reason"] == "unavailable"
+    assert row["contentFailures"] == 0 and row["items"]
+    assert load(DATA / "pending.json")["groups"][0]["id"] == group["id"]
+
+
 def test_one_held_story_does_not_block_next_publication():
     reset_data_dir()
     pending = load(FIXTURES / "pending.json")
@@ -1935,6 +1959,7 @@ def main():
              test_luna_audit_unavailable_keeps_source_unseen,
              test_luna_audit_repairs_once_and_revalidates,
              test_invalid_draft_reaches_editor_but_refusal_does_not,
+             test_ordinary_paid_draft_requires_an_available_reviewer,
              test_one_held_story_does_not_block_next_publication,
              test_luna_invalid_repair_spends_content_retry_budget]
     crashed = False

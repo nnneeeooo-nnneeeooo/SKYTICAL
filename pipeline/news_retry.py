@@ -46,8 +46,12 @@ class RetryLedger:
         payload = load_json(self.path, {})
         rows = payload.get("stories", {}) if isinstance(payload, dict) else {}
         self.rows = {}
+        self._keys_by_url = {}
+        self._order = {}
+        self._serial = 0
         for key, row in rows.items() if isinstance(rows, dict) else []:
-            if not isinstance(row, dict) or not isinstance(row.get("sourceUrls"), list):
+            if (not isinstance(row, dict) or not isinstance(row.get("sourceUrls"), list)
+                    or not all(isinstance(url, str) for url in row["sourceUrls"])):
                 continue
             try:
                 updated = parse_iso(str(row.get("updatedUtc")))
@@ -59,15 +63,36 @@ class RetryLedger:
             except (ValueError, TypeError):
                 continue
             if updated >= now - timedelta(days=RETENTION_DAYS):
-                self.rows[key] = row
+                self._insert(key, row)
+
+    def _insert(self, key, row):
+        # A source can occur in several rows. Preserve insertion order as the
+        # tie-breaker when a group spans equally severe retry histories.
+        self.rows[key] = row
+        self._order[key] = self._serial
+        self._serial += 1
+        for url in row["sourceUrls"]:
+            self._keys_by_url.setdefault(url, set()).add(key)
+
+    def _remove(self, key):
+        row = self.rows.pop(key)
+        del self._order[key]
+        for url in set(row["sourceUrls"]):
+            keys = self._keys_by_url[url]
+            keys.remove(key)
+            if not keys:
+                del self._keys_by_url[url]
+
+    def _matching_keys(self, urls):
+        keys = {key for url in urls for key in self._keys_by_url.get(url, ())}
+        return sorted(keys, key=self._order.__getitem__)
 
     def save(self):
         save_json(self.path, {"schemaVersion": 1, "stories": self.rows})
 
     def state(self, group):
         urls = set(source_urls(group))
-        matches = [(key, row) for key, row in self.rows.items()
-                   if urls.intersection(row["sourceUrls"])]
+        matches = [(key, self.rows[key]) for key in self._matching_keys(urls)]
         if not matches:
             return None, None
         # Joining previously separate groups cannot bypass either retry cap.
@@ -82,8 +107,8 @@ class RetryLedger:
                    "serviceFailures": 0, "status": "ready", "history": history,
                    "updatedUtc": iso_minute(self.now), "nextRetryUtc": None}
             for old_key, _ in matches:
-                self.rows.pop(old_key, None)
-            self.rows[key] = row
+                self._remove(old_key)
+            self._insert(key, row)
         return key, row
 
     def plan(self, groups, limit):
@@ -198,7 +223,12 @@ class RetryLedger:
             row["failureClass"] = "transport"
             row["items"] = _discovery_items(group)
         row["title"] = str((group.get("items") or [{}])[0].get("title") or "")[:300]
-        self.rows[key] = row
+        if key not in self.rows:
+            self._insert(key, row)
+        else:
+            # Joining two known sources can extend a row without reopening it.
+            for url in urls:
+                self._keys_by_url[url].add(key)
 
     def hold_for_editor(self, group, status, *, existing=False):
         """Share only source metadata with the scheduled prepublication editor."""
@@ -240,6 +270,5 @@ class RetryLedger:
 
     def complete(self, group):
         urls = set(source_urls(group))
-        for key, row in list(self.rows.items()):
-            if urls.intersection(row["sourceUrls"]):
-                self.rows.pop(key)
+        for key in self._matching_keys(urls):
+            self._remove(key)
