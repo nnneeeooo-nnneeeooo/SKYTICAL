@@ -21481,16 +21481,16 @@
       "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
         "commons:special-livery-unverified",
         "commons:license",
         "commons:all-filtered",
-        "lookup_commons:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T18:28:19.333525+00:00",
-      "next_retry_utc": "2026-12-30T19:28:19.333525+00:00"
+      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
+      "next_retry_utc": "2026-12-30T21:10:33.879579+00:00"
     },
     "a-20261224-2005-boeing-developed-737-max-8-200-sub-varia": {
       "status": "matched",
@@ -23136,16 +23136,16 @@
     },
     "a-china-kj-900-aircraft-early-warning-y9-20261230": {
       "status": "none",
-      "attempts": 0,
+      "attempts": 1,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:empty",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T18:13:53.549199+00:00",
-      "next_retry_utc": "2026-12-30T19:13:53.549199+00:00"
+      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
+      "next_retry_utc": "2026-12-31T02:10:33.879579+00:00"
     },
     "a-20261230-1817-british-airways-to-cease-operations-at-f": {
       "status": "matched",
@@ -23193,6 +23193,47 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-30T19:00:13.765111+00:00"
+    },
+    "a-20261230-1946-cargo-and-charter-flights-return-to-hava": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-candidate:headline-organization-unverified",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
+      "next_retry_utc": "2026-12-31T02:10:33.879579+00:00"
+    },
+    "a-20261230-1946-only-the-us-russia-and-china-operate-ded": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-candidate:no-primary-visual-entity",
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
+      "next_retry_utc": "2026-12-31T02:10:33.879579+00:00"
+    },
+    "a-20261230-1946-boeing-still-targets-its-first-777-9-del": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/N779XX_2020_BOEING_777-9_s_n_64241_%2851892164803%29.jpg/1280px-N779XX_2020_BOEING_777-9_s_n_64241_%2851892164803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "link": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177128318",
+        "credit": "Tomás Del Coro from Fabulous Las Vegas, Nevada, USA",
+        "license": "CC BY-SA 4.0",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "matched": "intitle:\"777-9\"",
+        "subject": "777-9",
+        "description": "N779XX 2020 BOEING 777-9 s n 64241 (51892164803)",
+        "photoYear": 2022,
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "checked_utc": "2026-12-30T20:10:33.879579+00:00"
     }
   },
   "sources": {
