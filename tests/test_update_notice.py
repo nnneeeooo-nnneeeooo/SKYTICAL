@@ -47,6 +47,22 @@ def main():
     assert data["en"]["station"]["email"] == "editor@example.com"
     assert "Team introduction" not in json.dumps(data)
     assert "More news photos" not in json.dumps(data)
+    assert data["zh"]["station"]["photos"] == []
+    sample_file = next((ROOT / "static").glob("*.jpg")).name
+    for count in (0, 1, 2, 3, 9):
+        station["photos"] = [{"file": sample_file, "alt": {"zh": f"照片{i}", "en": f"Photo {i}"}} for i in range(count)]
+        sample = build_notices({"entries": rows}, station, today=date(2026, 11, 16))
+        assert sample["zh"]["version"] == data["zh"]["version"]
+        for lang in ("zh", "en"):
+            assert [p["alt"] for p in sample[lang]["station"]["photos"]] == [p["alt"][lang] for p in station["photos"]]
+    for bad in (None, ["url"], [{"file": "neo-year-end.jpg"}],
+                [{"file": "../static/neo-year-end.jpg", "alt": {"zh": "圖", "en": "Photo"}}]):
+        try:
+            build_notices({}, dict(station, photos=bad))
+        except ValueError as error:
+            assert "station-note.photos" in str(error)
+        else:
+            raise AssertionError(bad)
     raw = json.loads((ROOT / "config" / "changelog.json").read_text(encoding="utf-8"))
     notices = build_notices(raw, {}, today=date(2026, 11, 25))
     model, patrol, trial = notices["zh"]["items"][:3]
@@ -74,9 +90,11 @@ def main():
         assert html.count('id="site-update-notice"') == 1
         assert 'data-compact-copy' in html
         assert actual[lang]["ui"]["continue"] in html
-        assert 'neo-year-end.jpg' in html
+        photos = actual[lang]["station"]["photos"]
+        assert ('class="station-portrait"' in html) == bool(photos)
+        for photo in photos:
+            assert f'/assets/{photo["file"]}?v=' in html
         assert actual[lang]["station"]["message"].endswith("\nneo")
-        assert (ROOT / "static" / "neo-year-end.jpg").is_file()
         assert 'iframe' not in html and '?preview' not in html
     print("test_update_notice: OK (bilingual content, source gates, render)")
 

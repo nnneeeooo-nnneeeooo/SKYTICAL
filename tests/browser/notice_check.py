@@ -85,7 +85,14 @@ def main():
                 page = ctx.new_page(); ready(page, path)
                 page.locator('[data-notice-open]').click()
                 image = page.locator('#site-update-notice .station-portrait img')
-                image.evaluate('(el)=>el.decode()')
+                if image.count():
+                    image.first.evaluate('(el)=>el.decode()')
+                if image.count() > 1:
+                    stack = page.locator('.station-photo-window')
+                    order = image.evaluate_all("imgs=>imgs.map(i=>[i.src,i.alt])")
+                    for expected in order[1:] + order[:1]:
+                        stack.press("Enter")
+                        check(f"{lang}/{width} next photo", image.first.evaluate("async i=>{await i.decode();return [i.src,i.alt]}") == expected)
                 metrics = page.evaluate("""()=>{const d=document.querySelector('#site-update-notice');const r=d.getBoundingClientRect();const x=d.querySelector('.notice-close').getBoundingClientRect();const f=d.querySelector('.notice-footer').getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth||d.scrollWidth>d.clientWidth,inside:r.left>=0&&r.right<=innerWidth,close:x.top>=0&&x.bottom<=innerHeight,footer:f.bottom<=innerHeight,dates:[...d.querySelectorAll('time')].every(t=>/^\\d{2}\\/\\d{2}$/.test(t.textContent)),oldDate:!!d.querySelector('.edition')};}""")
                 check(f"{lang}/{width} responsive dialog and controls", not metrics['overflow'] and metrics['inside'] and metrics['close'] and metrics['footer'])
                 check(f"{lang}/{width} short per-item dates", metrics['dates'] and not metrics['oldDate'])
@@ -162,14 +169,15 @@ def main():
                     page.locator('[data-notice-open]').click()
                     dialog = page.locator('#site-update-notice'); dialog.wait_for(state='visible')
                     check(label + ' wing visible', page.locator('[data-notice-wing]').is_visible())
-                    page.wait_for_function("document.querySelector('.station-note').classList.contains('station-photo-fit')")
-                    portrait = page.evaluate("""()=>{
-                        const n=document.querySelector('.station-note'),p=n.querySelector('[data-station-message]'),f=n.querySelector('.station-portrait');
-                        n.classList.remove('station-photo-fit');const baseline=n.getBoundingClientRect(),old=f.querySelector('img').getBoundingClientRect();
-                        n.classList.add('station-photo-fit');const r=n.getBoundingClientRect(),photo=f.getBoundingClientRect(),t=p.getBoundingClientRect(),frame=n.querySelector('.station-photo-window').getBoundingClientRect();
-                        return {same:Math.abs(r.height-baseline.height)<.6&&Math.abs(r.width-baseline.width)<.6,inside:photo.left>=r.left&&photo.right<=r.right&&photo.top>=r.top&&photo.bottom<=r.bottom+.5&&t.bottom<=r.bottom+.5,larger:frame.width*frame.height>old.width*old.height};
-                    }""")
-                    check(label + ' unchanged note footprint with larger bounded photo', portrait['same'] and portrait['inside'] and portrait['larger'])
+                    if page.locator('.station-portrait').count():
+                        page.wait_for_function("document.querySelector('.station-note').classList.contains('station-photo-fit')")
+                        portrait = page.evaluate("""()=>{
+                            const n=document.querySelector('.station-note'),p=n.querySelector('[data-station-message]'),f=n.querySelector('.station-portrait');
+                            n.classList.remove('station-photo-fit');const baseline=n.getBoundingClientRect(),old=f.querySelector('.station-photo-window').getBoundingClientRect();
+                            n.classList.add('station-photo-fit');const r=n.getBoundingClientRect(),photo=f.getBoundingClientRect(),t=p.getBoundingClientRect(),frame=n.querySelector('.station-photo-window').getBoundingClientRect();
+                            return {same:Math.abs(r.height-baseline.height)<.6&&Math.abs(r.width-baseline.width)<.6,inside:photo.left>=r.left&&photo.right<=r.right&&photo.top>=r.top&&photo.bottom<=r.bottom+.5&&t.bottom<=r.bottom+.5,larger:frame.width*frame.height>old.width*old.height};
+                        }""")
+                        check(label + ' unchanged note footprint with bounded photo', portrait['same'] and portrait['inside'] and portrait['larger'])
 
                     check(label + ' marks version read', not page.locator(pending).count() and
                           page.evaluate(f"localStorage.getItem('{KEY}')") == edition)
