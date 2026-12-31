@@ -38,10 +38,12 @@ from collections import Counter
 from collections.abc import Iterator
 from datetime import timedelta
 from difflib import SequenceMatcher
+from itertools import chain
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from opencc import OpenCC
+from scheduled_news import copy_problem, directive_ids
 from admin_page import editorial_article
 import news_retry
 import luna_editorial
@@ -694,15 +696,15 @@ OUTPUT RULES:
   Include supported date (YYYY-MM-DD), sev acc/ser/inc, source-stated aircraft
   and operator, bilingual phase/location/desc, and status open/closed/prelim.
 
-SELF-CHECK: (1) every title/summary element binds to listed facts; (2) every
-new-event title and summary has current SOURCE support; (3) no unstated
-number, date, type, place, route, purpose or cause; (4) certainty preserved;
-(5) each quote verbatim and sourceUrl correct; (6) publication/event dates
-not confused; (7) risk flags and automatic-publish state consistent; (8) archive facts
-carry archiveContext=true and the listed event ID; (9) no causal synthesis;
-(10) no description of unseen source or archive content. If a check fails,
-use publish_brief for a verified current event with only brief evidence, or
-reject when current-event evidence is insufficient.
+SELF-CHECK: Bind every headline and summary claim to current SOURCE facts.
+Preserve qualifications in both languages. Attribute secondary rankings in
+both titles. For single-outlet safety or conflict reports, name the outlet
+or quoted authority in both summaries. Feed dates cannot date events.
+Scheduled is not flown;
+warning is not failure; pitch is not width. Verify units, period, identity,
+conditions and risk flags. No inferred causes or unseen details. Use exact
+quotes and URLs; archiveContext=true with archive event ID. Use publish_brief
+for thin verified news; reject insufficient evidence.
 """
 
 
@@ -1824,6 +1826,15 @@ def _editorial_audit(group, draft, writer, alive, deadline, free_first):
         return luna_editorial.audit(paid, draft, group), paid
 
 
+def _copy_check(group, draft, verified):
+    # Use the final category and only current sources. A background citation
+    # must not authorize a new ranking or a claim about this event.
+    current = source_recovery.current_items(group)
+    urls = [str(item.get("url") or "") for item in current]
+    category = story_category(draft.get("cat", "ops"), group, draft)
+    return copy_problem(dict(draft, cat=category), verified, urls)
+
+
 def _review_before_publish(group, draft, writer, verified, alive, free_first,
                            ai_calls, run_trace, *, flight_prompts=None):
     """One source-bound correction and fresh review. Never release a failed edit."""
@@ -1843,6 +1854,9 @@ def _review_before_publish(group, draft, writer, verified, alive, free_first,
                     editorial_feedback=feedback, flight_prompts=flight_prompts)
             if draft is not None and draft.get("status") != "reject":
                 writer = rewriter
+                problem = _copy_check(group, draft, verified)
+                if problem:
+                    return problem, draft, writer, verified
                 result, _ = _editorial_audit(
                     group, draft, writer, alive, deadline, free_first)
                 status = result["status"]
@@ -2502,7 +2516,7 @@ def _is_editorially_managed(article: dict | None) -> bool:
     return (article.get("editorialLocked") is True
             or isinstance(article.get("scheduledNews"), dict)
             or str(article.get("writer") or "").startswith(
-                ("manual:", "scheduled:")))
+                ("manual:", "scheduled:", "editorial:")))
 
 
 def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
@@ -2796,6 +2810,79 @@ def _write_articles_batch(articles: list, now) -> None:
     save_json(path, {"articles": merged + articles})
 
 
+def _release_date_problem(group, now):
+    """Syndication dates on archive detail pages are not release dates."""
+    for item in group.get("items") or []:
+        if item.get("backgroundCompanion"):
+            continue
+        url = str(item.get("url") or "")
+        archive = re.match(r"https?://(?:www\.)?embraer\.com/media-center/[^#]*[?&]detail=", url, re.I)
+        if not archive:
+            # A dated wire dateline at the start is stronger than a fresh
+            # syndication timestamp. Never infer age from a date in prose.
+            opening = str(item.get("fulltext") or "")[:140]
+            if not re.match(r"^[A-Z][A-Z .,'-]{1,45},\s+[A-Za-z]+\s+\d{1,2},\s+20\d\d\s+[—–-]", opening):
+                continue
+        # Require a dateline on the release itself. Never use a delivery year,
+        # a recommendation widget, or the feed timestamp to establish recency.
+        opening = str(item.get("fulltext") or "")[:500]
+        dates = [(ymd, end) for ymd, (_, end) in _date_rows(opening) if ymd[0]]
+        if not dates:
+            return "missing_release_date"
+        (year, month, day), end = dates[0]
+        try:
+            age = (now.date() - now.date().replace(year, month, day)).days
+        except ValueError:
+            return "invalid_release_date"
+        if age < -1 or age > 7:
+            return "stale_release"
+        if not re.match(r"\s*(?:[-–—:|]|\n|$)", opening[end:]):
+            return "unclear_dateline"
+    return None
+
+
+def _directive_keys(text):
+    """A topic match requests review only. Never merge on aircraft type alone."""
+    ids = directive_ids(text)
+    if not re.search(r"\bFAA\b|聯邦航空", text, re.I):
+        return ids, set()
+    models = re.findall(r"(?<!\d)(7[0-9]7|A3\d\d)(?!\d)", text, re.I)
+    if not models or not re.search(r"inspect|檢查|檢修", text, re.I):
+        return ids, set()
+    topics = set()
+    if re.search(r"wing|機翼", text, re.I) and re.search(r"crack|裂紋|裂縫", text, re.I):
+        topics.update((model.upper(), "wing_crack") for model in models)
+    return ids, topics
+
+
+def _directive_text(article):
+    en = article.get("en") or {}
+    zh = article.get("zh") or {}
+    return " ".join(str(v or "") for side in (en, zh)
+                    for v in (side.get("title"), side.get("summary"),
+                              (side.get("body") or [""])[0]))
+
+
+def _directive_overlap(text, records, new_articles, now):
+    ids, topics = _directive_keys(text)
+    if not ids and not topics:
+        return None
+    cutoff = iso_minute(now - timedelta(days=7))
+    for article in chain((r["article"] for r in records), new_articles):
+        if article.get("roundupKind") or article.get("articleFormat") == "roundup":
+            continue
+        recent = str(article.get("publishedUtc") or "") >= cutoff
+        if not ids and not recent:
+            continue
+        known, subjects = _directive_keys(_directive_text(article))
+        if ids and known:
+            if ids & known:
+                return article["id"]
+        elif recent and topics & subjects:
+            return article["id"]
+    return None
+
+
 def _article_titles(article: dict) -> list[str]:
     titles = [
         str((article.get("zh") or {}).get("title") or ""),
@@ -2809,7 +2896,7 @@ def _article_titles(article: dict) -> list[str]:
             continue
         if " — " in name:
             titles.append(name.split(" — ", 1)[1])
-    return [_norm_title(title) for title in titles if _norm_title(title)]
+    return [value for title in titles if (value := _norm_title(title))]
 
 
 def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
@@ -2820,7 +2907,11 @@ def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
         if not isinstance(rows, list):
             continue
         for article in rows:
-            article = editorial_article(article, DATA_DIR)
+            raw = article
+            article = editorial_article(raw, DATA_DIR)
+            if article is not raw:
+                # Private in-memory flag only. Some overrides retain the raw byline.
+                article = dict(article, editorialLocked=True)
             if (not isinstance(article, dict) or not article.get("id") or
                     article.get("archived") is True):
                 continue
@@ -2894,7 +2985,8 @@ def _title_only_match_score(group: dict, record: dict) -> float:
 
 
 def _same_scheduled_headline(group_titles: list[str], record: dict) -> bool:
-    if not group_titles or not record["article"].get("scheduledNews"):
+    article = record["article"]
+    if not group_titles or not (article.get("scheduledNews") or article.get("editorialLocked")):
         return False
     return all(
         max((SequenceMatcher(None, current, previous).ratio()
@@ -3477,6 +3569,7 @@ def main() -> None:
     providers = [p for p in configured_providers
                  if p.name not in persisted_cooldowns]
     accounted_providers = list(providers)
+    existing_articles = None
     prepared_routes = False
     if persisted_cooldowns:
         rows = provider_health.cooldown_rows(now)
@@ -3551,6 +3644,12 @@ def main() -> None:
                     "skipped_prompt_injection", "prompt_injection")
                 rejected_groups.append(group)
                 rejected_ids.add(group_id)
+                continue
+            problem = _release_date_problem(group, now)
+            if problem:
+                retry_ledger.hold_quality(group, problem)
+                deferred_groups.append(group)
+                run_trace.finish("retry_pending", problem)
                 continue
             safe_groups.append(group)
             run_traces[id(group)] = run_trace
@@ -3708,6 +3807,14 @@ def main() -> None:
         for group in groups:
             run_trace = run_traces[id(group)]
             existing = _match_existing_article(group, existing_articles)
+            if not existing and group.get("groupKind") != "safety_roundup":
+                text = " ".join(str(item.get(key) or "") for item in source_recovery.current_items(group)
+                                for key in ("title", "summary", "fulltext"))
+                previous_id = _directive_overlap(text, existing_articles, new_articles, now)
+                if previous_id:
+                    retry_ledger.hold_quality(group, "directive_overlap", existing=True)
+                    run_trace.finish("retry_pending", "directive_overlap", article_id=previous_id)
+                    continue
             story_providers = eligible_providers(group, alive)
             free_count = sum(is_free_provider(p) for p in story_providers) if free_first else 0
             if free_count and time.monotonic() >= draft_deadline:
@@ -3743,6 +3850,11 @@ def main() -> None:
             if luna_editorial.important(group) and source_recovery.needs_evidence(
                     group, retry_ledger.state(group)[1]):
                 recover_sources(group)
+                problem = _release_date_problem(group, now)
+                if problem:
+                    retry_ledger.hold_quality(group, problem, existing=bool(existing))
+                    run_trace.finish("retry_pending", problem)
+                    continue
             # Priority stories still get fresh source discovery. Recheck the
             # digest afterwards without sliding the original 24h deadline.
             unchanged = retry_ledger.unchanged_evidence(group)
@@ -3957,14 +4069,23 @@ def main() -> None:
                     "source_insufficient" if source_insufficient else "retry_pending",
                     final_model)
                 continue
+            problem = _copy_check(group, draft, verified)
+            if problem:
+                retry_ledger.hold_quality(group, problem, existing=bool(existing))
+                run_trace.finish("retry_pending", problem, writer.label)
+                continue
             if luna_editorial.selected(group):
                 status, draft, writer, verified = _review_before_publish(
                     group, draft, writer, verified, alive, free_first, ai_calls, run_trace)
                 if status != "pass":
                     skipped += 1
                     print(f"write: prepublication review held {group.get('id')} ({status})")
-                    retry_ledger.hold_for_editor(group, status, existing=bool(existing))
-                    run_trace.finish("retry_pending", "editorial_audit_held", writer.label)
+                    if status in {"issues", "unavailable"}:
+                        retry_ledger.hold_for_editor(group, status, existing=bool(existing))
+                        run_trace.finish("retry_pending", "editorial_audit_held", writer.label)
+                    else:
+                        retry_ledger.hold_quality(group, status, existing=bool(existing))
+                        run_trace.finish("retry_pending", status, writer.label)
                     continue
             article_started = time.perf_counter()
             article = build_article(
@@ -4047,7 +4168,10 @@ def main() -> None:
 
     # Compile verified, distinct routine events at most once per six hours.
     # Existing published sources (including delayed scheduled imports) win.
-    published_now = [article for _, article in _iter_existing_articles()]
+    # The checkout is fixed during this run. Reuse the resolved snapshot,
+    # including in-place revisions and excluding archived overrides.
+    published_now = ([r["article"] for r in existing_articles] if existing_articles is not None
+                     else [article for _, article in _iter_existing_articles()])
     published_now.extend(new_articles)
     collected_published = industry_roundup.collect_published(roundup_state, published_now, now)
     roundup_article = industry_roundup.compile_due(

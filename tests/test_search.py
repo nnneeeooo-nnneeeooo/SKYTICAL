@@ -274,6 +274,14 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
     prompt_rows = build.daily_search_prompt_rows()
     for article_id, zh_prompt, en_prompt in prompt_rows:
         article_id = build.public_article_id(article_id)
+        if article_id not in items_by_id:
+            # An archived prompt must have a real redirect and a searchable target.
+            assert re.fullmatch(r"a-[a-zA-Z0-9_-]+", article_id)
+            legacy = ROOT / "site" / "news" / article_id / "index.html"
+            target = re.search(r'content="0;url=/news/([a-zA-Z0-9_-]+)/"',
+                               legacy.read_text(encoding="utf-8"))
+            assert target
+            article_id = target[1]
         assert article_id in items_by_id
         indexed = items_by_id[article_id]["search"]
         assert normalize_search_text(zh_prompt) in indexed
@@ -417,6 +425,12 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
                         },
                         {
                             "dateTpe": "2026-08-10",
+                            "articleId": "a-archived",
+                            "zh": "重稿合併後仍可搜尋",
+                            "en": "Keep the merged suggestion",
+                        },
+                        {
+                            "dateTpe": "2026-08-10",
                             "articleId": "a-missing-article",
                             "zh": "缺少來源文章",
                             "en": "Missing source article",
@@ -428,10 +442,12 @@ for (const query of ["JX", "CAL", "AA1494", "A350", "TPE", "GPT 6.1 Sol"]) {
             )
             build.search_prompt_alias_rows.cache_clear()
             isolated = build.search_index_payload(
-                [sample_article("測試航空新增航班")],
+                [dict(sample_article("測試航空新增航班"), redirect_from=["a-archived"])],
                 build.now_utc(),
             )
             assert "保留這筆推薦詞" in isolated["items"][0]["search"]
+            assert "重稿合併後仍可搜尋" in isolated["items"][0]["search"]
+            assert "keep the merged suggestion" in isolated["items"][0]["search"]
             assert "缺少來源文章" not in isolated["items"][0]["search"]
             assert build.header_search_placeholders("zh") == tuple(
                 build.L["zh"]["headerSearchHintQueries"])

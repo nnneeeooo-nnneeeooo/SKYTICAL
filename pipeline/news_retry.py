@@ -39,6 +39,12 @@ def _discovery_items(group):
             if isinstance(item, dict) and not item.get("backgroundCompanion")]
 
 
+def _same_discovery(group, row):
+    before = {item.get("url"): item for item in row.get("items", [])}
+    items = _discovery_items(group)
+    return bool(items) and all(before.get(item["url"]) == item for item in items)
+
+
 class RetryLedger:
     def __init__(self, now):
         self.now = now
@@ -118,6 +124,10 @@ class RetryLedger:
             _, row = self.state(group)
             if row is None or not (row["contentFailures"] or row["serviceFailures"]):
                 fresh.append(group)
+            elif ((row.get("editorialHold") or {}).get("check")
+                  and _same_discovery(group, row)):
+                # A deterministic failure needs new evidence, not another paid attempt.
+                deferred.append(group)
             elif row.get("status") == "exhausted" or (
                     row.get("nextRetryUtc") and
                     parse_iso(row["nextRetryUtc"]) > self.now):
@@ -242,6 +252,13 @@ class RetryLedger:
                 "groupKind": group.get("groupKind") or "event",
                 "revision": bool(existing),
             }
+
+    def hold_quality(self, group, check, *, existing=False):
+        """Keep the source in the editor queue; no draft, feedback or model retry."""
+        self.hold_for_editor(group, "issues", existing=existing)
+        _, row = self.state(group)
+        if row and row.get("editorialHold"):
+            row["editorialHold"]["check"] = check
 
     def unchanged_evidence(self, group):
         _, row = self.state(group)

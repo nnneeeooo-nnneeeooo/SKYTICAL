@@ -101,6 +101,108 @@ def validate_chronology(row, previous=None, *, manual=False, now=None):
             raise ValueError("a date-only timeline entry must preserve sortDateOnly")
 
 
+# Also used by hourly write. Keep this module stdlib-only: chronology CI
+# checks it out without the rest of the pipeline or third-party packages.
+_PLANNED = re.compile(
+    r"\b(?:is set|plans?|expects?|is scheduled|is slated) to (?:launch|resume|start|begin|operate)"
+    r"|\bwill (?:launch|resume|start|operate)|預計|預定|計畫復航", re.I)
+_FLOWN = re.compile(
+    r"\b(?:launched|resumed|took off|departed|has begun|began operating)\b"
+    r"|已(?:經)?(?:起飛|首航|復航|開航|啟航)|正式(?:開航|復航)", re.I)
+_ATTRIBUTION = re.compile(r"據報|媒體|報導|引述|轉述|據.{1,24}指出|\breport(?:s|ed|edly)?\b|according to|\bsays?\b", re.I)
+_RANKING = re.compile(r"airlineratings|cirium", re.I)
+_AD = re.compile(r"(?:\bAD|airworthiness directive|適航指令)\s*(?:no\.?\s*|編號\s*)?[:：#]?\s*(20\d\d[-‑–]\d\d[-‑–]\d\d)(?!\d)", re.I)
+
+
+def directive_ids(text):
+    return {key.replace("‑", "-").replace("–", "-") for key in _AD.findall(text)}
+
+
+_SECONDARY_OUTLETS = {"simpleflying.com", "aerotime.aero", "aerospaceglobalnews.com", "reuters.com"}
+_INCIDENT = re.compile(
+    r"\b(?:airstrikes?|shot down|shoots? down|friendly fire|bomb threat)\b"
+    r"|\b(?:declar(?:e[ds]?|ing) (?:an )?emergency|medical emergency|emergency (?:landing|diversion)|evacuated)\b"
+    r"|誤擊|空襲|擊落|傷亡|受傷|炸彈|遭襲", re.I)
+_ZH_SOURCE = re.compile(r"報導|報道|引述|指出|表示|通報|透露|宣布|稱|聲明|發言人|公告|據報|根據|證實|路透")
+_EN_SOURCE = re.compile(
+    r"\b(?:says?|said|saying|told|according to|statement|spokes\w+|claims?|claimed|confirmed|announced"
+    r"|reports|reported that|reportedly|citing|cited|wrote|Reuters|Simple Flying|AeroTime|Aerospace Global News)\b", re.I)
+
+
+def _unattributed_incident(row, urls, lead):
+    # Search and alert readers may see only the title and summary. A single
+    # secondary account should not appear as independent confirmation.
+    if row.get("cat") != "safety" and not _INCIDENT.search(lead):
+        return False
+    try:
+        hosts = {(urlsplit(url).hostname or "").lower().removeprefix("www.") for url in urls}
+    except ValueError:
+        return False
+    if len(hosts) != 1 or not hosts <= _SECONDARY_OUTLETS:
+        return False
+    for lang, pattern in (("zh", _ZH_SOURCE), ("en", _EN_SOURCE)):
+        side = row.get(lang) or {}
+        if not pattern.search(f"{side.get('title', '')} {side.get('summary', '')}"):
+            return True
+    return False
+
+
+def copy_problem(row, facts, urls):
+    """Return an editorial reason, never excerpts. Compare like-for-like evidence."""
+    zh, en = row.get("zh") or {}, row.get("en") or {}
+    heads = [str(side.get("title") or "") for side in (zh, en)]
+    lead = " ".join(heads + [str(side.get("summary") or "") for side in (zh, en)])
+    body = " ".join(str(p) for side in (zh, en) for p in side.get("body") or [])
+    copy = lead + " " + body
+    facts = [f for f in facts if f.get("evidenceScope", "source") == "source"]
+    for fact in facts:
+        quote, claim = str(fact.get("sourceQuote") or ""), str(fact.get("claim") or "")
+        if (_PLANNED.search(quote) and not re.search(r"subsequently|since then|later confirmed|其後證實", quote, re.I)
+                and _FLOWN.search(claim) and not _PLANNED.search(claim)):
+            return "scheduled_not_flown"
+        if (re.search(r"warning|indication|alert|警示", quote, re.I)
+                and not re.search(r"failure|failed|故障", quote, re.I)
+                and re.search(r"confirmed failure|engine failed|確認故障|引擎失效", claim, re.I)):
+            return "warning_not_failure"
+    evidence = " ".join(str(f.get("sourceQuote") or f.get("claim") or "") for f in facts)
+    if re.search(r"(?<!非)(?<!不是)座寬|加寬座位|(?<!not )seat width", copy, re.I):
+        if (re.search(r"seat pitch|legroom|座距|腿部空間", copy + " " + evidence, re.I)
+                and not re.search(r"seat width|inches wide|座寬", evidence, re.I)):
+            return "pitch_not_width"
+    permanent = re.search(r"(?<!非)(?<!不是)永久停航|(?<!not )permanently discontinue", copy, re.I)
+    early_end = re.search(r"提前(?:停航|結束)", lead) and "不再提供服務" in body
+    if (early_end or (permanent and re.search(r"seasonal|季節性", copy, re.I))):
+        if not re.search(r"permanent|永久", evidence, re.I):
+            return "seasonal_not_permanent"
+    if (re.match(r"U\.?S\.? (?:airlines|carriers)\b", heads[1], re.I)
+            and re.match(r"美國航空(?!業|公司|界|各)", heads[0])):
+        return "industry_not_carrier"
+    if row.get("cat") == "mil" and re.search(r"民(?:用航空|航)局.{0,35}(?:加班機|離島)", lead):
+        return "civil_category"
+    # A percentage in either headline must be attributable to the supplied
+    # current evidence. Do not use background figures or infer a denominator.
+    headline = " ".join(heads)
+    if re.search(r"[%％]|per\s*cent\b", headline, re.I):
+        def percentages(text):
+            return {v.rstrip("0").rstrip(".") if "." in v else v
+                    for v in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|per\s*cent\b)", text, re.I)}
+        if percentages(headline) - percentages(evidence):
+            return "unsupported_percentage"
+    ranking = _RANKING.search(lead)
+    if ranking and re.search(r"排名|榜首|評比|rankings?|safest|most punctual", lead, re.I):
+        try:
+            hosts = {(urlsplit(u).hostname or "").lower() for u in urls}
+        except ValueError:
+            return "attribute_ranking"
+        brand = ranking[0].lower() + ".com"
+        if not any(h == brand or h.endswith("." + brand) for h in hosts):
+            if any(not _ATTRIBUTION.search(title) for title in heads):
+                return "attribute_ranking"
+    if _unattributed_incident(row, urls, lead):
+        return "attribute_incident"
+    return None
+
+
 def validate_chronology_diff(base):
     def git(*args, check=True):
         result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
@@ -144,6 +246,13 @@ def validate_chronology_diff(base):
                 continue
             try:
                 validate_chronology(row, original, manual=manual)
+                if (not overriding and row.get("scheduledNews") and
+                        (not original or _article_copy(original) != _article_copy(row))):
+                    validate_article(row)
+                    reason = copy_problem(row, row["scheduledNews"]["facts"],
+                                          [source["url"] for source in row["sources"]])
+                    if reason:
+                        raise ValueError(f"editorial check: {reason}")
             except ValueError as exc:
                 raise ValueError(f"{name} ({article_id}): {exc}") from exc
             count += 1

@@ -378,3 +378,7 @@ Luna 備援與審稿改動。實作與限制見 `docs/cloud-iata-audit.md`。
 | [tailwindlabs/headlessui](https://github.com/tailwindlabs/headlessui) | 2026-04-13／28,830 | TypeScript／MIT | React／Vue無樣式互動元件；本站維持原生HTML、CSS、JavaScript較輕量 |
 
 中繼資料已以GitHub API查核。採用原生dialog、localStorage及可用時的Web Locks，不複製第三方程式碼、不增加正式站依賴。沿用現有翼標與團隊動畫；雙語內容由既有changelog離線整理，Playwright只用於公開CI的桌機與手機驗證。
+
+## 刊前證據核對（2026-12-31）
+
+GitHub 查核 [htmldate](https://github.com/adbar/htmldate)（12/29，原始日期與修改日期）、[Trafilatura](https://github.com/adbar/trafilatura)（12/29，正文抽取）、[RapidFuzz](https://github.com/rapidfuzz/RapidFuzz)（12/29，近似字串比對）。本次沿用現有正文與標準庫，在稿件資料內查日期、比對原句及適航指令。另跑網頁抽取會增加處理成本，近似比對也可能混淆同機型不同指令，未引入套件或外部程式碼。

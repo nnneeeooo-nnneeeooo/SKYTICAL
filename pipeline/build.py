@@ -1127,6 +1127,12 @@ def normalize_image(raw_img, titles=()):
         url = str(raw_img.get("url") or "")
         if not url or not _safe_web_url(url):
             return None
+        # Do not trigger a second image search. Suppress unlicensed publisher
+        # embeds at rendering, including gallery and roundup candidates.
+        if (not raw_img.get("curated") and not raw_img.get("license")
+                and raw_img.get("matched") in {"source:caption", "source:aerotime"}
+                and raw_img.get("provider") in {"Simple Flying", "AeroTime", "Aerospace Global News"}):
+            return None
         cached = IMAGE_CAPTIONS.get(url) or {}
         if not isinstance(cached, dict):
             cached = {}
@@ -2442,12 +2448,21 @@ def search_index_item(article, alias_groups, prompt_aliases=(),
     }
 
 
-def search_index_payload(articles, generated_utc) -> dict:
+def article_redirects(articles):
+    """Reuse only the archive targets that collect_articles validated."""
+    return {old: article["id"] for article in articles
+            for old in article.get("redirect_from", ())}
+
+
+def search_index_payload(articles, generated_utc, redirects=None) -> dict:
+    if redirects is None:
+        redirects = article_redirects(articles)
     alias_groups = load_search_alias_groups()
     airline_catalog = load_airline_search_catalog()
     article_ids = {article["id"] for article in articles}
     prompt_aliases = {}
     for article_id, zh_prompt, en_prompt in search_prompt_alias_rows():
+        article_id = redirects.get(public_article_id(article_id), article_id)
         if article_id not in article_ids:
             continue
         prompt_aliases.setdefault(article_id, []).extend((zh_prompt, en_prompt))
@@ -2644,12 +2659,21 @@ def major_operational_flashes(flashes, articles, now=None):
                          if f.get("articleId") not in major_ids])[:MAX_FLASHES]
 
 
-def prep_incidents(raw):
+def prep_incidents(raw, redirects=None):
     if not isinstance(raw, list):
         if raw is not None:
             print("build: incidents.json malformed — ignored")
         return []
-    return [i for i in raw if isinstance(i, dict) and i.get("date")]
+    rows = []
+    for item in raw:
+        if not isinstance(item, dict) or not item.get("date"):
+            continue
+        if redirects:
+            target = redirects.get(public_article_id(str(item.get("articleId") or "")))
+            if target:
+                item = dict(item, articleId=target)
+        rows.append(item)
+    return rows
 
 
 def _is_weekly_serious_incident(incident, cutoff) -> bool:
@@ -4498,7 +4522,8 @@ def main() -> int:
         editorial_articles={a["id"]: a for a in articles if a.get("editorial_override")},
     )
     flashes = major_operational_flashes(flashes, articles, now)
-    incidents = prep_incidents(load_json(DATA_DIR / "incidents.json", None))
+    redirects = article_redirects(articles)
+    incidents = prep_incidents(load_json(DATA_DIR / "incidents.json", None), redirects)
     sources = merged_sources(load_json(DATA_DIR / "sources.json", []))
     stats_raw = load_json(DATA_DIR / "stats.json", {})
     if not isinstance(stats_raw, dict):
@@ -4584,7 +4609,7 @@ def main() -> int:
         "writerStatus": writer.get("status"),
     }, separators=(",", ":")), encoding="utf-8")
     (SITE_DIR / "search-index.json").write_text(
-        json.dumps(search_index_payload(articles, now), ensure_ascii=False,
+        json.dumps(search_index_payload(articles, now, redirects), ensure_ascii=False,
                    separators=(",", ":")),
         encoding="utf-8", newline="\n")
     (SITE_DIR / "search-aliases.json").write_text(
