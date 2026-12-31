@@ -3,7 +3,7 @@
   "cat": "safety",
   "publishedUtc": "2026-12-30T20:22:18Z",
   "checkedUtc": "2026-12-30T20:22:18Z",
-  "updatedUtc": "2026-12-30T22:00:53Z",
+  "updatedUtc": "2026-12-31T00:00:26Z",
   "sourcePublishedUtc": "2026-12-30T08:00:00Z",
   "sortUtc": "2026-12-30T08:00:00Z",
   "sourceDateOnly": false,
@@ -30,6 +30,14 @@
     {
       "name": "Flightradar24 — UA2496 flight history",
       "url": "https://www.flightradar24.com/data/flights/ua2496"
+    },
+    {
+      "name": "The Independent — NTSB statement",
+      "url": "https://www.the-independent.com/travel/news-and-advice/united-cabin-fire-personal-electronic-device-injuries-b3110346.html"
+    },
+    {
+      "name": "ABC News — NTSB statement",
+      "url": "https://abcnews.com/GMA/News/united-passenger-burned-electronic-device-aboard-plane/story?id=139264619"
     }
   ],
   "entities": {
@@ -40,7 +48,9 @@
       "Chicago O'Hare International Airport",
       "Toronto Pearson International Airport"
     ],
-    "aircraft": [],
+    "aircraft": [
+      "Boeing 737-800"
+    ],
     "flights": [
       "UA2496"
     ]
@@ -51,26 +61,28 @@
   ],
   "zh": {
     "title": "聯合航空UA2496芝加哥起飛前電子裝置起火　1名旅客燒傷送醫",
-    "summary": "聯合航空12月29日由芝加哥飛往多倫多的UA2496航班起飛前發生電子裝置起火事件，1名旅客燒傷送醫，航空公司調派另一架飛機接續航程。",
+    "summary": "聯合航空UA2496起飛前電子裝置起火，1名旅客燒傷送醫，美國國家運輸安全委員會展開調查。",
     "body": [
-      "美國當地時間2026年12月29日晚間，聯合航空UA2496航班準備由芝加哥歐海爾國際機場（ORD）飛往加拿大多倫多皮爾遜國際機場（YYZ），機上一件個人電子裝置起火。CBS Chicago引述聯合航空表示，當時機上有162名旅客及6名機組員，飛機在起飛前返回登機門。",
+      "美國當地時間2026年12月29日晚間，聯合航空UA2496航班準備由芝加哥歐海爾國際機場（ORD）飛往加拿大多倫多皮爾遜國際機場（YYZ），一架波音737-800客艙內的個人電子裝置起火。CBS Chicago引述聯合航空表示，當時機上有162名旅客及6名機組員，飛機在起飛前返回登機門。",
       "聯合航空表示機組員迅速控制裝置，醫護人員在登機門提供協助。芝加哥警方稱1名旅客燒傷送醫，病況尚可，未有其他人員受傷通報；警方將事件列為非刑事意外傷害。失火裝置的具體型號及起火原因尚未確定。",
-      "航空公司安排旅客正常下機，並另派飛機完成航程。Flightradar24紀錄顯示，該航班原定芝加哥時間18時17分出發，後續航班約22時07分離地，於多倫多時間12月30日凌晨00時11分降落。"
+      "航空公司安排旅客正常下機，並另派飛機完成航程。Flightradar24紀錄顯示，該航班原定芝加哥時間18時17分出發，後續航班約22時07分離地，於多倫多時間12月30日凌晨00時11分降落。",
+      "The Independent與ABC News於12月30日引述美國國家運輸安全委員會（NTSB）表示，事件發生於客機滑行準備起飛期間，NTSB已針對客艙起火展開危險物品調查，預計30天內發布初步報告。"
     ]
   },
   "en": {
     "title": "United flight UA2496 returns to Chicago gate after device fire; one passenger hospitalized",
-    "summary": "A personal electronic device caught fire before United flight UA2496’s departure from Chicago on December 29. One passenger was hospitalized with burns; the airline arranged another aircraft.",
+    "summary": "One passenger suffered burns in a device fire on UA2496; the NTSB is investigating.",
     "body": [
-      "On the evening of December 29, 2026 local time, United flight UA2496 was preparing to depart Chicago O’Hare International Airport (ORD) for Toronto Pearson International Airport (YYZ) when a personal electronic device caught fire. CBS Chicago reported 162 passengers and six crew aboard; the aircraft returned to the gate before takeoff.",
+      "On the evening of December 29, 2026 local time, United flight UA2496 was preparing to depart Chicago O’Hare International Airport (ORD) for Toronto Pearson International Airport (YYZ) aboard a Boeing 737-800 when a personal electronic device caught fire. CBS Chicago reported 162 passengers and six crew aboard; the aircraft returned to the gate before takeoff.",
       "United said the crew contained the device and medical staff assisted the passenger at the gate. Chicago police said one passenger was hospitalized with burns in fair condition, with no other injuries reported. Police classified the incident as an accidental, non-criminal injury. The exact device model and cause have not been established.",
-      "Passengers disembarked normally and United arranged a replacement aircraft. Flightradar24 lists the original scheduled departure as 6:17 p.m. Chicago time, the subsequent departure at about 10:07 p.m. and landing in Toronto at 12:11 a.m. local time on December 30."
+      "Passengers disembarked normally and United arranged a replacement aircraft. Flightradar24 lists the original scheduled departure as 6:17 p.m. Chicago time, the subsequent departure at about 10:07 p.m. and landing in Toronto at 12:11 a.m. local time on December 30.",
+      "On December 30, The Independent and ABC News reported that the NTSB had opened a hazardous materials investigation. The agency said the fire occurred during departure taxi and expects to issue a preliminary report in 30 days."
     ]
   },
   "scheduledNews": {
     "version": 1,
     "eventKey": "united-airlines-ua2496-chicago-ohare-airport-device-fire-flight-20261230",
-    "checkedUtc": "2026-12-30T22:00:53Z",
+    "checkedUtc": "2026-12-31T00:00:26Z",
     "modelAttribution": {
       "kind": "editorial_correction",
       "verifiedRuntimeModel": false
@@ -95,11 +107,51 @@
         "claim": "Flight landed 00:11 ET December 30.",
         "sourceUrl": "https://www.thecontrail.org/united-2496-chicago-ohare-device-fire-dec-2026/",
         "sourceQuote": "landed in Toronto at 12:11 a.m. ET"
+      },
+      {
+        "claim": "NTSB hazardous materials investigation into cabin fire aboard Boeing 737-800.",
+        "sourceUrl": "https://www.the-independent.com/travel/news-and-advice/united-cabin-fire-personal-electronic-device-injuries-b3110346.html",
+        "sourceQuote": "opening a hazardous materials investigation"
+      },
+      {
+        "claim": "Preliminary report expected in 30 days.",
+        "sourceUrl": "https://abcnews.com/GMA/News/united-passenger-burned-electronic-device-aboard-plane/story?id=139264619",
+        "sourceQuote": "a preliminary report is expected in 30 days"
       }
     ]
   },
   "sourceImageCandidates": [],
   "editorialImageLocked": true,
-  "image": null,
-  "images": []
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/United_Airlines_Boeing_737-800_N77535_departing_Boston_November_2025.jpg",
+    "link": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_737-800_N77535_departing_Boston_November_2025.jpg",
+    "credit": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "provider": "Wikimedia Commons",
+    "kind": "file_photo",
+    "curated": true,
+    "subject": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+    "subjectEn": "File photo: United Boeing 737-800 N77535 departing Boston in November 2025; not the incident scene.",
+    "description": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+    "descriptionZh": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+    "descriptionEn": "File photo: United Boeing 737-800 N77535 departing Boston in November 2025; not the incident scene."
+  },
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/United_Airlines_Boeing_737-800_N77535_departing_Boston_November_2025.jpg",
+      "link": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_737-800_N77535_departing_Boston_November_2025.jpg",
+      "credit": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "provider": "Wikimedia Commons",
+      "kind": "file_photo",
+      "curated": true,
+      "subject": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+      "subjectEn": "File photo: United Boeing 737-800 N77535 departing Boston in November 2025; not the incident scene.",
+      "description": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+      "descriptionZh": "資料照片：2025年11月聯合航空波音737-800 N77535於波士頓起飛，非本次事件現場。",
+      "descriptionEn": "File photo: United Boeing 737-800 N77535 departing Boston in November 2025; not the incident scene."
+    }
+  ]
 }
