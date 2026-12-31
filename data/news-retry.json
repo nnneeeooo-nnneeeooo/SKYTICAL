@@ -23669,15 +23669,15 @@
         "https://www.cna.com.tw/newsworld/article/20261228n006"
       ],
       "contentFailures": 0,
-      "serviceFailures": 12,
+      "serviceFailures": 13,
       "history": [],
-      "updatedUtc": "2026-12-31T14:46Z",
+      "updatedUtc": "2026-12-31T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T20:46Z",
+      "nextRetryUtc": "2027-01-01T03:46Z",
       "title": "長榮行動電源新規元旦上路 4大國籍航空限制一次看",
       "evidenceDigest": "630132a7158019c7a40ff792b46a7ae3890eb71a540983ca7550cd09618a4e77",
-      "recheckDraftUtc": "2026-12-31T18:46Z",
+      "recheckDraftUtc": "2027-01-01T21:46Z",
       "items": [
         {
           "url": "https://www.cna.com.tw/newsworld/article/20261228n006/",
@@ -27570,7 +27570,7 @@
         "https://simpleflying.com/the-aircraft-set-to-replace-the-iconic-boeing-767"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -27580,8 +27580,8 @@
           "updatedUtc": "2026-12-27T18:46Z"
         }
       ],
-      "updatedUtc": "2026-12-31T15:46Z",
-      "nextRetryUtc": "2026-12-31T21:46Z",
+      "updatedUtc": "2026-12-31T21:46Z",
+      "nextRetryUtc": "2027-01-01T03:46Z",
       "failureClass": "source_insufficient",
       "title": "The Aircraft Set To Replace The Iconic Boeing 767",
       "evidenceDigest": "2bb137ba480b2ed763009c1364e34d16fd229fdc665d541e138275eed2f122d9",
@@ -27962,6 +27962,65 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "f0372bab4d61547f25ca63f7": {
+      "sourceUrls": [
+        "https://simpleflying.com/1-minute-left-in-2026-the-final-49-us-flights-of-the-year"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-31T21:46Z",
+      "failureClass": "transport",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-31T22:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/1-minute-left-in-2026-the-final-49-us-flights-of-the-year/",
+          "title": "1 Minute Left In 2026: The Final 49 US Flights Of The Year",
+          "summary": "They're the final services of the year. Find them all here!",
+          "publishedUtc": "2026-12-31T21:05Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "title": "1 Minute Left In 2026: The Final 49 US Flights Of The Year",
+      "editorialHold": {
+        "groupId": "g-20261231-2146-2",
+        "reason": "unavailable",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "d3c6b7159f04da14719ebb78": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-2-airlines-carrying-over-70-of-mexicos-domestic-passengers-why-aeromexico-isnt-one-of-them"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T21:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-31T23:46Z",
+      "title": "The 2 Airlines Carrying Over 70% Of Mexico's Domestic Passengers & Why Aeroméxico Isn't One Of Them",
+      "items": [
+        {
+          "url": "https://simpleflying.com/the-2-airlines-carrying-over-70-of-mexicos-domestic-passengers-why-aeromexico-isnt-one-of-them/",
+          "title": "The 2 Airlines Carrying Over 70% Of Mexico's Domestic Passengers & Why Aeroméxico Isn't One Of Them",
+          "summary": "The emergence of low-cost carriers has seen Aeroméxico squeezed domestically, with it struggling to take advantage of Mexicana de Aviación's collapse.",
+          "publishedUtc": "2026-12-31T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2146-3",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false,
+        "check": "unsupported_percentage"
+      }
     }
   }
 }
