@@ -23135,16 +23135,16 @@
     },
     "a-china-kj-900-aircraft-early-warning-y9-20261230": {
       "status": "none",
-      "attempts": 2,
+      "attempts": 3,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:api-error:cirrussearch-too-busy-error",
+        "commons:empty",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-31T13:05:29.400114+00:00",
-      "next_retry_utc": "2026-12-31T14:05:29.400114+00:00"
+      "checked_utc": "2026-12-31T14:08:49.966115+00:00",
+      "next_retry_utc": "2026-12-31T20:08:49.966115+00:00"
     },
     "a-20261230-1817-british-airways-to-cease-operations-at-f": {
       "status": "matched",
@@ -23359,6 +23359,21 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-31T13:05:29.400114+00:00"
+    },
+    "a-20261231-1346-turkish-airlines-converts-25-a350-900-or": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/02/Turkish-Airlines-500th-aircraft-Airbus-A350-900-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s",
+        "subject": "A350-900",
+        "sourceCaption": "Turkish Airlines",
+        "credit": "Turkish Airlines",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-31T14:08:49.966115+00:00"
     }
   },
   "sources": {
@@ -29212,6 +29227,22 @@
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
       "next_retry_utc": "2026-12-31T18:02:59.668053+00:00"
+    },
+    "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/02/Turkish-Airlines-500th-aircraft-Airbus-A350-900-1200x800.jpg",
+        "link": "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s",
+        "subject": "A350-900",
+        "sourceCaption": "Turkish Airlines",
+        "credit": "Turkish Airlines",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-31T20:08:49.966115+00:00"
     }
   }
 }
