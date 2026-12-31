@@ -363,12 +363,14 @@
         root.dataset.airlineCodeEmptyTemplate;
       return airlineStatus(template, airlineQuery, count);
     }
+    if (lang === "en" && count === 1) return "1 article found";
     return count ? root.dataset.countTemplate.replace("{count}", String(count)) :
       root.dataset.emptyTemplate.replace("{query}", query);
   }
 
   function airlineStatus(template, airlineQuery, count) {
     var label = localized(airlineQuery, "label", lang) || airlineQuery.key;
+    if (lang === "en" && count === 1) template = String(template || "").replace("articles found", "article found");
     return String(template || "")
       .replace("{code}", airlineQuery.code)
       .replace("{type}", airlineQuery.type)

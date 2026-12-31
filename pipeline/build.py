@@ -65,7 +65,7 @@ from admin_page import render_admin_page, editorial_article
 from text_spacing import compact_html, compact_text
 from update_notice import notice_data
 from public_article import (
-    public_article_id, public_news_path, public_asset_url, public_site_url,
+    incident_rows, public_article_id, public_news_path, public_asset_url, public_site_url,
 )
 
 _caption_cache = load_json(DATA_DIR / "image-captions.json", {})
@@ -1129,10 +1129,17 @@ def normalize_image(raw_img, titles=()):
             return None
         # Do not trigger a second image search. Suppress unlicensed publisher
         # embeds at rendering, including gallery and roundup candidates.
-        if (not raw_img.get("curated") and not raw_img.get("license")
-                and raw_img.get("matched") in {"source:caption", "source:aerotime"}
-                and raw_img.get("provider") in {"Simple Flying", "AeroTime", "Aerospace Global News"}):
-            return None
+        if not str(raw_img.get("license") or "").strip():
+            # Curation confirms relevance, not permission. Older editorial
+            # imports used hostnames rather than the feed display names.
+            if raw_img.get("matched") in {
+                "editorial:original-article-image", "editorial:source-article-media",
+                "editorial:reviewed-commons", "editorial:manual-verified-commons",
+            }:
+                return None
+            if (raw_img.get("matched") in {"source:caption", "source:aerotime"}
+                    and raw_img.get("provider") in {"Simple Flying", "AeroTime", "Aerospace Global News"}):
+                return None
         cached = IMAGE_CAPTIONS.get(url) or {}
         if not isinstance(cached, dict):
             cached = {}
@@ -1371,23 +1378,27 @@ def _prep_normalized_article(raw, *, originals=None):
             airline_entities.append(clean)
     from image_selection import prepare_image, rejection_reason
     roundup_slots = roundup_image_slots(raw, originals=originals)
-    selected_image = prepare_image(raw, raw.get("image"), IMAGE_CAPTIONS)
-    if selected_image and rejection_reason(raw, selected_image, IMAGE_CAPTIONS):
-        selected_image = None
-    image = normalize_image(selected_image, titles=[
-        (raw.get(lang) or {}).get("title") for lang in ("zh", "en")])
-    if roundup_slots:
-        image = next(({**slot["image"], "roundupItemNumber": slot.get("item_number", index + 1)}
-                      for index, slot in enumerate(roundup_slots) if slot["image"]), None)
-    if image:
-        image["url"] = public_asset_url(image["url"], SITE_ORIGIN, BASE_PATH)
-        if image.get("link"):
-            image["link"] = public_site_url(image["link"], SITE_ORIGIN, BASE_PATH)
-        if image.get("provider") == "SKYTICAL manual upload":
-            image["provider"] = "SKYTICAL"
     gallery = article_image_gallery(raw, [raw.get("image"), *(raw.get("images") or [])])
     if gallery and not roundup_slots:
         image = gallery[0]
+    else:
+        # The gallery has already checked the cover. Only fall back to
+        # the legacy single-image path if no gallery photo survived.
+        if roundup_slots:
+            image = next(({**slot["image"], "roundupItemNumber": slot.get("item_number", index + 1)}
+                          for index, slot in enumerate(roundup_slots) if slot["image"]), None)
+        else:
+            selected_image = prepare_image(raw, raw.get("image"), IMAGE_CAPTIONS)
+            if selected_image and rejection_reason(raw, selected_image, IMAGE_CAPTIONS):
+                selected_image = None
+            image = normalize_image(selected_image, titles=[
+                (raw.get(lang) or {}).get("title") for lang in ("zh", "en")])
+        if image:
+            image["url"] = public_asset_url(image["url"], SITE_ORIGIN, BASE_PATH)
+            if image.get("link"):
+                image["link"] = public_site_url(image["link"], SITE_ORIGIN, BASE_PATH)
+            if image.get("provider") == "SKYTICAL manual upload":
+                image["provider"] = "SKYTICAL"
     # The visible timeline uses the editorial sort stamp. Article metadata
     # retains the actual first site publication and subsequent content update.
     display_dt = dt
@@ -1455,6 +1466,7 @@ def _prep_normalized_article(raw, *, originals=None):
         "available_languages": available_languages,
         "briefing_copy_digest": briefing_article_digest(raw),
         "editorial_override": raw.get("_editorial_override") is True,
+        "incident_details": raw.get("incidentDetails"),
         "article_format": (
             raw.get("articleFormat")
             if raw.get("articleFormat") in ("brief", "roundup", "announcement")
@@ -2454,6 +2466,19 @@ def article_redirects(articles):
             for old in article.get("redirect_from", ())}
 
 
+def write_search_index(path, payload):
+    """Invalidate the browser cache on searchable changes, even within one minute."""
+    content = dict(payload)
+    generated = content.pop("generatedUtc")
+    encoded = json.dumps(content, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    # The build timestamp is metadata only. Write it without serializing the
+    # full bilingual text twice or copying the bytes for the hash.
+    with path.open("wb") as stream:
+        stream.write(memoryview(encoded)[:-1])
+        stream.write(b',"generatedUtc":' + json.dumps(generated).encode("utf-8") + b'}')
+    return hashlib.sha256(encoded).hexdigest()[:20]
+
+
 def search_index_payload(articles, generated_utc, redirects=None) -> dict:
     if redirects is None:
         redirects = article_redirects(articles)
@@ -2659,21 +2684,15 @@ def major_operational_flashes(flashes, articles, now=None):
                          if f.get("articleId") not in major_ids])[:MAX_FLASHES]
 
 
-def prep_incidents(raw, redirects=None):
+def prep_incidents(raw, redirects=None, article_lookup=None):
     if not isinstance(raw, list):
         if raw is not None:
             print("build: incidents.json malformed — ignored")
         return []
-    rows = []
-    for item in raw:
-        if not isinstance(item, dict) or not item.get("date"):
-            continue
-        if redirects:
-            target = redirects.get(public_article_id(str(item.get("articleId") or "")))
-            if target:
-                item = dict(item, articleId=target)
-        rows.append(item)
-    return rows
+    lookup = article_lookup or {}
+    singles = {key for key, article in lookup.items()
+               if article.get("article_format") != "roundup" and not article.get("roundup_kind")}
+    return list(incident_rows(raw, redirects or {}, singles))
 
 
 def _is_weekly_serious_incident(incident, cutoff) -> bool:
@@ -2698,6 +2717,24 @@ def inc_view(incidents, lang: str, weekly_cutoff, published_ids, article_lookup=
         if article_id in published_ids and _ID_RE.fullmatch(article_id):
             article_url = page_url(lang, f"news/{article_id}/")
         article = (article_lookup or {}).get(article_id) or {}
+        desc = _bi(i.get("desc"), lang, "")
+        # A corrected single-event story owns the public account and its
+        # attribution. Never substitute an entire digest for a component.
+        if (article.get("editorial_override") and article.get("article_format") != "roundup"
+                and not article.get("roundup_kind") and lang in article["available_languages"]):
+            details = article.get("incident_details")
+            if isinstance(details, dict) and details.get("date") == date:
+                # Only editorial display fields. Never replace identity,
+                # severity, links or the occurrence date from a free-form map.
+                patch = {key: details[key] for key in ("aircraft", "operator", "phase", "location")
+                         if isinstance(details.get(key), (str, dict)) and _bi(details[key], lang)}
+                if isinstance(details.get("status"), str) and details["status"] in ST:
+                    patch["status"] = details["status"]
+                i = {**i, **patch}
+            corrected = article[lang].get("summary") or article[lang].get("title")
+            if corrected:
+                desc = corrected
+                src = " · ".join(dict.fromkeys(s["name"] for s in article["sources"]))
         image = localized_image(article.get("image"), lang) or {}
         rows.append({
             "d": disp,
@@ -2705,11 +2742,11 @@ def inc_view(incidents, lang: str, weekly_cutoff, published_ids, article_lookup=
             "weekly_serious": _is_weekly_serious_incident(i, weekly_cutoff),
             "sev_label": _bi(SEV.get(sev), lang, sev),
             "sev_class": SEV.get(sev, {}).get("cls", "tag-neutral"),
-            "ac": str(i.get("aircraft") or "—"),
+            "ac": _bi(i.get("aircraft"), lang, "—"),
             "op": _bi(i.get("operator"), lang, "—"),
             "ph": _bi(i.get("phase"), lang, "—"),
             "loc": _bi(i.get("location"), lang, "—"),
-            "desc": _bi(i.get("desc"), lang, ""),
+            "desc": desc,
             "url": article_url,
             "st": _bi(ST.get(i.get("status")), lang, str(i.get("status") or "")),
             "src": src,
@@ -4511,7 +4548,8 @@ def main() -> int:
     related_ids = related_articles(
         articles, refresh=os.environ.get("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS") == "true")
     related_ids = rank_coverage(articles, related_ids)
-    published_ids = {a["id"] for a in articles}
+    article_lookup = {article["id"]: article for article in articles}
+    published_ids = set(article_lookup)
     flashes = prep_flashes(
         load_json(DATA_DIR / "flashes.json", None),
         published_ids,
@@ -4523,11 +4561,22 @@ def main() -> int:
     )
     flashes = major_operational_flashes(flashes, articles, now)
     redirects = article_redirects(articles)
-    incidents = prep_incidents(load_json(DATA_DIR / "incidents.json", None), redirects)
+    incident_data = load_json(DATA_DIR / "incidents.json", None)
+    incidents = prep_incidents(incident_data, redirects, article_lookup)
     sources = merged_sources(load_json(DATA_DIR / "sources.json", []))
     stats_raw = load_json(DATA_DIR / "stats.json", {})
     if not isinstance(stats_raw, dict):
         stats_raw = {}
+    try:
+        weekly_cutoff = parse_iso(str(stats_raw.get("updatedUtc"))) - timedelta(days=7)
+    except (TypeError, ValueError):
+        weekly_cutoff = now - timedelta(days=7)
+    # Overrides can land after the hourly statistics were written.
+    if isinstance(incident_data, list):
+        stats_raw["seriousThisWeek"] = sum(
+            _is_weekly_serious_incident(row, weekly_cutoff) for row in incidents)
+    else:
+        stats_raw.pop("seriousThisWeek", None)
     if stats_raw.get("flightAwareStatus") not in {
             "ok", "unconfigured", "unavailable"}:
         flightaware_raw = load_json(RAW_DIR / "flightaware.json", {})
@@ -4608,10 +4657,8 @@ def main() -> int:
         "writerCheckedUtc": writer.get("updatedUtc"),
         "writerStatus": writer.get("status"),
     }, separators=(",", ":")), encoding="utf-8")
-    (SITE_DIR / "search-index.json").write_text(
-        json.dumps(search_index_payload(articles, now, redirects), ensure_ascii=False,
-                   separators=(",", ":")),
-        encoding="utf-8", newline="\n")
+    index_version = write_search_index(SITE_DIR / "search-index.json",
+                                       search_index_payload(articles, now, redirects))
     (SITE_DIR / "search-aliases.json").write_text(
         json.dumps(search_aliases_payload(), ensure_ascii=False,
                    separators=(",", ":")),
@@ -4631,6 +4678,7 @@ def main() -> int:
         "utc_hm": clock_12(now),
         "tpe_hm": clock_12(tpe_now),
         "stamp": f"{now:%Y-%m-%d} {clock_12(now)}",
+        "search_version": index_version,
         "header_search_headlines": {
             lang: header_search_headline_hints(articles, lang) for lang in ("zh", "en")
         },
@@ -4692,7 +4740,6 @@ def main() -> int:
                    "external": bool(f.get("external"))} for f in fl]
         sv = stats_views(stats_raw, lang)
 
-        article_lookup = {article["id"]: article for article in articles}
         bviews = [brief_view(b, lang, t, published_ids, article_lookup) for b in briefings]
         latest_brief = None
         if latest_row:
@@ -4971,13 +5018,6 @@ def main() -> int:
                 failed += 1
                 print(f"build: article {a['id']} ({lang}) failed: {exc}")
 
-        try:
-            weekly_cutoff = (
-                parse_iso(str(stats_raw.get("updatedUtc")))
-                - timedelta(days=7)
-            )
-        except (TypeError, ValueError):
-            weekly_cutoff = now - timedelta(days=7)
         rows = inc_view(incidents, lang, weekly_cutoff, published_ids, article_lookup)
         ctx = base_ctx(lang, "incidents", "incidents/",
                        title=f"{t['incTitle']}｜{t['siteName']}",

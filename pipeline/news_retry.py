@@ -34,7 +34,8 @@ def evidence_digest(group):
 
 def _discovery_items(group):
     fields = ("url", "title", "summary", "publishedUtc", "source", "sourceKey")
-    return [{key: item.get(key) for key in fields}
+    return [{**{key: item.get(key) for key in fields},
+             **({"dateInferred": True} if item.get("dateInferred") else {})}
             for item in group.get("items") or []
             if isinstance(item, dict) and not item.get("backgroundCompanion")]
 

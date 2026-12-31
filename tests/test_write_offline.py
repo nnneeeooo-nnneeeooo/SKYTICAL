@@ -479,7 +479,9 @@ def test_group_cap_and_unique_ids():
     cap_draft = json.loads(json.dumps(DRAFT_BIZ))
     # The inherited IATA percentage has no support in these FAA notices.
     cap_draft["zh"]["title"] = cap_draft["zh"]["summary"] = "美國聯邦航空總署發布證照持有人營運通知"
+    cap_draft["flash"] = dict(cap_draft["flash"], zh=cap_draft["zh"]["title"])
     cap_draft["en"]["title"] = cap_draft["en"]["summary"] = "FAA publishes operational notices for certificate holders"
+    cap_draft["flash"]["en"] = cap_draft["en"]["title"]
     cap_draft["facts"] = [
         {"factId": "F1", "claim": "FAA 發布多則通知",
          "sourceQuote": "FAA notice number"},
@@ -1219,7 +1221,9 @@ def test_editorial_gate():
     partial = json.loads(json.dumps(DRAFT_BIZ))
     # The inherited IATA percentage has no support in these FAA notices.
     partial["zh"]["title"] = partial["zh"]["summary"] = "美國聯邦航空總署說明鬧事乘客執法行動"
+    partial["flash"] = dict(partial["flash"], zh=partial["zh"]["title"])
     partial["en"]["title"] = partial["en"]["summary"] = "FAA issues statement on unruly passenger enforcement"
+    partial["flash"]["en"] = partial["en"]["title"]
     partial["facts"] = [
         {"factId": "F1", "claim": "FAA 發布鬧事乘客執法聲明",
          "sourceQuote": "FAA statement on unruly passenger enforcement"},

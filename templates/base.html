@@ -1,4 +1,4 @@
-{% set search_index_href = (search_index_url|default(base ~ '/search-index.json?v=' ~ asset_version)) ~ '&build=' ~ (build.stamp|default('')|urlencode) %}
+{% set search_index_href = (search_index_url|default(base ~ '/search-index.json?v=' ~ asset_version)) ~ '&build=' ~ (build.search_version|default(build.stamp|default(''))|urlencode) %}
 <!DOCTYPE html>
 <html lang="{{ html_lang }}">
 <head>

@@ -131,27 +131,26 @@ def _time_tag_datetime(tag) -> datetime | None:
         return _date_from_text(value)
 
 
-def _entry_datetime(entry) -> datetime | None:
-    for key in ("published_parsed", "updated_parsed"):
-        struct = entry.get(key)
-        if struct:
-            return datetime.fromtimestamp(calendar.timegm(struct), tz=timezone.utc)
-    for key in ("published", "updated"):
-        value = entry.get(key)
-        if not value:
-            continue
+def _entry_datetime(entry, field="published") -> datetime | None:
+    # Some parsers understand the update but leave the publication as raw
+    # ISO text. The parse format must not decide which clock wins.
+    struct = entry.get(field + "_parsed")
+    if struct:
         try:
-            parsed = parsedate_to_datetime(value)
-            if parsed.tzinfo is None:
-                parsed = parsed.replace(tzinfo=timezone.utc)
-            return parsed
-        except (TypeError, ValueError):
+            return datetime.fromtimestamp(calendar.timegm(struct), tz=timezone.utc)
+        except (ValueError, TypeError, OverflowError, OSError):
             pass
+    value = entry.get(field)
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = parsedate_to_datetime(value)
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError, OverflowError):
         try:
             return parse_iso(value)
         except ValueError:
-            pass
-    return None
+            return None
 
 
 def _entry_image(entry) -> str | None:
@@ -373,6 +372,10 @@ def _rss_items(session: requests.Session, key: str, entries: list,
             "summary": summary,
             "image": _entry_image(entry),
         }
+        if published is None:
+            # Retain an update-only timestamp as an upper bound for freshness.
+            # Never credit it as the original publication date.
+            item["updated"] = _entry_datetime(entry, "updated")
         if is_google:
             publisher = str((entry.get("source") or {}).get("title") or "").strip()
             if publisher:
@@ -651,6 +654,8 @@ def _finalize(raw_items: list[dict], fetched_iso: str,
             # fetches, and FLAG it so downstream never presents the stamp
             # as a real publication time.
             published_iso = prev_published.get(norm_url(item["url"]), fetched_iso)
+            if item.get("updated"):
+                published_iso = min(published_iso, iso_minute(item["updated"]))
             inferred = True
         row = {
             "title": _clip(item["title"], TITLE_MAX),

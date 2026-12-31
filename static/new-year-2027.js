@@ -5,7 +5,12 @@
     end = Date.parse('2027-01-04T00:00:00+08:00');
 
   const now = Date.now;
-  if (now() < start || now() >= end) return;
+  const slot = document.getElementById('ny27');
+  if (!slot || now() < start || now() >= end) {
+    slot?.remove();
+    document.documentElement.classList.remove('party27');
+    return;
+  }
   const en = document.documentElement.lang.startsWith('en');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
@@ -238,8 +243,6 @@
     c.fill(plane);
     c.restore();
   }
-  const slot = document.createElement('section');
-  slot.id = 'ny27';
   slot.setAttribute('aria-label', en ? 'New Year in Taipei' : '臺北跨年煙火');
   slot.innerHTML = `
 <div class="flight">
@@ -351,8 +354,6 @@
         .map((x) => String(x).padStart(2, '0'))
         .join(' : ');
   }
-  document.documentElement.classList.add('party27');
-  document.querySelector('.home-grid').before(slot);
   wing.onclick = replayButton.onclick = replay;
   pauseButton.onclick = () => {
     paused = !paused;
