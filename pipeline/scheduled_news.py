@@ -120,11 +120,12 @@ def directive_ids(text):
 
 _SECONDARY_OUTLETS = {"simpleflying.com", "aerotime.aero", "aerospaceglobalnews.com", "reuters.com"}
 _INCIDENT = re.compile(
-    r"\b(?:airstrikes?|shot down|shoots? down|friendly fire|emergency|evacuat\w*|bomb threat)\b"
+    r"\b(?:airstrikes?|shot down|shoots? down|friendly fire|bomb threat)\b"
+    r"|\b(?:declar(?:e[ds]?|ing) (?:an )?emergency|medical emergency|emergency (?:landing|diversion)|evacuated)\b"
     r"|誤擊|空襲|擊落|傷亡|受傷|炸彈|遭襲", re.I)
-_ZH_SOURCE = re.compile(r"報導|報道|引述|指出|表示|通報|透露|宣布|聲稱|稱|聲明|發言人|公告|據報|根據|證實|路透")
+_ZH_SOURCE = re.compile(r"報導|報道|引述|指出|表示|通報|透露|宣布|稱|聲明|發言人|公告|據報|根據|證實|路透")
 _EN_SOURCE = re.compile(
-    r"\b(?:says?|said|told|according to|statement|spokes\w+|claims?|claimed|confirmed|announced"
+    r"\b(?:says?|said|saying|told|according to|statement|spokes\w+|claims?|claimed|confirmed|announced"
     r"|reports|reported that|reportedly|citing|cited|wrote|Reuters|Simple Flying|AeroTime|Aerospace Global News)\b", re.I)
 
 

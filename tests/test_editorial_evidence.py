@@ -153,6 +153,10 @@ def test_secondary_incident_requires_attribution_in_both_previews():
     row["zh"]["summary"] = "班機已折返。"
     assert copy_problem(row, [], urls) == "attribute_incident"
     assert not copy_problem(dict(row, cat="biz"), [], urls)
+    design = story("增設兩扇緊急出口", "Boeing added two emergency exits")
+    assert not copy_problem(dict(design, cat="feature"), [], urls)
+    event = story("班機宣告緊急", "Pilot declared an emergency")
+    assert copy_problem(dict(event, cat="ops"), [], urls) == "attribute_incident"
 
 
 def test_english_only_percentage_needs_evidence():
