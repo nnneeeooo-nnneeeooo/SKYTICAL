@@ -27623,35 +27623,6 @@
       "evidenceDigest": "9c4ae2a2caca2efe330596fb8d1dd5667a6d07f11a32d95a5e709f4d4c2caa01",
       "recheckDraftUtc": "2026-12-31T17:46Z"
     },
-    "3f598ed060d984db9be0b04b": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/lufthansa-retires-boeing-747-400-airbus-a340-300"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-30T16:46Z",
-      "failureClass": "transport",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-30T17:46Z",
-      "items": [
-        {
-          "url": "https://aerospaceglobalnews.com/news/lufthansa-retires-boeing-747-400-airbus-a340-300/",
-          "title": "Lufthansa prepares to retire Boeing 747-400 and Airbus A340-300 News",
-          "summary": "",
-          "publishedUtc": "2026-12-30T00:00Z",
-          "source": "Aerospace Global News",
-          "sourceKey": "aerospaceglobalnews"
-        }
-      ],
-      "title": "Lufthansa prepares to retire Boeing 747-400 and Airbus A340-300 News",
-      "editorialHold": {
-        "groupId": "g-20261230-1646-6",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
-    },
     "241a880146979f0908d14c88": {
       "sourceUrls": [
         "https://avherald.com/h?article=54c96b48&opt=0"
@@ -27782,12 +27753,12 @@
         "https://simpleflying.com/delta-air-lines-cuts-10-routes-from-major-hub-for-2027-2-still-flying-early-next-year"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-30T18:46Z",
+      "updatedUtc": "2026-12-31T00:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T00:46Z",
+      "nextRetryUtc": "2026-12-31T06:46Z",
       "title": "Delta Air Lines Cuts 10 Routes From Major Hub For 2027: 2 Still Flying Early Next Year",
       "evidenceDigest": "6f468153d1f8b12006e8fcff7de546b8915809c0d61a18648f9c1170b296ed83",
       "recheckDraftUtc": "2026-12-31T18:46Z",
@@ -28006,6 +27977,35 @@
           "sourceKey": "simpleflying"
         }
       ]
+    },
+    "a8ccc9e6d3c5bd879eacb720": {
+      "sourceUrls": [
+        "https://embraer.com/services-and-support-praetor-working-group-2027/en"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T00:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-31T02:46Z",
+      "title": "February 19th, 2027 - Embraer",
+      "items": [
+        {
+          "url": "https://embraer.com/services-and-support-praetor-working-group-2027/en/",
+          "title": "February 19th, 2027 - Embraer",
+          "summary": "",
+          "publishedUtc": "2026-12-30T16:08Z",
+          "source": "Embraer 官方新聞室",
+          "sourceKey": "embraer"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-0046-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
     }
   }
 }
