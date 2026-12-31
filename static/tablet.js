@@ -11,6 +11,11 @@
   const navMarker = document.createComment('tablet-original-navigation-position');
   toggle.before(marker);
   nav.before(navMarker);
+  // The viewport can rotate between the head bootstrap and this deferred script.
+  if (!tablet.matches && root.classList.contains('tablet-portrait')) {
+    root.classList.remove('tablet-portrait');
+    if (!matchMedia('(max-width: 720px)').matches) root.classList.remove('mobile-refresh');
+  }
   let active = false;
   let previousNav;
   function update() {

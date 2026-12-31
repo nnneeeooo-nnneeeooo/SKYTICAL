@@ -128,6 +128,13 @@ def main() -> None:
     assert "@media (max-width: 1100px)" in css
     assert "@media (max-width: 900px)" not in css
     portrait_tablet = "(max-width: 1100px) and (orientation: portrait)"
+    # The first paint must use the same breakpoint as the deferred navigation.
+    query = f"(min-width: 721px) and {portrait_tablet}"
+    assert query in (ROOT / "static" / "tablet.js").read_text(encoding="utf-8")
+    for html in (home, en_home, article):
+        head = html.split("</head>", 1)[0]
+        assert query in head and "'tablet-portrait'" in head
+        assert head.index("'tablet-portrait'") < head.index("/assets/tablet.css")
     assert f"@media (max-width: 720px), {portrait_tablet}" in css
     assert f"@media (max-width: 640px), {portrait_tablet}" in css
     assert ".page { width: 100%; overflow-x: clip; }" in css

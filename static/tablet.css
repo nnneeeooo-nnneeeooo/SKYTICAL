@@ -51,6 +51,10 @@
   .tablet-portrait .header-search-row .header-social-links { grid-area: social; display: flex; gap: 8px; }
   .tablet-portrait .header-search-row .header-social-links a { width: 44px; height: 44px; border-radius: 50%; }
   .tablet-portrait .site-nav, .tablet-portrait.js .site-nav { display: none; }
+  /* Reserve the expanded navigation before tablet.js moves the controls.
+     Keep links accessible in their original order if the script fails. */
+  .tablet-portrait .header-search-row .brand-row .nav-toggle { display: none; }
+  .tablet-portrait.js .header-search-row + .site-nav,
   .tablet-portrait .site-nav.is-open, .tablet-portrait.js .site-nav.is-open {
     display: flex; flex-wrap: nowrap; justify-content: space-between;
     padding: 2px calc(var(--tablet-gutter) - 8px); gap: 2px; white-space: nowrap; overflow-x: auto;
