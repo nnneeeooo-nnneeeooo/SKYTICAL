@@ -698,7 +698,9 @@ OUTPUT RULES:
 
 SELF-CHECK: Bind every headline and summary claim to current SOURCE facts.
 Preserve qualifications in both languages. Attribute secondary rankings in
-both titles. A feed date cannot date an event. Scheduled is not flown;
+both titles. For single-outlet safety or conflict reports, name the outlet
+or quoted authority in both summaries. Feed dates cannot date events.
+Scheduled is not flown;
 warning is not failure; pitch is not width. Verify units, period, identity,
 conditions and risk flags. No inferred causes or unseen details. Use exact
 quotes and URLs; archiveContext=true with archive event ID. Use publish_brief

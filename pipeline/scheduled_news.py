@@ -118,6 +118,34 @@ def directive_ids(text):
     return {key.replace("‑", "-").replace("–", "-") for key in _AD.findall(text)}
 
 
+_SECONDARY_OUTLETS = {"simpleflying.com", "aerotime.aero", "aerospaceglobalnews.com", "reuters.com"}
+_INCIDENT = re.compile(
+    r"\b(?:airstrikes?|shot down|shoots? down|friendly fire|emergency|evacuat\w*|bomb threat)\b"
+    r"|誤擊|空襲|擊落|傷亡|受傷|炸彈|遭襲", re.I)
+_ZH_SOURCE = re.compile(r"報導|報道|引述|指出|表示|通報|透露|宣布|聲稱|稱|聲明|發言人|公告|據報|根據|證實|路透")
+_EN_SOURCE = re.compile(
+    r"\b(?:says?|said|told|according to|statement|spokes\w+|claims?|claimed|confirmed|announced"
+    r"|reports|reported that|reportedly|citing|cited|wrote|Reuters|Simple Flying|AeroTime|Aerospace Global News)\b", re.I)
+
+
+def _unattributed_incident(row, urls, lead):
+    # Search and alert readers may see only the title and summary. A single
+    # secondary account should not appear as independent confirmation.
+    if row.get("cat") != "safety" and not _INCIDENT.search(lead):
+        return False
+    try:
+        hosts = {(urlsplit(url).hostname or "").lower().removeprefix("www.") for url in urls}
+    except ValueError:
+        return False
+    if len(hosts) != 1 or not hosts <= _SECONDARY_OUTLETS:
+        return False
+    for lang, pattern in (("zh", _ZH_SOURCE), ("en", _EN_SOURCE)):
+        side = row.get(lang) or {}
+        if not pattern.search(f"{side.get('title', '')} {side.get('summary', '')}"):
+            return True
+    return False
+
+
 def copy_problem(row, facts, urls):
     """Return an editorial reason, never excerpts. Compare like-for-like evidence."""
     zh, en = row.get("zh") or {}, row.get("en") or {}
@@ -153,7 +181,7 @@ def copy_problem(row, facts, urls):
     # A percentage in either headline must be attributable to the supplied
     # current evidence. Do not use background figures or infer a denominator.
     headline = " ".join(heads)
-    if "%" in headline or "％" in headline:
+    if re.search(r"[%％]|per\s*cent\b", headline, re.I):
         def percentages(text):
             return {v.rstrip("0").rstrip(".") if "." in v else v
                     for v in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|per\s*cent\b)", text, re.I)}
@@ -169,6 +197,8 @@ def copy_problem(row, facts, urls):
         if not any(h == brand or h.endswith("." + brand) for h in hosts):
             if any(not _ATTRIBUTION.search(title) for title in heads):
                 return "attribute_ranking"
+    if _unattributed_incident(row, urls, lead):
+        return "attribute_incident"
     return None
 
 

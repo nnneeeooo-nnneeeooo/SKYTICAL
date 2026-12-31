@@ -138,3 +138,22 @@ def test_incident_follows_verified_archive_without_changing_source():
         views = build.inc_view(rows, lang, NOW, {"a-live"})
         assert views[0]["url"] == build.page_url(lang, "news/a-live/")
         assert views[1]["url"] is None
+
+
+def test_secondary_incident_requires_attribution_in_both_previews():
+    row = dict(story("班機折返", "Flight turns back"), cat="safety")
+    urls = ["https://simpleflying.com/story", "https://www.simpleflying.com/update"]
+    row["zh"]["summary"] = "航司表示班機已折返。"
+    row["en"]["body"] = ["The airline said the aircraft returned."]
+    assert copy_problem(row, [], urls) == "attribute_incident"
+    assert not copy_problem(row, [], urls + ["https://www.faa.gov/release"])
+    assert not copy_problem(row, [], ["https://simpleflying.com.example.org/story"])
+    row["en"]["summary"] = "The airline said the aircraft returned."
+    assert not copy_problem(row, [], urls)
+    row["zh"]["summary"] = "班機已折返。"
+    assert copy_problem(row, [], urls) == "attribute_incident"
+    assert not copy_problem(dict(row, cat="biz"), [], urls)
+
+
+def test_english_only_percentage_needs_evidence():
+    assert copy_problem(story("成長", "Growth of 10 percent"), [], []) == "unsupported_percentage"
