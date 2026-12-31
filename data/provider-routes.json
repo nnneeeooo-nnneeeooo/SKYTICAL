@@ -57,8 +57,8 @@
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
       "status": "verified",
-      "checkedUtc": "2026-12-31T07:27Z",
       "untilUtc": "2027-01-01T07:27Z",
+      "checkedUtc": "2026-12-31T07:27Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 3,
@@ -101,13 +101,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.5-flash-lite": {
-      "status": "verified",
-      "untilUtc": "2027-01-01T02:46Z",
-      "checkedUtc": "2026-12-31T02:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2026-12-31T09:49Z",
+      "untilUtc": "2026-12-31T10:39Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
