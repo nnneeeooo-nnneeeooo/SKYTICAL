@@ -39,8 +39,8 @@
     },
     "gemini:gemini-3.6-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-31T16:04Z",
       "untilUtc": "2026-12-31T16:54Z",
+      "checkedUtc": "2026-12-31T16:04Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T16:36Z",
-      "checkedUtc": "2026-12-31T15:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7047",
+      "untilUtc": "2026-12-31T22:46Z",
+      "checkedUtc": "2026-12-31T16:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -93,10 +93,10 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T00:57Z",
-      "checkedUtc": "2026-12-31T00:07Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "checkedUtc": "2026-12-31T16:58Z",
+      "untilUtc": "2026-12-31T17:48Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -111,10 +111,10 @@
     },
     "gemini:gemini-3.1-flash-lite": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T05:47Z",
-      "checkedUtc": "2026-12-30T23:47Z",
-      "failureClass": "unexpected",
-      "diagnostic": "F2 claim date is not supported by its sourceQuote",
+      "untilUtc": "2026-12-31T17:36Z",
+      "checkedUtc": "2026-12-31T16:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
       "schemaMode": null
     },
