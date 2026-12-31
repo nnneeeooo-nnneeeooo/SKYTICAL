@@ -22614,14 +22614,14 @@
     },
     "a-taiwan-mnd-pla-activity-seven-aircraft-six-ships-20261229": {
       "status": "none",
-      "attempts": 4,
+      "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
-      "next_retry_utc": "2026-12-31T11:05:57.031589+00:00"
+      "checked_utc": "2026-12-31T12:02:59.668053+00:00",
+      "next_retry_utc": "2027-01-01T12:02:59.668053+00:00"
     },
     "a-singapore-airlines-a380-christmas-disruptions-five-aircraft-20261228": {
       "status": "matched",
@@ -22705,14 +22705,14 @@
     },
     "a-russia-third-production-mc-21-second-sj-100-maiden-flights-20261229": {
       "status": "none",
-      "attempts": 4,
+      "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T11:05:57.031589+00:00",
-      "next_retry_utc": "2026-12-31T11:05:57.031589+00:00"
+      "checked_utc": "2026-12-31T12:02:59.668053+00:00",
+      "next_retry_utc": "2027-01-01T12:02:59.668053+00:00"
     },
     "a-russia-sj-100-import-substitute-approval-273-test-flights-20261229": {
       "status": "matched",
@@ -23138,13 +23138,13 @@
       "attempts": 2,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-31T05:53:54.306741+00:00",
-      "next_retry_utc": "2026-12-31T11:53:54.306741+00:00"
+      "checked_utc": "2026-12-31T12:02:59.668053+00:00",
+      "next_retry_utc": "2026-12-31T13:02:59.668053+00:00"
     },
     "a-20261230-1817-british-airways-to-cease-operations-at-f": {
       "status": "matched",
@@ -23320,6 +23320,30 @@
         "photoYear": 2026
       },
       "checked_utc": "2026-12-31T11:03:12.538311+00:00"
+    },
+    "a-20261231-1146-trump-signs-supersonic-aviation-moderniz": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "event:no-verified-photo"
+      ],
+      "checked_utc": "2026-12-31T12:02:59.668053+00:00",
+      "next_retry_utc": "2026-12-31T18:02:59.668053+00:00"
+    },
+    "a-20261231-1146-air-force-reports-two-f-16s-collided-whi": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:empty",
+        "lookup_commons:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-31T12:02:59.668053+00:00",
+      "next_retry_utc": "2026-12-31T18:02:59.668053+00:00"
     }
   },
   "sources": {
@@ -29118,7 +29142,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2026-12-30T11:13:25.262336+00:00"
+      "next_retry_utc": "2026-12-31T18:02:59.668053+00:00"
     },
     "https://www.aerotime.aero/articles/taiwanese-f-16-fighters-collide-fire-tucson-airport": {
       "image": {
@@ -29167,6 +29191,12 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-31T01:00:13.765111+00:00"
+    },
+    "event:a-20261231-1146-trump-signs-supersonic-aviation-moderniz:https://www.aerotime.aero/articles/trump-passes-supersonic-flight-law": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2026-12-31T18:02:59.668053+00:00"
     }
   }
 }
