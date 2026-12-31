@@ -3,6 +3,7 @@
 <link rel="preload" as="script" href="{{ base }}/assets/search.js?v={{ asset_version }}">
 <script>
 if (/[\p{L}\p{N}_]/u.test(new URL(location.href).searchParams.get("q") || "")) {
+  document.documentElement.classList.add("search-query");
   var indexPreload = document.createElement("link");
   indexPreload.rel = "preload";
   indexPreload.as = "fetch";

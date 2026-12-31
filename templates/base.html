@@ -49,6 +49,8 @@
 <script>
 if (matchMedia('(max-width:720px)').matches) {
   document.documentElement.classList.add('mobile-refresh');
+} else if (matchMedia('(min-width: 721px) and (max-width: 1100px) and (orientation: portrait)').matches) {
+  document.documentElement.classList.add('mobile-refresh', 'tablet-portrait');
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

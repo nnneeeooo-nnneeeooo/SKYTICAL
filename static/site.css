@@ -977,6 +977,8 @@ html[lang^="zh"] .feed-category {
 
 /* — full-text news search — */
 .search-page { padding: 34px 28px 56px; }
+/* Keep the footer below the first viewport while a shared query loads. */
+.search-query .search-page { min-height: calc(100svh - 120px); }
 .search-header { max-width: 820px; margin-bottom: 24px; }
 .search-header h1 {
   margin: 6px 0 8px; font-size: clamp(30px, 5vw, 52px);
