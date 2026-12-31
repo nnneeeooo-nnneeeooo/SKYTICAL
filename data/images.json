@@ -23514,6 +23514,21 @@
       ],
       "checked_utc": "2026-12-31T23:04:39.454324+00:00",
       "next_retry_utc": "2027-01-01T00:04:39.454324+00:00"
+    },
+    "a-20261231-2346-air-europa-and-aercap-form-a-50-50-joint": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "source-photo:no-event-photo",
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-31T23:55:11.303914+00:00",
+      "next_retry_utc": "2027-01-01T00:55:11.303914+00:00"
     }
   },
   "sources": {
@@ -29415,6 +29430,12 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2027-01-01T00:06:27.242646+00:00"
+    },
+    "https://www.aerotime.aero/articles/air-europa-aercap-joint-venture-finance-airbus-a350s": {
+      "image": null,
+      "rejection_reason": "no-event-photo",
+      "parser_version": 7,
+      "next_retry_utc": "2027-01-01T05:55:11.303914+00:00"
     }
   }
 }

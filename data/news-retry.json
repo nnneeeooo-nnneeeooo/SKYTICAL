@@ -440,19 +440,6 @@
         }
       ]
     },
-    "ab4c4d468bdd7603c91fb974": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/qantas-bluey-q400-flies-brisbane-to-longreach-as-anthem-gets-animated-makeover"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-01T23:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T01:46Z",
-      "title": "Qantas Bluey Q400 flies Brisbane to Longreach as anthem gets animated makeover"
-    },
     "15c3bd4c0ad39b6d984045eb": {
       "sourceUrls": [
         "https://www.reuters.com/world/middle-east/trump-says-turkey-has-agreed-get-rid-russian-missile-defense-systems-2026-12-01"
@@ -27094,9 +27081,9 @@
           "updatedUtc": "2026-12-31T07:27Z"
         }
       ],
-      "updatedUtc": "2026-12-31T07:46Z",
-      "nextRetryUtc": "2026-12-31T13:46Z",
-      "failureClass": "source_insufficient",
+      "updatedUtc": "2026-12-31T23:46Z",
+      "nextRetryUtc": null,
+      "failureClass": "editorial_protected",
       "title": "「科技新知」土「奇襲者」無人機實射巡弋飛彈 拓展距外打擊",
       "evidenceDigest": "314ec69046e30bd8f77972b08271956b54192002860408d63fa1951830f6d684",
       "recheckDraftUtc": "2027-01-01T07:46Z",
@@ -27117,7 +27104,15 @@
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
         }
-      ]
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2346-6",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": true,
+        "check": "protected_update",
+        "articleId": "a-turkiye-akinci-aircraft-sahin-som-b1-cruise-missile-test-20261229"
+      }
     },
     "15830c69e459b6a1a52dbaeb": {
       "sourceUrls": [
@@ -27531,12 +27526,12 @@
         "https://simpleflying.com/what-cabin-crew-notice-passengers-flying-private-first-time"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T14:46Z",
+      "updatedUtc": "2026-12-31T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T20:46Z",
+      "nextRetryUtc": "2027-01-01T05:46Z",
       "title": "Here's What Cabin Crew Notice About Passengers Flying Private For The 1st Time",
       "evidenceDigest": "98edb404d4b912b6552cf33a94c3d7a5c31ac6e67ac9cd3848ff6cf716cead2a",
       "recheckDraftUtc": "2027-01-01T14:46Z",
@@ -28101,6 +28096,56 @@
         "groupKind": "event",
         "revision": false
       }
+    },
+    "a10d8ef4de17bb156ac79a89": {
+      "sourceUrls": [
+        "https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-31T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T05:46Z",
+      "title": "FAA finalizes deal for potential stake in AI startup Air Space Intelligence",
+      "evidenceDigest": "357c676b78bb580a51a13a9e05487b85ed51658fe5c87ecad9cd758631e8f837",
+      "recheckDraftUtc": "2027-01-01T23:46Z",
+      "items": [
+        {
+          "url": "https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/",
+          "title": "FAA finalizes deal for potential stake in AI startup Air Space Intelligence",
+          "summary": "",
+          "publishedUtc": "2026-12-31T20:26Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "2e532dd3c904e550ed49b9bd": {
+      "sourceUrls": [
+        "https://simpleflying.com/the-7-oldest-united-states-air-force-bases-their-strategic-roles"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-31T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T05:46Z",
+      "title": "The 7 Oldest United States Air Force Bases & Their Strategic Roles",
+      "evidenceDigest": "d0185e44068293802b4f6e4541990b7f3eec5d30770ea556b51049657ca3231e",
+      "recheckDraftUtc": "2027-01-01T23:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/the-7-oldest-united-states-air-force-bases-their-strategic-roles/",
+          "title": "The 7 Oldest United States Air Force Bases & Their Strategic Roles",
+          "summary": "Discover the rich history and vital roles of the USAF's oldest active bases.",
+          "publishedUtc": "2026-12-31T23:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
