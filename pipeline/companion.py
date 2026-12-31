@@ -34,6 +34,7 @@ import feedparser
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch import _entry_datetime  # noqa: E402
 from common import (  # noqa: E402
     USER_AGENT,
     iso_minute,
@@ -225,15 +226,8 @@ def search_candidates(query: str, seed_tokens: list[str],
             continue
         summary = re.sub(r"<[^>]+>", " ", str(entry.get("summary") or ""))
         summary = re.sub(r"\s+", " ", summary).strip()[:500]
-        published = None
-        for key in ("published_parsed", "updated_parsed"):
-            if entry.get(key):
-                import calendar
-                from datetime import datetime, timezone
-
-                published = datetime.fromtimestamp(
-                    calendar.timegm(entry[key]), tz=timezone.utc)
-                break
+        # An aggregator update is not the article publication time.
+        published = _entry_datetime(entry)
         out.append({
             "title": title,
             "summary": summary,

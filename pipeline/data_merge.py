@@ -18,21 +18,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-from common import MAX_FLASHES, MAX_INCIDENTS, save_json
+from common import MAX_FLASHES, MAX_INCIDENTS, is_editorially_managed as is_managed, save_json
 from roundup_images import cover_image, is_industry
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE_FIELDS = ("image", "images", "imageSelection", "editorialImageLocked")
 PREPEND_CAPS = {"data/flashes.json": MAX_FLASHES, "data/incidents.json": MAX_INCIDENTS}
 DRIVER = "skytical-data"
-
-
-def is_managed(article) -> bool:
-    """Same articles write.py refuses to redraft."""
-    return isinstance(article, dict) and (
-        article.get("editorialLocked") is True
-        or isinstance(article.get("scheduledNews"), dict)
-        or str(article.get("writer") or "").startswith(("manual:", "scheduled:")))
 
 
 def image_locked(row) -> bool:

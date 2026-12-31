@@ -9,6 +9,7 @@ import argparse
 import json
 import re
 import subprocess
+from decimal import Decimal
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -147,11 +148,85 @@ def _unattributed_incident(row, urls, lead):
     return False
 
 
+_RATE = re.compile(
+    r"(?<![\d.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*"
+    r"(percentage\s+points?\b|percent\s+points?\b|個?百分點|[%％]|per\s*cent\b)", re.I)
+_COUNT = re.compile(
+    r"(?<![A-Za-z0-9.,‑–-])(\d{1,3}(?:,\d{3})+|\d+)\s*"
+    r"(seats?|flights?|routes?|destinations?|aircraft|架次|架|班次?|條航線|個航點|個座位|席)"
+    r"(?![A-Za-z])", re.I)
+_UNITS = {"架次": "flight", "架": "aircraft", "班": "flight", "班次": "flight", "條航線": "route",
+          "個航點": "destination", "個座位": "seat", "席": "seat"}
+
+
+def _rates(text):
+    return {(Decimal(n.replace(",", "")), "point" in unit.lower() or "點" in unit)
+            for n, unit in _RATE.findall(text)}
+
+
+def _counts(text):
+    return {(int(n.replace(",", "")), _UNITS.get(unit, unit.lower().rstrip("s")))
+            for n, unit in _COUNT.findall(text) if len(n) < 20}
+
+
+def _field_problem(text, evidence):
+    rates = _rates(text)
+    if rates:
+        missing = rates - _rates(evidence)
+        # A proportional cut can be spelled out. Do not infer a percentage
+        # from calendar halves or use a reduction to support growth.
+        if (missing == {(50, False)}
+                and re.search(r"\bhalv(?:e[ds]?|ing)\b|減半|削減一半", evidence, re.I)
+                and re.search(r"(?:\b(?:cut[s]?|reduc\w*|fell|drop\w*)\b|減少|削減|下降|下調|縮減)"
+                              r"[^.。,%％]{0,48}(?<![\d.])50(?:\.0+)?\s*(?:[%％]|per\s*cent)", text, re.I)):
+            missing.clear()
+        if missing:
+            return "unsupported_percentage"
+    # An explicit same-number/different-unit conflict, not absence of a
+    # literal translation. Avoid inferring a unit for bare numbers.
+    counts = _counts(text)
+    if counts:
+        known = _counts(evidence)
+        for n, unit in counts - known:
+            if any(n == value for value, _ in known):
+                return "count_unit_conflict"
+    return None
+
+
+def _support(facts, refs):
+    return [f for f in facts if not refs or f.get("factId") in refs]
+
+
+def _evidence(facts):
+    return " ".join(str(f.get("sourceQuote") or f.get("claim") or "") for f in facts)
+
+
+def _support_urls(facts, urls):
+    # An unrelated URL in the feed is not corroboration. A verbatim wire
+    # excerpt mirrored on multiple domains is still one account.
+    cited = {f.get("sourceUrl") for f in facts if f.get("sourceUrl") in urls}
+    if not cited:
+        return urls
+    if len(cited) > 1:
+        quotes = {" ".join(str(f.get("sourceQuote") or "").casefold().split())
+                  for f in facts if f.get("sourceUrl") in cited}
+        if len(quotes) == 1 and len(next(iter(quotes))) >= 60:
+            for url in sorted(cited):
+                try:
+                    host = (urlsplit(url).hostname or "").removeprefix("www.")
+                except ValueError:
+                    continue
+                if host in _SECONDARY_OUTLETS:
+                    return [url]
+    return sorted(cited)
+
+
 def copy_problem(row, facts, urls):
     """Return an editorial reason, never excerpts. Compare like-for-like evidence."""
     zh, en = row.get("zh") or {}, row.get("en") or {}
     heads = [str(side.get("title") or "") for side in (zh, en)]
-    lead = " ".join(heads + [str(side.get("summary") or "") for side in (zh, en)])
+    summaries = [str(side.get("summary") or "") for side in (zh, en)]
+    lead = " ".join(heads + summaries)
     body = " ".join(str(p) for side in (zh, en) for p in side.get("body") or [])
     copy = lead + " " + body
     facts = [f for f in facts if f.get("evidenceScope", "source") == "source"]
@@ -164,7 +239,11 @@ def copy_problem(row, facts, urls):
                 and not re.search(r"failure|failed|故障", quote, re.I)
                 and re.search(r"confirmed failure|engine failed|確認故障|引擎失效", claim, re.I)):
             return "warning_not_failure"
-    evidence = " ".join(str(f.get("sourceQuote") or f.get("claim") or "") for f in facts)
+        if quote and claim:
+            conflict = _field_problem(claim, quote)
+            if conflict:
+                return conflict
+    evidence = _evidence(facts)
     if re.search(r"(?<!非)(?<!不是)座寬|加寬座位|(?<!not )seat width", copy, re.I):
         if (re.search(r"seat pitch|legroom|座距|腿部空間", copy + " " + evidence, re.I)
                 and not re.search(r"seat width|inches wide|座寬", evidence, re.I)):
@@ -179,26 +258,29 @@ def copy_problem(row, facts, urls):
         return "industry_not_carrier"
     if row.get("cat") == "mil" and re.search(r"民(?:用航空|航)局.{0,35}(?:加班機|離島)", lead):
         return "civil_category"
-    # A percentage in either headline must be attributable to the supplied
-    # current evidence. Do not use background figures or infer a denominator.
-    headline = " ".join(heads)
-    if re.search(r"[%％]|per\s*cent\b", headline, re.I):
-        def percentages(text):
-            return {v.rstrip("0").rstrip(".") if "." in v else v
-                    for v in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|per\s*cent\b)", text, re.I)}
-        if percentages(headline) - percentages(evidence):
-            return "unsupported_percentage"
+    # Use the bindings the writer actually declared. Scheduled fact notes
+    # have no field references, so they use all current-source notes.
+    headline = _support(facts, row.get("headlineSupportedBy"))
+    summary = _support(facts, row.get("summarySupportedBy"))
+    flash = row.get("flash") or {}
+    if not isinstance(flash, dict):
+        flash = {}
+    for text, support in ((" ".join(heads), headline), (" ".join(summaries), summary),
+                          (" ".join(str(flash.get(k) or "") for k in ("zh", "en")), facts)):
+        conflict = _field_problem(text, _evidence(support))
+        if conflict:
+            return conflict
     ranking = _RANKING.search(lead)
     if ranking and re.search(r"排名|榜首|評比|rankings?|safest|most punctual", lead, re.I):
         try:
-            hosts = {(urlsplit(u).hostname or "").lower() for u in urls}
+            hosts = {(urlsplit(u).hostname or "").lower() for u in _support_urls(headline, urls)}
         except ValueError:
             return "attribute_ranking"
         brand = ranking[0].lower() + ".com"
         if not any(h == brand or h.endswith("." + brand) for h in hosts):
             if any(not _ATTRIBUTION.search(title) for title in heads):
                 return "attribute_ranking"
-    if _unattributed_incident(row, urls, lead):
+    if _unattributed_incident(row, _support_urls(headline + summary, urls), lead):
         return "attribute_incident"
     return None
 

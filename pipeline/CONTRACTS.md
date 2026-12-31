@@ -49,7 +49,9 @@ commit-records/<sha>.json. Existing SHA URLs remain stable.
   // forward, so ok=false files may still hold usable items; dedupe.py reads
   // them regardless of ok (staleness is bounded by its 48h age filter).
   // For items without a source-provided date, publishedUtc keeps the stamp
-  // from the FIRST fetch that saw the URL (stable across refetches).
+  // from the FIRST fetch that saw the URL. An earlier RSS update can
+  // bound it from above. Neither is proof of publication. Both use
+  // dateInferred=true, retained in the retry ledger until a real date arrives.
   "items": [
     {
       "title": "FAA Statement on ...",     // plain text, no HTML
@@ -226,6 +228,11 @@ Reviewed bilingual aliases supply display-name matching, with database-backed
 annotation as the fallback when the source does not supply a code. Both writer
 assembly and the pre-build guard apply the same first-mention rule.
 
+Resolve editorial overrides before selecting archive evidence. A fact whose
+explicit URL is no longer cited cannot inherit another source. Directly
+redirected, archived sources may identify a repeat by URL, title and date.
+They grant neither evidence nor revision rights on the destination.
+
 ## data/review.json and data/review-archive.json
 
 Evidence v2 is deliberately additive and backward-compatible. Existing
@@ -314,6 +321,12 @@ category. Apply ICAO Annex 13 classifications where applicable:
   }
 ]
 ```
+
+A single-event article and its direct redirects share one public row per
+incident date, newest first. Keep distinct roundup components and orphan rows.
+For edited single-event articles use the current summary and cited sources.
+Both weekly statistics and the build use this projection without rewriting the
+ledger. A missing incident ledger means the count is unavailable.
 
 ## data/stats.json  (written by write.py — optional FlightAware AeroAPI part; read by build.py)
 
@@ -432,6 +445,10 @@ Its `status` may be kept as `pending`, `approved` or `rejected` by the
 maintainer; the queue is not copied to `site/`.
 
 ## News scope and search index
+
+The browser cache key is derived from the serialized search payload excluding
+only generatedUtc. Stable content can reuse an existing response across builds.
+The timestamp in a cached response describes that response, not the site clock.
 
 Broad feeds require both a keyword hit and a transport subject in the
 headline. A carrier mentioned only in a summary cannot make an unrelated

@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from admin_page import editorial_article
 from common import ARTICLES_DIR, is_transport_story, parse_iso, squash_text
 
 ARCHIVE_CONTEXT_VERSION = 1
@@ -404,7 +405,8 @@ def _event_date(article: dict) -> tuple[str | None, datetime | None]:
 def _current_date(group: dict) -> datetime | None:
     dates = []
     for item in group.get("items") or []:
-        if not isinstance(item, dict) or item.get("dateInferred"):
+        if (not isinstance(item, dict) or item.get("dateInferred")
+                or item.get("backgroundCompanion")):
             continue
         parsed = _parse_date(item.get("publishedUtc"))
         if parsed:
@@ -444,6 +446,7 @@ def has_unresolved_subject(claim: str, quote: str) -> bool:
 
 def _qualified_facts(article: dict, sources: list[dict]) -> list[dict]:
     facts = []
+    source_names = {s["url"]: s["name"] for s in sources}
     for fact in article.get("facts") or []:
         if not isinstance(fact, dict):
             continue
@@ -454,17 +457,17 @@ def _qualified_facts(article: dict, sources: list[dict]) -> list[dict]:
         claim = _plain(fact.get("claim"))
         quote = str(fact.get("sourceQuote") or "").strip()
         url = _safe_url(fact.get("sourceUrl"))
-        if not url and len(sources) == 1:
+        if not fact.get("sourceUrl") and len(sources) == 1:
             # Backward compatibility: a single-source old article has an
             # unambiguous fact-to-source mapping even before sourceUrl existed.
             url = sources[0]["url"]
         if (not claim or len(_key(quote)) < 8 or not url
                 or has_unresolved_subject(claim, quote)):
             continue
-        source_name = next(
-            (s["name"] for s in sources if s["url"] == url),
-            sources[0]["name"] if len(sources) == 1 else "?",
-        )
+        if url not in source_names:
+            # A removed source cannot be reattributed to the remaining one.
+            continue
+        source_name = source_names[url]
         facts.append({"claim": claim, "source_quote": quote,
                       "source_url": url, "source_name": source_name})
     return facts
@@ -474,6 +477,8 @@ def _candidate(article: dict) -> tuple[dict | None, str | None]:
     event_id = _plain(article.get("id"))
     if not event_id:
         return None, "missing event id"
+    if article.get("archived") and (article.get("redirectToArticleId") or article.get("archiveReason")):
+        return None, "withdrawn or superseded"
     status = article.get("status")
     if status is not None and status not in ("publish", "publish_brief"):
         return None, "not verified"
@@ -733,7 +738,8 @@ def load_archive_articles(articles_dir: Path = ARTICLES_DIR) -> list[dict]:
             continue
         rows = data.get("articles") if isinstance(data, dict) else None
         if isinstance(rows, list):
-            articles.extend(row for row in rows if isinstance(row, dict))
+            articles.extend(editorial_article(row, articles_dir.parent)
+                            for row in rows if isinstance(row, dict))
     return articles
 
 

@@ -132,7 +132,8 @@ def test_without_a_common_ancestor_the_branch_copy_wins():
 
 def test_managed_articles_match_the_writer_gate():
     import write
-    for meta in ({"writer": "manual:GPT"}, {"writer": "scheduled:Devin • Fable 5.2"},
+    assert data_merge.is_managed({"writer": "editorial:ChatGPT"})
+    for meta in ({"writer": "manual:GPT"}, {"writer": "editorial:ChatGPT"}, {"writer": "scheduled:Devin • Fable 5.2"},
                  {"editorialLocked": True}, {"scheduledNews": {"version": 1}},
                  {"writer": "openai:auto"}, {"editorialImageLocked": True}):
         assert data_merge.is_managed(meta) == write._is_editorially_managed(meta)

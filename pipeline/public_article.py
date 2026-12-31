@@ -16,6 +16,27 @@ def public_article_id(article_id: str) -> str:
     return result if result.startswith("a-") else "a-" + result
 
 
+def incident_rows(raw, redirects, singles):
+    """Newest first. A single-event revision supersedes its earlier row.
+
+    Never infer identity from the date, aircraft or place alone. A roundup may
+    contain multiple occurrences on the same day, and missing targets are not
+    proof of a duplicate. Do not modify the historical ledger.
+    """
+    seen = set()
+    for item in raw:
+        if not isinstance(item, dict) or not item.get("date"):
+            continue
+        old = str(item.get("articleId") or "")
+        target = redirects.get(public_article_id(old), old)
+        if target in singles:
+            key = (target, str(item["date"]))
+            if key in seen:
+                continue
+            seen.add(key)
+        yield item if target == old else dict(item, articleId=target)
+
+
 def public_news_path(path: str) -> str:
     return re.sub(r"^(news/)([^/]+)(/|$)",
                   lambda match: match[1] + public_article_id(match[2]) + match[3],

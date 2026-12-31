@@ -45,6 +45,7 @@ from urllib.parse import urlsplit
 from opencc import OpenCC
 from scheduled_news import copy_problem, directive_ids
 from admin_page import editorial_article
+from public_article import incident_rows, public_article_id
 import news_retry
 import luna_editorial
 from editorial_policy import (eligible_providers, free_first_enabled, is_free_provider,
@@ -56,6 +57,7 @@ from draft_recovery import (
 from headline_quality import normalize_zh_headline, zh_headline_problem
 
 from common import (
+    is_editorially_managed as _is_editorially_managed,
     ARTICLES_DIR,
     BASE_PATH,
     CATEGORIES,
@@ -1151,8 +1153,8 @@ def group_prompt(group: dict) -> str:
             lines.append(f"{idx}. [{item.get('source', '?')}] {title}")
             if item.get("dateInferred"):
                 # Never present our first-seen stamp as a publication time.
-                lines.append(f"   first seen: {item.get('publishedUtc', '?')} "
-                             "(the source provides no publish date)")
+                lines.append(f"   first seen/update: {item.get('publishedUtc', '?')} "
+                             "(no publication date)")
             else:
                 lines.append(f"   published: {item.get('publishedUtc', '?')}")
             summary = _clean_source_text(item.get("summary")).strip()
@@ -2505,20 +2507,6 @@ def build_sources(items: list) -> list:
     return sources
 
 
-def _is_editorially_managed(article: dict | None) -> bool:
-    """Manual copy stays authoritative until an editor explicitly changes it.
-
-    Scheduled articles are included: a model revision cannot satisfy the
-    scheduled_news contract, so rewriting one fails the next deployment.
-    """
-    if not isinstance(article, dict):
-        return False
-    return (article.get("editorialLocked") is True
-            or isinstance(article.get("scheduledNews"), dict)
-            or str(article.get("writer") or "").startswith(
-                ("manual:", "scheduled:", "editorial:")))
-
-
 def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
                   facts=None, existing_article: dict | None = None,
                   *, announcement: bool = False):
@@ -2613,15 +2601,17 @@ def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
         article["updatedUtc"] = iso_minute(now)
         article["revision"] = int(existing_article.get("revision") or 1) + 1
         # A redraft replaces the text only; the reviewed gallery stays locked.
-        for key in ("images", "editorialImageLocked"):
+        for key in ("images", "editorialImageLocked", "sortUtc", "sortDateOnly"):
             if key in existing_article:
                 article[key] = existing_article[key]
     source_dates = []
     for item in items:
-        if item.get("dateInferred"):
+        if item.get("dateInferred") or item.get("backgroundCompanion"):
             continue
         try:
-            source_dates.append(parse_iso(str(item.get("publishedUtc"))))
+            stamp = parse_iso(str(item.get("publishedUtc")))
+            if stamp <= now:
+                source_dates.append(stamp)
         except (TypeError, ValueError):
             continue
     if source_dates:
@@ -2629,6 +2619,9 @@ def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
         article["sourcePublishedUtc"] = iso_minute(max(source_dates))
     elif existing_article and existing_article.get("sourcePublishedUtc"):
         article["sourcePublishedUtc"] = existing_article["sourcePublishedUtc"]
+    if (existing_article and "sourceDateOnly" in existing_article
+            and existing_article.get("sourcePublishedUtc") == article.get("sourcePublishedUtc")):
+        article["sourceDateOnly"] = existing_article["sourceDateOnly"]
     if writer:
         article["writer"] = writer  # provenance: "provider:model"
     recovery_models = {item.get("sourceRecoveryModel") for item in items
@@ -2767,7 +2760,7 @@ def update_seen(published_groups: list, now) -> None:
     save_json(SEEN_PATH, {"urls": urls, "titles": titles})
 
 
-def refresh_stats(now) -> None:
+def refresh_stats(now, articles=(), archived=()) -> None:
     """Rewrite stats.json with site and optional FlightAware statistics."""
     stats = {"updatedUtc": iso_minute(now)}
     incidents = load_json(INCIDENTS_PATH, [])
@@ -2775,8 +2768,12 @@ def refresh_stats(now) -> None:
         incidents = []
     cutoff = now - timedelta(days=SERIOUS_WINDOW_DAYS)
     serious = 0
-    for row in incidents:
-        if isinstance(row, dict) and row.get("sev") in ("acc", "ser") \
+    singles = {a["id"] for a in articles
+               if a.get("articleFormat") != "roundup" and not a.get("roundupKind")}
+    redirects = {public_article_id(a["id"]): a["redirectToArticleId"] for a in archived
+                 if isinstance(a.get("redirectToArticleId"), str) and a["redirectToArticleId"] in singles}
+    for row in incident_rows(incidents, redirects, singles):
+        if row.get("sev") in ("acc", "ser") \
                 and _is_fresh(row.get("date"), cutoff):
             serious += 1
     stats["seriousThisWeek"] = serious
@@ -2899,7 +2896,7 @@ def _article_titles(article: dict) -> list[str]:
     return [value for title in titles if (value := _norm_title(title))]
 
 
-def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
+def _iter_existing_articles(archived=None) -> Iterator[tuple[Path, dict]]:
     """Read the current published rows, including editorial overrides."""
     for path in sorted(ARTICLES_DIR.glob("*.json"), reverse=True):
         payload = load_json(path, {})
@@ -2912,16 +2909,20 @@ def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
             if article is not raw:
                 # Private in-memory flag only. Some overrides retain the raw byline.
                 article = dict(article, editorialLocked=True)
-            if (not isinstance(article, dict) or not article.get("id") or
-                    article.get("archived") is True):
+            if not isinstance(article, dict) or not article.get("id"):
+                continue
+            if article.get("archived") is True:
+                if archived is not None and isinstance(article.get("redirectToArticleId"), str):
+                    archived.append(article)
                 continue
             yield path, article
 
 
-def _load_existing_articles() -> list[dict]:
+def _load_existing_articles(archived=None) -> list[dict]:
     """Load article locations once for same-event revision matching."""
     records = []
-    for path, article in _iter_existing_articles():
+    archived = [] if archived is None else archived
+    for path, article in _iter_existing_articles(archived):
         urls = {
             norm_url(str(source.get("url") or ""))
             for source in article.get("sources") or []
@@ -2933,7 +2934,53 @@ def _load_existing_articles() -> list[dict]:
             "urls": urls,
             "titles": _article_titles(article),
         })
+    # Archive URLs only identify a previously covered source. They must
+    # never authorize an automatic rewrite or become evidence for the target.
+    targets = {r["article"]["id"]: r for r in records}
+    for old in archived:
+        target = targets.get(old["redirectToArticleId"])
+        if (not target or old["id"] in targets or old.get("roundupKind")
+                or target["article"].get("roundupKind") or old.get("articleFormat") == "roundup"
+                or target["article"].get("articleFormat") == "roundup"):
+            continue
+        for source in old.get("sources") or []:
+            if (isinstance(source, dict) and source.get("url")
+                    and not str(source.get("name")).startswith("Archive:")):
+                url = norm_url(str(source["url"]))
+                target.setdefault("archived_sources", {}).setdefault(url, []).append(old)
     return records
+
+
+def _source_index(records):
+    # Preserve the original tie order even for multi-source groups.
+    index = {}
+    for position, record in enumerate(records):
+        for url in record["urls"] | record.get("archived_sources", {}).keys():
+            index.setdefault(url, {})[position] = record
+    return index
+
+
+def _archived_repeat(group, record):
+    if group.get("updateCandidate") or group.get("groupKind") == "safety_roundup":
+        return False
+    sources = record.get("archived_sources")
+    if not sources:
+        return False
+    items = source_recovery.current_items(group)
+    for item in items:
+        url = norm_url(str(item.get("url") or ""))
+        title = _norm_title(str(item.get("title") or ""))
+        if not title or not item.get("publishedUtc") or item.get("dateInferred"):
+            return False
+        try:
+            stamp = parse_iso(item["publishedUtc"])
+            if not any(title in _article_titles(old)
+                       and stamp <= parse_iso(old.get("sourcePublishedUtc") or old["publishedUtc"])
+                       for old in sources.get(url, ())):
+                return False
+        except (TypeError, ValueError, KeyError, AttributeError):
+            return False
+    return bool(items)
 
 
 def _group_source_urls(group: dict) -> set[str]:
@@ -3015,20 +3062,25 @@ def _published_incident_urls(record: dict) -> set[str]:
     return _incident_urls(record["urls"] - cited)
 
 
-def _match_existing_article(group: dict, records: list[dict]):
+def _match_existing_article(group: dict, records: list[dict], index=None):
     """Resolve updates or an unchanged scheduled source to an existing article."""
     urls = _group_source_urls(group)
     group_titles = [
-        _norm_title(str(item.get("title") or ""))
-        for item in group.get("items") or []
-        if isinstance(item, dict) and _norm_title(str(item.get("title") or ""))
+        title for item in group.get("items") or []
+        if isinstance(item, dict) and (title := _norm_title(str(item.get("title") or "")))
     ]
     # Independent events revise an article only when it covers exactly the
     # same ones; any other overlap would drop its other events or theirs.
     independent = group.get("groupKind") == "safety_roundup"
     if independent:
         urls = _incident_urls(urls)
-    for record in records:
+    candidates = records
+    if index is not None and not independent:
+        matches = {pos: row for url in urls for pos, row in index.get(url, {}).items()}
+        candidates = (matches[pos] for pos in sorted(matches))
+    for record in candidates:
+        if _archived_repeat(group, record):
+            return record
         if (record["article"].get("roundupKind") == "industry"
                 and not _already_published_without_new_coverage(group, record)):
             continue  # One component's follow-up must not replace the whole edition.
@@ -3061,6 +3113,8 @@ def _already_published_without_new_coverage(group: dict, record: dict) -> bool:
     """Skip a scheduled article's unchanged source without hiding later news."""
     if group.get("updateCandidate"):
         return False
+    if _archived_repeat(group, record):
+        return True
     urls = _group_source_urls(group)
     if not urls or not urls <= record["urls"]:
         return False
@@ -3071,7 +3125,7 @@ def _already_published_without_new_coverage(group: dict, record: dict) -> bool:
         previous = parse_iso(stamp)
         items = group.get("items") or []
         if not items or any(not isinstance(item, dict) or
-                            not item.get("publishedUtc") for item in items):
+                            item.get("dateInferred") or not item.get("publishedUtc") for item in items):
             return False
         current = [parse_iso(str(item["publishedUtc"])) for item in items]
     except (ValueError, TypeError):
@@ -3570,6 +3624,7 @@ def main() -> None:
                  if p.name not in persisted_cooldowns]
     accounted_providers = list(providers)
     existing_articles = None
+    archived_articles = []
     prepared_routes = False
     if persisted_cooldowns:
         rows = provider_health.cooldown_rows(now)
@@ -3654,7 +3709,8 @@ def main() -> None:
             safe_groups.append(group)
             run_traces[id(group)] = run_trace
         groups = safe_groups
-        existing_articles = _load_existing_articles()
+        existing_articles = _load_existing_articles(archived_articles)
+        source_index = _source_index(existing_articles)
         # Run before model admission/probes, including when no key exists.
         # Existing articles stay on the established revision/protection path.
         model_groups = []
@@ -3667,7 +3723,7 @@ def main() -> None:
                 run_traces[id(group)].finish(
                     "already_queued", "duplicate_roundup_queue")
                 continue
-            existing = _match_existing_article(group, existing_articles)
+            existing = _match_existing_article(group, existing_articles, source_index)
             if existing and _already_published_without_new_coverage(group, existing):
                 print(f"write: source already published as "
                       f"{existing['article']['id']}; consuming duplicate group "
@@ -3699,6 +3755,12 @@ def main() -> None:
                 model_groups.append(group)
                 continue
             candidate, facts = prepared
+            problem = _copy_check(group, candidate, facts)
+            if problem:
+                retry_ledger.hold_quality(group, problem)
+                deferred_groups.append(group)
+                run_traces[id(group)].finish("retry_pending", problem)
+                continue
             article = build_article(candidate, group, now, used_ids,
                                     ANNOUNCEMENT_WRITER, facts, announcement=True)
             if article is None:
@@ -3740,13 +3802,13 @@ def main() -> None:
             if source_recovery.needs_evidence(group, retry_ledger.state(group)[1]):
                 if feed_items is None:
                     import dedupe
-                    used_urls = {url for row in existing_articles for url in row["urls"]}
+                    used_urls = set(source_index)
                     used_urls.update(url for g in groups for url in _group_source_urls(g))
                     feed_items = [item for item in dedupe._load_raw_items()
                                   if norm_url(str(item.get("url") or "")) not in used_urls]
                 if source_recovery.feed_matches(group, feed_items, now):
                     # A newly discovered title can identify an existing article.
-                    linked = _match_existing_article(group, existing_articles)
+                    linked = _match_existing_article(group, existing_articles, source_index)
                     if linked and _is_editorially_managed(linked["article"]):
                         rejected_groups.append(group)
                         rejected_ids.add(group.get("id"))
@@ -3776,8 +3838,10 @@ def main() -> None:
             if not eligible_providers(group, providers):
                 continue
             if prepared_archive is None:
+                # Use the same resolved snapshot as revision matching. A
+                # second raw scan could reintroduce superseded claims.
                 prepared_archive = archive_context.prepare_archive(
-                    archive_context.load_archive_articles())
+                    r["article"] for r in existing_articles)
             run_trace = run_traces[id(group)]
             archive_started = time.perf_counter()
             retrieval = archive_context.retrieve_archive_context(
@@ -3806,7 +3870,7 @@ def main() -> None:
         drafted = 0  # only API-consuming groups count toward the run cap
         for group in groups:
             run_trace = run_traces[id(group)]
-            existing = _match_existing_article(group, existing_articles)
+            existing = _match_existing_article(group, existing_articles, source_index)
             if not existing and group.get("groupKind") != "safety_roundup":
                 text = " ".join(str(item.get(key) or "") for item in source_recovery.current_items(group)
                                 for key in ("title", "summary", "fulltext"))
@@ -4108,6 +4172,7 @@ def main() -> None:
                     if isinstance(source, dict) and source.get("url")
                 }
                 existing["titles"] = _article_titles(article)
+                source_index = _source_index(existing_articles)
                 print(f"write: revised existing article {article['id']} "
                       "with later same-event source coverage")
             else:
@@ -4171,7 +4236,7 @@ def main() -> None:
     # The checkout is fixed during this run. Reuse the resolved snapshot,
     # including in-place revisions and excluding archived overrides.
     published_now = ([r["article"] for r in existing_articles] if existing_articles is not None
-                     else [article for _, article in _iter_existing_articles()])
+                     else [article for _, article in _iter_existing_articles(archived_articles)])
     published_now.extend(new_articles)
     collected_published = industry_roundup.collect_published(roundup_state, published_now, now)
     roundup_article = industry_roundup.compile_due(
@@ -4211,7 +4276,7 @@ def main() -> None:
     save_json(PENDING_PATH, {**pending, "groups": remaining})
     retry_ledger.save()
 
-    refresh_stats(now)
+    refresh_stats(now, published_now, archived_articles)
     remaining_count = len(remaining)
     stalled = bool((ai_calls or missing_reviewer or (groups and not providers)) and remaining_count
                    and not new_articles and not roundup_groups

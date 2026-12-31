@@ -2,9 +2,16 @@
 {% from "_summary.html" import notification_summary, summary_switch, feed_content %}
 {% block page_class %} page--home{% endblock %}
 {% block head_extra %}
+<style>
+  .party27 #ny27 { background: #0d1534; container-type: inline-size; }
+  .party27 #ny27 .flight { height: clamp(216px, 22cqw, 315px); }
+  @container (max-width: 740px) { .party27 #ny27 .flight { height: 190px; } }
+  html:not(.party27) #ny27 { display: none; }
+</style>
 <script>
   if (Date.now() >= Date.parse('2026-12-30T00:00:00+08:00') &&
       Date.now() < Date.parse('2027-01-04T00:00:00+08:00')) {
+    document.documentElement.classList.add('party27');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
     theme.href = '{{ base }}/assets/new-year-2027.css?v=1';
@@ -13,13 +20,21 @@
 </script>
 {% endblock %}
 {% block body_scripts %}
-<script src="{{ base }}/assets/new-year-2027.js?v=1" defer></script>
+<script>
+  if (document.documentElement.classList.contains('party27')) {
+    const show = document.createElement('script');
+    show.src = '{{ base }}/assets/new-year-2027.js?v=2';
+    show.onerror = () => document.getElementById('ny27')?.remove();
+    document.body.append(show);
+  }
+</script>
 {% endblock %}
 {% block content %}
   <h1 class="sr-only">{{ title }}</h1>
   {% if hero_candidates %}
   <script type="application/json" id="hero-candidates">{{ hero_candidates | tojson }}</script>
   {% endif %}
+  <section id="ny27"><div class="flight"></div></section>
   <div class="home-grid">
     <div class="rail-left">
       {% if latest_brief %}
