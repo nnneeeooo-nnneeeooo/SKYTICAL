@@ -27494,21 +27494,21 @@
         "https://www.reuters.com/legal/government/trump-signs-us-aviation-safety-bill-after-fatal-air-collision-2026-12-31"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T14:46Z",
+      "updatedUtc": "2026-12-31T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T20:46Z",
+      "nextRetryUtc": "2027-01-01T02:46Z",
       "title": "Trump signs US aviation safety bill after fatal air collision",
-      "evidenceDigest": "9578d4f82fea9673d179349e5917389d7033862582b85ad49e5867d536f8ac31",
-      "recheckDraftUtc": "2027-01-01T14:46Z",
+      "evidenceDigest": "378a60a9379bfaef123ec3e80de1d0ca2c954766b0005b27c5dc4440d3f80874",
+      "recheckDraftUtc": "2027-01-01T20:46Z",
       "items": [
         {
           "url": "https://www.reuters.com/legal/government/trump-signs-us-aviation-safety-bill-after-fatal-air-collision-2026-12-31/",
           "title": "Trump signs US aviation safety bill after fatal air collision",
           "summary": "",
-          "publishedUtc": "2026-12-31T12:16Z",
+          "publishedUtc": "2026-12-31T19:21Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
@@ -27519,12 +27519,12 @@
         "https://simpleflying.com/inside-korean-air-lounges"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T14:46Z",
+      "updatedUtc": "2026-12-31T20:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T20:46Z",
+      "nextRetryUtc": "2027-01-01T02:46Z",
       "title": "Private Suites, Cooking Studios & A Ramyeon Library: Inside Korean Air's 7 Incheon Airport Lounges",
       "evidenceDigest": "10775e961d39dd2f0aac3aafe73951138f4e6844051347819bb47313bcbebeee",
       "recheckDraftUtc": "2027-01-01T14:46Z",
@@ -27873,6 +27873,91 @@
           "title": "The Boeing 787's Windows Are 30% Larger, But Here's Why Passengers Don't Always Prefer Them",
           "summary": "The 787's windows are the biggest of any jetliner, but slow dimming, weak darkness, and crew locks leave many passengers unhappy with the view.",
           "publishedUtc": "2026-12-31T19:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "9f7bd4cfbddc08185c8b4b41": {
+      "sourceUrls": [
+        "https://simpleflying.com/united-airlines-boeing-737-pilots-flag-braking-concern-fedex-overrun-miami-runway"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T20:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-31T22:46Z",
+      "title": "United Airlines Boeing 737 Pilots Flag New Braking Concern On FedEx-Overrun Miami Runway",
+      "items": [
+        {
+          "url": "https://simpleflying.com/united-airlines-boeing-737-pilots-flag-braking-concern-fedex-overrun-miami-runway/",
+          "title": "United Airlines Boeing 737 Pilots Flag New Braking Concern On FedEx-Overrun Miami Runway",
+          "summary": "A pilot told Miami's tower that Runway 8L didn't feel grooved, weeks after a FedEx MD-11 overran the same strip of pavement in the rain.",
+          "publishedUtc": "2026-12-31T20:13Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2046-2",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false,
+        "check": "attribute_incident"
+      }
+    },
+    "78c808d8dda6a211f717b29a": {
+      "sourceUrls": [
+        "https://simpleflying.com/air-canada-launches-this-new-13-hour-nonstop-boeing-787-route-in-only-4-months"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T20:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2026-12-31T22:46Z",
+      "title": "Air Canada Launches This New 13-Hour Nonstop Boeing 787 Route In Only 4 Months",
+      "items": [
+        {
+          "url": "https://simpleflying.com/air-canada-launches-this-new-13-hour-nonstop-boeing-787-route-in-only-4-months/",
+          "title": "Air Canada Launches This New 13-Hour Nonstop Boeing 787 Route In Only 4 Months",
+          "summary": "Air Canada is expanding its Chinese network by a third while taking on China Southern in its own backyard.",
+          "publishedUtc": "2026-12-31T20:06Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2046-3",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false,
+        "check": "count_unit_conflict"
+      }
+    },
+    "b539dbb3ad8cf6d34ad09a18": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-miami-reopened-runway-26r-without-grooves-30-day-asphalt-curing-window-ahead-fedex-overrun"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-31T20:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T02:46Z",
+      "title": "Why Miami Reopened Runway 26R Without Grooves: A 30-Day Asphalt Curing Window Ahead Of The FedEx Overrun",
+      "evidenceDigest": "426bd66e8538123549405565c3ad37aef6322b271ee6628b696fceb6d6174c92",
+      "recheckDraftUtc": "2027-01-01T20:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-miami-reopened-runway-26r-without-grooves-30-day-asphalt-curing-window-ahead-fedex-overrun/",
+          "title": "Why Miami Reopened Runway 26R Without Grooves: A 30-Day Asphalt Curing Window Ahead Of The FedEx Overrun",
+          "summary": "Breaking down the 'swiss cheese' matrix that caused FedEx Flight 910's alarming overrun.",
+          "publishedUtc": "2026-12-31T20:01Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
