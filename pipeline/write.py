@@ -1832,6 +1832,8 @@ def _copy_check(group, draft, verified):
     # Use the final category and only current sources. A background citation
     # must not authorize a new ranking or a claim about this event.
     current = source_recovery.current_items(group)
+    if claim_evidence_problem(verified):
+        return "unsupported_detail"
     urls = [str(item.get("url") or "") for item in current]
     category = story_category(draft.get("cat", "ops"), group, draft)
     return copy_problem(dict(draft, cat=category), verified, urls)
@@ -2002,7 +2004,9 @@ def _validated_draft(provider, group: dict, tries: int, ai_calls=None,
                 evidence_started = time.perf_counter()
                 problem = _evidence_binding_problem(candidate, facts)
                 if problem is None:
-                    problem = claim_evidence_problem(facts)
+                    # Keep the existing repair boundary. Token ambiguities
+                    # go to the local pre-review gate, never a paid repair.
+                    problem = claim_evidence_problem(facts, defer_ambiguous=True)
                 if problem is None:
                     clean_entities, entity_evidence, problem = \
                         verify_entity_evidence(candidate, group, provider.label)
@@ -2100,9 +2104,9 @@ _INCH_ATOM_RE = re.compile(
     r"(?![A-Za-z])", re.IGNORECASE,
 )
 _NUMBER_ATOM_RE = re.compile(
-    r"(?<![A-Za-z0-9.])(?:\d+\.\d+|\d{1,3}(?:,\d{3})+|\d{2,})"
+    r"(?<![A-Za-z0-9.])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d{2,})"
     r"(?:\s*[-–]\s*(?:\d+\.\d+|\d{1,3}(?:,\d{3})+|\d{2,}))?"
-    r"(?![A-Za-z0-9.])"
+    r"(?![A-Za-z0-9]|\.\d|,\d{3})"
 )
 _SINGLE_COUNT_RE = re.compile(
     r"(?<![\d.])(?P<n>[0-9])\s*(?P<u>%|percent|people|persons|crew|aircraft|"
@@ -2172,18 +2176,33 @@ def _normalized_atom(value: str) -> str:
 
 
 def _atom_supported(atom: str, quote: str) -> bool:
+    # Compare number tokens, never substrings of a larger count, decimal
+    # or flight number. Keep spaces between independent figures intact.
+    parts = re.split(r"\s*[-–]\s*", atom)
+    if len(parts) == 2 and all(re.fullmatch(r"[\d,]+(?:\.\d+)?", p) for p in parts):
+        pattern = r"\s*[-–]\s*".join(re.escape(p.replace(",", "")) for p in parts)
+        return bool(re.search(r"(?<![A-Za-z0-9.])" + pattern + r"(?!\d|\.\d)",
+                              re.sub(r"(?<=\d),(?=\d{3}\b)", "", quote)))
+    if re.fullmatch(r"[\d,]+(?:\.\d+)?", atom):
+        value = atom.replace(",", "")
+        figures = re.findall(r"(?<![A-Za-z0-9])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", quote)
+        if any(n.replace(",", "") == value for n in figures):
+            return True
+        return any(re.search(rf"\b{word}\b", quote, re.I)
+                   for word in _NUMBER_WORDS.get(value, ()))
     target = _normalized_atom(atom)
-    q_norm = _normalized_atom(quote)
-    if target and target in q_norm:
-        return True
-    if atom in _NUMBER_WORDS:
-        q = str(quote or "").casefold()
-        return any(re.search(rf"\b{word}\b", q)
-                   for word in _NUMBER_WORDS[atom])
+    # Spaces may separate a flight designator from its number. Do not
+    # concatenate it with the preceding count or the following year.
+    if target and target in _normalized_atom(quote):
+        pattern = r"\s*".join(map(re.escape, re.findall(r"[a-z]+|\d+|[^a-z\d]", target)))
+        # English aircraft plurals such as F-15Es and A350-900s retain
+        # the same type. Uppercase suffixes can identify a different model.
+        suffix = r"(?-i:s)?" if re.search(r"[A-Za-z]", atom) else ""
+        return bool(re.search(r"(?<![A-Za-z0-9])" + pattern + suffix + r"(?![A-Za-z0-9])", quote, re.I))
     return False
 
 
-def claim_evidence_problem(facts: list[dict]) -> str | None:
+def claim_evidence_problem(facts: list[dict], *, defer_ambiguous=False) -> str | None:
     """Block high-risk details that are absent from a fact's own quote.
 
     This is deliberately deterministic instead of using a second model. It
@@ -2219,16 +2238,30 @@ def claim_evidence_problem(facts: list[dict]) -> str | None:
             masked[match.start():match.end()] = " " * len(match.group())
         residual = "".join(masked)
         atoms = []
-        atoms.extend(m.group() for m in _TECH_ATOM_RE.finditer(residual))
+        atoms.extend(m.group() for m in _TECH_ATOM_RE.finditer(residual)
+                     if not re.search(r"\d,$", residual[:m.start()]))
         atoms.extend(m.group() for m in _NUMBER_ATOM_RE.finditer(residual))
         atoms.extend(m.group("n") for m in _SINGLE_COUNT_RE.finditer(residual))
         for atom in dict.fromkeys(atoms):
+            if defer_ambiguous and _normalized_atom(atom) in _normalized_atom(quote):
+                continue
             if not _atom_supported(atom, quote):
                 return (
                     f"{fact_id} claim adds high-risk atom {atom!r} not present "
                     "in its own sourceQuote"
                 )
     return None
+
+
+def _quoted_url(row, quote, fields_by_url):
+    """Prefer the declared URL only if it actually contains the passage."""
+    first = None
+    for url, fields in fields_by_url:
+        if any(quote in field for field in fields):
+            if url == row.get("sourceUrl"):
+                return url
+            first = first or url
+    return first
 
 
 def verify_entity_evidence(draft: dict, group: dict, label: str):
@@ -2272,11 +2305,7 @@ def verify_entity_evidence(draft: dict, group: dict, label: str):
         quote = _squash(row.get("sourceQuote"))
         if key not in ENTITY_KEYS or not value or len(quote) < 2:
             return {}, [], "entityEvidence entry is incomplete"
-        matched_url = next(
-            (url for url, fields in source_fields
-             if any(quote in field for field in fields)),
-            None,
-        )
+        matched_url = _quoted_url(row, quote, source_fields)
         if not matched_url:
             if (key == "organizations" and (key, value) in listed_set
                     and quote == _squash(value)
@@ -2367,15 +2396,10 @@ def verify_facts(draft: dict, group: dict, label: str) -> list:
                     "archiveContext": True,
                 })
                 continue
-            print(f"write: {label} archive fact dropped (event/quote not in "
-                  f"selected context): {str(fact.get('claim'))[:80]}")
+            print(f"write: {label} archive fact dropped (event/quote not in selected context)")
             continue
         if scope == "background":
-            matched_url = next(
-                (url for url, fields in background_fields
-                 if any(quote in field for field in fields)),
-                None,
-            )
+            matched_url = _quoted_url(fact, quote, background_fields)
             if matched_url:
                 verified.append({
                     "factId": str(fact.get("factId") or ""),
@@ -2387,15 +2411,9 @@ def verify_facts(draft: dict, group: dict, label: str) -> list:
                     "archiveContext": False,
                 })
                 continue
-            print(f"write: {label} background fact dropped (quote not found "
-                  f"in background source material): "
-                  f"{str(fact.get('claim'))[:80]}")
+            print(f"write: {label} background fact dropped (quote not found in background source material)")
             continue
-        matched_url = next(
-            (url for url, fields in source_fields
-             if any(quote in field for field in fields)),
-            None,
-        )
+        matched_url = _quoted_url(fact, quote, source_fields)
         if matched_url:
             verified.append({
                 "factId": str(fact.get("factId") or ""),
@@ -2407,8 +2425,7 @@ def verify_facts(draft: dict, group: dict, label: str) -> list:
                 "archiveContext": False,
             })
             continue
-        print(f"write: {label} fact dropped (quote not found in current "
-              f"source material): {str(fact.get('claim'))[:80]}")
+        print(f"write: {label} fact dropped (quote not found in current source material)")
     return verified
 
 
@@ -2477,7 +2494,8 @@ def _validated_announcement(group, now):
     if not candidate or validate_draft(candidate, announcement=True):
         return None
     facts = verify_facts(candidate, group, ANNOUNCEMENT_WRITER)
-    if not facts or _evidence_binding_problem(candidate, facts) or claim_evidence_problem(facts):
+    if (not facts or _evidence_binding_problem(candidate, facts)
+            or claim_evidence_problem(facts, defer_ambiguous=True)):
         return None
     entities, evidence, problem = verify_entity_evidence(candidate, group, ANNOUNCEMENT_WRITER)
     if problem or glossary_problem(candidate, group) or fabrication_problem(candidate, group):
@@ -2604,10 +2622,22 @@ def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
         for key in ("images", "editorialImageLocked", "sortUtc", "sortDateOnly"):
             if key in existing_article:
                 article[key] = existing_article[key]
+    # An unrelated item in a mixed feed group must not move the article
+    # ahead of the sources used for the current event.
+    cited_urls = {norm_url(f["sourceUrl"]) for f in facts or []
+                  if f.get("evidenceScope", "source") == "source" and f.get("sourceUrl")}
+    dated = [(norm_url(str(item.get("url") or "")), item) for item in items
+             if not item.get("dateInferred") and not item.get("backgroundCompanion")]
+    if cited_urls and any(url not in cited_urls for url, _ in dated):
+        # A new edition of corroborating wire coverage can still carry
+        # the latest source time. Match against direct citations only.
+        from dedupe import same_event
+        cited = [item for url, item in dated if url in cited_urls]
+        corroborating = {url for url, item in dated if url not in cited_urls
+                         and any(same_event(item, original) for original in cited)}
+        dated = [(url, item) for url, item in dated if url in cited_urls or url in corroborating]
     source_dates = []
-    for item in items:
-        if item.get("dateInferred") or item.get("backgroundCompanion"):
-            continue
+    for _, item in dated:
         try:
             stamp = parse_iso(str(item.get("publishedUtc")))
             if stamp <= now:
@@ -2716,7 +2746,7 @@ def build_incident(draft: dict, group: dict, article_id: str):
     if not isinstance(incident, dict):
         return None
     names = []
-    for item in group.get("items", []):
+    for item in source_recovery.current_items(group):
         name = item.get("source")
         if name and name not in names:
             names.append(name)
@@ -2743,7 +2773,7 @@ def update_seen(published_groups: list, now) -> None:
     stamp = iso_minute(now)
     known_titles = {row[0] for row in titles if isinstance(row, list) and row}
     for group in published_groups:
-        for item in group.get("items", []):
+        for item in source_recovery.current_items(group):
             url = str(item.get("url") or "").strip()
             if url:
                 urls.setdefault(norm_url(url), stamp)
@@ -2880,6 +2910,97 @@ def _directive_overlap(text, records, new_articles, now):
     return None
 
 
+_OCCURRENCE = {
+    "collision": re.compile(r"\bcolli(?:de[ds]?|sions?)\b|相撞|碰撞", re.I),
+    "crash": re.compile(r"\bcrash(?:ed|es)?\b|墜毀|墜機|失事", re.I),
+    "excursion": re.compile(r"\brunway excursion\b|\boverr(?:an|un)s?\b|衝出跑道", re.I),
+}
+_FINAL_SERVICE = re.compile(r"\b(?:final|last)\b.{0,56}\b(?:flights?|service)\b|最後.{0,12}航班", re.I)
+_SCHEDULE = re.compile(r"\b(?:tentative\w*|schedul\w*|timetable)\b|暫定|班表|表定", re.I)
+
+
+def _event_dates(text):
+    # Publication timestamps and relative dates do not identify an occurrence.
+    return {(m, d, y) for (y, m, d), _ in _date_rows(text)}
+
+
+def _service_months(text):
+    matches = re.finditer(rf"{_MONTH_WORD}\s+(20\d{{2}})\b", text, re.I)
+    return {(_MONTH_TO_NUM[m["mon"].casefold()], int(m[2])) for m in matches} | {
+        (int(m), int(y)) for y, m in re.findall(r"(20\d{2})年(\d{1,2})月", text)}
+
+
+def _event_overlap(item, recent):
+    """Flag a possible follow-up, never infer a duplicate or rewrite from it.
+
+    Compare each current source separately. Require multiple independent
+    anchors in a single published event, not pooled facts from a roundup.
+    """
+    lead = " ".join(str(item.get(k) or "") for k in ("title", "summary"))
+    text = lead + " " + str(item.get("fulltext") or "")[:1600]
+    kinds = [pattern for pattern in _OCCURRENCE.values() if pattern.search(lead)]
+    schedule = _FINAL_SERVICE.search(lead) and _SCHEDULE.search(text)
+    if not kinds and not schedule:
+        return None
+    dates = _event_dates(text)
+    if not dates:
+        return None
+    current = archive_context.extract_entity_keys({"items": [{"title": text}]})
+    for article in recent:
+        prior = _directive_text(article)
+        occurrence = any(pattern.search(prior) for pattern in kinds)
+        if not occurrence and not (schedule and _SCHEDULE.search(prior)):
+            continue
+        named = article.get("entities") or {}
+        if not isinstance(named, dict):
+            continue
+        event_dates = named.get("event_dates")
+        if isinstance(event_dates, list):
+            prior += " " + " ".join(str(v) for v in event_dates)
+        previous_dates = _event_dates(prior)
+        same_day = any((m, d) == (mm, dd) and (not y or not yy or y == yy)
+                       for m, d, y in dates for mm, dd, yy in previous_dates)
+        # A final timetable may refine a month to an exact date. Require
+        # two matching destinations as well as the operator and model.
+        same_month = (schedule and not previous_dates and _FINAL_SERVICE.search(prior)
+                      and _service_months(prior) & {(m, y) for m, _, y in dates})
+        if not same_day and not same_month:
+            continue
+        previous = archive_context.extract_entity_keys({"items": [{"title": prior}]})
+        if any(current[k] and previous[k] and not current[k] & previous[k]
+               for k in ("registrations", "flight_numbers")):
+            continue
+        folded = text.casefold()
+        matches = {key: {name.casefold() for name in named[key] if isinstance(name, str)
+                         and len(name) >= 4 and name.casefold() in folded}
+                   for key in ("airlines", "organizations", "locations", "airports")
+                   if isinstance(named.get(key), list)}
+        shared = {key for key, names in matches.items() if names}
+        if occurrence and same_day:
+            identity = any(current[k] & previous[k] for k in ("flight_numbers", "registrations"))
+            place = bool(shared & {"locations", "airports"})
+            carrier = bool(shared & {"airlines", "organizations"})
+            if identity or (place and (carrier or current["aircraft_models"] & previous["aircraft_models"])):
+                return article["id"]
+        elif (schedule and (any(y for _, _, y in dates & previous_dates)
+                            or (same_month and "airlines" in shared and
+                                len(matches.get("locations", set()) | matches.get("airports", set())) >= 2))
+              and current["aircraft_models"] & previous["aircraft_models"]
+              and (shared & {"airlines", "organizations"} or
+                   (not named.get("airlines") and
+                    set(re.findall(r"\b[A-Z]{4,}\b", lead)) & set(re.findall(r"\b[A-Z]{4,}\b", prior))))):
+            return article["id"]
+    return None
+
+
+def _recent_events(records, now):
+    cutoff = iso_minute(now - timedelta(days=30))
+    return [row["article"] for row in records
+            if str(row["article"].get("publishedUtc") or "") >= cutoff
+            and not row["article"].get("roundupKind")
+            and row["article"].get("articleFormat") != "roundup"]
+
+
 def _article_titles(article: dict) -> list[str]:
     titles = [
         str((article.get("zh") or {}).get("title") or ""),
@@ -2986,7 +3107,7 @@ def _archived_repeat(group, record):
 def _group_source_urls(group: dict) -> set[str]:
     return {
         norm_url(str(item.get("url") or ""))
-        for item in group.get("items") or []
+        for item in source_recovery.current_items(group)
         if isinstance(item, dict) and str(item.get("url") or "").strip()
     }
 
@@ -3064,6 +3185,8 @@ def _published_incident_urls(record: dict) -> set[str]:
 
 def _match_existing_article(group: dict, records: list[dict], index=None):
     """Resolve updates or an unchanged scheduled source to an existing article."""
+    if any(item.get("backgroundCompanion") for item in group.get("items") or []):
+        group = dict(group, items=source_recovery.current_items(group))
     urls = _group_source_urls(group)
     group_titles = [
         title for item in group.get("items") or []
@@ -3123,7 +3246,7 @@ def _already_published_without_new_coverage(group: dict, record: dict) -> bool:
         return False
     try:
         previous = parse_iso(stamp)
-        items = group.get("items") or []
+        items = source_recovery.current_items(group)
         if not items or any(not isinstance(item, dict) or
                             item.get("dateInferred") or not item.get("publishedUtc") for item in items):
             return False
@@ -3536,6 +3659,7 @@ def main() -> None:
     roundup_state = industry_roundup.load_state()
     rejected_groups, rejected_ids = [], set()
     duplicate_groups, duplicate_ids = [], set()
+    protected_updates = []
     dead_auth: set = set()
     dead_platforms: set = set()
     transient_failure_counts: dict = {}
@@ -3711,6 +3835,7 @@ def main() -> None:
         groups = safe_groups
         existing_articles = _load_existing_articles(archived_articles)
         source_index = _source_index(existing_articles)
+        recent_events = _recent_events(existing_articles, now) if groups else []
         # Run before model admission/probes, including when no key exists.
         # Existing articles stay on the established revision/protection path.
         model_groups = []
@@ -3736,9 +3861,8 @@ def main() -> None:
                 continue
             if existing and _is_editorially_managed(existing["article"]):
                 print(f"write: preserving editorial article "
-                      f"{existing['article']['id']}; consuming automatic update")
-                rejected_groups.append(group)
-                rejected_ids.add(group.get("id"))
+                      f"{existing['article']['id']}; retaining update for review")
+                protected_updates.append((group, existing["article"]["id"]))
                 run_traces[id(group)].finish(
                     "editorial_protected", "editorial_protected",
                     article_id=existing["article"]["id"])
@@ -3746,6 +3870,14 @@ def main() -> None:
             if existing:
                 model_groups.append(group)
                 continue
+            if group.get("groupKind") != "safety_roundup":
+                previous_id = next((target for item in source_recovery.current_items(group)
+                                    if (target := _event_overlap(item, recent_events))), None)
+                if previous_id:
+                    retry_ledger.hold_quality(group, "event_overlap", existing=True, article_id=previous_id)
+                    deferred_groups.append(group)
+                    run_traces[id(group)].finish("retry_pending", "event_overlap", article_id=previous_id)
+                    continue
             prepared = announcements.get(id(group)) or _validated_announcement(group, now)
             if not prepared:
                 model_groups.append(group)
@@ -3810,8 +3942,7 @@ def main() -> None:
                     # A newly discovered title can identify an existing article.
                     linked = _match_existing_article(group, existing_articles, source_index)
                     if linked and _is_editorially_managed(linked["article"]):
-                        rejected_groups.append(group)
-                        rejected_ids.add(group.get("id"))
+                        protected_updates.append((group, linked["article"]["id"]))
                         run_traces[id(group)].finish(
                             "editorial_protected", "editorial_protected",
                             article_id=linked["article"]["id"])
@@ -3872,11 +4003,19 @@ def main() -> None:
             run_trace = run_traces[id(group)]
             existing = _match_existing_article(group, existing_articles, source_index)
             if not existing and group.get("groupKind") != "safety_roundup":
-                text = " ".join(str(item.get(key) or "") for item in source_recovery.current_items(group)
-                                for key in ("title", "summary", "fulltext"))
-                previous_id = _directive_overlap(text, existing_articles, new_articles, now)
+                if new_articles:
+                    target = next((hit for item in source_recovery.current_items(group)
+                                   if (hit := _event_overlap(item, new_articles))), None)
+                    if target:
+                        retry_ledger.hold_quality(group, "event_overlap", existing=True, article_id=target)
+                        run_trace.finish("retry_pending", "event_overlap", article_id=target)
+                        continue
+                texts = (" ".join(str(item.get(key) or "") for key in ("title", "summary", "fulltext"))
+                         for item in source_recovery.current_items(group))
+                previous_id = next((target for text in texts if
+                                    (target := _directive_overlap(text, existing_articles, new_articles, now))), None)
                 if previous_id:
-                    retry_ledger.hold_quality(group, "directive_overlap", existing=True)
+                    retry_ledger.hold_quality(group, "directive_overlap", existing=True, article_id=previous_id)
                     run_trace.finish("retry_pending", "directive_overlap", article_id=previous_id)
                     continue
             story_providers = eligible_providers(group, alive)
@@ -4269,6 +4408,11 @@ def main() -> None:
     for group in (published_groups + roundup_groups + rejected_groups
                   + duplicate_groups):
         retry_ledger.complete(group)
+    # Remove from automatic drafting, but never mark new coverage as seen
+    # just because the existing article is locked. Keep the source handoff
+    # after cleanup of overlapping groups. No failed drafts are persisted.
+    for group, target in protected_updates:
+        retry_ledger.hold_quality(group, "protected_update", existing=True, article_id=target)
     # Exhausted stories remain only in the failure register. They are not
     # marked seen: a genuinely new source can reopen them at discovery.
     remaining = [_strip_fulltext(g) for g in groups + deferred_groups

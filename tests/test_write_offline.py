@@ -1608,7 +1608,11 @@ def test_hourly_preserves_editorial_copy_without_model_calls():
             check(all_articles() == [editorial],
                   f"hourly cycle {run} keeps full manual copy without duplicate")
             check(not load(DATA / "pending.json")["groups"],
-                  f"hourly cycle {run} consumes the protected update")
+                  f"hourly cycle {run} keeps the protected update out of drafting")
+            review = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+            check(review["editorialHold"]["articleId"] == editorial["id"]
+                  and review["contentFailures"] == review["serviceFailures"] == 0,
+                  "locked updates retain the target without spending a retry")
         check(provider.calls == 0, "editorial updates spend no model calls")
     finally:
         write.build_providers = original_build

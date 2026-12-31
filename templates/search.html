@@ -4,12 +4,9 @@
 <script>
 if (/[\p{L}\p{N}_]/u.test(new URL(location.href).searchParams.get("q") || "")) {
   document.documentElement.classList.add("search-query");
-  var indexPreload = document.createElement("link");
-  indexPreload.rel = "preload";
-  indexPreload.as = "fetch";
-  indexPreload.crossOrigin = "anonymous";
-  indexPreload.href = {{ search_index_href|tojson }};
-  document.head.appendChild(indexPreload);
+  // Share the actual request even when a browser cannot reuse a preload.
+  window.skyticalIndexRequest = fetch({{ search_index_href|tojson }}, { credentials: "same-origin" })
+    .catch(function () { return null; });
 }
 </script>
 {% endblock %}

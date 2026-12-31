@@ -102,9 +102,12 @@ def check(root, quick=False, previous=None, *, base="", retired=None):
                 link("previous sitemap", loc.text)
 
     if not quick:
+        # lxml's default XPath smart strings retain the entire HTML tree
+        # through their parent pointers. Keep only plain anchor names.
+        parser = html.HTMLParser(encoding="utf-8")
         for source in sorted(pages):
-            doc = html.fromstring((root / source[1:]).read_bytes(), parser=html.HTMLParser(encoding="utf-8"))
-            ids[source] = set(doc.xpath("//@id | //a/@name"))
+            doc = html.fromstring((root / source[1:]).read_bytes(), parser=parser)
+            ids[source] = set(doc.xpath("//@id | //a/@name", smart_strings=False))
             for tag in doc.iter("a", "img", "script", "link", "meta", "form", "source", "iframe"):
                 if tag.tag == "meta":
                     content = tag.get("content", "")

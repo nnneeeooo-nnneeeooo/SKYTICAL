@@ -200,7 +200,10 @@
     if (!document.getElementById("news-search-app")) {
       // Warm the build-specific index only on search intent, never send typed text.
       headerSearchInput.addEventListener("focus", function () {
-        if (navigator.connection && navigator.connection.saveData) return;
+        // Opening the phone's search panel focuses this field automatically.
+        // Wait for the actual search instead of warming a multi-MB index.
+        if ((navigator.connection && navigator.connection.saveData) ||
+            (window.matchMedia && window.matchMedia("(max-width: 767px)").matches)) return;
         var url = headerSearchForm.dataset.indexUrl;
         if (url) fetch(url, { priority: "low" }).then(function (response) {
           if (response.ok) return response.arrayBuffer();
