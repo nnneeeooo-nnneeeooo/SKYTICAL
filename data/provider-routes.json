@@ -102,8 +102,8 @@
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
-      "checkedUtc": "2026-12-31T09:49Z",
       "untilUtc": "2026-12-31T10:39Z",
+      "checkedUtc": "2026-12-31T09:49Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T02:17Z",
-      "checkedUtc": "2026-12-30T02:17Z",
+      "untilUtc": "2027-01-01T12:46Z",
+      "checkedUtc": "2026-12-31T12:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-30T20:36Z",
-      "checkedUtc": "2026-12-30T19:46Z",
+      "checkedUtc": "2026-12-31T12:46Z",
+      "untilUtc": "2026-12-31T13:36Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
