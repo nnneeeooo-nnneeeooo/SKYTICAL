@@ -325,6 +325,9 @@ category. Apply ICAO Annex 13 classifications where applicable:
 A single-event article and its direct redirects share one public row per
 incident date, newest first. Keep distinct roundup components and orphan rows.
 For edited single-event articles use the current summary and cited sources.
+An editorial override may supply incidentDetails with a matching date and
+corrected aircraft, operator, phase or location (string or bilingual object)
+and status (open, closed or prelim). Never override count, severity or ID.
 Both weekly statistics and the build use this projection without rewriting the
 ledger. A missing incident ledger means the count is unavailable.
 

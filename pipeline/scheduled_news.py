@@ -287,10 +287,12 @@ def copy_problem(row, facts, urls):
 
 def validate_chronology_diff(base):
     def git(*args, check=True):
-        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        # Git stores UTF-8 JSON. Decode on the calling thread so a Windows
+        # code-page error cannot silently drop an article from validation.
+        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
         if check and result.returncode:
-            raise ValueError(result.stderr.strip())
-        return result.stdout if result.returncode == 0 else ""
+            raise ValueError(result.stderr.decode("utf-8", errors="replace").strip())
+        return result.stdout.decode("utf-8") if result.returncode == 0 else ""
 
     directories = ("data/articles", "data/editorial-overrides")
     paths = set(git("diff", "--name-only", base, "--", *directories).splitlines())

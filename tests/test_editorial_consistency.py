@@ -141,6 +141,8 @@ def test_one_occurrence_one_card_without_collapsing_roundups():
            dict(item, articleId="a-round"), dict(item, articleId="a-round", desc="different")]
     article = {"editorial_override": True, "available_languages": ["zh", "en"],
                "zh": {"summary": "編輯更正"}, "en": {"summary": "Corrected"},
+               "incident_details": {"date": item["date"], "aircraft": {"zh": "軍機", "en": "Military"},
+                                    "status": "open", "sev": "inc", "articleId": "a-wrong"},
                "sources": [{"name": "Investigator"}]}
     lookup = {"a-current": article, "a-round": dict(article, article_format="roundup")}
     rows = build.prep_incidents(raw, {"a-old": "a-current"}, lookup)
@@ -149,6 +151,10 @@ def test_one_occurrence_one_card_without_collapsing_roundups():
         view = build.inc_view(rows, lang, NOW, set(lookup), lookup)
         assert view[0]["desc"] == article[lang]["summary"]
         assert view[0]["src"] == "Investigator"
+        assert view[0]["ac"] == article["incident_details"]["aircraft"][lang]
+        assert view[0]["sev_key"] == "acc" and "a-current" in view[0]["url"]
+        assert view[0]["st"] == build.ST["open"][lang]
+        assert all(x["ac"] == "—" for x in view[1:])
         assert [r["desc"] for r in view[-2:]] == ["stale", "different"]
 
 

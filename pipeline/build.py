@@ -1466,6 +1466,7 @@ def _prep_normalized_article(raw, *, originals=None):
         "available_languages": available_languages,
         "briefing_copy_digest": briefing_article_digest(raw),
         "editorial_override": raw.get("_editorial_override") is True,
+        "incident_details": raw.get("incidentDetails"),
         "article_format": (
             raw.get("articleFormat")
             if raw.get("articleFormat") in ("brief", "roundup", "announcement")
@@ -2721,6 +2722,15 @@ def inc_view(incidents, lang: str, weekly_cutoff, published_ids, article_lookup=
         # attribution. Never substitute an entire digest for a component.
         if (article.get("editorial_override") and article.get("article_format") != "roundup"
                 and not article.get("roundup_kind") and lang in article["available_languages"]):
+            details = article.get("incident_details")
+            if isinstance(details, dict) and details.get("date") == date:
+                # Only editorial display fields. Never replace identity,
+                # severity, links or the occurrence date from a free-form map.
+                patch = {key: details[key] for key in ("aircraft", "operator", "phase", "location")
+                         if isinstance(details.get(key), (str, dict)) and _bi(details[key], lang)}
+                if isinstance(details.get("status"), str) and details["status"] in ST:
+                    patch["status"] = details["status"]
+                i = {**i, **patch}
             corrected = article[lang].get("summary") or article[lang].get("title")
             if corrected:
                 desc = corrected
@@ -2732,7 +2742,7 @@ def inc_view(incidents, lang: str, weekly_cutoff, published_ids, article_lookup=
             "weekly_serious": _is_weekly_serious_incident(i, weekly_cutoff),
             "sev_label": _bi(SEV.get(sev), lang, sev),
             "sev_class": SEV.get(sev, {}).get("cls", "tag-neutral"),
-            "ac": str(i.get("aircraft") or "—"),
+            "ac": _bi(i.get("aircraft"), lang, "—"),
             "op": _bi(i.get("operator"), lang, "—"),
             "ph": _bi(i.get("phase"), lang, "—"),
             "loc": _bi(i.get("location"), lang, "—"),
