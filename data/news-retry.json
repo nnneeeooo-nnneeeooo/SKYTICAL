@@ -27635,12 +27635,12 @@
         "https://www.sanyonews.jp/article/1973931?kw=91"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T16:04Z",
+      "updatedUtc": "2026-12-31T22:17Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T22:04Z",
+      "nextRetryUtc": "2027-01-01T04:17Z",
       "title": "那覇で空自Ｆ１５が立ち往生 Ｂ滑走路一時閉鎖、けが人なし",
       "evidenceDigest": "3093a9317748c4c93f560712f53d07db5820b4ac6f7cbe2b88aaff1f075d0c0b",
       "recheckDraftUtc": "2027-01-01T16:04Z",
@@ -27660,12 +27660,12 @@
         "https://simpleflying.com/why-97-percent-pilots-continue-unstable-approach-instead-around"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T16:04Z",
+      "updatedUtc": "2026-12-31T22:17Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T22:04Z",
+      "nextRetryUtc": "2027-01-01T04:17Z",
       "title": "Why 97% Of Boeing 777 Pilots Continue An Unstable Approach Instead Of Going Around",
       "evidenceDigest": "d6e101330b5c15b87f8277dc6de9aeeeb15548922ae18cbcd7ed29f1325d7dbc",
       "recheckDraftUtc": "2027-01-01T16:04Z",
@@ -28020,6 +28020,89 @@
         "groupKind": "event",
         "revision": false,
         "check": "unsupported_percentage"
+      }
+    },
+    "2b69364f3bca353f5a688c86": {
+      "sourceUrls": [
+        "https://japan.storm.mg/articles/1196342"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2026-12-31T22:17Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T04:17Z",
+      "title": "台湾空軍のF16戦闘機2機、米空港で衝突・炎上 訓練中の事故、乗員は無事 | 張曜麟（チヨウ・ヨウリン） | ニュース",
+      "evidenceDigest": "0a02c345b12a169e2fe3f14cef35814c18b963c38b25563b46e723270a0b4998",
+      "recheckDraftUtc": "2027-01-01T22:17Z",
+      "items": [
+        {
+          "url": "https://japan.storm.mg/articles/1196342",
+          "title": "台湾空軍のF16戦闘機2機、米空港で衝突・炎上 訓練中の事故、乗員は無事 | 張曜麟（チヨウ・ヨウリン） | ニュース",
+          "summary": "",
+          "publishedUtc": "2026-12-31T07:25Z",
+          "source": "風傳媒日本語版",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "3e0a6f65ba41569d2cf1a5fb": {
+      "sourceUrls": [
+        "https://simpleflying.com/senior-captains-earn-500000-airlines-spent-2000s-scaring-pilots-away"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T22:17Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T00:17Z",
+      "title": "Senior Captains Earn $500,000 Because Airlines Spent The 2000s Scaring Pilots Away",
+      "items": [
+        {
+          "url": "https://simpleflying.com/senior-captains-earn-500000-airlines-spent-2000s-scaring-pilots-away/",
+          "title": "Senior Captains Earn $500,000 Because Airlines Spent The 2000s Scaring Pilots Away",
+          "summary": "Delta, American, and United captains can reach $500,000, but the 2023 contracts did more than the 2000s concessions to lift pay to that level.",
+          "publishedUtc": "2026-12-31T22:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2217-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "d70c394134d965add86cc744": {
+      "sourceUrls": [
+        "https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2026-12-31T22:17Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T00:17Z",
+      "title": "Trump's Transportation Department Signs Groundbreaking Deal with Air Space Intelligence as SMART Helps Reduce Flight Delays and Cancellations",
+      "items": [
+        {
+          "url": "https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart",
+          "title": "Trump's Transportation Department Signs Groundbreaking Deal with Air Space Intelligence as SMART Helps Reduce Flight Delays and Cancellations",
+          "summary": "New agreement allows taxpayers to benefit from future technology developed at no cost to them",
+          "publishedUtc": "2026-12-31T00:00Z",
+          "source": "FAA",
+          "sourceKey": "faa"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20261231-2217-2",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
       }
     }
   }
