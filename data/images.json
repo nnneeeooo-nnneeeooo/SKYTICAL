@@ -23138,13 +23138,13 @@
       "attempts": 1,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
-      "next_retry_utc": "2026-12-31T02:10:33.879579+00:00"
+      "checked_utc": "2026-12-31T03:02:25.874765+00:00",
+      "next_retry_utc": "2026-12-31T04:02:25.874765+00:00"
     },
     "a-20261230-1817-british-airways-to-cease-operations-at-f": {
       "status": "matched",
@@ -23207,15 +23207,15 @@
     },
     "a-20261230-1946-only-the-us-russia-and-china-operate-ded": {
       "status": "none",
-      "attempts": 1,
+      "attempts": 2,
       "rejection_reasons": [
         "source-candidate:no-primary-visual-entity",
         "lookup_official_source_photo:no-result",
         "commons:no-search-subject",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T20:10:33.879579+00:00",
-      "next_retry_utc": "2026-12-31T02:10:33.879579+00:00"
+      "checked_utc": "2026-12-31T03:02:25.874765+00:00",
+      "next_retry_utc": "2026-12-31T09:02:25.874765+00:00"
     },
     "a-20261230-1946-boeing-still-targets-its-first-777-9-del": {
       "status": "matched",
@@ -23282,6 +23282,17 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "checked_utc": "2026-12-30T23:51:16.968186+00:00"
+    },
+    "a-20261231-0246-embraer-invites-readers-to-2027-smr-work": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "commons:no-search-subject",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-31T03:02:25.874765+00:00",
+      "next_retry_utc": "2026-12-31T09:02:25.874765+00:00"
     }
   },
   "sources": {
