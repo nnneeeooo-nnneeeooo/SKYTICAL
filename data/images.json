@@ -22235,7 +22235,7 @@
       "attempts": 5,
       "rejection_reasons": [
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_airline_exterior:no-result",
         "commons:license",
@@ -22243,8 +22243,8 @@
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2026-12-30T17:27:14.682437+00:00",
-      "next_retry_utc": "2026-12-31T17:27:14.682437+00:00"
+      "checked_utc": "2026-12-31T18:06:27.242646+00:00",
+      "next_retry_utc": "2026-12-31T19:06:27.242646+00:00"
     },
     "a-moscow-airports-temporary-flight-restrictions-rosaviatsia-20261227": {
       "status": "none",
@@ -23417,6 +23417,53 @@
         "matched": "source:aerotime"
       },
       "checked_utc": "2026-12-31T17:13:00.524262+00:00"
+    },
+    "a-breeze-airways-43-routes-5-airports-flights-20261231": {
+      "status": "matched",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Airbus_A220-300_-_Breeze_Airways_-_N256BZ.jpg/1280px-Airbus_A220-300_-_Breeze_Airways_-_N256BZ.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Airbus_A220-300_-_Breeze_Airways_-_N256BZ.jpg",
+        "provider": "Wikimedia Commons",
+        "credit": "Oleg Yunakov",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "file_photo",
+        "photoYear": 2026,
+        "description": "Airbus A220-300 - Breeze Airways - N256BZ",
+        "matched": "archive:commons",
+        "subject": "資料照：Airbus A220-300 - Breeze Airways - N256BZ",
+        "subjectEn": "File photo: Airbus A220-300 - Breeze Airways - N256BZ"
+      },
+      "checked_utc": "2026-12-31T18:06:27.242646+00:00"
+    },
+    "a-20261231-1746-ecuadorian-air-force-king-air-350i-overr": {
+      "status": "matched",
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Recently-Saved-1-of-1-4-2.jpeg",
+        "link": "https://www.aerotime.aero/articles/king-air-crash-ecuador-cuenca-airport-two-killed",
+        "subject": "Beechcraft King Air 350i FAE-1141",
+        "sourceCaption": "Ecuadorian Air Force",
+        "credit": "Ecuadorian Air Force",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "checked_utc": "2026-12-31T18:06:27.242646+00:00"
+    },
+    "a-20261231-1746-report-u-s-f-35-fleet-projected-above-90": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "source-candidate:aircraft-model-mismatch",
+        "lookup_official_source_photo:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2026-12-31T18:06:27.242646+00:00",
+      "next_retry_utc": "2026-12-31T19:06:27.242646+00:00"
     }
   },
   "sources": {
@@ -29302,6 +29349,22 @@
       "rejection_reason": null,
       "parser_version": 7,
       "next_retry_utc": "2026-12-31T23:13:00.524262+00:00"
+    },
+    "https://www.aerotime.aero/articles/king-air-crash-ecuador-cuenca-airport-two-killed": {
+      "image": {
+        "url": "https://www.aerotime.aero/images/2026/12/Recently-Saved-1-of-1-4-2.jpeg",
+        "link": "https://www.aerotime.aero/articles/king-air-crash-ecuador-cuenca-airport-two-killed",
+        "subject": "Beechcraft King Air 350i FAE-1141",
+        "sourceCaption": "Ecuadorian Air Force",
+        "credit": "Ecuadorian Air Force",
+        "license": null,
+        "provider": "AeroTime",
+        "kind": "event_photo",
+        "matched": "source:aerotime"
+      },
+      "rejection_reason": null,
+      "parser_version": 7,
+      "next_retry_utc": "2027-01-01T00:06:27.242646+00:00"
     }
   }
 }

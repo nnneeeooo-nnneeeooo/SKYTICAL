@@ -30,8 +30,8 @@
     },
     "nvidia:qwen/qwen3.5-397b-a17b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T17:46Z",
-      "checkedUtc": "2026-12-30T17:46Z",
+      "untilUtc": "2027-01-01T17:46Z",
+      "checkedUtc": "2026-12-31T17:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -93,8 +93,8 @@
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
-      "checkedUtc": "2026-12-31T16:58Z",
       "untilUtc": "2026-12-31T17:48Z",
+      "checkedUtc": "2026-12-31T16:58Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -282,10 +282,10 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T05:47Z",
-      "checkedUtc": "2026-12-30T23:47Z",
-      "failureClass": "truncated",
-      "diagnostic": "response truncated (length)",
+      "checkedUtc": "2026-12-31T17:46Z",
+      "untilUtc": "2026-12-31T18:36Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
