@@ -477,6 +477,9 @@ def test_group_cap_and_unique_ids():
     os.environ["GEMINI_API_KEY"] = "test-key-not-real"
     # Same en title every time; the quote must match THESE groups' titles.
     cap_draft = json.loads(json.dumps(DRAFT_BIZ))
+    # The inherited IATA percentage has no support in these FAA notices.
+    cap_draft["zh"]["title"] = cap_draft["zh"]["summary"] = "美國聯邦航空總署發布證照持有人營運通知"
+    cap_draft["en"]["title"] = cap_draft["en"]["summary"] = "FAA publishes operational notices for certificate holders"
     cap_draft["facts"] = [
         {"factId": "F1", "claim": "FAA 發布多則通知",
          "sourceQuote": "FAA notice number"},
@@ -1214,6 +1217,9 @@ def test_editorial_gate():
                             "sourceQuote": "this text appears nowhere"}]
     fabricated["summarySupportedBy"] = ["F1"]
     partial = json.loads(json.dumps(DRAFT_BIZ))
+    # The inherited IATA percentage has no support in these FAA notices.
+    partial["zh"]["title"] = partial["zh"]["summary"] = "美國聯邦航空總署說明鬧事乘客執法行動"
+    partial["en"]["title"] = partial["en"]["summary"] = "FAA issues statement on unruly passenger enforcement"
     partial["facts"] = [
         {"factId": "F1", "claim": "FAA 發布鬧事乘客執法聲明",
          "sourceQuote": "FAA statement on unruly passenger enforcement"},

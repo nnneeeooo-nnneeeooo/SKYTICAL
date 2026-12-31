@@ -128,7 +128,10 @@ pages before use. Automated per-story paid search is reserved for priority event
 
 A waiting story held after failed draft validation or final review has optional `editorialHold`
 with `groupId`, `reason` (issues or unavailable), `groupKind` and
-`revision`. The two-hour editor uses the current row and original URLs
+`revision`. Optional `check` is a local editorial rule code, never model text.
+An unchanged discovery record with this code stays available to the editor
+without repeating model calls. New URLs reopen it under the normal policy.
+The two-hour editor uses the current row and original URLs
 to verify and correct before publication. Never persist failed drafts,
 model feedback or fetched bodies here. Match by source URLs across runs,
 not transient group IDs. A later failure replaces the marker and completion

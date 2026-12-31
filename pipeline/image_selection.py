@@ -290,6 +290,11 @@ def rejection_reason(article, raw, captions=None):
                      and re.search(r"\bheadquarters\b|總部", ev, re.I))):
         return "event-not-depicted"
     reg = images.find_registration(article)
+    # "United Aircraft Corporation" is not United Airlines.
+    if (re.search(r"(?<![A-Za-z])S?SJ[- ]?100(?![0-9])", head, re.I)
+            and re.search(r"United Airlines", ev, re.I)
+            and not re.search(r"United Airlines", head, re.I)):
+        return "airline-mismatch"
     if im.get("provider") == "Planespotters.net":
         # Registration identifies an airframe, not its current livery/product.
         if not reg or im.get("matched") != reg:

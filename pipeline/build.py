@@ -1127,6 +1127,12 @@ def normalize_image(raw_img, titles=()):
         url = str(raw_img.get("url") or "")
         if not url or not _safe_web_url(url):
             return None
+        # Do not trigger a second image search. Suppress unlicensed publisher
+        # embeds at rendering, including gallery and roundup candidates.
+        if (not raw_img.get("curated") and not raw_img.get("license")
+                and raw_img.get("matched") in {"source:caption", "source:aerotime"}
+                and raw_img.get("provider") in {"Simple Flying", "AeroTime", "Aerospace Global News"}):
+            return None
         cached = IMAGE_CAPTIONS.get(url) or {}
         if not isinstance(cached, dict):
             cached = {}
