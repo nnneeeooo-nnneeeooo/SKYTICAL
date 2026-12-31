@@ -124,3 +124,17 @@ def test_embedded_photo_needs_permission():
                  url="https://example.org/photo.jpg", subject="Air Canada 787")
     assert build.normalize_image(photo) is None
     assert build.normalize_image(dict(photo, license="CC BY 4.0")) is not None
+
+
+def test_incident_follows_verified_archive_without_changing_source():
+    import build
+
+    redirects = build.article_redirects([{"id": "a-live", "redirect_from": ["a-old"]}])
+    original = [{"date": "2026-12-29", "articleId": "a-old"},
+                {"date": "2026-12-29", "articleId": "a-missing"}]
+    rows = build.prep_incidents(original, redirects)
+    assert original[0]["articleId"] == "a-old"
+    for lang in ("zh", "en"):
+        views = build.inc_view(rows, lang, NOW, {"a-live"})
+        assert views[0]["url"] == build.page_url(lang, "news/a-live/")
+        assert views[1]["url"] is None
