@@ -1,34 +1,34 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-30T17:27Z",
-  "targetDateTpe": "2026-12-31",
-  "sourceWindow": "month_to_date",
+  "generatedUtc": "2026-12-31T16:00Z",
+  "targetDateTpe": "2027-01-01",
+  "sourceWindow": "latest",
   "generationMode": "llm",
-  "provider": "gemini:gemini-3.6-flash",
+  "provider": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
   "sourceArticleIds": [
-    "a-20261230-1646-xejet-suspends-scheduled-flights-after-e",
-    "a-airlineratings-safest-airlines-2027-etihad-eva-air-starlux-aircraft-20261230",
-    "a-20261230-1246-spicejet-extends-flight-suspension-to-ja",
-    "a-cathay-cx584-sapporo-medical-diversion-taoyuan-20261230",
-    "a-20261230-0646-taiwan-caa-announces-second-wave-of-luna",
-    "a-20261230-0446-faa-orders-boeing-757-200-inspections-af"
+    "a-20261231-1546-boeing-777-300ers-tracked-for-a-week-one",
+    "a-neo-starlux-a330neo-songshan-20261231",
+    "a-taiwan-drone-component-aircraft-tariff-codes-20261231",
+    "a-taiwan-mnd-pla-activity-one-aircraft-seven-ships-20261231",
+    "a-tui-airways-booking-data-breach-20261231",
+    "a-20261231-1346-turkish-airlines-converts-25-a350-900-or"
   ],
   "prompts": {
     "zh": [
-      "XEJet在墜機事故後暫停定期航班，復航須完成什麼？",
-      "2027年AirlineRatings評比中哪家航空公司居首？",
-      "SpiceJet停飛至1月21日，DGCA發現幾項審計缺失？",
-      "國泰CX584航班飛往札幌途中，為何轉降桃園機場？",
-      "民航局春節離島第二波加班機，何時開放訂位？",
-      "FAA下令檢查波音757-200，該指令於何時生效？"
+      "一架777-300ER一週飛幾次？",
+      "星宇A330neo元旦抵松山後將進駐嗎？",
+      "2027年起無人機零組件新貨號為何？",
+      "12月30至31日偵獲共機幾架次？",
+      "TUI Airways訂位系統外洩何種旅客資料？",
+      "土航轉換多少A350-900訂單為A350-1000？"
     ],
     "en": [
-      "What must XEJet complete to restart flights after the ERJ-145 crash?",
-      "Which carrier topped AirlineRatings' safest airlines list for 2027?",
-      "How many audit findings led SpiceJet to extend suspension to Jan 21?",
-      "Why did Cathay flight CX584 divert to Taoyuan on its way to Sapporo?",
-      "When do bookings open for Taiwan CAA's second wave of island flights?",
-      "When does the FAA inspection order for Boeing 757-200 take effect?"
+      "How many flights did a 777-300ER make in a week?",
+      "Will STARLUX A330neo serve Songshan after New Year arrival?",
+      "What new tariff codes for drone components take effect in 2027?",
+      "How many PLA aircraft sorties were detected on Dec 30‑31?",
+      "What passenger data may have been exposed in TUI Airways breach?",
+      "How many A350-900 orders did Turkish Airlines convert to A350-1000?"
     ]
   }
 }
