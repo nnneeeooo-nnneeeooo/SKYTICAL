@@ -18,21 +18,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from common import MAX_FLASHES, MAX_INCIDENTS, save_json
+from common import (MAX_FLASHES, MAX_INCIDENTS, is_editorially_managed as is_managed,
+                    override_path, save_json)
 from roundup_images import cover_image, is_industry
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE_FIELDS = ("image", "images", "imageSelection", "editorialImageLocked")
 PREPEND_CAPS = {"data/flashes.json": MAX_FLASHES, "data/incidents.json": MAX_INCIDENTS}
 DRIVER = "skytical-data"
-
-
-def is_managed(article) -> bool:
-    """Same articles write.py refuses to redraft."""
-    return isinstance(article, dict) and (
-        article.get("editorialLocked") is True
-        or isinstance(article.get("scheduledNews"), dict)
-        or str(article.get("writer") or "").startswith(("manual:", "scheduled:")))
 
 
 def image_locked(row) -> bool:
@@ -77,7 +70,10 @@ def merge_row(base, branch, run, notes, label, *, managed=False, locked=False):
     merged = {}
     for key in [*branch, *(k for k in run if k not in branch)]:
         if key == "roundupItems":
-            if branch_items is None or run_items is None or locked or image_locked(branch):
+            if managed or is_managed(branch):
+                if branch_items is not None:
+                    merged[key] = branch_items
+            elif branch_items is None or run_items is None or locked or image_locked(branch):
                 source = branch if "roundupItems" in branch else run
                 merged[key] = source["roundupItems"]
             else:
@@ -266,7 +262,16 @@ def guard(rev: str, root=ROOT) -> list[str]:
                 notes.append(f"{row['id']}: restored the missing article")
                 changed = True
             else:
-                changed |= _restore_images(row, by_id[row["id"]], notes, row["id"])
+                current = by_id[row["id"]]
+                # A clean rebase may never invoke the merge driver. An editor
+                # can also add an override without touching this batch.
+                if is_managed(row) or (Path(root) / "data" / override_path(row["id"])).is_file():
+                    if _split(row)[1] != _split(current)[1] or _items(row) != _items(current):
+                        restored = merge_row(row, row, current, notes, row["id"], managed=True)
+                        current.clear()
+                        current.update(restored)
+                        changed = True
+                changed |= _restore_images(row, current, notes, row["id"])
         written.update(row["id"] for row in rows if row["id"] not in tip_by_id
                        or _split(row)[1] != _split(tip_by_id[row["id"]])[1])
         if changed:

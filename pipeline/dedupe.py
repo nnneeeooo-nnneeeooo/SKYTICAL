@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from news_retry import RetryLedger
+from scheduled_news import directive_ids
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
@@ -91,6 +92,16 @@ def _similar(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
 
+def _similar_enough(a: str, b: str, threshold: float) -> bool:
+    # Length and character counts provide upper bounds for the full ratio.
+    if not a or not b:
+        return False
+    if min(len(a), len(b)) * 2 < threshold * (len(a) + len(b)):
+        return False
+    matcher = SequenceMatcher(None, a, b)
+    return matcher.quick_ratio() >= threshold and matcher.ratio() >= threshold
+
+
 def _event_tokens(item: dict) -> set[str]:
     """Significant headline tokens plus a short excerpt.
 
@@ -115,45 +126,37 @@ def _identifier_tokens(tokens: set[str]) -> set[str]:
     return {token for token in tokens if any(ch.isdigit() for ch in token)}
 
 
+def _signature(item):
+    headline = str(item.get("title") or "")
+    return norm_title(headline), _event_tokens(item), directive_ids(headline)
+
+
 def same_event(a: dict, b: dict) -> bool:
-    """Conservative deterministic event match beyond headline edit distance."""
-    title_a = norm_title(str(a.get("title") or ""))
-    title_b = norm_title(str(b.get("title") or ""))
-    tokens_a, tokens_b = _event_tokens(a), _event_tokens(b)
+    """Shared by discovery and evidence recovery."""
+    return _same_signatures(_signature(a), _signature(b))
+
+
+def _same_signatures(a, b):
+    title_a, tokens_a, ids_a = a
+    title_b, tokens_b, ids_b = b
+    if ids_a and ids_b:
+        # Citing a superseded order alongside its replacement is ambiguous.
+        return ids_a == ids_b and len(ids_a) == 1
     overlap = tokens_a & tokens_b
-    title_similarity = (
-        _similar(title_a, title_b) if title_a and title_b else 0.0
-    )
-    if title_similarity >= 0.75:
-        return True
-    if len(overlap) < 3:
-        return False
-    smaller = min(len(tokens_a), len(tokens_b))
-    union = len(tokens_a | tokens_b)
-    if not smaller or not union:
-        return False
-    coverage = len(overlap) / smaller
-    jaccard = len(overlap) / union
-    shared_identifier = bool(
-        _identifier_tokens(tokens_a) & _identifier_tokens(tokens_b)
-    )
-    shared_action = bool(overlap & _EVENT_ACTIONS)
-    return (
-        (
-            title_similarity >= GROUP_TITLE_SIM
-            and (shared_identifier or shared_action)
-        )
-        or
-        (shared_identifier and len(overlap) >= 3 and coverage >= 0.45)
-        or (
-            shared_action
-            and len(overlap) >= 4
-            and (
+    threshold = 0.75
+    if len(overlap) >= 3:
+        identifier = bool(_identifier_tokens(overlap))
+        action = bool(overlap & _EVENT_ACTIONS)
+        coverage = len(overlap) / min(len(tokens_a), len(tokens_b))
+        if identifier and coverage >= 0.45:
+            return True
+        if action and len(overlap) >= 4 and (
                 coverage >= GROUP_TOKEN_COVERAGE
-                or jaccard >= GROUP_TOKEN_JACCARD
-            )
-        )
-    )
+                or len(overlap) / len(tokens_a | tokens_b) >= GROUP_TOKEN_JACCARD):
+            return True
+        if identifier or action:
+            threshold = GROUP_TITLE_SIM
+    return _similar_enough(title_a, title_b, threshold)
 
 
 def _published(item: dict) -> datetime | None:
@@ -244,7 +247,10 @@ def _load_seen(now: datetime) -> tuple[set[str], list[str]]:
     # Manual recovery can publish a queued source between hourly runs.
     for path in (DATA_DIR / "articles").glob("scheduled-*.json"):
         for article in load_json(path, {}).get("articles", []):
-            if article.get("scheduledNews") and not article.get("archived"):
+            if not isinstance(article, dict):
+                continue
+            if article.get("scheduledNews") and (not article.get("archived")
+                                                 or article.get("redirectToArticleId")):
                 urls.update(norm_url(source["url"]) for source in article.get("sources", [])
                             if isinstance(source, dict) and source.get("url"))
     cutoff = now - timedelta(days=SEEN_TITLE_DAYS)
@@ -299,7 +305,7 @@ def _is_unseen(
         normalized = norm_title(str(item.get("title") or ""))
         return True, bool(
             normalized and any(
-                _similar(normalized, title) >= SEEN_TITLE_SIM
+                _similar_enough(normalized, title, SEEN_TITLE_SIM)
                 for title in seen_titles
             )
         )
@@ -309,7 +315,7 @@ def _is_unseen(
     if not normalized:
         return False, False
     matched = any(
-        _similar(normalized, title) >= SEEN_TITLE_SIM
+        _similar_enough(normalized, title, SEEN_TITLE_SIM)
         for title in seen_titles
     )
     return not matched, matched
@@ -318,6 +324,8 @@ def _is_unseen(
 def _group(items: list[dict]) -> list[list[dict]]:
     """Union-find: same normalized URL or deterministic event match."""
     parent = list(range(len(items)))
+    signatures = [_signature(item) for item in items]
+    directives = [sig[2] for sig in signatures]
 
     def find(i: int) -> int:
         while parent[i] != i:
@@ -328,10 +336,14 @@ def _group(items: list[dict]) -> list[list[dict]]:
     def union(i: int, j: int) -> None:
         ri, rj = find(i), find(j)
         if ri != rj:
+            # An unnumbered third headline cannot bridge two different ADs.
+            if directives[ri] and directives[rj] and directives[ri] != directives[rj]:
+                return
+            directives[ri] = directives[ri] or directives[rj]
             parent[rj] = ri
 
     urls = [norm_url(str(item.get("url") or "")) for item in items]
-    titles = [norm_title(str(item.get("title") or "")) for item in items]
+    titles = [sig[0] for sig in signatures]
 
     first_by_url: dict[str, int] = {}
     for i, url in enumerate(urls):
@@ -346,7 +358,7 @@ def _group(items: list[dict]) -> list[list[dict]]:
         if not titles[i]:
             continue
         for j in range(i + 1, len(items)):
-            if titles[j] and same_event(items[i], items[j]):
+            if titles[j] and find(i) != find(j) and _same_signatures(signatures[i], signatures[j]):
                 union(i, j)
 
     grouped: dict[int, list[dict]] = {}

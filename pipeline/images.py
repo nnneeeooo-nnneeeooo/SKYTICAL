@@ -35,6 +35,7 @@ from __future__ import annotations
 import re
 import sys
 from datetime import timedelta
+from functools import lru_cache
 from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -437,6 +438,12 @@ def find_airline(article: dict) -> str | None:
 
 
 def _aircraft_types_in_text(text: str, models=()) -> list[str]:
+    """Repeated gallery checks share one scan. Never share a mutable result."""
+    return list(_matched_types(text, tuple(str(v or "") for v in models)))
+
+
+@lru_cache(maxsize=32)
+def _matched_types(text, models):
     """Return distinct aircraft types in textual order, preserving variants."""
     candidates = []
     for hit in re.finditer(r"(?<![A-Za-z0-9])(?:C-390|KC-130H|DA42(?:NG)?)(?![A-Za-z0-9])", text, re.I):
@@ -465,7 +472,7 @@ def _aircraft_types_in_text(text: str, models=()) -> list[str]:
         if key not in seen:
             seen.add(key)
             found.append(value)
-    return found
+    return tuple(found)
 
 
 def article_aircraft_models(article: dict) -> list[str]:

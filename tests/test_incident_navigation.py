@@ -33,6 +33,9 @@ def main() -> None:
         re.DOTALL,
     )
     assert len(weekly_rows) == expected
+    for page in (home, en_home):
+        tile = re.search(r'incidents/\?filter=week"[^>]*>\s*<div class="stat-value[^"]*">(\d+)', page)
+        assert tile and int(tile[1]) == expected
     assert all(
         'class="incident-article-link"' in row for row in weekly_rows)
     assert all('class="incident-date-link"' in row for row in weekly_rows)

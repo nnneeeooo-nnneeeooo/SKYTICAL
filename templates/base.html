@@ -1,4 +1,4 @@
-{% set search_index_href = (search_index_url|default(base ~ '/search-index.json?v=' ~ asset_version)) ~ '&build=' ~ (build.stamp|default('')|urlencode) %}
+{% set search_index_href = (search_index_url|default(base ~ '/search-index.json?v=' ~ asset_version)) ~ '&build=' ~ (build.search_version|default(build.stamp|default(''))|urlencode) %}
 <!DOCTYPE html>
 <html lang="{{ html_lang }}">
 <head>
@@ -49,6 +49,8 @@
 <script>
 if (matchMedia('(max-width:720px)').matches) {
   document.documentElement.classList.add('mobile-refresh');
+} else if (matchMedia('(min-width: 721px) and (max-width: 1100px) and (orientation: portrait)').matches) {
+  document.documentElement.classList.add('mobile-refresh', 'tablet-portrait');
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -389,3 +389,28 @@ def test_gitattributes_routes_published_data_to_the_driver():
     lines = (ROOT / ".gitattributes").read_text(encoding="utf-8").split("\n")
     for pattern in ("data/articles/*.json", "data/flashes.json", "data/incidents.json"):
         assert f"{pattern} merge={data_merge.DRIVER}" in lines
+
+
+@pytest.mark.parametrize("mode", ["editorial", "override", "archived"])
+def test_clean_rebase_still_protects_reviewed_text(repos, mode):
+    editor, run = repos
+    expected = story()
+    if mode == "editorial":
+        expected["writer"] = "editorial:ChatGPT"
+    elif mode == "override":
+        write_json(editor, "data/" + data_merge.override_path("a-story"), expected)
+    else:
+        expected.update(archived=True, redirectToArticleId="a-other")
+    write_json(editor, BATCH, batch(roundup(), expected))
+    git(editor, "add", "data")
+    git(editor, "commit", "-qm", "editor version")
+    git(editor, "push", "-q", "origin", "main")
+    git(run, "pull", "-q", "origin", "main")
+    payload = read_json(run, BATCH)
+    article(payload, "a-story").update(zh={"title": "stale bot version"}, image=STOCK)
+    write_json(run, BATCH, payload)
+    write_json(run, "data/flashes.json", [{"articleId": "a-story", "zh": "stale"}])
+    _, report = commit_and_rebase(run)
+    assert article(read_json(run, BATCH), "a-story") == dict(expected, image=STOCK)
+    assert "kept the branch text" in report
+    assert read_json(run, "data/flashes.json") == read_json(editor, "data/flashes.json")

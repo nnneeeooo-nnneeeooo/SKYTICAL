@@ -50,6 +50,9 @@
   .tablet-portrait .header-search-row .header-search-submit { width: 32.4px; height: 32.4px; border-radius: 50%; }
   .tablet-portrait .header-search-row .header-social-links { grid-area: social; display: flex; gap: 8px; }
   .tablet-portrait .header-search-row .header-social-links a { width: 44px; height: 44px; border-radius: 50%; }
+  /* tablet.js moves the 36px links below the utility bar before opening
+     navigation. Reserve that row, its 4px padding and 1px border until then. */
+  .tablet-portrait .site-nav + .utility-bar::after { content: ""; display: block; height: 41px; }
   .tablet-portrait .site-nav, .tablet-portrait.js .site-nav { display: none; }
   .tablet-portrait .site-nav.is-open, .tablet-portrait.js .site-nav.is-open {
     display: flex; flex-wrap: nowrap; justify-content: space-between;

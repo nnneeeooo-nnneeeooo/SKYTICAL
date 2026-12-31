@@ -6,11 +6,8 @@ import json
 import os
 from pathlib import Path
 
+from common import override_path
 from public_article import public_article_id
-
-
-def override_path(article_id: str) -> str:
-    return "editorial-overrides/" + hashlib.sha256(article_id.encode()).hexdigest() + ".json"
 
 
 def editorial_article(article, data_dir: Path):

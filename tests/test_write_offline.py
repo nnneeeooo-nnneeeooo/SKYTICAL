@@ -480,6 +480,7 @@ def test_group_cap_and_unique_ids():
     # The inherited IATA percentage has no support in these FAA notices.
     cap_draft["zh"]["title"] = cap_draft["zh"]["summary"] = "美國聯邦航空總署發布證照持有人營運通知"
     cap_draft["en"]["title"] = cap_draft["en"]["summary"] = "FAA publishes operational notices for certificate holders"
+    cap_draft["flash"].update({lang: cap_draft[lang]["title"] for lang in ("zh", "en")})
     cap_draft["facts"] = [
         {"factId": "F1", "claim": "FAA 發布多則通知",
          "sourceQuote": "FAA notice number"},
@@ -1220,6 +1221,7 @@ def test_editorial_gate():
     # The inherited IATA percentage has no support in these FAA notices.
     partial["zh"]["title"] = partial["zh"]["summary"] = "美國聯邦航空總署說明鬧事乘客執法行動"
     partial["en"]["title"] = partial["en"]["summary"] = "FAA issues statement on unruly passenger enforcement"
+    partial["flash"].update({lang: partial[lang]["title"] for lang in ("zh", "en")})
     partial["facts"] = [
         {"factId": "F1", "claim": "FAA 發布鬧事乘客執法聲明",
          "sourceQuote": "FAA statement on unruly passenger enforcement"},
@@ -1841,8 +1843,12 @@ def test_luna_audit_unavailable_keeps_source_unseen():
 
 
 def test_luna_audit_repairs_once_and_revalidates():
-    for corrected in (False, True):
+    for corrected in (False, True, None):
         group, luna = _luna_safety_fixture()
+        if corrected is not None:
+            revised = json.loads(json.dumps(DRAFT_SAFETY))
+            revised["en"]["title"] = "United Airlines 737-8 slides off runway in Denver"
+            luna.script = [revised]
         first = FakeProvider("gemini", [DRAFT_SAFETY])
         issue = {"path": "en.title", "draftQuote": DRAFT_SAFETY["en"]["title"],
                  "sourceIndex": 0, "sourceQuote": DRAFT_SAFETY["facts"][0]["sourceQuote"],
@@ -1857,9 +1863,15 @@ def test_luna_audit_repairs_once_and_revalidates():
         with patch.dict(os.environ, {"AVWIRE_LUNA_EDITORIAL": "true"}), \
                 patch.object(write, "build_providers", return_value=[first, luna]):
             write.main()
-        check(luna.calls == 1 and len(audit_calls) == 2,
-              "audit permits only one targeted repair and one re-audit")
-        check(len(all_articles()) == int(corrected),
+        if corrected is None:
+            check(luna.calls == 1 and len(audit_calls) == 1,
+                  "an unchanged repair cannot purchase another verdict")
+            row = next(iter(load(DATA / "news-retry.json")["stories"].values()))
+            check(row["editorialHold"]["check"] == "unchanged_revision", "unchanged repair held")
+        else:
+            check(luna.calls == 1 and len(audit_calls) == 2,
+                  "audit permits only one targeted repair and one re-audit")
+        check(len(all_articles()) == int(bool(corrected)),
               "only a repaired draft passing deterministic gates and re-audit publishes")
 
 

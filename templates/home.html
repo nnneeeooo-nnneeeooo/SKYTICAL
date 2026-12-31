@@ -2,9 +2,16 @@
 {% from "_summary.html" import notification_summary, summary_switch, feed_content %}
 {% block page_class %} page--home{% endblock %}
 {% block head_extra %}
+<style>
+.ny27-active .ny27-space { container-type:inline-size; width:100%; flex:none }
+.ny27-active .ny27-space::before { content:""; display:block; height:clamp(216px,22cqw,315px) }
+@container (max-width:740px) { .ny27-active .ny27-space::before { height:190px } }
+html:not(.ny27-active) .ny27-space { display:none }
+</style>
 <script>
   if (Date.now() >= Date.parse('2026-12-30T00:00:00+08:00') &&
       Date.now() < Date.parse('2027-01-04T00:00:00+08:00')) {
+    document.documentElement.classList.add('ny27-active');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
     theme.href = '{{ base }}/assets/new-year-2027.css?v=1';
@@ -13,13 +20,14 @@
 </script>
 {% endblock %}
 {% block body_scripts %}
-<script src="{{ base }}/assets/new-year-2027.js?v=1" defer></script>
+<script src="{{ base }}/assets/new-year-2027.js?v=2" defer></script>
 {% endblock %}
 {% block content %}
   <h1 class="sr-only">{{ title }}</h1>
   {% if hero_candidates %}
   <script type="application/json" id="hero-candidates">{{ hero_candidates | tojson }}</script>
   {% endif %}
+  <div class="ny27-space" aria-hidden="true"></div>
   <div class="home-grid">
     <div class="rail-left">
       {% if latest_brief %}

@@ -5,7 +5,11 @@
     end = Date.parse('2027-01-04T00:00:00+08:00');
 
   const now = Date.now;
-  if (now() < start || now() >= end) return;
+  const space = document.querySelector('.ny27-space');
+  if (now() < start || now() >= end) {
+    space?.remove();
+    return;
+  }
   const en = document.documentElement.lang.startsWith('en');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
@@ -352,7 +356,8 @@
         .join(' : ');
   }
   document.documentElement.classList.add('party27');
-  document.querySelector('.home-grid').before(slot);
+  if (space) space.replaceWith(slot);
+  else document.querySelector('.home-grid').before(slot);
   wing.onclick = replayButton.onclick = replay;
   pauseButton.onclick = () => {
     paused = !paused;

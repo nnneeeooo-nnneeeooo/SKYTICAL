@@ -9,6 +9,7 @@ import argparse
 import json
 import re
 import subprocess
+from decimal import Decimal, ROUND_HALF_UP
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -129,22 +130,133 @@ _EN_SOURCE = re.compile(
     r"|reports|reported that|reportedly|citing|cited|wrote|Reuters|Simple Flying|AeroTime|Aerospace Global News)\b", re.I)
 
 
+def _secondary(url):
+    try:
+        host = (urlsplit(url).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return None
+    return next((domain for domain in _SECONDARY_OUTLETS
+                 if host == domain or host.endswith("." + domain)), None)
+
+
 def _unattributed_incident(row, urls, lead):
     # Search and alert readers may see only the title and summary. A single
     # secondary account should not appear as independent confirmation.
     if row.get("cat") != "safety" and not _INCIDENT.search(lead):
         return False
-    try:
-        hosts = {(urlsplit(url).hostname or "").lower().removeprefix("www.") for url in urls}
-    except ValueError:
-        return False
-    if len(hosts) != 1 or not hosts <= _SECONDARY_OUTLETS:
+    hosts = {_secondary(url) for url in urls}
+    if len(hosts) != 1 or None in hosts:
         return False
     for lang, pattern in (("zh", _ZH_SOURCE), ("en", _EN_SOURCE)):
         side = row.get(lang) or {}
         if not pattern.search(f"{side.get('title', '')} {side.get('summary', '')}"):
             return True
     return False
+
+
+_RATE = re.compile(
+    r"(?<![\d.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:(percentage\s+points?|個?百分點)|[%％]|per\s*cent\b)", re.I)
+_AMOUNT = re.compile(
+    r"(?:(?P<pre>US\$|USD|EUR|€|GBP|£|NT\$|TWD)\s*"
+    r"(?P<en>\d[\d,]*(?:\.\d+)?)\s*(?P<scale>million|billion|trillion|(?:mn?|bn?|k)(?![a-z])|萬|億)?"
+    r"|(?<![\d.])(?P<zh>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>萬|億)?\s*(?P<post>美元|歐元|英鎊|新臺幣|新台幣))", re.I)
+_CURRENCY = {"US$": "USD", "美元": "USD", "€": "EUR", "歐元": "EUR", "£": "GBP",
+             "英鎊": "GBP", "NT$": "TWD", "新臺幣": "TWD", "新台幣": "TWD"}
+_SCALE = {"萬": 10**4, "億": 10**8, "million": 10**6, "billion": 10**9,
+          "trillion": 10**12, "k": 1000, "m": 10**6, "mn": 10**6, "b": 10**9, "bn": 10**9}
+
+
+def _quantities(text):
+    rates = {(Decimal(n.replace(",", "")), bool(points)) for n, points in _RATE.findall(text)}
+    amounts = set()
+    for hit in _AMOUNT.finditer(text):
+        unit = (hit["pre"] or hit["post"]).upper()
+        number = (hit["en"] or hit["zh"]).replace(",", "")
+        scale = (hit["scale"] or hit["unit"] or "").lower()
+        if len(number) <= 24:
+            amounts.add((_CURRENCY.get(unit, unit), Decimal(number) * _SCALE.get(scale, 1)))
+    return rates, amounts
+
+
+def _rounded_amount(text, currency, value, evidence):
+    """Allow same-currency decimal display rounding, never an FX conversion."""
+    for hit in _AMOUNT.finditer(text):
+        number = (hit["en"] or hit["zh"]).replace(",", "")
+        scale = (hit["scale"] or hit["unit"] or "").lower()
+        unit = (hit["pre"] or hit["post"]).upper()
+        if ("." not in number or len(number) > 24 or scale not in _SCALE
+                or _CURRENCY.get(unit, unit) != currency):
+            continue
+        factor = _SCALE[scale]
+        display = Decimal(number)
+        if display * factor != value or display < 1:
+            continue
+        precision = Decimal(1).scaleb(display.as_tuple().exponent)
+        for code, amount in evidence:
+            if code == currency and abs(amount - value) <= factor * precision / 2:
+                if (amount / factor).quantize(precision, rounding=ROUND_HALF_UP) == display:
+                    return True
+    return False
+
+
+def _quantity_problem(row, facts):
+    # Compare each surface to its own current evidence, not to the union
+    # of the story and its background. Scheduled notes may lack verbatim quotes.
+    for field, binding in (("title", "headlineSupportedBy"), ("summary", "summarySupportedBy"),
+                           ("flash", None)):
+        block = row.get("flash") or {}
+        values = [str((block.get(lang) if field == "flash" else
+                       (row.get(lang) or {}).get(field)) or "") for lang in ("zh", "en")]
+        if not any(re.search(r"\d", v) for v in values):
+            continue
+        refs = row.get(binding) if binding else None
+        relevant = [f for f in facts if not refs or f.get("factId") in refs]
+        rates, amounts = set(), set()
+        for fact in relevant:
+            quoted = str(fact.get("sourceQuote") or fact.get("claim") or "")
+            r, m = _quantities(quoted)
+            rates.update(r)
+            amounts.update(m)
+        for text in values:
+            r, m = _quantities(text)
+            missing = r - rates
+            if ((Decimal(50), False) in missing
+                    and re.search(r"\b(?:cut[s]?|reduc\w*|slashe[sd]|drop\w*|fell)\b|減少|削減|減班", text, re.I)
+                    and any(re.search(r"\b(?:halves|halved|halving|cut in half)\b|減半",
+                                      str(f.get("sourceQuote") or f.get("claim") or ""), re.I)
+                            for f in relevant)):
+                missing.discard((Decimal(50), False))
+            if missing and (field == "title" or rates or any(f.get("sourceQuote") for f in relevant)):
+                return "unsupported_percentage"
+            # A bare dollar sign is ambiguous. Compare explicit currencies
+            # only when the source provides an unambiguous amount as well.
+            if amounts and any(not _rounded_amount(text, code, amount, amounts)
+                               for code, amount in m - amounts):
+                return "amount_mismatch"
+    return None
+
+
+def _lead_urls(row, facts, urls):
+    """Only evidence bound to the lead can establish an independent source."""
+    refs = set(row.get("headlineSupportedBy") or []) | set(row.get("summarySupportedBy") or [])
+    selected = [f for f in facts if not refs or f.get("factId") in refs]
+    bound = {f.get("sourceUrl") for f in selected if f.get("sourceUrl") in urls}
+    if not bound:
+        return urls
+    # A matching wire passage on several domains is still a single account.
+    # Collapse only verbatim, substantial evidence, never unrelated short facts.
+    excerpts = {}
+    for fact in selected:
+        url = fact.get("sourceUrl")
+        if url in bound:
+            excerpt = " ".join(str(fact.get("sourceQuote") or "").casefold().split())
+            excerpts.setdefault(url, set()).add(excerpt)
+    if len(bound) > 1 and all(len(q) >= 60 for quotes in excerpts.values() for q in quotes):
+        if all(quotes == next(iter(excerpts.values())) for quotes in excerpts.values()):
+            for url in sorted(bound):
+                if _secondary(url):
+                    return [url]
+    return sorted(bound)
 
 
 def copy_problem(row, facts, urls):
@@ -155,6 +267,7 @@ def copy_problem(row, facts, urls):
     body = " ".join(str(p) for side in (zh, en) for p in side.get("body") or [])
     copy = lead + " " + body
     facts = [f for f in facts if f.get("evidenceScope", "source") == "source"]
+    urls = _lead_urls(row, facts, urls)
     for fact in facts:
         quote, claim = str(fact.get("sourceQuote") or ""), str(fact.get("claim") or "")
         if (_PLANNED.search(quote) and not re.search(r"subsequently|since then|later confirmed|其後證實", quote, re.I)
@@ -179,15 +292,30 @@ def copy_problem(row, facts, urls):
         return "industry_not_carrier"
     if row.get("cat") == "mil" and re.search(r"民(?:用航空|航)局.{0,35}(?:加班機|離島)", lead):
         return "civil_category"
-    # A percentage in either headline must be attributable to the supplied
-    # current evidence. Do not use background figures or infer a denominator.
-    headline = " ".join(heads)
-    if re.search(r"[%％]|per\s*cent\b", headline, re.I):
-        def percentages(text):
-            return {v.rstrip("0").rstrip(".") if "." in v else v
-                    for v in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|per\s*cent\b)", text, re.I)}
-        if percentages(headline) - percentages(evidence):
-            return "unsupported_percentage"
+    # The internal list of facts can be correct even when one public
+    # rendering upgrades a warning or a scheduled service to a certainty.
+    for field, binding in (("title", "headlineSupportedBy"), ("summary", "summarySupportedBy"),
+                           ("flash", None)):
+        refs = row.get(binding) if binding else None
+        quotes = " ".join(str(f.get("sourceQuote") or "") for f in facts
+                          if not refs or f.get("factId") in refs)
+        if not quotes:
+            continue
+        for lang in ("zh", "en"):
+            value = str(((row.get("flash") or {}).get(lang) if field == "flash"
+                         else (row.get(lang) or {}).get(field)) or "")
+            if (_PLANNED.search(quotes) and not _FLOWN.search(quotes)
+                    and _FLOWN.search(value) and not _PLANNED.search(value)
+                    and not re.search(r"尚未|未曾|has not|hasn.t|not yet", value, re.I)):
+                return "scheduled_not_flown"
+            if (re.search(r"warning|indication|alert|警示", quotes, re.I)
+                    and not re.search(r"fail(?:ed|ure)|故障|失效", quotes, re.I)
+                    and re.search(r"confirmed failure|engine failed|確認故障|引擎失效", value, re.I)
+                    and not re.search(r"未確認|並非|未證實|no confirmed|unconfirmed|not confirmed", value, re.I)):
+                return "warning_not_failure"
+    reason = _quantity_problem(row, facts)
+    if reason:
+        return reason
     ranking = _RANKING.search(lead)
     if ranking and re.search(r"排名|榜首|評比|rankings?|safest|most punctual", lead, re.I):
         try:
@@ -265,8 +393,8 @@ def web_url(value):
     try:
         parsed = urlsplit(value)
         return (parsed.scheme == "https" and bool(parsed.hostname)
-                and not parsed.username and not parsed.password
-                and not any(c.isspace() for c in value)
+                and parsed.username is None and parsed.password is None and parsed.port != 0
+                and "\\" not in value and not re.search(r"[\s\x00-\x1f\x7f]", value)
                 and parsed.hostname not in {"news.google.com", "www.google.com"})
     except ValueError:
         return False

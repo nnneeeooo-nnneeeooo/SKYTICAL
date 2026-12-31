@@ -229,7 +229,10 @@ def test_unavailable_ordinary_audit_never_releases_unchecked_or_failed_repair(mo
     assert write._review_before_publish(*args)[0] == "unavailable"
     assert audit.call_args.args[0] is writer
     audit.side_effect = [flagged, missing]
-    repair = Mock(return_value=({**draft, "status": "publish_brief"}, []))
+    repaired = copy.deepcopy(draft)
+    repaired["zh"]["title"] = "每週三班"
+    repaired["en"]["title"] = "Three weekly flights"
+    repair = Mock(return_value=({**repaired, "status": "publish_brief"}, []))
     monkeypatch.setattr(write, "_validated_draft", repair)
     assert write._review_before_publish(*args)[0] == "unavailable"
     assert repair.call_count == 1

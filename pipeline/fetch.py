@@ -131,26 +131,25 @@ def _time_tag_datetime(tag) -> datetime | None:
         return _date_from_text(value)
 
 
-def _entry_datetime(entry) -> datetime | None:
-    for key in ("published_parsed", "updated_parsed"):
-        struct = entry.get(key)
-        if struct:
+def _entry_datetime(entry, field="published") -> datetime | None:
+    # FeedParserDict.get("updated") can alias "published". Never promote
+    # Atom's mandatory modification timestamp to an original dateline.
+    struct = entry.get(field + "_parsed")
+    if struct:
+        try:
             return datetime.fromtimestamp(calendar.timegm(struct), tz=timezone.utc)
-    for key in ("published", "updated"):
-        value = entry.get(key)
-        if not value:
-            continue
+        except (OverflowError, OSError, TypeError, ValueError, IndexError):
+            pass
+    value = entry.get(field)
+    if value:
         try:
             parsed = parsedate_to_datetime(value)
-            if parsed.tzinfo is None:
-                parsed = parsed.replace(tzinfo=timezone.utc)
-            return parsed
-        except (TypeError, ValueError):
-            pass
-        try:
-            return parse_iso(value)
-        except ValueError:
-            pass
+            return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError, OverflowError):
+            try:
+                return parse_iso(value)
+            except (AttributeError, TypeError, ValueError):
+                pass
     return None
 
 
@@ -373,6 +372,8 @@ def _rss_items(session: requests.Session, key: str, entries: list,
             "summary": summary,
             "image": _entry_image(entry),
         }
+        if published is None:
+            item["updated"] = _entry_datetime(entry, "updated")
         if is_google:
             publisher = str((entry.get("source") or {}).get("title") or "").strip()
             if publisher:
@@ -651,6 +652,10 @@ def _finalize(raw_items: list[dict], fetched_iso: str,
             # fetches, and FLAG it so downstream never presents the stamp
             # as a real publication time.
             published_iso = prev_published.get(norm_url(item["url"]), fetched_iso)
+            # A stale update is an upper bound on publication, never proof
+            # of freshness. Repeated feed edits must not roll this forward.
+            if item.get("updated"):
+                published_iso = min(published_iso, iso_minute(item["updated"]))
             inferred = True
         row = {
             "title": _clip(item["title"], TITLE_MAX),

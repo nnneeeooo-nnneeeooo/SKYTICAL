@@ -46,3 +46,7 @@ ChatGPT 負責搜尋、讀取來源、查證與雙語撰稿；GitHub 保存文�
 - 區分表定與實飛、警示與證實故障、季節性調整與永久停航、座距與座寬、業者通稱與單一航司。查同一適航指令編號及已有報導。新進展沿用原 ID，疑似重稿不得直接合併不同事件。
 - 等待中的 editorialHold.check 表示本機檢查要求複核。missing_release_date、unclear_dateline、stale_release、invalid_release_date 需回查原始日期。directive_overlap 需核對指令編號與進展。attribute_incident 表示飛安或衝突事件只有單一媒體來源，中英文摘要均應寫明報導媒體或被引述的單位，勿把轉述寫成獨立查證。其餘代碼請核對正文、事實和標題。未變的線索交由既有編輯流程處理，不自動反覆付費重寫。來源改變時仍適用原有重試規則。補正既有稿用原 ID，保留首刊與排序。
 - 沒有配圖重用權證明時沿用預設封面。不得將編輯補刊、新進展、重稿轉址及原稿事實錯誤合併計算為錯誤率。
+
+- `event_overlap`、`archived_source`、`directive_overlap` 留下的 `targetArticleId` 是待比對的現行稿。核對當事航空器、事件日期、地點與進展。封存來源只能用來找舊稿。新證據仍需回到原文。不同指令、調查結果與原事故、表定與實飛要分別判讀。
+- `amount_mismatch`、`unsupported_percentage` 要回查幣別、量級、精度、百分點與分母。標題與摘要只計入綁定的當期證據。未標幣別、複合金額、跨幣別換算仍須編輯核對。`unchanged_revision` 表示改稿未改動雙語文稿或快訊，原審稿問題尚待處理。
+- 離線比對可在有完整 Git 紀錄的工作樹執行 `python benchmarks/editorial_replay.py --ref <固定提交> --end 2026-12-31T10:00Z`。兩個版本使用同一份回放程式、提交及區間。事件比對以首刊文字模擬來稿，不能代表當時原始來源或真實攔截率。

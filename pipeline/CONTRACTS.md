@@ -49,12 +49,14 @@ commit-records/<sha>.json. Existing SHA URLs remain stable.
   // forward, so ok=false files may still hold usable items; dedupe.py reads
   // them regardless of ok (staleness is bounded by its 48h age filter).
   // For items without a source-provided date, publishedUtc keeps the stamp
-  // from the FIRST fetch that saw the URL (stable across refetches).
+  // from the FIRST fetch that saw the URL. An earlier modification time
+  // may lower this upper bound. A later edit cannot refresh it.
   "items": [
     {
       "title": "FAA Statement on ...",     // plain text, no HTML
       "url": "https://www.faa.gov/...",    // direct original link (unresolved Google News links are dropped)
       "publishedUtc": "2026-07-26T04:41Z", // best-effort; fetchedUtc when unknown
+      "dateInferred": true,                // optional, not an original dateline, even if a feed supplies updated
       "summary": "First ~500 chars of plain-text summary/description",
       "image": null                        // og:image / enclosure URL when cheaply available
     }
@@ -129,6 +131,9 @@ pages before use. Automated per-story paid search is reserved for priority event
 A waiting story held after failed draft validation or final review has optional `editorialHold`
 with `groupId`, `reason` (issues or unavailable), `groupKind` and
 `revision`. Optional `check` is a local editorial rule code, never model text.
+Optional `targetArticleId` identifies the live story to compare for an overlap.
+It is a hint only, never permission to overwrite an article. Tracking parameters
+do not count as a change. Discovery items retain the optional `dateInferred` flag.
 An unchanged discovery record with this code stays available to the editor
 without repeating model calls. New URLs reopen it under the normal policy.
 The two-hour editor uses the current row and original URLs
@@ -294,7 +299,14 @@ technology and its links are excluded from keyboard navigation.
 
 ## data/incidents.json  (written by write.py, read by build.py)
 
-Most recent first, max 60 kept. Include source-supported actual civil and
+Most recent first, max 60 kept. Keep historical rows for redirected articles.
+The public database and weekly count resolve explicit redirects to a live
+single story on the same occurrence date only once. Keep separate dates,
+roundups and unrelated IDs distinct. A manually verified `sameOccurrenceAs`
+points to another article ID in this file, with exactly one unlinked row
+on the same date. Preserve all original reports. If the target has rolled
+off, show the row again. Do not infer severity from the headline.
+Include source-supported actual civil and
 military/state-aircraft occurrences regardless of the article's editorial
 category. Apply ICAO Annex 13 classifications where applicable:
 
@@ -310,6 +322,7 @@ category. Apply ICAO Annex 13 classifications where applicable:
     "desc": {"zh": "...", "en": "..."},
     "status": "open",                      // open | closed | prelim
     "sources": ["FAA", "NTSB"],
+    "sameOccurrenceAs": "a-...",           // optional, editor only, IDs of distinct reports of the same event
     "articleId": "a-20260726-0547-denver737"   // may be null
   }
 ]

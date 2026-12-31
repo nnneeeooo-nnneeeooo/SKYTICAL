@@ -411,7 +411,8 @@
       })
       .then(function (payload) {
         normalizedBodies = payload.version === 2;
-        records = Array.isArray(payload.items) ? payload.items : [];
+        if (!Array.isArray(payload.items)) throw new Error("Invalid search index");
+        records = payload.items;
         airlineCodes = payload.airlineCodes &&
           typeof payload.airlineCodes === "object" ? payload.airlineCodes :
           { iata: {}, icao: {}, labels: {} };

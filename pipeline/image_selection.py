@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from functools import lru_cache
 from html import unescape
 from urllib.parse import unquote, urlsplit
 
@@ -102,6 +103,11 @@ def event_caption_matches(article, caption):
 
 
 def normalized(value):
+    return _normalized(str(value or ""))
+
+
+@lru_cache(maxsize=512)
+def _normalized(value):
     return re.sub(r"[^\w]+", " ", unquote(unescape(str(value or ""))).casefold(),
                   flags=re.UNICODE).replace("_", " ").strip()
 

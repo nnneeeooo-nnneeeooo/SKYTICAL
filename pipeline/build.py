@@ -31,6 +31,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (
+    canonical_incidents,
     ARTICLES_DIR,
     BASE_PATH,
     DATA_DIR,
@@ -1101,9 +1102,15 @@ def ago(last_utc, now) -> str:
 
 def _safe_web_url(url: str) -> bool:
     """Only http(s) URLs may reach href/src attributes (feeds are untrusted)."""
+    if not isinstance(url, str):
+        return False
     try:
-        return urlsplit(url).scheme.lower() in ("http", "https")
-    except ValueError:
+        parsed = urlsplit(url)
+        return (parsed.scheme.lower() in ("http", "https") and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None
+                and parsed.port != 0 and "\\" not in url
+                and not re.search(r"[\x00-\x20\x7f]", url))
+    except (TypeError, ValueError):
         return False
 
 
@@ -2227,12 +2234,14 @@ def topic_articles(articles, slug: str):
         ]).casefold()
         for term in terms:
             needle = term.casefold()
+            if needle not in text:
+                continue
             if re.fullmatch(r"[a-z0-9 ]+", needle):
                 if re.search(rf"(?<![a-z0-9]){re.escape(needle)}(?![a-z0-9])",
                              text):
                     matched.append(article)
                     break
-            elif needle in text:
+            else:
                 matched.append(article)
                 break
     return matched
@@ -2342,16 +2351,19 @@ def load_airline_search_catalog() -> dict:
     }
 
 
-def _search_text_has_alias(normalized_text: str, alias: str) -> bool:
+@lru_cache(maxsize=2048)
+def _search_needle(alias):
     needle = normalize_search_text(alias)
+    boundary = (re.compile(rf"(?<![a-z0-9]){re.escape(needle)}(?![a-z0-9])")
+                if re.fullmatch(r"[a-z0-9]+", needle) else None)
+    return needle, boundary
+
+
+def _search_text_has_alias(normalized_text: str, alias: str) -> bool:
+    needle, boundary = _search_needle(alias)
     if not needle:
         return False
-    if re.fullmatch(r"[a-z0-9]+", needle):
-        return re.search(
-            rf"(?<![a-z0-9]){re.escape(needle)}(?![a-z0-9])",
-            normalized_text,
-        ) is not None
-    return needle in normalized_text
+    return needle in normalized_text and (boundary is None or boundary.search(normalized_text) is not None)
 
 
 def expand_search_aliases(text: str, groups=None) -> list[str]:
@@ -2488,6 +2500,18 @@ def search_index_payload(articles, generated_utc, redirects=None) -> dict:
             airline_catalog)
                   for article in articles],
     }
+
+
+def write_search_index(path, payload):
+    """Keep the build timestamp on disk, but key the shared URL on search data."""
+    data = dict(payload)
+    generated = data.pop("generatedUtc")
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    # Serialize the large item list just once. Preserve the v2 JSON contract.
+    with path.open("wb") as stream:
+        stream.write(b'{"generatedUtc":' + json.dumps(generated).encode("utf-8") + b',')
+        stream.write(memoryview(body)[1:])
+    return hashlib.sha256(body).hexdigest()[:16]
 
 
 def search_aliases_payload() -> dict:
@@ -2659,20 +2683,36 @@ def major_operational_flashes(flashes, articles, now=None):
                          if f.get("articleId") not in major_ids])[:MAX_FLASHES]
 
 
-def prep_incidents(raw, redirects=None):
+def prep_incidents(raw, redirects=None, articles=None):
     if not isinstance(raw, list):
         if raw is not None:
             print("build: incidents.json malformed — ignored")
         return []
-    rows = []
+    redirects = redirects or {}
+    single_targets = {key for key, article in (articles or {}).items()
+                      if article["article_format"] != "roundup"}
+    aliases = dict(redirects)
     for item in raw:
-        if not isinstance(item, dict) or not item.get("date"):
+        if isinstance(item, dict) and isinstance(item.get("articleId"), str):
+            old = item["articleId"]
+            public = public_article_id(old)
+            if public in redirects:
+                aliases[old] = redirects[public]
+    rows = canonical_incidents(raw, aliases, single_targets)
+    for n, row in enumerate(rows):
+        key = str(row.get("articleId") or "")
+        if key not in single_targets:
             continue
-        if redirects:
-            target = redirects.get(public_article_id(str(item.get("articleId") or "")))
-            if target:
-                item = dict(item, articleId=target)
-        rows.append(item)
+        article = articles[key]
+        if article.get("editorial_override"):
+            # The same editorial lead and source attribution as the story.
+            # Do not derive event date, classification or cause from prose.
+            desc = {lang: article[lang]["summary"] or _bi(row.get("desc"), lang, "")
+                    for lang in ("zh", "en")}
+            sources = list(dict.fromkeys(
+                source["name"].split(" — ", 1)[0] for source in article.get("sources", [])
+                if source.get("name") and not source["name"].startswith("Archive:")))
+            rows[n] = dict(row, desc=desc, sources=sources or [article["source"]])
     return rows
 
 
@@ -4403,7 +4443,7 @@ def _write_llms_index() -> None:
 
 
 def write_search_discovery_files(articles, briefings, now,
-                                 commit_records=None, empty_briefings=()) -> None:
+                                 commit_records=None, empty_briefings=(), topic_index=None) -> None:
     """Write sitemaps, RSS feeds and a crawler policy for the public site."""
     urlset = ET.Element(ET.QName(SITEMAP_NS, "urlset"))
     seen = set()
@@ -4445,7 +4485,8 @@ def write_search_discovery_files(articles, briefings, now,
         for sha in (commit_records or {}):
             add_url(lang, f"changelog/commits/{sha}/")
         for slug in TOPICS:
-            topic_rows = topic_articles(localized, slug)
+            topic_rows = (topic_index[lang, slug] if topic_index is not None
+                          else topic_articles(localized, slug))
             _write_rss_feed(lang, topic_rows, slug)
             topic_modified = (
                 max(article["modified_dt"] for article in topic_rows)
@@ -4508,6 +4549,8 @@ def main() -> int:
     now = now_utc()
 
     articles = collect_articles()
+    topic_index = {}
+    topics = {slug: topic_articles(articles, slug) for slug in TOPICS}
     related_ids = related_articles(
         articles, refresh=os.environ.get("SKYTICAL_REFRESH_ARTICLE_EMBEDDINGS") == "true")
     related_ids = rank_coverage(articles, related_ids)
@@ -4523,11 +4566,21 @@ def main() -> int:
     )
     flashes = major_operational_flashes(flashes, articles, now)
     redirects = article_redirects(articles)
-    incidents = prep_incidents(load_json(DATA_DIR / "incidents.json", None), redirects)
+    targets = set(redirects.values())
+    incident_articles = {a["id"]: a for a in articles if a["id"] in targets}
+    raw_incidents = load_json(DATA_DIR / "incidents.json", None)
+    incidents = prep_incidents(raw_incidents, redirects, incident_articles)
     sources = merged_sources(load_json(DATA_DIR / "sources.json", []))
     stats_raw = load_json(DATA_DIR / "stats.json", {})
     if not isinstance(stats_raw, dict):
         stats_raw = {}
+    try:
+        weekly_cutoff = parse_iso(str(stats_raw.get("updatedUtc"))) - timedelta(days=7)
+    except (TypeError, ValueError):
+        weekly_cutoff = now - timedelta(days=7)
+    if isinstance(raw_incidents, list) and "seriousThisWeek" in stats_raw:
+        stats_raw["seriousThisWeek"] = sum(
+            _is_weekly_serious_incident(row, weekly_cutoff) for row in incidents)
     if stats_raw.get("flightAwareStatus") not in {
             "ok", "unconfigured", "unavailable"}:
         flightaware_raw = load_json(RAW_DIR / "flightaware.json", {})
@@ -4608,10 +4661,8 @@ def main() -> int:
         "writerCheckedUtc": writer.get("updatedUtc"),
         "writerStatus": writer.get("status"),
     }, separators=(",", ":")), encoding="utf-8")
-    (SITE_DIR / "search-index.json").write_text(
-        json.dumps(search_index_payload(articles, now, redirects), ensure_ascii=False,
-                   separators=(",", ":")),
-        encoding="utf-8", newline="\n")
+    search_version = write_search_index(
+        SITE_DIR / "search-index.json", search_index_payload(articles, now, redirects))
     (SITE_DIR / "search-aliases.json").write_text(
         json.dumps(search_aliases_payload(), ensure_ascii=False,
                    separators=(",", ":")),
@@ -4631,6 +4682,7 @@ def main() -> int:
         "utc_hm": clock_12(now),
         "tpe_hm": clock_12(tpe_now),
         "stamp": f"{now:%Y-%m-%d} {clock_12(now)}",
+        "search_version": search_version,
         "header_search_headlines": {
             lang: header_search_headline_hints(articles, lang) for lang in ("zh", "en")
         },
@@ -4782,7 +4834,8 @@ def main() -> int:
 
         article_topics = {}
         for slug, topic in TOPICS.items():
-            topic_rows = topic_articles(lang_articles, slug)
+            topic_rows = [a for a in topics[slug] if lang in a["available_languages"]]
+            topic_index[lang, slug] = topic_rows
             topic_views = [art_view(article, lang) for article in topic_rows]
             copy = topic[lang]
             topic_path = f"topics/{slug}/"
@@ -4971,13 +5024,6 @@ def main() -> int:
                 failed += 1
                 print(f"build: article {a['id']} ({lang}) failed: {exc}")
 
-        try:
-            weekly_cutoff = (
-                parse_iso(str(stats_raw.get("updatedUtc")))
-                - timedelta(days=7)
-            )
-        except (TypeError, ValueError):
-            weekly_cutoff = now - timedelta(days=7)
         rows = inc_view(incidents, lang, weekly_cutoff, published_ids, article_lookup)
         ctx = base_ctx(lang, "incidents", "incidents/",
                        title=f"{t['incTitle']}｜{t['siteName']}",
@@ -5101,7 +5147,7 @@ def main() -> int:
 
     # Never promote a partial render or publish references to missing stories.
     if not failed:
-        write_search_discovery_files(articles, briefings, now, commit_records, empty_briefings)
+        write_search_discovery_files(articles, briefings, now, commit_records, empty_briefings, topic_index)
 
     catastrophic = render_failures_are_catastrophic(
         failed, expected_guarded_pages)

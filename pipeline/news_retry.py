@@ -34,15 +34,18 @@ def evidence_digest(group):
 
 def _discovery_items(group):
     fields = ("url", "title", "summary", "publishedUtc", "source", "sourceKey")
-    return [{key: item.get(key) for key in fields}
+    return [{key: item.get(key) for key in fields} |
+            ({"dateInferred": True} if item.get("dateInferred") else {})
             for item in group.get("items") or []
             if isinstance(item, dict) and not item.get("backgroundCompanion")]
 
 
 def _same_discovery(group, row):
-    before = {item.get("url"): item for item in row.get("items", [])}
+    def identity(item):
+        return {**item, "url": norm_url(str(item.get("url") or ""))}
+    before = [identity(item) for item in row.get("items", []) if isinstance(item, dict)]
     items = _discovery_items(group)
-    return bool(items) and all(before.get(item["url"]) == item for item in items)
+    return bool(items) and all(identity(item) in before for item in items)
 
 
 class RetryLedger:
@@ -137,8 +140,12 @@ class RetryLedger:
                 retry_rows[id(group)] = row
         # Reserve up to two slots for the oldest niche stories, including one
         # while regular discovery is busy. Keep the global old-retry cap.
+        policies = {}
         def policy(g):
-            return news_policy(g)
+            key = id(g)
+            if key not in policies:
+                policies[key] = news_policy(g)
+            return policies[key]
 
         def oldest(g):
             items = g.get("items", [])
@@ -253,12 +260,14 @@ class RetryLedger:
                 "revision": bool(existing),
             }
 
-    def hold_quality(self, group, check, *, existing=False):
+    def hold_quality(self, group, check, *, existing=False, target=None):
         """Keep the source in the editor queue; no draft, feedback or model retry."""
         self.hold_for_editor(group, "issues", existing=existing)
         _, row = self.state(group)
         if row and row.get("editorialHold"):
             row["editorialHold"]["check"] = check
+            if target:
+                row["editorialHold"]["targetArticleId"] = target
 
     def unchanged_evidence(self, group):
         _, row = self.state(group)

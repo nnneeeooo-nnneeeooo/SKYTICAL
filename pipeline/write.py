@@ -56,6 +56,8 @@ from draft_recovery import (
 from headline_quality import normalize_zh_headline, zh_headline_problem
 
 from common import (
+    canonical_incidents,
+    is_editorially_managed as _is_editorially_managed,
     ARTICLES_DIR,
     BASE_PATH,
     CATEGORIES,
@@ -1845,6 +1847,7 @@ def _review_before_publish(group, draft, writer, verified, alive, free_first,
             group, draft, writer, alive, min(deadline, time.monotonic() + 60), free_first)
         status = result["status"]
         if status == "issues" and reviewer is not None:
+            previous = draft
             feedback = json.dumps({"previousDraft": draft, "verifiedIssues": result["issues"]},
                                   ensure_ascii=False)
             rewriter = writer if free_first and is_free_provider(writer) else reviewer
@@ -1854,6 +1857,11 @@ def _review_before_publish(group, draft, writer, verified, alive, free_first,
                     editorial_feedback=feedback, flight_prompts=flight_prompts)
             if draft is not None and draft.get("status") != "reject":
                 writer = rewriter
+                # These are the exact fields the reviewer saw. A change to
+                # private rationale or fact IDs cannot resolve a reader-facing
+                # issue and must not buy a second, potentially different verdict.
+                if all(previous.get(field) == draft.get(field) for field in ("zh", "en", "flash")):
+                    return "unchanged_revision", draft, writer, verified
                 problem = _copy_check(group, draft, verified)
                 if problem:
                     return problem, draft, writer, verified
@@ -2505,20 +2513,6 @@ def build_sources(items: list) -> list:
     return sources
 
 
-def _is_editorially_managed(article: dict | None) -> bool:
-    """Manual copy stays authoritative until an editor explicitly changes it.
-
-    Scheduled articles are included: a model revision cannot satisfy the
-    scheduled_news contract, so rewriting one fails the next deployment.
-    """
-    if not isinstance(article, dict):
-        return False
-    return (article.get("editorialLocked") is True
-            or isinstance(article.get("scheduledNews"), dict)
-            or str(article.get("writer") or "").startswith(
-                ("manual:", "scheduled:", "editorial:")))
-
-
 def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
                   facts=None, existing_article: dict | None = None,
                   *, announcement: bool = False):
@@ -2613,12 +2607,12 @@ def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
         article["updatedUtc"] = iso_minute(now)
         article["revision"] = int(existing_article.get("revision") or 1) + 1
         # A redraft replaces the text only; the reviewed gallery stays locked.
-        for key in ("images", "editorialImageLocked"):
+        for key in ("images", "editorialImageLocked", "sortUtc", "sortDateOnly"):
             if key in existing_article:
                 article[key] = existing_article[key]
     source_dates = []
     for item in items:
-        if item.get("dateInferred"):
+        if item.get("dateInferred") or item.get("backgroundCompanion"):
             continue
         try:
             source_dates.append(parse_iso(str(item.get("publishedUtc"))))
@@ -2629,6 +2623,8 @@ def build_article(draft: dict, group: dict, now, used_ids: set, writer=None,
         article["sourcePublishedUtc"] = iso_minute(max(source_dates))
     elif existing_article and existing_article.get("sourcePublishedUtc"):
         article["sourcePublishedUtc"] = existing_article["sourcePublishedUtc"]
+        if "sourceDateOnly" in existing_article:
+            article["sourceDateOnly"] = existing_article["sourceDateOnly"]
     if writer:
         article["writer"] = writer  # provenance: "provider:model"
     recovery_models = {item.get("sourceRecoveryModel") for item in items
@@ -2728,6 +2724,7 @@ def build_incident(draft: dict, group: dict, article_id: str):
         if name and name not in names:
             names.append(name)
     row = dict(incident)
+    row.pop("sameOccurrenceAs", None)  # only editors can link occurrence records
     row["sources"] = names
     row["articleId"] = article_id
     return row
@@ -2767,12 +2764,13 @@ def update_seen(published_groups: list, now) -> None:
     save_json(SEEN_PATH, {"urls": urls, "titles": titles})
 
 
-def refresh_stats(now) -> None:
+def refresh_stats(now, redirects=None, single_targets=()) -> None:
     """Rewrite stats.json with site and optional FlightAware statistics."""
     stats = {"updatedUtc": iso_minute(now)}
     incidents = load_json(INCIDENTS_PATH, [])
     if not isinstance(incidents, list):
         incidents = []
+    incidents = canonical_incidents(incidents, redirects or {}, single_targets)
     cutoff = now - timedelta(days=SERIOUS_WINDOW_DAYS)
     serious = 0
     for row in incidents:
@@ -2883,6 +2881,87 @@ def _directive_overlap(text, records, new_articles, now):
     return None
 
 
+_OCCURRENCE = re.compile(r"\b(collid\w*|collision|crash\w*|ditched|ditching|overran|runway excursion)\b|碰撞|相撞|墜毀|墜機|衝出跑道", re.I)
+_FINAL_FLIGHT = re.compile(r"\b(?:final|last|farewell)\b.{0,45}\bflights?\b|最後.{0,12}航班|告別航班", re.I)
+
+
+def _contains_entity(text, name):
+    name = str(name).strip().casefold()
+    if len(name) < 3 or name in {"airlines", "international", "airport", "airways"}:
+        return False
+    return bool(re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", text))
+
+
+def _event_overlap(group, recent, now):
+    """Request an update review only for an anchored, single occurrence.
+    Never replace an article on fuzzy similarity or use a publication date
+    as the event date. Each incoming account must supply its own anchors.
+    """
+    for item in source_recovery.current_items(group):
+        lead = f"{item.get('title') or ''} {item.get('summary') or ''}".casefold()
+        incident, last = _OCCURRENCE.search(lead), _FINAL_FLIGHT.search(lead)
+        if not incident and not last:
+            continue
+        text = lead + " " + str(item.get("fulltext") or "")[:1800].casefold()
+        for article in recent:
+            entities = article.get("entities") or {}
+            if not isinstance(entities, dict) or article.get("articleFormat") == "roundup":
+                continue
+            def matches(field):
+                return sum(_contains_entity(text, name) for name in entities.get(field) or [])
+            previous = _directive_text(article).casefold()
+            if incident and _OCCURRENCE.search(previous):
+                if str(article.get("publishedUtc") or "") < iso_minute(now - timedelta(days=5)):
+                    continue
+                if matches("registration_numbers"):
+                    return article["id"]
+                # Collision location + model + event class. A model alone
+                # cannot join two runway events on the same day.
+                if not (matches("locations") or matches("airports")):
+                    continue
+                if not (matches("aircraft_models") or matches("aircraft")):
+                    continue
+                if re.search(r"colli|相撞|碰撞", incident[0]) and re.search(r"colli|相撞|碰撞", previous):
+                    return article["id"]
+            if last and _FINAL_FLIGHT.search(previous) and matches("airlines"):
+                # Distinguish retirement schedules from the actual operation.
+                if not (matches("aircraft_models") or matches("aircraft")):
+                    continue
+                if matches("locations") + matches("airports") < 2:
+                    continue
+                if re.search(r"\b(?:flew|operated|completed|landed)\b|已執飛|已完成", lead):
+                    continue
+                if set(re.findall(r"20\d\d", text)) & set(re.findall(r"20\d\d", previous)):
+                    return article["id"]
+    return None
+
+
+def _overlap(group, records, recent, new_articles, archived_urls, now):
+    if group.get("groupKind") == "safety_roundup":
+        return None
+    for url in sorted(_group_source_urls(group)):
+        if url in archived_urls:
+            return "archived_source", archived_urls[url]
+    for item in source_recovery.current_items(group):
+        text = " ".join(str(item.get(key) or "") for key in ("title", "summary", "fulltext"))
+        previous = _directive_overlap(text, records, new_articles, now)
+        if previous:
+            return "directive_overlap", previous
+    previous = _event_overlap(group, [*new_articles, *recent], now)
+    if previous:
+        return "event_overlap", previous
+    return None
+
+
+def _archived_sources(archived, live_ids):
+    # Old links are discovery keys only, never evidence for the live article.
+    return {norm_url(source["url"]): article["redirectToArticleId"]
+            for article in archived if article["redirectToArticleId"] in live_ids
+            for source in article.get("sources") or []
+            if isinstance(source, dict) and source.get("url")
+            and not str(source.get("name") or "").startswith("Archive:")}
+
+
 def _article_titles(article: dict) -> list[str]:
     titles = [
         str((article.get("zh") or {}).get("title") or ""),
@@ -2899,7 +2978,7 @@ def _article_titles(article: dict) -> list[str]:
     return [value for title in titles if (value := _norm_title(title))]
 
 
-def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
+def _iter_existing_articles(archived=None) -> Iterator[tuple[Path, dict]]:
     """Read the current published rows, including editorial overrides."""
     for path in sorted(ARTICLES_DIR.glob("*.json"), reverse=True):
         payload = load_json(path, {})
@@ -2912,16 +2991,19 @@ def _iter_existing_articles() -> Iterator[tuple[Path, dict]]:
             if article is not raw:
                 # Private in-memory flag only. Some overrides retain the raw byline.
                 article = dict(article, editorialLocked=True)
-            if (not isinstance(article, dict) or not article.get("id") or
-                    article.get("archived") is True):
+            if not isinstance(article, dict) or not article.get("id"):
+                continue
+            if article.get("archived") is True:
+                if archived is not None and isinstance(article.get("redirectToArticleId"), str):
+                    archived.append(article)
                 continue
             yield path, article
 
 
-def _load_existing_articles() -> list[dict]:
+def _load_existing_articles(archived=None) -> list[dict]:
     """Load article locations once for same-event revision matching."""
     records = []
-    for path, article in _iter_existing_articles():
+    for path, article in _iter_existing_articles(archived):
         urls = {
             norm_url(str(source.get("url") or ""))
             for source in article.get("sources") or []
@@ -2939,8 +3021,8 @@ def _load_existing_articles() -> list[dict]:
 def _group_source_urls(group: dict) -> set[str]:
     return {
         norm_url(str(item.get("url") or ""))
-        for item in group.get("items") or []
-        if isinstance(item, dict) and str(item.get("url") or "").strip()
+        for item in source_recovery.current_items(group)
+        if str(item.get("url") or "").strip()
     }
 
 
@@ -2969,9 +3051,7 @@ def _title_only_match_score(group: dict, record: dict) -> float:
             publisher, title = name.split(" — ", 1)
             cited.setdefault(_norm_title(title), set()).add(publisher.strip())
     best = 0.0
-    for item in group.get("items") or []:
-        if not isinstance(item, dict):
-            continue
+    for item in source_recovery.current_items(group):
         current = _norm_title(str(item.get("title") or ""))
         publisher = str(item.get("source") or "").strip()
         if not current:
@@ -3017,17 +3097,22 @@ def _published_incident_urls(record: dict) -> set[str]:
 
 def _match_existing_article(group: dict, records: list[dict]):
     """Resolve updates or an unchanged scheduled source to an existing article."""
+    items = source_recovery.current_items(group)
     urls = _group_source_urls(group)
     group_titles = [
         _norm_title(str(item.get("title") or ""))
-        for item in group.get("items") or []
-        if isinstance(item, dict) and _norm_title(str(item.get("title") or ""))
+        for item in items if _norm_title(str(item.get("title") or ""))
     ]
     # Independent events revise an article only when it covers exactly the
     # same ones; any other overlap would drop its other events or theirs.
     independent = group.get("groupKind") == "safety_roundup"
     if independent:
         urls = _incident_urls(urls)
+    new_ids = directive_ids(" ".join(str(i.get("title") or "") for i in items))
+    if new_ids:
+        # Even an updateCandidate must not overwrite a different directive.
+        records = [r for r in records if not (known := directive_ids(_directive_text(r["article"])))
+                   or known == new_ids]
     for record in records:
         if (record["article"].get("roundupKind") == "industry"
                 and not _already_published_without_new_coverage(group, record)):
@@ -3094,7 +3179,8 @@ def _write_article_updates(updates: list[tuple[Path, dict]]) -> None:
             article_id = str(current.get("id") or "") \
                 if isinstance(current, dict) else ""
             if (article_id in replacements
-                    and not _is_editorially_managed(current)):
+                    and not _is_editorially_managed(current)
+                    and editorial_article(current, DATA_DIR) is current):
                 rows[index] = replacements[article_id]
                 changed = True
         if changed:
@@ -3569,6 +3655,7 @@ def main() -> None:
     providers = [p for p in configured_providers
                  if p.name not in persisted_cooldowns]
     accounted_providers = list(providers)
+    archived = []
     existing_articles = None
     prepared_routes = False
     if persisted_cooldowns:
@@ -3654,7 +3741,22 @@ def main() -> None:
             safe_groups.append(group)
             run_traces[id(group)] = run_trace
         groups = safe_groups
-        existing_articles = _load_existing_articles()
+        existing_articles = _load_existing_articles(archived)
+        live_ids = {r["article"]["id"] for r in existing_articles}
+        archived_urls = _archived_sources(archived, live_ids)
+        cutoff = iso_minute(now - timedelta(days=31))
+        recent = [r["article"] for r in existing_articles
+                  if str(r["article"].get("publishedUtc") or "") >= cutoff]
+
+        def overlap_hold(group, trace):
+            match = _overlap(group, existing_articles, recent, new_articles, archived_urls, now)
+            if not match:
+                return False
+            reason, target = match
+            retry_ledger.hold_quality(group, reason, existing=True, target=target)
+            trace.finish("retry_pending", reason, article_id=target)
+            return True
+
         # Run before model admission/probes, including when no key exists.
         # Existing articles stay on the established revision/protection path.
         model_groups = []
@@ -3689,6 +3791,9 @@ def main() -> None:
                 continue
             if existing:
                 model_groups.append(group)
+                continue
+            if overlap_hold(group, run_traces[id(group)]):
+                deferred_groups.append(group)
                 continue
             prepared = announcements.get(id(group)) or _validated_announcement(group, now)
             if not prepared:
@@ -3777,7 +3882,7 @@ def main() -> None:
                 continue
             if prepared_archive is None:
                 prepared_archive = archive_context.prepare_archive(
-                    archive_context.load_archive_articles())
+                    record["article"] for record in reversed(existing_articles))
             run_trace = run_traces[id(group)]
             archive_started = time.perf_counter()
             retrieval = archive_context.retrieve_archive_context(
@@ -3807,13 +3912,8 @@ def main() -> None:
         for group in groups:
             run_trace = run_traces[id(group)]
             existing = _match_existing_article(group, existing_articles)
-            if not existing and group.get("groupKind") != "safety_roundup":
-                text = " ".join(str(item.get(key) or "") for item in source_recovery.current_items(group)
-                                for key in ("title", "summary", "fulltext"))
-                previous_id = _directive_overlap(text, existing_articles, new_articles, now)
-                if previous_id:
-                    retry_ledger.hold_quality(group, "directive_overlap", existing=True)
-                    run_trace.finish("retry_pending", "directive_overlap", article_id=previous_id)
+            if not existing and (new_articles or any(i.get("companion") for i in group["items"])):
+                if overlap_hold(group, run_trace):
                     continue
             story_providers = eligible_providers(group, alive)
             free_count = sum(is_free_provider(p) for p in story_providers) if free_first else 0
@@ -3850,6 +3950,8 @@ def main() -> None:
             if luna_editorial.important(group) and source_recovery.needs_evidence(
                     group, retry_ledger.state(group)[1]):
                 recover_sources(group)
+                if not existing and overlap_hold(group, run_trace):
+                    continue
                 problem = _release_date_problem(group, now)
                 if problem:
                     retry_ledger.hold_quality(group, problem, existing=bool(existing))
@@ -4171,7 +4273,7 @@ def main() -> None:
     # The checkout is fixed during this run. Reuse the resolved snapshot,
     # including in-place revisions and excluding archived overrides.
     published_now = ([r["article"] for r in existing_articles] if existing_articles is not None
-                     else [article for _, article in _iter_existing_articles()])
+                     else [article for _, article in _iter_existing_articles(archived)])
     published_now.extend(new_articles)
     collected_published = industry_roundup.collect_published(roundup_state, published_now, now)
     roundup_article = industry_roundup.compile_due(
@@ -4211,7 +4313,10 @@ def main() -> None:
     save_json(PENDING_PATH, {**pending, "groups": remaining})
     retry_ledger.save()
 
-    refresh_stats(now)
+    targets = {row["redirectToArticleId"] for row in archived}
+    singles = {row["id"] for row in published_now if row["id"] in targets
+               and row.get("articleFormat") != "roundup" and not row.get("roundupKind")}
+    refresh_stats(now, {row["id"]: row["redirectToArticleId"] for row in archived}, singles)
     remaining_count = len(remaining)
     stalled = bool((ai_calls or missing_reviewer or (groups and not providers)) and remaining_count
                    and not new_articles and not roundup_groups

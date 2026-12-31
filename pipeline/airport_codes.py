@@ -28,7 +28,8 @@ from pathlib import Path
 import airportsdata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ARTICLES_DIR, load_json, now_utc, parse_iso, save_json  # noqa: E402
+from common import (ARTICLES_DIR, is_editorially_managed, load_json, now_utc,
+                    override_path, parse_iso, save_json)  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_ARTICLE_AGE_DAYS = 30
@@ -232,7 +233,22 @@ def resolve_airport(entity: str) -> dict | None:
             or re.search(r"[機場]", identity)):
         return None
 
-    candidates = aliases.get(_norm(identity), set())
+    key = _norm(identity)
+    candidates = aliases.get(key, set())
+    # Physical municipalities need not match the city served. A unique
+    # full international name outranks synthetic aliases. Keep a generic
+    # "X Airport" ambiguous even if one airport uses it as its official name.
+    if len(candidates) > 1 and key.endswith(" international airport"):
+        exact = {code for code in candidates if _norm(rows.get(code, {}).get("name")) == key}
+        if len(exact) == 1:
+            return _row_for_code(next(iter(exact)), rows, tw_rows)
+    elif candidates and key.endswith(" airport") and not key.endswith(" international airport"):
+        # "X Airport" may describe an international airport located in
+        # a different municipality. Do not silently select a city heliport.
+        full = key.removesuffix(" airport") + " international airport"
+        if any(code not in candidates and _norm(rows.get(code, {}).get("name")) == full
+               for code in aliases.get(full, ())):
+            return None
     if len(candidates) == 1:
         return _row_for_code(next(iter(candidates)), rows, tw_rows)
 
@@ -823,14 +839,23 @@ def main() -> int:
         if not isinstance(batch, dict):
             continue
         changed = False
-        for article in batch.get("articles") or []:
-            if not isinstance(article, dict):
+        for index, original in enumerate(batch.get("articles") or []):
+            if not isinstance(original, dict):
                 continue
             try:
-                if parse_iso(str(article.get("publishedUtc"))) < cutoff:
+                if parse_iso(str(original.get("publishedUtc"))) < cutoff:
                     continue
             except (TypeError, ValueError):
                 continue
+            # Stage just the fields _set_slot can edit. A neighbouring row
+            # in this batch may need saving even when this row is locked.
+            article = original.copy()
+            for lang in ("zh", "en"):
+                block = original.get(lang)
+                if isinstance(block, dict):
+                    article[lang] = block.copy()
+                    if isinstance(block.get("body"), list):
+                        article[lang]["body"] = block["body"].copy()
             article_changed, unresolved = enforce_article(article)
             if unresolved:
                 unresolved_total += len(unresolved)
@@ -856,6 +881,13 @@ def main() -> int:
                     )
                 )
             if article_changed:
+                article_id = str(original.get("id") or "")
+                if (is_editorially_managed(original) or
+                        (article_id and (ARTICLES_DIR.parent / override_path(article_id)).is_file())):
+                    print(_console_safe(
+                        f"::warning::airport_codes: proposed code edit needs editorial review in {article_id}"))
+                    continue
+                batch["articles"][index] = article
                 changed = True
                 updated += 1
         if changed:

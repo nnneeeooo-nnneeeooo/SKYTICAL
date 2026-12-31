@@ -74,6 +74,7 @@
         move(document.querySelector('.search-help-note'), helpPanel);
       }
       searchState(!!document.getElementById('news-search-app'));
+      header.classList.add('search-initialized');
     } else {
       menu.open = false;
       searchState(false);

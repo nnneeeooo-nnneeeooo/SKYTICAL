@@ -5,6 +5,7 @@ Data contracts between stages are documented in pipeline/CONTRACTS.md.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -1163,6 +1164,63 @@ def save_json(path: Path, obj) -> None:
 
 
 _TRACKING_PARAMS = re.compile(r"^(utm_|fbclid|gclid|mc_cid|mc_eid|ref$|cmpid)")
+
+
+def canonical_incidents(rows, redirects, single_targets):
+    """Resolve verified redirects. Never collapse rows from an incident roundup."""
+    # A follow-up article can cover the same occurrence without a story
+    # redirect. Only an explicit editorial link to one dated row qualifies.
+    dated = {}
+    for row in rows:
+        if isinstance(row, dict) and row.get("articleId") and not row.get("sameOccurrenceAs"):
+            key = (str(row["articleId"]), str(row.get("date")))
+            dated[key] = dated.get(key, 0) + 1
+    output = []
+    positions = {}
+    for item in rows:
+        if not isinstance(item, dict) or not item.get("date"):
+            continue
+        original = str(item.get("articleId") or "")
+        related = item.get("sameOccurrenceAs")
+        if (isinstance(related, str) and related != original
+                and dated.get((related, str(item["date"]))) == 1):
+            continue
+        target = redirects.get(original)
+        if target:
+            item = dict(item, articleId=target)
+        key = (target or original, str(item["date"]))
+        if key[0] in single_targets:
+            if key in positions:
+                index, previous = positions[key]
+                # Only a redirect establishes equivalence between distinct
+                # editions. Preserve multiple occurrences within one edition.
+                if original != previous:
+                    if not target:
+                        output[index] = item
+                        positions[key] = index, original
+                    continue
+            positions[key] = len(output), original
+        output.append(item)
+    return output
+
+
+def override_path(article_id: str) -> str:
+    return "editorial-overrides/" + hashlib.sha256(article_id.encode()).hexdigest() + ".json"
+
+
+def is_editorially_managed(article: dict | None) -> bool:
+    """Manual copy stays authoritative until an editor explicitly changes it.
+
+    Scheduled articles are included: a model revision cannot satisfy the
+    scheduled_news contract, so rewriting one fails the next deployment.
+    """
+    if not isinstance(article, dict):
+        return False
+    return (article.get("archived") is True
+            or article.get("editorialLocked") is True
+            or isinstance(article.get("scheduledNews"), dict)
+            or str(article.get("writer") or "").startswith(
+                ("manual:", "scheduled:", "editorial:")))
 
 
 def norm_url(url: str) -> str:
