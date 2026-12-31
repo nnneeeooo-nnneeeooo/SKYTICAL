@@ -216,6 +216,7 @@ def _load_raw_items() -> list[dict]:
     known_urls = {norm_url(str(item.get("url") or "")) for item in items}
     for row in (rows.values() if isinstance(rows, dict) else []):
         if (not isinstance(row, dict) or row.get("status") != "waiting"
+                or row.get("failureClass") == "editorial_protected"
                 or (row.get("failureClass") not in {"source_insufficient", "transport"}
                     and not row.get("editorialHold"))):
             continue

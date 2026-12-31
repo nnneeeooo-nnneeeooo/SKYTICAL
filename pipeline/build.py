@@ -1102,7 +1102,11 @@ def ago(last_utc, now) -> str:
 def _safe_web_url(url: str) -> bool:
     """Only http(s) URLs may reach href/src attributes (feeds are untrusted)."""
     try:
-        return urlsplit(url).scheme.lower() in ("http", "https")
+        parsed = urlsplit(url)
+        return (parsed.scheme in ("http", "https") and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None
+                and parsed.port != 0 and "\\" not in url
+                and not re.search(r"[\x00-\x20\x7f]", url))
     except ValueError:
         return False
 
@@ -1111,6 +1115,28 @@ def _public_direct_url(url: str) -> bool:
     """Only safe, direct original URLs may be shown as public sources."""
     value = str(url or "").strip()
     return bool(value) and _safe_web_url(value) and not is_google_news_url(value)
+
+
+def _unlicensed_embed(image):
+    if not isinstance(image, dict) or str(image.get("license") or "").strip():
+        return False
+    # Curation confirms relevance, not permission.
+    if image.get("matched") in {
+        "editorial:original-article-image", "editorial:source-article-media",
+        "editorial:reviewed-commons", "editorial:manual-verified-commons",
+    }:
+        return True
+    if image.get("matched") not in {"source:caption", "source:aerotime"}:
+        return False
+    publishers = {"simpleflying.com", "aerotime.aero", "aerospaceglobalnews.com"}
+    provider = str(image.get("provider") or "").strip().casefold().removeprefix("www.")
+    if provider in publishers | {"simple flying", "aerotime", "aerospace global news"}:
+        return True
+    try:
+        host = (urlsplit(str(image.get("link") or "")).hostname or "").removeprefix("www.")
+    except ValueError:
+        return True
+    return host in publishers
 
 
 def normalize_image(raw_img, titles=()):
@@ -1129,17 +1155,8 @@ def normalize_image(raw_img, titles=()):
             return None
         # Do not trigger a second image search. Suppress unlicensed publisher
         # embeds at rendering, including gallery and roundup candidates.
-        if not str(raw_img.get("license") or "").strip():
-            # Curation confirms relevance, not permission. Older editorial
-            # imports used hostnames rather than the feed display names.
-            if raw_img.get("matched") in {
-                "editorial:original-article-image", "editorial:source-article-media",
-                "editorial:reviewed-commons", "editorial:manual-verified-commons",
-            }:
-                return None
-            if (raw_img.get("matched") in {"source:caption", "source:aerotime"}
-                    and raw_img.get("provider") in {"Simple Flying", "AeroTime", "Aerospace Global News"}):
-                return None
+        if _unlicensed_embed(raw_img):
+            return None
         cached = IMAGE_CAPTIONS.get(url) or {}
         if not isinstance(cached, dict):
             cached = {}
@@ -1668,7 +1685,9 @@ def localized_label(value, lang: str):
 def article_image_gallery(raw, candidates):
     from image_galleries import verified
     result = []
-    for candidate in verified(raw, candidates, IMAGE_CAPTIONS):
+    # A disallowed event photo must not displace a usable licensed file photo.
+    eligible = [candidate for candidate in candidates if not _unlicensed_embed(candidate)]
+    for candidate in verified(raw, eligible, IMAGE_CAPTIONS):
         photo = normalize_image(candidate, titles=[
             (raw.get(lang) or {}).get("title") for lang in ("zh", "en")])
         if photo:
@@ -2603,7 +2622,8 @@ def agg_flashes(views):
     return out
 
 
-def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None):
+def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None,
+                 redirects=None, article_lookup=None):
     out = []
     article_times = article_times or {}
     editorial_articles = editorial_articles or {}
@@ -2611,6 +2631,7 @@ def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None)
         if raw is not None:
             print("build: flashes.json malformed — ignored")
         return out
+    redirected = {}
     for f in raw:
         if not isinstance(f, dict):
             continue
@@ -2625,6 +2646,17 @@ def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None)
         if not zh:
             continue
         aid = f.get("articleId")
+        target = (redirects or {}).get(public_article_id(aid)) if isinstance(aid, str) else None
+        if target and target in known_ids and target in (article_lookup or {}):
+            # Use the live article's clock and copy, never replay a merged
+            # alert as breaking news. A direct flash always takes priority.
+            current = article_lookup[target]
+            redirected.setdefault(target, {
+                "articleId": target, "time": current["time"], "dt": current["news_dt"],
+                "hot": False, "pinned": False, "available_languages": current["available_languages"],
+                "zh": current["zh"]["title"], "en": current["en"]["title"],
+            })
+            continue
         if isinstance(aid, str) and aid not in known_ids:
             # A hidden/archived article must not leave an orphan ticker item.
             continue
@@ -2652,6 +2684,9 @@ def prep_flashes(raw, known_ids, article_times=None, *, editorial_articles=None)
                 or lang in f["availableLanguages"]
             ],
         })
+    if redirected:
+        direct = {flash["articleId"] for flash in out}
+        out.extend(f for aid, f in redirected.items() if aid not in direct)
     return sorted(out, key=lambda flash: flash["dt"], reverse=True)[:MAX_FLASHES]
 
 
@@ -2994,7 +3029,7 @@ def _render_include_articles() -> bool:
             not in ("0", "false", "no"))
 
 
-def brief_view(b, lang: str, t, published_ids, article_lookup=None):
+def brief_view(b, lang: str, t, published_ids, article_lookup=None, redirects=None):
     sections = []
     raw_sections = b.get("sections") or {}
     coverage_notes = b.get("coverage_notes") or {}
@@ -3014,9 +3049,32 @@ def brief_view(b, lang: str, t, published_ids, article_lookup=None):
             ],
         }
 
+    direct = {it.get("article_id") for name in BRIEFING_SECTIONS for it in raw_sections.get(name) or []
+              if isinstance(it, dict) and isinstance(it.get("article_id"), str)
+              and (include_articles or it.get("origin") == "grounded")}
+    covered = set()
     for i, name in enumerate(BRIEFING_SECTIONS):
-        raw = [it for it in raw_sections.get(name) or []
-               if isinstance(it, dict) and it.get("article_id") in published_ids]
+        raw = []
+        for it in raw_sections.get(name) or []:
+            if not isinstance(it, dict) or not isinstance(it.get("article_id"), str):
+                continue
+            original = it["article_id"]
+            target = (redirects or {}).get(public_article_id(original), original)
+            if target not in published_ids:
+                dropped += 1
+                continue
+            if target != original:
+                current = (article_lookup or {}).get(target)
+                if (target in direct or target in covered or not current
+                        or lang not in current["available_languages"]):
+                    dropped += 1
+                    continue
+                it = dict(it, article_id=target, writer_evidence=None,
+                          source_published_at=None if current["news_date_only"] else current["news_iso"],
+                          severity="unknown", military=current["cat"] == "mil")
+                if include_articles or it.get("origin") == "grounded":
+                    covered.add(target)
+            raw.append(it)
         if not include_articles:
             kept = [it for it in raw if it.get("origin") == "grounded"]
             dropped += len(raw) - len(kept)
@@ -4550,6 +4608,7 @@ def main() -> int:
     related_ids = rank_coverage(articles, related_ids)
     article_lookup = {article["id"]: article for article in articles}
     published_ids = set(article_lookup)
+    redirects = article_redirects(articles)
     flashes = prep_flashes(
         load_json(DATA_DIR / "flashes.json", None),
         published_ids,
@@ -4558,9 +4617,9 @@ def main() -> int:
             for a in articles if a["news_dt"] != a["published_dt"]
         },
         editorial_articles={a["id"]: a for a in articles if a.get("editorial_override")},
+        redirects=redirects, article_lookup=article_lookup,
     )
     flashes = major_operational_flashes(flashes, articles, now)
-    redirects = article_redirects(articles)
     incident_data = load_json(DATA_DIR / "incidents.json", None)
     incidents = prep_incidents(incident_data, redirects, article_lookup)
     sources = merged_sources(load_json(DATA_DIR / "sources.json", []))
@@ -4740,7 +4799,7 @@ def main() -> int:
                    "external": bool(f.get("external"))} for f in fl]
         sv = stats_views(stats_raw, lang)
 
-        bviews = [brief_view(b, lang, t, published_ids, article_lookup) for b in briefings]
+        bviews = [brief_view(b, lang, t, published_ids, article_lookup, redirects) for b in briefings]
         latest_brief = None
         if latest_row:
             latest_brief = next(

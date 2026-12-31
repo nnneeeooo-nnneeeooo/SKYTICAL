@@ -121,7 +121,9 @@ def directive_ids(text):
 
 _SECONDARY_OUTLETS = {"simpleflying.com", "aerotime.aero", "aerospaceglobalnews.com", "reuters.com"}
 _INCIDENT = re.compile(
-    r"\b(?:airstrikes?|shot down|shoots? down|friendly fire|bomb threat)\b"
+    r"\b(?:crash(?:es|ed)?|runway excursion|overr(?:an|un)s? (?:the )?runway|midair collision)\b"
+    r"|墜毀|墜機|衝出跑道|空中相撞"
+    r"|\b(?:airstrikes?|shot down|shoots? down|friendly fire|bomb threat)\b"
     r"|\b(?:declar(?:e[ds]?|ing) (?:an )?emergency|medical emergency|emergency (?:landing|diversion)|evacuated)\b"
     r"|誤擊|空襲|擊落|傷亡|受傷|炸彈|遭襲", re.I)
 _ZH_SOURCE = re.compile(r"報導|報道|引述|指出|表示|通報|透露|宣布|稱|聲明|發言人|公告|據報|根據|證實|路透")
@@ -157,6 +159,41 @@ _COUNT = re.compile(
     r"(?![A-Za-z])", re.I)
 _UNITS = {"架次": "flight", "架": "aircraft", "班": "flight", "班次": "flight", "條航線": "route",
           "個航點": "destination", "個座位": "seat", "席": "seat"}
+_MONEY = re.compile(
+    r"(?<![A-Za-z])(?P<before>US\$|USD|EUR|GBP|NT\$|TWD|€|£|新臺幣|新台幣)?\s*"
+    r"(?<![\d,.])(?P<amount>\d{1,3}(?:,\d{3})+|\d+)(?:\.(?P<frac>\d+))?"
+    r"\s*(?P<scale>billion|million|thousand|bn|億|萬|千)?\s*"
+    r"(?P<after>美元|歐元|英鎊|新臺幣|新台幣|USD|EUR|GBP|TWD)?(?![\dA-Za-z])", re.I)
+_CURRENCY = {"us$": "usd", "美元": "usd", "€": "eur", "歐元": "eur", "£": "gbp",
+             "英鎊": "gbp", "nt$": "twd", "新臺幣": "twd", "新台幣": "twd"}
+_SCALE = {"billion": 9, "bn": 9, "億": 8, "million": 6, "萬": 4, "千": 3, "thousand": 3}
+
+
+def _money(text):
+    if not re.search(r"[$€£]|美元|歐元|英鎊|新[臺台]幣|USD|EUR|GBP|TWD", text, re.I):
+        return
+    for match in _MONEY.finditer(text):
+        currency = (match["before"] or match["after"] or "").lower()
+        if not currency:
+            continue  # A bare dollar sign has no reliable currency.
+        amount = match["amount"].replace(",", "") + "." + (match["frac"] or "")
+        if len(amount) > 26:
+            continue
+        yield (Decimal(amount).scaleb(_SCALE.get((match["scale"] or "").lower(), 0)),
+               _CURRENCY.get(currency, currency))
+
+
+def _certainty_problem(text, evidence, *, single_fact=False):
+    if (_PLANNED.search(evidence) and (single_fact or not _FLOWN.search(evidence))
+            and not re.search(r"subsequently|since then|later confirmed|其後證實", evidence, re.I)
+            and _FLOWN.search(text) and not _PLANNED.search(text)
+            and not re.search(r"not yet|尚未|並未|未曾", text, re.I)):
+        return "scheduled_not_flown"
+    if (re.search(r"warning|indication|alert|警示", evidence, re.I)
+            and not re.search(r"failure|failed|故障", evidence, re.I)
+            and re.search(r"confirmed failure|engine failed|確認故障|引擎失效", text, re.I)
+            and not re.search(r"not confirmed|unconfirmed|尚未|未確認|並非", text, re.I)):
+        return "warning_not_failure"
 
 
 def _rates(text):
@@ -170,6 +207,16 @@ def _counts(text):
 
 
 def _field_problem(text, evidence):
+    amounts = set(_money(text))
+    if amounts:
+        known_amounts = set(_money(evidence))
+        for amount, currency in amounts - known_amounts:
+            if any(amount == n for n, _ in known_amounts):
+                return "currency_conflict"
+            if any(currency == unit and n and amount and
+                   max(n, amount) / min(n, amount) in (10, 100, 1000, 10000)
+                   for n, unit in known_amounts):
+                return "amount_scale_conflict"
     rates = _rates(text)
     if rates:
         missing = rates - _rates(evidence)
@@ -208,9 +255,17 @@ def _support_urls(facts, urls):
     if not cited:
         return urls
     if len(cited) > 1:
-        quotes = {" ".join(str(f.get("sourceQuote") or "").casefold().split())
-                  for f in facts if f.get("sourceUrl") in cited}
-        if len(quotes) == 1 and len(next(iter(quotes))) >= 60:
+        by_url = {url: set() for url in cited}
+        for fact in facts:
+            url = fact.get("sourceUrl")
+            if url in by_url:
+                quote = " ".join(re.findall(r"\w+", str(fact.get("sourceQuote") or "").casefold()))
+                by_url[url].add(quote)
+        # A mirror may quote several passages, in a different order or
+        # with different punctuation. Require complete duplicate coverage.
+        passages = list(by_url.values())
+        if (all(group == passages[0] for group in passages)
+                and sum(map(len, passages[0])) >= 60):
             for url in sorted(cited):
                 try:
                     host = (urlsplit(url).hostname or "").removeprefix("www.")
@@ -229,18 +284,12 @@ def copy_problem(row, facts, urls):
     lead = " ".join(heads + summaries)
     body = " ".join(str(p) for side in (zh, en) for p in side.get("body") or [])
     copy = lead + " " + body
+    all_facts = facts
     facts = [f for f in facts if f.get("evidenceScope", "source") == "source"]
     for fact in facts:
         quote, claim = str(fact.get("sourceQuote") or ""), str(fact.get("claim") or "")
-        if (_PLANNED.search(quote) and not re.search(r"subsequently|since then|later confirmed|其後證實", quote, re.I)
-                and _FLOWN.search(claim) and not _PLANNED.search(claim)):
-            return "scheduled_not_flown"
-        if (re.search(r"warning|indication|alert|警示", quote, re.I)
-                and not re.search(r"failure|failed|故障", quote, re.I)
-                and re.search(r"confirmed failure|engine failed|確認故障|引擎失效", claim, re.I)):
-            return "warning_not_failure"
         if quote and claim:
-            conflict = _field_problem(claim, quote)
+            conflict = _certainty_problem(claim, quote, single_fact=True) or _field_problem(claim, quote)
             if conflict:
                 return conflict
     evidence = _evidence(facts)
@@ -265,11 +314,23 @@ def copy_problem(row, facts, urls):
     flash = row.get("flash") or {}
     if not isinstance(flash, dict):
         flash = {}
-    for text, support in ((" ".join(heads), headline), (" ".join(summaries), summary),
-                          (" ".join(str(flash.get(k) or "") for k in ("zh", "en")), facts)):
-        conflict = _field_problem(text, _evidence(support))
-        if conflict:
-            return conflict
+    for fields, support in ((heads, headline), (summaries, summary),
+                            ([str(flash.get(k) or "") for k in ("zh", "en")], facts)):
+        bound = _evidence(support)
+        for text in fields:
+            conflict = _field_problem(text, bound) or _certainty_problem(text, bound)
+            if conflict:
+                return conflict
+    # Only body paragraphs may cite verified archive/background context.
+    # They have no per-paragraph references, so do not infer a contradiction
+    # between different events from a shared figure alone.
+    if all_facts:
+        context = _evidence(all_facts)
+        for side in (zh, en):
+            for paragraph in side.get("body") or []:
+                conflict = _field_problem(str(paragraph), context)
+                if conflict:
+                    return conflict
     ranking = _RANKING.search(lead)
     if ranking and re.search(r"排名|榜首|評比|rankings?|safest|most punctual", lead, re.I):
         try:

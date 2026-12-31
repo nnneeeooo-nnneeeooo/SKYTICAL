@@ -131,6 +131,10 @@ pages before use. Automated per-story paid search is reserved for priority event
 A waiting story held after failed draft validation or final review has optional `editorialHold`
 with `groupId`, `reason` (issues or unavailable), `groupKind` and
 `revision`. Optional `check` is a local editorial rule code, never model text.
+For `event_overlap`, `directive_overlap` and `protected_update`, optional
+`articleId` identifies the prior story to verify, never a merge instruction.
+`failureClass: editorial_protected` retains new coverage for the editor without
+marking it seen, consuming retries or automatically re-injecting cached items.
 An unchanged discovery record with this code stays available to the editor
 without repeating model calls. New URLs reopen it under the normal policy.
 The two-hour editor uses the current row and original URLs

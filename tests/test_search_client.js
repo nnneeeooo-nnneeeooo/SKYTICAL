@@ -85,6 +85,10 @@ const modelArticles = [
   { id: "uncredited", search: "GPT 6.1 Sol 華航" },
   { id: "devin", models: ["Devin • Fable 5.2"], search: "鹿兒島" }
 ];
+const separateIndex = [{ id: "new", models: ["GPT 6.2 Sol"] }];
+assert.deepStrictEqual(ids(find("GPT6.2Sol", "en", separateIndex)), ["new"]);
+separateIndex.push({ id: "added", models: ["GPT 7"] });
+assert.deepStrictEqual(ids(find("GPT7", "zh", separateIndex)), ["added"]);
 for (const lang of ["zh", "en"]) {
   for (const query of ["GPT 6", "GPT6", "gpt-6", "ＧＰＴ６"]) {
     assert.deepStrictEqual(ids(find(query, lang, modelArticles)), ["six"]);

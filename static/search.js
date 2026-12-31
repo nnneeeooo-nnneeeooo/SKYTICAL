@@ -159,20 +159,33 @@
     });
   }
 
-  function parseModelQuery(records, query) {
+  var modelPatterns = new WeakMap();
+  function compiledModels(records) {
     // Only public credits enter this index. Match versions as a whole and
     // accept spaces, hyphens, credit bullets or compact spelling without
     // exposing internal IDs.
+    // The loaded index is immutable. Avoid scanning every article and
+    // recompiling all credit filters for every keystroke.
+    var cached = modelPatterns.get(records);
+    if (cached && cached.length === records.length) return cached.patterns;
     var labels = Array.from(new Set(records.flatMap(function (record) {
       return Array.isArray(record.models) ? record.models : [];
     }))).sort(function (a, b) { return b.length - a.length; });
-    for (var label of labels) {
+    var patterns = labels.map(function (label) {
       var parts = label.normalize("NFKC").match(/[\p{L}\p{N}]+/gu) || [];
       var pattern = parts.map(function (part) {
         return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }).join("[\\s.•·-]*");
-      var match = new RegExp("^" + pattern + "(?![\\p{L}\\p{N}]|\\.\\d)", "iu").exec(query);
-      if (match) return { model: label, remainder: query.slice(match[0].length).trim() };
+      return { label: label, regex: new RegExp("^" + pattern + "(?![\\p{L}\\p{N}]|\\.\\d)", "iu") };
+    });
+    modelPatterns.set(records, { length: records.length, patterns: patterns });
+    return patterns;
+  }
+
+  function parseModelQuery(records, query) {
+    for (var entry of compiledModels(records)) {
+      var match = entry.regex.exec(query);
+      if (match) return { model: entry.label, remainder: query.slice(match[0].length).trim() };
     }
     return null;
   }
@@ -246,13 +259,14 @@
   function recordUrl(record, highlightQuery) {
     var urls = record.url || {};
     var rawUrl = urls[lang] || urls[otherLang] || "#";
-    if (!highlightQuery || rawUrl === "#") return rawUrl;
+    if (rawUrl === "#") return rawUrl;
     try {
       var url = new URL(rawUrl, window.location.href);
-      url.searchParams.set("highlight", highlightQuery);
+      if (url.origin !== new URL(window.location.href).origin || url.pathname.startsWith("//")) return "#";
+      if (highlightQuery) url.searchParams.set("highlight", highlightQuery);
       return url.pathname + url.search + url.hash;
     } catch (error) {
-      return rawUrl;
+      return "#";
     }
   }
 
@@ -406,14 +420,21 @@
   function loadIndex() {
     if (ready) return Promise.resolve();
     if (loading) return loading;
-    loading = fetch(root.dataset.indexUrl, { credentials: "same-origin" })
+    var request = window.skyticalIndexRequest;
+    window.skyticalIndexRequest = null;
+    loading = (request || fetch(root.dataset.indexUrl, { credentials: "same-origin" }))
       .then(function (response) {
+        if (!response) throw new Error("Search index unavailable");
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
       .then(function (payload) {
+        if (!payload || !Array.isArray(payload.items) ||
+            (payload.count != null && payload.count !== payload.items.length)) {
+          throw new Error("Incomplete search index");
+        }
         normalizedBodies = payload.version === 2;
-        records = Array.isArray(payload.items) ? payload.items : [];
+        records = payload.items;
         airlineCodes = payload.airlineCodes &&
           typeof payload.airlineCodes === "object" ? payload.airlineCodes :
           { iata: {}, icao: {}, labels: {} };

@@ -123,12 +123,15 @@ class RetryLedger:
         retry_rows = {}
         for group in groups:
             _, row = self.state(group)
-            if row is None or not (row["contentFailures"] or row["serviceFailures"]):
-                fresh.append(group)
-            elif ((row.get("editorialHold") or {}).get("check")
-                  and _same_discovery(group, row)):
+            if (row and (row.get("editorialHold") or {}).get("check")
+                    and _same_discovery(group, row)):
                 # A deterministic failure needs new evidence, not another paid attempt.
-                deferred.append(group)
+                # Protected revisions live only in the editor ledger. They
+                # must not occupy a capped automatic discovery slot.
+                if row["editorialHold"]["check"] != "protected_update":
+                    deferred.append(group)
+            elif row is None or not (row["contentFailures"] or row["serviceFailures"]):
+                fresh.append(group)
             elif row.get("status") == "exhausted" or (
                     row.get("nextRetryUtc") and
                     parse_iso(row["nextRetryUtc"]) > self.now):
@@ -211,7 +214,7 @@ class RetryLedger:
         _, row = self.state(group)
         return bool(row and row.get("status") == "exhausted")
 
-    def failure(self, group, *, content, transport=False):
+    def failure(self, group, *, content, transport=False, protected=False):
         key, row = self.state(group)
         urls = source_urls(group)
         if not urls:
@@ -222,6 +225,15 @@ class RetryLedger:
                    "serviceFailures": 0, "history": []}
         row["sourceUrls"] = sorted(set(row["sourceUrls"]) | set(urls))
         row.pop("editorialHold", None)
+        if protected:
+            # An editorial lock is not a failed attempt. Keep prior counts,
+            # including any exhausted budget, and never spend another try.
+            row.update(updatedUtc=iso_minute(self.now), failureClass="editorial_protected",
+                       status=row.get("status") if row.get("status") == "exhausted" else "waiting",
+                       nextRetryUtc=None)
+            if key not in self.rows:
+                self._insert(key, row)
+            return
         field = "contentFailures" if content else "serviceFailures"
         row[field] += 1
         row["updatedUtc"] = iso_minute(self.now)
@@ -241,9 +253,10 @@ class RetryLedger:
             for url in urls:
                 self._keys_by_url[url].add(key)
 
-    def hold_for_editor(self, group, status, *, existing=False):
+    def hold_for_editor(self, group, status, *, existing=False, protected=False):
         """Share only source metadata with the scheduled prepublication editor."""
-        self.failure(group, content=status == "issues", transport=status == "unavailable")
+        self.failure(group, content=status == "issues", transport=status == "unavailable",
+                     protected=protected)
         _, row = self.state(group)
         if row is not None and row["status"] == "waiting":
             row["items"] = _discovery_items(group)
@@ -254,12 +267,14 @@ class RetryLedger:
                 "revision": bool(existing),
             }
 
-    def hold_quality(self, group, check, *, existing=False):
+    def hold_quality(self, group, check, *, existing=False, article_id=None):
         """Keep the source in the editor queue; no draft, feedback or model retry."""
-        self.hold_for_editor(group, "issues", existing=existing)
+        self.hold_for_editor(group, "issues", existing=existing, protected=check == "protected_update")
         _, row = self.state(group)
         if row and row.get("editorialHold"):
             row["editorialHold"]["check"] = check
+            if article_id:
+                row["editorialHold"]["articleId"] = article_id
 
     def unchanged_evidence(self, group):
         _, row = self.state(group)
