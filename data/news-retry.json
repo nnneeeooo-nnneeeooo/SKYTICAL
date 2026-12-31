@@ -440,19 +440,6 @@
         }
       ]
     },
-    "a6bf3ef5a6de847d13cc7467": {
-      "sourceUrls": [
-        "https://www.aerotime.aero/articles/rheinmetall-first-german-built-f-35a-fuselage"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-01T22:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-02T00:46Z",
-      "title": "Rheinmetall completes first German-built F-35A fuselage section"
-    },
     "ab4c4d468bdd7603c91fb974": {
       "sourceUrls": [
         "https://www.aerotime.aero/articles/qantas-bluey-q400-flies-brisbane-to-longreach-as-anthem-gets-animated-makeover"
@@ -27012,12 +26999,12 @@
         "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/42033/pdf"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T06:46Z",
+      "updatedUtc": "2026-12-31T22:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T12:46Z",
+      "nextRetryUtc": "2027-01-01T04:46Z",
       "title": "SEA94T#A05 Preliminary Report",
       "evidenceDigest": "dc7050e1bac584878d745df9787e5774606ccea1654b558cf6fe1d1b764452bb",
       "recheckDraftUtc": "2027-01-01T06:46Z",
@@ -27716,8 +27703,8 @@
         "https://www.wowkorea.jp/news/read/547646.html"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
-      "status": "ready",
+      "serviceFailures": 1,
+      "status": "waiting",
       "history": [
         {
           "status": "waiting",
@@ -27750,8 +27737,22 @@
           "updatedUtc": "2026-12-31T08:46Z"
         }
       ],
-      "updatedUtc": "2026-12-31T17:46Z",
-      "nextRetryUtc": null
+      "updatedUtc": "2026-12-31T22:46Z",
+      "nextRetryUtc": "2027-01-01T04:46Z",
+      "failureClass": "source_insufficient",
+      "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+      "evidenceDigest": "0895411680017cf2e579128b38e413d0d508608541a876475685f1cf64a9a752",
+      "recheckDraftUtc": "2027-01-01T22:46Z",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/552a0557454f6317182a808c87e6f945fbae2356?source=rss",
+          "title": "179人犠牲の韓国旅客機事故から2年 首相が追悼式で謝罪",
+          "summary": "",
+          "publishedUtc": "2026-12-29T05:47Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
     },
     "acf01a6da45f2f8538c284c1": {
       "sourceUrls": [
@@ -27968,12 +27969,12 @@
         "https://simpleflying.com/1-minute-left-in-2026-the-final-49-us-flights-of-the-year"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T21:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2026-12-31T22:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-31T22:46Z",
+      "nextRetryUtc": "2027-01-01T04:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/1-minute-left-in-2026-the-final-49-us-flights-of-the-year/",
@@ -27985,12 +27986,8 @@
         }
       ],
       "title": "1 Minute Left In 2026: The Final 49 US Flights Of The Year",
-      "editorialHold": {
-        "groupId": "g-20261231-2146-2",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "a2e82d7ee04ae93b93cc3f5e76fdcb76dbe96ad9436ce70a0733e38e71a700c4",
+      "recheckDraftUtc": "2027-01-01T22:46Z"
     },
     "d3c6b7159f04da14719ebb78": {
       "sourceUrls": [
