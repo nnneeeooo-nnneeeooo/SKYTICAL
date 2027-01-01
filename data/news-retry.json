@@ -195,42 +195,6 @@
         }
       ]
     },
-    "6be7ad1497a4418fff9f723e": {
-      "sourceUrls": [
-        "https://www.kochinews.co.jp/article/detail/1071738"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2026-12-02T23:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-03T05:46Z",
-      "title": "高知空港に米軍機、情報提供が「進展なく残念」浜田省司・高知県知事 中国四国防衛局に申し入れ",
-      "items": [
-        {
-          "url": "https://www.kochinews.co.jp/article/detail/1071738",
-          "title": "高知空港に米軍機、情報提供が「進展なく残念」浜田省司・高知県知事 中国四国防衛局に申し入れ",
-          "summary": "",
-          "publishedUtc": "2026-12-02T08:24Z",
-          "source": "高知新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
-    "bb72fa83b6ae72f4f6eb922d": {
-      "sourceUrls": [
-        "https://aerospaceglobalnews.com/news/china-wingless-flying-car-tesla-roadster"
-      ],
-      "contentFailures": 1,
-      "serviceFailures": 0,
-      "history": [],
-      "updatedUtc": "2026-12-02T23:46Z",
-      "failureClass": "content_validation",
-      "status": "waiting",
-      "nextRetryUtc": "2026-12-03T01:46Z",
-      "title": "China’s wingless flying car completes first flight with vertical take-off and landing"
-    },
     "aba18441fe918206d90835f5": {
       "sourceUrls": [
         "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2026-12-01-evaair-launches-flights-between-taoyuan-delhi.html"
@@ -27716,21 +27680,21 @@
         "https://www.reuters.com/business/aerospace-defense/cuba-says-drones-built-bombed-military-site-were-strictly-defense-2027-01-01"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2027-01-01T17:46Z",
+      "updatedUtc": "2027-01-01T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T23:46Z",
+      "nextRetryUtc": "2027-01-02T05:46Z",
       "title": "Cuba says drones built at bombed military site were strictly for defense",
-      "evidenceDigest": "d2b44f9a585893b063f48591b17d7ca7057d458b7721c323eac9460e3b86524b",
-      "recheckDraftUtc": "2027-01-02T17:46Z",
+      "evidenceDigest": "b28d690666cc97281a2ec5d6be33834db6d1386d9216479f35dc63211374bd1a",
+      "recheckDraftUtc": "2027-01-02T23:46Z",
       "items": [
         {
           "url": "https://www.reuters.com/business/aerospace-defense/cuba-says-drones-built-bombed-military-site-were-strictly-defense-2027-01-01/",
           "title": "Cuba says drones built at bombed military site were strictly for defense",
           "summary": "",
-          "publishedUtc": "2027-01-01T16:35Z",
+          "publishedUtc": "2027-01-01T20:16Z",
           "source": "Reuters",
           "sourceKey": "reuters"
         }
@@ -27741,12 +27705,12 @@
         "https://simpleflying.com/why-lockheed-skunk-works-built-u-2-sr-71-f-117-secret"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2027-01-01T17:46Z",
+      "updatedUtc": "2027-01-01T23:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T23:46Z",
+      "nextRetryUtc": "2027-01-02T05:46Z",
       "title": "Why Lockheed Corporation's Skunk Works Built The U-2, SR-71 & F-117 In Secret",
       "evidenceDigest": "6e7527ea4cc7370c9b15c6c4390a089fa22cfd70fd010282da59eb502b2969af",
       "recheckDraftUtc": "2027-01-02T17:46Z",
@@ -28207,6 +28171,56 @@
         "revision": false,
         "check": "attribute_incident"
       }
+    },
+    "8e13b92c7c4458422edab718": {
+      "sourceUrls": [
+        "https://data.ntsb.gov/carol-main-public/sr-details/R-25-001"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T05:46Z",
+      "title": "R-25-001 - NTSB",
+      "evidenceDigest": "92a9c3b5e1962f144d093c161998792bdf2f5c76013543d28b305b0e3db3931f",
+      "recheckDraftUtc": "2027-01-02T23:46Z",
+      "items": [
+        {
+          "url": "https://data.ntsb.gov/carol-main-public/sr-details/R-25-001",
+          "title": "R-25-001 - NTSB",
+          "summary": "",
+          "publishedUtc": "2026-12-29T08:00Z",
+          "source": "NTSB",
+          "sourceKey": "ntsb"
+        }
+      ]
+    },
+    "c488ccd2afb89caea577d29d": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-long-lufthansa-plan-fly-passengers-boeing-747-8"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T23:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T05:46Z",
+      "title": "How Long Does Lufthansa Plan To Fly Passengers On The Boeing 747-8?",
+      "evidenceDigest": "bbb30d4d3718f7ec4ef591a08ec542cb9d476cf6fc36a4020f773f155db3d528",
+      "recheckDraftUtc": "2027-01-02T23:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-long-lufthansa-plan-fly-passengers-boeing-747-8/",
+          "title": "How Long Does Lufthansa Plan To Fly Passengers On The Boeing 747-8?",
+          "summary": "Lufthansa is investing in its Boeing 747-8s, but how long will the Queen of the Skies really remain in service?",
+          "publishedUtc": "2027-01-01T23:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
     }
   }
 }
