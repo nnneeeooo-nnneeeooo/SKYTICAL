@@ -1,6 +1,156 @@
 {
   "lastEdition": "2027-01-01-12",
-  "items": [],
+  "items": [
+    {
+      "enqueuedUtc": "2027-01-01T19:46Z",
+      "routeReason": "published_short_excerpt",
+      "sourceGroupId": "",
+      "eventKey": "",
+      "article": {
+        "id": "a-20270101-1646-westjet-keeps-sole-welsh-route-drops-thr",
+        "publishedUtc": "2027-01-01T16:46Z",
+        "cat": "ops",
+        "primarySource": "Simple Flying",
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/C-GXJR_%40_LAS%2C_2026-10-13.jpg/1280px-C-GXJR_%40_LAS%2C_2026-10-13.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:C-GXJR_%40_LAS%2C_2026-10-13.jpg",
+          "credit": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "curated": true,
+          "subject": "WestJet Boeing 737 MAX 8 C-GXJR",
+          "photoYear": 2026,
+          "descriptionZh": "資料照：西捷航空波音737 MAX 8（C-GXJR），2026年10月於拉斯維加斯哈里瑞德國際機場（LAS）。",
+          "descriptionEn": "File photo: WestJet Boeing 737 MAX 8 C-GXJR at Las Vegas Harry Reid International Airport in October 2026."
+        },
+        "sourceImageCandidates": [],
+        "zh": {
+          "title": "西捷航空2027年夏季續飛多倫多－卡地夫，三條歐洲航線已移出班表",
+          "summary": "卡地夫機場確認2027年5月至9月每週四班；另外三條航線早於2026年9月停止開放訂位。",
+          "body": [
+            "卡地夫機場（CWL）公布，西捷航空將於2027年5月至9月恢復往返多倫多皮爾遜國際機場（YYZ）的定期航班，每週四班，以波音737 MAX 8執飛。這是威爾斯直達加拿大的季節性航線。",
+            "據AeroRoutes於2026年10月1日報導，西捷航空先前已將哈利法克斯（YHZ）往哥本哈根（CPH）、馬德里（MAD），及多倫多往格拉斯哥（GLA）的航線移出2027年夏季班表，三條航線自2026年9月21日起不再開放訂位。"
+          ]
+        },
+        "en": {
+          "title": "WestJet keeps Toronto–Cardiff for summer 2027 as three European routes remain off schedule",
+          "summary": "Cardiff Airport confirms four weekly flights from May to September; the other three routes had been withdrawn from sale in September 2026.",
+          "body": [
+            "Cardiff Airport (CWL) confirms that WestJet plans four weekly flights to Toronto Pearson International Airport (YYZ) from May to September 2027, using Boeing 737 MAX 8 aircraft. It is a seasonal direct service between Wales and Canada.",
+            "AeroRoutes reported on October 1, 2026 that WestJet had removed Halifax (YHZ)–Copenhagen (CPH), Halifax–Madrid (MAD) and Toronto–Glasgow (GLA) from its summer 2027 schedule. Reservations on the three routes had been unavailable since September 21, 2026."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Cardiff Airport — WestJet flight snapshot",
+            "url": "https://info.cardiff-airport.com/westjet"
+          },
+          {
+            "name": "AeroRoutes — WestJet Removes 3 European Routes in NS27",
+            "url": "https://www.aeroroutes.com/eng/261001-wsns27eu"
+          },
+          {
+            "name": "Simple Flying — WestJet 737 MAX Flights To UK’s 19th-Busiest Airport: 75% F…",
+            "url": "https://simpleflying.com/75-full-flights-westjet-737-max-8-route-to-uks-19th-busiest-airport-back-in-2027/"
+          }
+        ],
+        "articleFormat": "brief",
+        "sourcePublishedUtc": "2027-01-01T16:05Z",
+        "writer": "editorial:ChatGPT",
+        "facts": [
+          {
+            "factId": "F1",
+            "claim": "Four weekly May–September 2027 flights.",
+            "sourceQuote": "Frequency : 4 flights per week, May-September 2027",
+            "sourceUrl": "https://info.cardiff-airport.com/westjet",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F2",
+            "claim": "Route Cardiff–Toronto Pearson.",
+            "sourceQuote": "Cardiff (CWL) - Toronto Pearson International Airport (YYZ)",
+            "sourceUrl": "https://info.cardiff-airport.com/westjet",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F3",
+            "claim": "WestJet operates the route with 737 MAX 8.",
+            "sourceQuote": "Operating modern Boeing 737 MAX 8 aircraft",
+            "sourceUrl": "https://info.cardiff-airport.com/westjet",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          },
+          {
+            "factId": "F4",
+            "claim": "Three routes removed from summer 2027 schedule and unavailable for reservation since Sep 21 2026.",
+            "sourceQuote": "Following routes are no longer available for reservations since 21SEP26. Halifax – Copenhagen Halifax – Madrid Toronto Pearson – Glasgow",
+            "sourceUrl": "https://www.aeroroutes.com/eng/261001-wsns27eu",
+            "evidenceScope": "source",
+            "archiveEventId": null,
+            "archiveContext": false
+          }
+        ],
+        "riskFlags": [],
+        "eventStatus": "planned",
+        "entities": {
+          "organizations": [
+            "WestJet",
+            "Cardiff Airport"
+          ],
+          "airlines": [
+            "WestJet"
+          ],
+          "aircraft_models": [
+            "Boeing 737 MAX 8"
+          ],
+          "airports": [
+            "CWL",
+            "YYZ",
+            "YHZ",
+            "CPH",
+            "MAD",
+            "GLA"
+          ],
+          "event_dates": [
+            "2027",
+            "2026"
+          ]
+        },
+        "entityEvidence": [],
+        "evidenceVersion": 2,
+        "images": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/C-GXJR_%40_LAS%2C_2026-10-13.jpg/1280px-C-GXJR_%40_LAS%2C_2026-10-13.jpg",
+            "link": "https://commons.wikimedia.org/wiki/File:C-GXJR_%40_LAS%2C_2026-10-13.jpg",
+            "credit": "DUNCAN KIRK",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "provider": "Wikimedia Commons",
+            "kind": "file_photo",
+            "curated": true,
+            "subject": "WestJet Boeing 737 MAX 8 C-GXJR",
+            "photoYear": 2026,
+            "descriptionZh": "資料照：西捷航空波音737 MAX 8（C-GXJR），2026年10月於拉斯維加斯哈里瑞德國際機場（LAS）。",
+            "descriptionEn": "File photo: WestJet Boeing 737 MAX 8 C-GXJR at Las Vegas Harry Reid International Airport in October 2026."
+          }
+        ],
+        "writerModels": [
+          "ChatGPT"
+        ],
+        "updatedUtc": "2027-01-01T18:05:23Z",
+        "editorialImageLocked": true,
+        "editorialLocked": true
+      },
+      "publishedExcerptId": "a-20270101-1646-westjet-keeps-sole-welsh-route-drops-thr"
+    }
+  ],
   "history": [
     {
       "articleId": "a-20261107-1615-us-air-force-divests-three-a-29c-super-t",
