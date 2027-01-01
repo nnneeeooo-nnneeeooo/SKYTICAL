@@ -4,8 +4,8 @@
       "id": "a-airbus-aircraft-deliveries-quarterly-balance-flights-20270101",
       "cat": "biz",
       "publishedUtc": "2027-01-01T11:22:00Z",
-      "checkedUtc": "2027-01-01T11:22:00Z",
-      "updatedUtc": "2027-01-01T11:22:00Z",
+      "checkedUtc": "2027-01-01T12:00:50Z",
+      "updatedUtc": "2027-01-01T12:00:50Z",
       "sourcePublishedUtc": "2027-01-01T02:05:00Z",
       "sortUtc": "2027-01-01T02:05:00Z",
       "sourceDateOnly": false,
@@ -20,75 +20,111 @@
         {
           "name": "Simple Flying",
           "url": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
+        },
+        {
+          "name": "The Air Current",
+          "url": "https://theaircurrent.com/aircraft-production/airbus-boeing-embraer-end-2026-december-delivery-crush/"
+        },
+        {
+          "name": "Airbus 2026年前九個月業績公告",
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results"
+        },
+        {
+          "name": "Reuters（Euronext）",
+          "url": "https://live.euronext.com/en/financial-news/airbus-delivers-88-aircraft-november-facing-record-year-end-sprint"
+        },
+        {
+          "name": "Aviation Week",
+          "url": "https://aviationweek.com/sites/default/files/2026-12/AWST_2026_12-21.pdf#page=31"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "entities": {
         "airlines": [],
         "airports": [],
         "aircraft": [
           "Airbus A320neo",
-          "Airbus A321neo",
-          "Airbus A330neo",
-          "Airbus A350"
+          "Airbus A321neo"
         ],
         "manufacturers": [
-          "Airbus",
-          "Boeing"
+          "Airbus"
         ]
       },
       "zh": {
-        "title": "空中巴士擬終結年底趕交飛機　近四成航班飛機交付集中第四季將調整",
-        "summary": "空中巴士高層計劃在未來兩年調整工廠排程，讓飛機交付更平均分布於四個季度，結束近四成交付集中在年終三個月的趕工模式。",
+        "title": "空中巴士擬改善年底交機集中問題　2026年第四季原須完成近四成交付目標",
+        "summary": "據The Air Current報導，空中巴士商用飛機部門執行長Lars Wagner計畫在未來兩年調整生產排程，降低交機集中於第四季的程度。2026年全年實際交付總數仍待確認。",
         "body": [
-          "空中巴士高層計劃終結每年12月的交付衝刺。該公司先前把近40%的交付排在年終最後三個月，商用飛機執行長Lars Wagner打算在未來兩年調整工廠排程，讓交付更平均分布於四個季度，相關官員已向The Air Current證實此方向。",
-          "今年前段產出偏慢，迫使空中巴士在第四季陡然加速：1月至9月共交付547架噴射客機，要達到全年目標，第四季須交付323架，占全年總量37.1%；10月交付74架、11月88架後累計709架，12月仍須交付161架才能達標。報導指出，年內較早的放緩與RTX旗下Pratt & Whitney為A320neo系列供應的引擎交付延遲有關，之後又出現A350客艙內裝短缺與A330neo品質檢查等問題。",
-          "空中巴士截至11月的商用飛機積壓訂單達9,369架，其中A320neo系列逾7,000架，約三分之二為較大的A321neo，包括其長程版本。由於單走道機型組裝時段已售罄至2032年，空中巴士已在美國阿拉巴馬州Mobile與中國天津開設第二條總裝線，以支援2027年底前每月產出70至75架的目標。"
+          "The Air Current於2026年12月30日引述空中巴士官員指出，商用飛機部門執行長Lars Wagner希望透過未來兩年調整生產排程，減輕第四季、尤其12月集中的交機壓力。該方向屬於改善計畫，並非已經達成均衡交付。",
+          "依空中巴士2026年前九個月財報，1至9月共交付547架商用飛機，全年目標為約870架。以870架為基準計算，第四季需要交付323架，約占全年目標的37.1%。Reuters於12月7日報導，11月交付88架、前11個月累計709架，因此若要達到870架，12月須交付161架。上述數字反映達標所需交付量，不代表第四季或全年實際結果。",
+          "Aviation Week於12月21日刊期報導，Wagner指出2026年的引擎到貨延遲阻礙了交機平準化。空中巴士的A320neo系列產量目標仍是2027年底達到每月70至75架；實際能否達成仍取決於供應鏈及生產進度。"
         ]
       },
       "en": {
-        "title": "Airbus plans to end year-end aircraft delivery rush after nearly 40% of jets were scheduled for final quarter",
-        "summary": "Airbus executives plan to adjust factory schedules over the next two years to spread aircraft deliveries more evenly across all four quarters, ending a pattern in which nearly 40% were scheduled in the last three months of the year.",
+        "title": "Airbus aims to ease year-end delivery rush after nearly 40% of its 2026 target fell in Q4",
+        "summary": "The Air Current reported that Airbus commercial aircraft CEO Lars Wagner intends to rebalance production schedules over the next two years, reducing the concentration of deliveries in the fourth quarter. Actual full-year 2026 deliveries remain to be confirmed.",
         "body": [
-          "Airbus executives plan to end the manufacturer's annual December delivery dashes after scheduling nearly 40% of its deliveries in the final three months of the year. Commercial Aircraft Chief Executive Officer Lars Wagner intends to adjust factory schedules over the next two years so handovers are spread more evenly across all four quarters, company officials confirmed to The Air Current.",
-          "Slow output earlier in the year forced a steep fourth-quarter climb: Airbus delivered 547 jetliners from January through September, meaning reaching its full-year target required 323 deliveries in the final quarter, or 37.1% of the year's total. After handing over 74 jets in October and 88 in November to reach 709, it still needed 161 deliveries in December to meet the full goal. The early-year slowdown was linked to RTX Pratt & Whitney engine delivery delays for the A320neo family, followed by A350 cabin interior shortages and quality inspections on A330neo aircraft.",
-          "Airbus held a total commercial backlog of 9,369 aircraft through November, with more than 7,000 orders in the A320neo family alone, roughly two-thirds of them for the larger A321neo including its long-range variants. With single-aisle assembly slots sold out through 2032, Airbus opened second final assembly lines in Mobile, Alabama, and Tianjin, China, to support monthly output of 70 to 75 jets by late 2027."
+          "On December 30, 2026, The Air Current cited Airbus officials as saying that commercial aircraft CEO Lars Wagner intends to adjust production schedules over the next two years to reduce the fourth-quarter, especially December, delivery crunch. This is a plan to improve the delivery profile, not an achieved balance.",
+          "Airbus reported 547 commercial aircraft deliveries in the first nine months of 2026 and targeted around 870 for the full year. Using 870 as the benchmark, Q4 would have required 323 deliveries, or about 37.1% of the annual target. Reuters reported on December 7 that Airbus delivered 88 aircraft in November and 709 through November, implying 161 December deliveries were needed to reach 870. These figures describe the required pace, not actual Q4 or full-year results.",
+          "In its December 21 issue, Aviation Week reported that Wagner attributed the inability to even out deliveries in 2026 to late engine arrivals. Airbus continues to target a monthly A320neo family production rate of 70 to 75 by the end of 2027, subject to supply-chain and production progress."
         ]
       },
       "scheduledNews": {
         "version": 1,
         "eventKey": "airbus-aircraft-deliveries-quarterly-balance-flights-20270101",
-        "checkedUtc": "2027-01-01T11:22:00Z",
-        "modelAttribution": {
-          "kind": "user_requested_label",
-          "verifiedRuntimeModel": false
-        },
+        "checkedUtc": "2027-01-01T12:00:50Z",
         "facts": [
           {
-            "claim": "Airbus plans to adjust factory schedules over two years to spread deliveries evenly after nearly 40% were scheduled in the final three months.",
-            "sourceUrl": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
+            "claim": "The Air Current reported December 30, 2026 that officials confirmed Wagner intends to rebalance production schedules over the next two years.",
+            "sourceUrl": "https://theaircurrent.com/aircraft-production/airbus-boeing-embraer-end-2026-december-delivery-crush/"
           },
           {
-            "claim": "Airbus delivered 547 jetliners from January through September and needed 323 fourth-quarter deliveries, 37.1% of the annual total, to reach its target.",
-            "sourceUrl": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
+            "claim": "Airbus delivered 547 aircraft in the first nine months of 2026 and targeted around 870 for the year; 323/870 equals about 37.1% of the target, not actual deliveries.",
+            "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results"
           },
           {
-            "claim": "Deliveries of 74 jets in October and 88 in November brought the total to 709, leaving 161 for December.",
-            "sourceUrl": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
+            "claim": "Reuters reported 88 November deliveries and 709 through November, requiring 161 in December to reach 870.",
+            "sourceUrl": "https://live.euronext.com/en/financial-news/airbus-delivers-88-aircraft-november-facing-record-year-end-sprint"
           },
           {
-            "claim": "The slowdown was linked to Pratt & Whitney engine delays, A350 cabin shortages and A330neo quality inspections.",
-            "sourceUrl": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
-          },
-          {
-            "claim": "Airbus's commercial backlog stood at 9,369 aircraft through November, with more than 7,000 A320neo-family orders.",
-            "sourceUrl": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/"
+            "claim": "Aviation Week reported late engine deliveries prevented equalization in 2026 and the A320neo family monthly production target is 70 to 75 by late 2027.",
+            "sourceUrl": "https://aviationweek.com/sites/default/files/2026-12/AWST_2026_12-21.pdf#page=31"
           }
         ]
-      }
+      },
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg/960px-Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+        "subject": "資料照片：2014年12月土魯斯空中巴士A350-941總裝線（縮圖，非2026年生產現場）。",
+        "subjectEn": "File photo: Airbus A350-941 on the Toulouse final assembly line in December 2014 (resized; not the 2026 production line).",
+        "credit": "Bernd K",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "description": "Airbus A350-941 final assembly in Toulouse, December 2014.",
+        "photoYear": 2014,
+        "curated": true
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg/960px-Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg",
+          "subject": "資料照片：2014年12月土魯斯空中巴士A350-941總裝線（縮圖，非2026年生產現場）。",
+          "subjectEn": "File photo: Airbus A350-941 on the Toulouse final assembly line in December 2014 (resized; not the 2026 production line).",
+          "credit": "Bernd K",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "description": "Airbus A350-941 final assembly in Toulouse, December 2014.",
+          "photoYear": 2014,
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true
     }
   ]
 }
