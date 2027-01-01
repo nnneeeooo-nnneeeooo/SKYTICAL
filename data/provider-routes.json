@@ -12,10 +12,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T04:36Z",
-      "checkedUtc": "2027-01-01T03:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=8000 requested_tokens=10812",
+      "untilUtc": "2027-01-01T20:46Z",
+      "checkedUtc": "2027-01-01T14:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -56,11 +56,11 @@
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "waiting",
-      "untilUtc": "2027-01-01T11:36Z",
-      "checkedUtc": "2027-01-01T10:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "untilUtc": "2027-01-02T14:46Z",
+      "checkedUtc": "2027-01-01T14:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -83,13 +83,13 @@
       "schemaMode": null
     },
     "gemini:gemini-4-hydrogen": {
-      "status": "verified",
-      "checkedUtc": "2027-01-01T12:47Z",
-      "untilUtc": "2027-01-02T12:47Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2027-01-01T14:51Z",
+      "untilUtc": "2027-01-01T15:41Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
-      "schemaMode": "prompt"
+      "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
       "status": "waiting",
@@ -210,8 +210,8 @@
     },
     "groq:openai/gpt-oss-20b": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T09:46Z",
-      "checkedUtc": "2027-01-01T03:46Z",
+      "untilUtc": "2027-01-01T20:46Z",
+      "checkedUtc": "2027-01-01T14:46Z",
       "failureClass": "invalid_request",
       "diagnostic": "HTTP 400 code=invalid_request_error",
       "probeVersion": 3,
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T10:36Z",
-      "checkedUtc": "2027-01-01T09:46Z",
+      "untilUtc": "2027-01-01T15:36Z",
+      "checkedUtc": "2027-01-01T14:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
