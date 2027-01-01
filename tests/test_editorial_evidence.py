@@ -46,14 +46,14 @@ def test_bilingual_scope(zh, en, reason):
 def test_percentage_scope_and_attribution():
     facts = [dict(claim="proposal for a 10 percent duty")]
     assert not copy_problem(story("擬課10%關稅", "Proposed tariff"), facts, [SOURCE])
-    row = story("墨航準點率87.95%居首", "Aeromexico tops Cirium rankings")
-    quote = {"sourceQuote": "87.95% on time"}
+    row = story("虛構航空準點率88.88%居首", "Fictional Air tops Cirium rankings")
+    quote = {"sourceQuote": "88.88% on time"}
     assert copy_problem(row, [dict(quote, evidenceScope="archive")], [SOURCE]) == "unsupported_percentage"
     assert copy_problem(row, [quote], ["https://cirium.com.example.org/"]) == "attribute_ranking"
     assert not copy_problem(row, [quote], ["https://www.cirium.com/"])
-    row["zh"]["title"] = "媒體報導墨航準點率87.95%居首"
+    row["zh"]["title"] = "媒體報導虛構航空準點率88.88%居首"
     assert copy_problem(row, [quote], [SOURCE]) == "attribute_ranking"
-    row["en"]["title"] = "Report: Aeromexico tops Cirium rankings"
+    row["en"]["title"] = "Report: Fictional Air tops Cirium rankings"
     assert not copy_problem(row, [quote], [SOURCE])
 
 
