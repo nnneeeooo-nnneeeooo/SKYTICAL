@@ -137,11 +137,11 @@
       "schemaMode": "prompt"
     },
     "nvidia:z-ai/glm-5.3-flash": {
-      "status": "waiting",
-      "untilUtc": "2026-12-31T14:36Z",
-      "checkedUtc": "2026-12-31T13:46Z",
-      "failureClass": "timeout",
-      "diagnostic": "ReadTimeout",
+      "status": "verified",
+      "checkedUtc": "2027-01-01T02:51Z",
+      "untilUtc": "2027-01-02T02:51Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -165,8 +165,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4.1-flash": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T22:46Z",
-      "checkedUtc": "2026-12-30T22:46Z",
+      "untilUtc": "2027-01-02T02:51Z",
+      "checkedUtc": "2027-01-01T02:51Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -174,8 +174,8 @@
     },
     "nvidia:deepseek-ai/deepseek-v4-pro": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T22:46Z",
-      "checkedUtc": "2026-12-30T22:46Z",
+      "untilUtc": "2027-01-02T02:51Z",
+      "checkedUtc": "2027-01-01T02:51Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -192,8 +192,8 @@
     },
     "nvidia:nvidia/nemotron-3-super-120b-a12b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T22:46Z",
-      "checkedUtc": "2026-12-30T22:46Z",
+      "untilUtc": "2027-01-02T02:51Z",
+      "checkedUtc": "2027-01-01T02:51Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -201,8 +201,8 @@
     },
     "nvidia:mistralai/mistral-medium-3.5-128b": {
       "status": "unavailable",
-      "untilUtc": "2026-12-31T22:46Z",
-      "checkedUtc": "2026-12-30T22:46Z",
+      "untilUtc": "2027-01-02T02:51Z",
+      "checkedUtc": "2027-01-01T02:51Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -291,8 +291,8 @@
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T15:47Z",
-      "checkedUtc": "2026-12-31T15:46Z",
+      "untilUtc": "2027-01-01T02:52Z",
+      "checkedUtc": "2027-01-01T02:51Z",
       "failureClass": "rate_limit",
       "diagnostic": "HTTP 429 rate limit",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2027-01-01T01:46Z",
       "untilUtc": "2027-01-01T02:36Z",
+      "checkedUtc": "2027-01-01T01:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
