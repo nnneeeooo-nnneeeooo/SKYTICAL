@@ -1,34 +1,13 @@
 {
   "version": 3,
-  "generatedUtc": "2026-12-31T16:00Z",
-  "targetDateTpe": "2027-01-01",
-  "sourceWindow": "latest",
-  "generationMode": "llm",
-  "provider": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-  "sourceArticleIds": [
-    "a-20261231-1546-boeing-777-300ers-tracked-for-a-week-one",
-    "a-neo-starlux-a330neo-songshan-20261231",
-    "a-taiwan-drone-component-aircraft-tariff-codes-20261231",
-    "a-taiwan-mnd-pla-activity-one-aircraft-seven-ships-20261231",
-    "a-tui-airways-booking-data-breach-20261231",
-    "a-20261231-1346-turkish-airlines-converts-25-a350-900-or"
-  ],
+  "generatedUtc": "2027-01-01T16:04Z",
+  "targetDateTpe": "2027-01-02",
+  "sourceWindow": "month_to_date",
+  "generationMode": "deterministic",
+  "provider": null,
+  "sourceArticleIds": [],
   "prompts": {
-    "zh": [
-      "一架777-300ER一週飛幾次？",
-      "星宇A330neo元旦抵松山後將進駐嗎？",
-      "2027年起無人機零組件新貨號為何？",
-      "12月30至31日偵獲共機幾架次？",
-      "TUI Airways訂位系統外洩何種旅客資料？",
-      "土航轉換多少A350-900訂單為A350-1000？"
-    ],
-    "en": [
-      "How many flights did a 777-300ER make in a week?",
-      "Will STARLUX A330neo serve Songshan after New Year arrival?",
-      "What new tariff codes for drone components take effect in 2027?",
-      "How many PLA aircraft sorties were detected on Dec 30‑31?",
-      "What passenger data may have been exposed in TUI Airways breach?",
-      "How many A350-900 orders did Turkish Airlines convert to A350-1000?"
-    ]
+    "zh": [],
+    "en": []
   }
 }

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "status": "verified",
-      "untilUtc": "2027-01-01T15:46Z",
-      "checkedUtc": "2026-12-31T15:46Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "untilUtc": "2027-01-01T21:46Z",
+      "checkedUtc": "2027-01-01T15:46Z",
+      "failureClass": "unexpected",
+      "diagnostic": "Source verification failed for F3. Recopy an exact supporting sourceQuote from the correct scope or remove the unsupported facts and dependent claims in both languages. Then renumb",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T11:36Z",
-      "checkedUtc": "2027-01-01T10:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7047",
+      "untilUtc": "2027-01-01T21:46Z",
+      "checkedUtc": "2027-01-01T15:46Z",
+      "failureClass": "quota",
+      "diagnostic": "HTTP 429 (credits exhausted?)",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2027-01-01T14:51Z",
       "untilUtc": "2027-01-01T15:41Z",
+      "checkedUtc": "2027-01-01T14:51Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 503 code=UNAVAILABLE",
       "probeVersion": 3,
@@ -273,8 +273,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T23:36Z",
-      "checkedUtc": "2026-12-31T22:46Z",
+      "checkedUtc": "2027-01-01T15:46Z",
+      "untilUtc": "2027-01-01T16:36Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
