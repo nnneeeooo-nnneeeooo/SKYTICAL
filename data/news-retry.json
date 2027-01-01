@@ -27651,12 +27651,12 @@
         "https://simpleflying.com/most-superior-aircraft-replace-boeing-757-transatlantic"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2027-01-01T13:46Z",
+      "updatedUtc": "2027-01-01T20:33Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T19:46Z",
+      "nextRetryUtc": "2027-01-02T02:33Z",
       "title": "The Most Superior Aircraft To Replace The Boeing 757 On Transatlantic Routes",
       "evidenceDigest": "0f07c210e9d928f9119286b9932651e2d9a7c5f48e0533c301145455916b5985",
       "recheckDraftUtc": "2027-01-02T13:46Z",
@@ -27716,31 +27716,6 @@
           "title": "全球資訊網 - 新聞與公告 - 區域動態 - 中共解放軍臺海周邊海、空域動態",
           "summary": "",
           "publishedUtc": "2026-12-30T01:31Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
-    },
-    "76a8c56f74247ec5d223b023": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/plaact/84643"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2027-01-01T14:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2027-01-01T20:46Z",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "evidenceDigest": "49b3d084fab5c7dec4c4aa0d73bf3b3f5a71366f58cdcfdd1649f39b96217f12",
-      "recheckDraftUtc": "2027-01-02T14:46Z",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/84643",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2027-01-01T08:35Z",
           "source": "國防部・軍聞社",
           "sourceKey": "mndnews"
         }
@@ -28085,6 +28060,80 @@
       "editorialHold": {
         "groupId": "g-20270101-1946-3",
         "reason": "unavailable",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "76a8c56f74247ec5d223b023": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/84476",
+        "https://www.mnd.gov.tw/news/plaact/84643",
+        "https://www.mnd.gov.tw/news/plaact/86634"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T14:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T20:33Z",
+      "nextRetryUtc": null
+    },
+    "67472783377d3aacdc5ddd4b": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54d6416f&opt=0"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T20:33Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T02:33Z",
+      "title": "Incident: Envoy E175 at Dallas on Dec 31st 2026, both cargo fire systems failed",
+      "evidenceDigest": "ccf06c27ee8060399f7c34a2a0c23623348859eb40692a5932a4e523d7bcf7ca",
+      "recheckDraftUtc": "2027-01-02T20:33Z",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54d6416f&opt=0",
+          "title": "Incident: Envoy E175 at Dallas on Dec 31st 2026, both cargo fire systems failed",
+          "summary": "",
+          "publishedUtc": "2026-12-31T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ]
+    },
+    "d551f63bc10a7616691510b3": {
+      "sourceUrls": [
+        "https://simpleflying.com/american-airlines-pilots-27-year-old-airbus-a319-lose-auto-pilot-38000-feet"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2027-01-01T20:33Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T22:33Z",
+      "title": "Pan-Pan: American Airlines Pilots On 27-Year-Old Airbus A319 Lose Autopilot At 38,000 Feet",
+      "items": [
+        {
+          "url": "https://simpleflying.com/american-airlines-pilots-27-year-old-airbus-a319-lose-auto-pilot-38000-feet/",
+          "title": "Pan-Pan: American Airlines Pilots On 27-Year-Old Airbus A319 Lose Autopilot At 38,000 Feet",
+          "summary": "American Airlines A319 suffers an autopilot malfunction mid-flight, forcing pilots to declare an emergency alert before landing safely.",
+          "publishedUtc": "2027-01-01T20:24Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20270101-2033-1",
+        "reason": "issues",
         "groupKind": "event",
         "revision": false
       }
