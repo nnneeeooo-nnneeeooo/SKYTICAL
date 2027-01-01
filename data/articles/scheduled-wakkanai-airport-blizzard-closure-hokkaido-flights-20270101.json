@@ -4,8 +4,8 @@
       "id": "a-wakkanai-airport-blizzard-closure-hokkaido-flights-20270101",
       "cat": "ops",
       "publishedUtc": "2027-01-01T11:22:00Z",
-      "checkedUtc": "2027-01-01T11:22:00Z",
-      "updatedUtc": "2027-01-01T11:22:00Z",
+      "checkedUtc": "2027-01-01T12:00:50Z",
+      "updatedUtc": "2027-01-01T12:00:50Z",
       "sourcePublishedUtc": "2026-12-31T22:14:00Z",
       "sortUtc": "2026-12-31T22:14:00Z",
       "sourceDateOnly": false,
@@ -24,14 +24,32 @@
         {
           "name": "47NEWS",
           "url": "https://www.47news.jp/15458616.html"
+        },
+        {
+          "name": "北海道エアポート（稚內機場官方運用資訊）",
+          "url": "https://www.hokkaido-airports.com/ja/wakkanai/"
+        },
+        {
+          "name": "チトセガイド",
+          "url": "https://chitose.guide/news/n0000596"
+        },
+        {
+          "name": "JR北海道",
+          "url": "https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261230_KO_snow.pdf#page=1"
+        },
+        {
+          "name": "北海道エアポート（接駁巴士公告）",
+          "url": "https://www.hokkaido-airports.com/ja/wakkanai/info/20261231-8187.html"
         }
       ],
-      "writer": "scheduled:Meta Muse",
+      "writer": "scheduled:ChatGPT",
       "writerModels": [
-        "Meta Muse"
+        "ChatGPT"
       ],
       "entities": {
-        "airlines": [],
+        "airlines": [
+          "All Nippon Airways"
+        ],
         "airports": [
           "Wakkanai Airport",
           "New Chitose Airport"
@@ -40,48 +58,79 @@
         "manufacturers": []
       },
       "zh": {
-        "title": "北海道暴風雪來襲　稚內機場1日傍晚起關閉至3日上午、航班受影響",
-        "summary": "北海道1日至3日預計出現大範圍暴風雪，稚內機場自1日傍晚關閉至3日上午；JR北海道1日取消300班列車，新千歲機場也有部分航班取消。",
+        "title": "北海道暴風雪來襲　稚內機場（WKJ）暫停運作至3日上午",
+        "summary": "北海道エアポート宣布，受惡劣天氣預報影響，稚內機場於2027年1月1日傍晚6時30分至3日上午8時30分（日本時間）關閉；新千歲機場部分航班也受影響。",
         "body": [
-          "受強烈冬季氣壓配置影響，北海道1日至3日預計在廣大範圍出現暴風雪，稚內機場自1日傍晚起關閉至3日上午。札幌管區氣象台預測，2日凌晨至上午以日本海側北部為中心，可能出現「數年一遇的猛烈暴風雪」，並呼籲民眾避免非必要外出，形容戶外行動非常危險。",
-          "交通影響已在1日浮現：JR北海道取消包括札幌站與新千歲機場站之間的快速機場號在內共300班列車，新千歲機場起降的部分航班也取消；JR北海道2日將繼續減班行駛。氣象台等單位1日已對石狩市、留萌市等道央、道北與道南共48個市町村發布暴風雪警報，並預測至2日傍晚6時的24小時降雪量，日本海側北部可達70公分，日本海側南部與鄂霍次克海側北部為50公分，太平洋側西部與東部為30公分。"
+          "受強烈冬季氣壓配置影響，北海道1日至3日預計出現大範圍暴風雪。機場營運商北海道エアポート公告，稚內機場自1月1日18:30至3日08:30（日本時間）暫停運作，旅客如需改票應洽航空公司。據チトセガイド引述全日空運航資訊，2日新千歲機場（CTS）往返稚內的兩個來回、共4班航班因降雪取消。",
+          "北海道新聞報導，札幌管區氣象台預測2日凌晨至上午日本海側北部可能出現罕見猛烈暴風雪，呼籲民眾避免非必要外出。1日新千歲機場部分航班取消，JR北海道亦取消約300班列車，包括往返札幌的快速機場號；鐵路減班及稚內機場2日接駁巴士全日停駛將影響旅客往返機場。旅客應確認最新航班及地面交通資訊。"
         ]
       },
       "en": {
-        "title": "Wakkanai Airport (WKJ) closes from January 1 evening to January 3 morning as Hokkaido blizzard disrupts flights",
-        "summary": "A wide-area blizzard is forecast across Hokkaido from January 1 to 3, closing Wakkanai Airport from the evening of January 1 until the morning of January 3; JR Hokkaido canceled 300 trains on January 1 and some New Chitose flights were also canceled.",
+        "title": "Hokkaido blizzard prompts Wakkanai Airport (WKJ) closure until January 3 morning",
+        "summary": "Hokkaido Airports announced a temporary closure of Wakkanai Airport from 18:30 January 1 to 08:30 January 3, 2027 (Japan time), due to severe weather forecasts. Some New Chitose flights were also affected.",
         "body": [
-          "A strong winter pressure pattern is expected to bring blizzard conditions across much of Hokkaido from January 1 to 3, and Wakkanai Airport (WKJ) will be closed from the evening of January 1 until the morning of January 3. The Sapporo Regional Meteorological Observatory forecast a once-in-several-years severe blizzard, centered on the northern Sea of Japan side, from the early hours into the morning of January 2, and urged people to avoid nonessential outings, describing outdoor activity as very dangerous.",
-          "Transport disruption was already visible on January 1: JR Hokkaido canceled 300 trains, including Rapid Airport services between Sapporo Station and New Chitose Airport (CTS) Station, and some flights arriving at and departing from New Chitose Airport were also canceled; JR Hokkaido will continue reduced operations on January 2. Blizzard warnings were issued on January 1 for 48 municipalities across central, northern and southern Hokkaido, including Ishikari and Rumoi, with 24-hour snowfall to 6 p.m. on January 2 forecast at 70 centimeters on the northern Sea of Japan side, 50 centimeters on the southern Sea of Japan side and northern Okhotsk side, and 30 centimeters in western and eastern Pacific-side areas."
+          "A strong winter weather pattern is forecast to bring widespread blizzards to Hokkaido from January 1 to 3. Airport operator Hokkaido Airports announced that Wakkanai Airport would close from 18:30 January 1 until 08:30 January 3, local time, and advised travelers to contact their airlines for rebooking. Citing ANA flight status, Chitose Guide reported that both January 2 round trips between New Chitose Airport (CTS) and Wakkanai, four flights in total, were canceled due to snow.",
+          "Hokkaido Shimbun reported that the Sapporo Regional Meteorological Observatory warned of an unusually severe blizzard in northern areas facing the Sea of Japan early on January 2 and urged residents to avoid unnecessary outings. Some New Chitose flights were canceled on January 1 and JR Hokkaido canceled about 300 trains, including Rapid Airport services linking Sapporo. Reduced rail services and suspension of Wakkanai airport buses throughout January 2 will affect airport access. Travelers should check current flight and ground transport status."
         ]
       },
       "scheduledNews": {
         "version": 1,
         "eventKey": "wakkanai-airport-blizzard-closure-hokkaido-flights-20270101",
-        "checkedUtc": "2027-01-01T11:22:00Z",
-        "modelAttribution": {
-          "kind": "user_requested_label",
-          "verifiedRuntimeModel": false
-        },
+        "checkedUtc": "2027-01-01T12:00:50Z",
         "facts": [
           {
-            "claim": "Wakkanai Airport is closed from the evening of January 1 until the morning of January 3 amid a blizzard forecast.",
+            "claim": "Wakkanai Airport announced closure from January 1 18:30 to January 3 08:30 JST due to a forecast of bad weather.",
+            "sourceUrl": "https://www.hokkaido-airports.com/ja/wakkanai/"
+          },
+          {
+            "claim": "Chitose Guide, citing ANA status as of January 1 17:50 JST, reported four January 2 flights between CTS and WKJ canceled due to snow.",
+            "sourceUrl": "https://chitose.guide/news/n0000596"
+          },
+          {
+            "claim": "Hokkaido Shimbun reported some New Chitose flight cancellations and about 300 JR cancellations on January 1.",
             "sourceUrl": "https://www.hokkaido-np.co.jp/article/1435886/"
           },
           {
-            "claim": "The Sapporo Regional Meteorological Observatory forecast a once-in-several-years severe blizzard early on January 2 and urged people to avoid nonessential outings.",
+            "claim": "The Sapporo observatory warned of severe blizzard conditions early January 2.",
             "sourceUrl": "https://www.hokkaido-np.co.jp/article/1435886/"
           },
           {
-            "claim": "JR Hokkaido canceled 300 trains on January 1, including Rapid Airport services, and some New Chitose Airport flights were canceled.",
-            "sourceUrl": "https://www.hokkaido-np.co.jp/article/1435886/"
-          },
-          {
-            "claim": "Blizzard warnings covered 48 municipalities, with up to 70 centimeters of snow forecast in 24 hours on the northern Sea of Japan side.",
-            "sourceUrl": "https://www.hokkaido-np.co.jp/article/1435886/"
+            "claim": "All airport shuttle bus services are suspended throughout January 2.",
+            "sourceUrl": "https://www.hokkaido-airports.com/ja/wakkanai/info/20261231-8187.html"
           }
         ]
-      }
+      },
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Wakkanai_airports_terminal_building.jpg/960px-Wakkanai_airports_terminal_building.jpg",
+        "link": "https://commons.wikimedia.org/wiki/File:Wakkanai_airports_terminal_building.jpg",
+        "subject": "資料照片：2019年5月稚內機場航廈外觀（縮圖，非此次暴風雪現場）。",
+        "subjectEn": "File photo: Wakkanai Airport terminal in May 2019 (resized; not a photo of the current blizzard).",
+        "credit": "ブルーノ・プラス",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "provider": "Wikimedia Commons",
+        "kind": "file_photo",
+        "description": "Wakkanai Airport terminal exterior, May 2019.",
+        "photoYear": 2019,
+        "curated": true
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Wakkanai_airports_terminal_building.jpg/960px-Wakkanai_airports_terminal_building.jpg",
+          "link": "https://commons.wikimedia.org/wiki/File:Wakkanai_airports_terminal_building.jpg",
+          "subject": "資料照片：2019年5月稚內機場航廈外觀（縮圖，非此次暴風雪現場）。",
+          "subjectEn": "File photo: Wakkanai Airport terminal in May 2019 (resized; not a photo of the current blizzard).",
+          "credit": "ブルーノ・プラス",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "provider": "Wikimedia Commons",
+          "kind": "file_photo",
+          "description": "Wakkanai Airport terminal exterior, May 2019.",
+          "photoYear": 2019,
+          "curated": true
+        }
+      ],
+      "editorialImageLocked": true
     }
   ]
 }
