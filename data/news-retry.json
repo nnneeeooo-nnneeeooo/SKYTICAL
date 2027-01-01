@@ -22779,12 +22779,12 @@
         "https://www.cna.com.tw/newsworld/article/20261228n006"
       ],
       "contentFailures": 0,
-      "serviceFailures": 15,
+      "serviceFailures": 16,
       "history": [],
-      "updatedUtc": "2027-01-01T10:46Z",
+      "updatedUtc": "2027-01-01T16:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T16:46Z",
+      "nextRetryUtc": "2027-01-01T22:46Z",
       "title": "長榮行動電源新規元旦上路 4大國籍航空限制一次看",
       "evidenceDigest": "630132a7158019c7a40ff792b46a7ae3890eb71a540983ca7550cd09618a4e77",
       "recheckDraftUtc": "2027-01-01T21:46Z",
@@ -23611,15 +23611,15 @@
         "https://simpleflying.com/will-airbus-build-the-airbus-a360"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T19:46Z",
+      "updatedUtc": "2027-01-01T16:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T01:46Z",
+      "nextRetryUtc": "2027-01-01T22:46Z",
       "title": "Will Airbus Build The Airbus A360?",
       "evidenceDigest": "8985aff3dbbe25f998609f54f36b25213799ae813d9b616d3f4c4c59a5089735",
-      "recheckDraftUtc": "2026-12-29T19:46Z",
+      "recheckDraftUtc": "2027-01-02T16:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/will-airbus-build-the-airbus-a360/",
@@ -27547,47 +27547,6 @@
         "articleId": "a-20261231-1046-transport-vice-minister-visits-songshan"
       }
     },
-    "bc062b044054c3048ebe0aa0": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/2035777?kw=%E5%85%A8%E7%84%BC",
-        "https://www.sanyonews.jp/article/2035777?kw=1%E8%87%AA"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2027-01-01T03:46Z"
-        }
-      ],
-      "updatedUtc": "2027-01-01T14:46Z",
-      "nextRetryUtc": "2027-01-01T20:46Z",
-      "failureClass": "source_insufficient",
-      "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-      "evidenceDigest": "ed09a5e77c05c5444d89c596e4c0a9611766b9007142ed90a0171e8e95727653",
-      "recheckDraftUtc": "2027-01-02T07:48Z",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2035777?kw=%E5%85%A8%E7%84%BC",
-          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-          "summary": "",
-          "publishedUtc": "2027-01-01T01:13Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2035777?kw=1%E8%87%AA",
-          "title": "日航機内で発煙、仙台に緊急着陸 乗客乗員１１９人にけがなし",
-          "summary": "",
-          "publishedUtc": "2026-12-31T04:34Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "f97f785f9b183b6f4eed9763": {
       "sourceUrls": [
         "https://newsfield.net/ja-52194"
@@ -28124,6 +28083,86 @@
           "publishedUtc": "2026-12-29T22:23Z",
           "source": "山陽新聞",
           "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "bc062b044054c3048ebe0aa0": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/2035777?kw=%E5%85%A8%E7%84%BC",
+        "https://www.sanyonews.jp/article/2035777?kw=1%E8%87%AA",
+        "https://www.sanyonews.jp/article/2035777?kw=301"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T03:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2027-01-01T14:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T16:46Z",
+      "nextRetryUtc": null
+    },
+    "9147ff64a3613a7057973edb": {
+      "sourceUrls": [
+        "https://simpleflying.com/icelandair-expands-airbus-a321xlr-order-boeing-757-retirement"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2027-01-01T16:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T18:46Z",
+      "title": "New Era: Icelandair Expands Airbus A321XLR Order To 17 Jets As Boeing 757s Bow Out",
+      "items": [
+        {
+          "url": "https://simpleflying.com/icelandair-expands-airbus-a321xlr-order-boeing-757-retirement/",
+          "title": "New Era: Icelandair Expands Airbus A321XLR Order To 17 Jets As Boeing 757s Bow Out",
+          "summary": "Icelandair is eyeing new destinations in the western United States and Middle East as it accelerates its fleet transformation.",
+          "publishedUtc": "2027-01-01T16:17Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20270101-1646-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "3748f4c446f64d54cdc13d72": {
+      "sourceUrls": [
+        "https://simpleflying.com/why-airport-closest-us-capitol-have-1250-mile-limit"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T16:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T22:46Z",
+      "title": "Why Does The Airport Closest To The US Capitol Even Have A 1,250-Mile Limit?",
+      "evidenceDigest": "b29ebdcbbd02d38cdf1b060a77b1103dc849035510dfd1107c2fac0e94fccf1f",
+      "recheckDraftUtc": "2027-01-02T16:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/why-airport-closest-us-capitol-have-1250-mile-limit/",
+          "title": "Why Does The Airport Closest To The US Capitol Even Have A 1,250-Mile Limit?",
+          "summary": "Over the skies of the US Capitol, a strict limit is kept in place that restricts how far aircraft are able to fly.",
+          "publishedUtc": "2027-01-01T16:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
