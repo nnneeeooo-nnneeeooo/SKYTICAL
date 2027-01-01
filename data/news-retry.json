@@ -24,20 +24,6 @@
         }
       ]
     },
-    "ec0628eda6c04fd7a440dabf": {
-      "sourceUrls": [
-        "https://www.cna.com.tw/news/afe/202612010055.aspx",
-        "https://www.cna.com.tw/newsworld/article/20261201n001"
-      ],
-      "contentFailures": 4,
-      "serviceFailures": 2,
-      "history": [],
-      "updatedUtc": "2026-12-02T21:46Z",
-      "failureClass": "content_validation",
-      "status": "exhausted",
-      "nextRetryUtc": null,
-      "title": "長榮航台北直飛印度德里首3班全滿 促商務與觀光交流"
-    },
     "4c6dc600ade1d88332b72019": {
       "sourceUrls": [
         "https://www.reuters.com/business/aerospace-defense/fedex-orders-16-boeing-cargo-jets-ahead-md-11-retirement-2026-12-01"
@@ -25921,15 +25907,15 @@
         "https://www.reuters.com/legal/government/trump-signs-us-aviation-safety-bill-after-fatal-air-collision-2026-12-31"
       ],
       "contentFailures": 0,
-      "serviceFailures": 5,
+      "serviceFailures": 6,
       "history": [],
-      "updatedUtc": "2027-01-01T15:46Z",
+      "updatedUtc": "2027-01-01T21:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T21:46Z",
+      "nextRetryUtc": "2027-01-02T03:46Z",
       "title": "Trump signs US aviation safety bill after fatal air collision",
       "evidenceDigest": "378a60a9379bfaef123ec3e80de1d0ca2c954766b0005b27c5dc4440d3f80874",
-      "recheckDraftUtc": "2027-01-01T20:46Z",
+      "recheckDraftUtc": "2027-01-02T21:46Z",
       "items": [
         {
           "url": "https://www.reuters.com/legal/government/trump-signs-us-aviation-safety-bill-after-fatal-air-collision-2026-12-31/",
@@ -27971,12 +27957,12 @@
         "https://simpleflying.com/cleveland-hopkins-concourse-d-sat-empty-since-united-airlines-ended-hub-now-2032-deadline"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2027-01-01T19:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2027-01-01T21:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T20:46Z",
+      "nextRetryUtc": "2027-01-02T03:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/cleveland-hopkins-concourse-d-sat-empty-since-united-airlines-ended-hub-now-2032-deadline/",
@@ -27988,12 +27974,8 @@
         }
       ],
       "title": "Cleveland Hopkins' Concourse D Has Sat Empty Since United Airlines Ended Its Hub & Now Has A 2032 Deadline",
-      "editorialHold": {
-        "groupId": "g-20270101-1946-2",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "e36a7496e2eb97198dcb349d46a65c1c19abeba7c16f677428b15ee5233b35e1",
+      "recheckDraftUtc": "2027-01-02T21:46Z"
     },
     "f88828de05a105972064e934": {
       "sourceUrls": [
@@ -28023,56 +28005,6 @@
         "groupKind": "event",
         "revision": false
       }
-    },
-    "76a8c56f74247ec5d223b023": {
-      "sourceUrls": [
-        "https://www.mnd.gov.tw/news/plaact/84476",
-        "https://www.mnd.gov.tw/news/plaact/84643",
-        "https://www.mnd.gov.tw/news/plaact/86634"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2027-01-01T14:46Z"
-        }
-      ],
-      "updatedUtc": "2027-01-01T21:08Z",
-      "nextRetryUtc": "2027-01-02T03:08Z",
-      "failureClass": "source_insufficient",
-      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-      "evidenceDigest": "7acc12ba6d7875e6e55d6bea6defd93d984a3ec680798b5287a26856ac53413d",
-      "recheckDraftUtc": "2027-01-02T21:08Z",
-      "items": [
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/84643",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2027-01-01T08:35Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/84476",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2027-01-01T09:02Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        },
-        {
-          "url": "https://www.mnd.gov.tw/news/plaact/86634",
-          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
-          "summary": "",
-          "publishedUtc": "2027-01-01T16:27Z",
-          "source": "國防部・軍聞社",
-          "sourceKey": "mndnews"
-        }
-      ]
     },
     "67472783377d3aacdc5ddd4b": {
       "sourceUrls": [
@@ -28148,6 +28080,130 @@
           "title": "5 Carriers Keeping Out-Of-Production Boeing 727s, McDonnell Douglas MD-80s & MD-11s Flying In 2026",
           "summary": "A number of cargo airlines still operate the aging aircraft.",
           "publishedUtc": "2027-01-01T21:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "76a8c56f74247ec5d223b023": {
+      "sourceUrls": [
+        "https://www.mnd.gov.tw/news/plaact/84476",
+        "https://www.mnd.gov.tw/news/plaact/84643",
+        "https://www.mnd.gov.tw/news/plaact/85593",
+        "https://www.mnd.gov.tw/news/plaact/86634"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T14:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T21:08Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T21:46Z",
+      "nextRetryUtc": "2027-01-02T03:46Z",
+      "failureClass": "source_insufficient",
+      "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+      "evidenceDigest": "a07124289185de72acf840f9bc1b0dae707ce72a6d816b86f83b1b770906d9f1",
+      "recheckDraftUtc": "2027-01-02T21:46Z",
+      "items": [
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/85593",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2027-01-01T18:53Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/84643",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2027-01-01T08:35Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/84476",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2027-01-01T09:02Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        },
+        {
+          "url": "https://www.mnd.gov.tw/news/plaact/86634",
+          "title": "全球資訊網- News Channel - PLA Activities - PLA activities in the waters and airspace around Taiwan",
+          "summary": "",
+          "publishedUtc": "2027-01-01T16:27Z",
+          "source": "國防部・軍聞社",
+          "sourceKey": "mndnews"
+        }
+      ]
+    },
+    "23feaf6edb998702fd25deea": {
+      "sourceUrls": [
+        "https://www.vietnam.vn/ja/dai-fox-news-2-tiem-kich-f-16-cua-my-dam-nhau-boc-chay-tren-duong-bang",
+        "https://www.vietnam.vn/ja/my-hai-tiem-kich-f-16-dam-nhau-tren-duong-bang"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T03:46Z",
+      "title": "米国：F-16戦闘機2機が滑走路で衝突。",
+      "evidenceDigest": "ec27e2c9d706e621f6a5db1ac98943b00aed853d2fcc921491549d6c0d5865b4",
+      "recheckDraftUtc": "2027-01-02T21:46Z",
+      "items": [
+        {
+          "url": "https://www.vietnam.vn/ja/my-hai-tiem-kich-f-16-dam-nhau-tren-duong-bang",
+          "title": "米国：F-16戦闘機2機が滑走路で衝突。",
+          "summary": "",
+          "publishedUtc": "2026-12-30T05:17Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
+        },
+        {
+          "url": "https://www.vietnam.vn/ja/dai-fox-news-2-tiem-kich-f-16-cua-my-dam-nhau-boc-chay-tren-duong-bang",
+          "title": "フォックスニュース：米軍のF-16戦闘機2機が滑走路で衝突し、炎上した。",
+          "summary": "",
+          "publishedUtc": "2026-12-30T03:37Z",
+          "source": "Vietnam.vn",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "32c7dcc3a3f7b98a8224fd18": {
+      "sourceUrls": [
+        "https://simpleflying.com/barely-time-to-lie-down-american-airlines-flat-beds-on-2-hour-boeing-777-flights"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T21:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T03:46Z",
+      "title": "Barely Time To Lie Down: American Airlines' Flat Beds On 2-Hour Boeing 777 Flights",
+      "evidenceDigest": "cd245247b52d0f7a1da445e006982ce61b3bc3892f4b35029f334101a1510be6",
+      "recheckDraftUtc": "2027-01-02T21:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/barely-time-to-lie-down-american-airlines-flat-beds-on-2-hour-boeing-777-flights/",
+          "title": "Barely Time To Lie Down: American Airlines' Flat Beds On 2-Hour Boeing 777 Flights",
+          "summary": "The route has two daily 777 flights for the first time...",
+          "publishedUtc": "2027-01-01T21:05Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
