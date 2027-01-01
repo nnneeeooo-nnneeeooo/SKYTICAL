@@ -25375,13 +25375,13 @@
       "sourceUrls": [
         "https://embraer.com/media-center/en?detail=12936-Cabin-Connectivity-Onboard-Embraer-Executive-Jets&mediatype=Insights&page=46"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "history": [],
-      "updatedUtc": "2026-12-29T18:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2027-01-01T03:18Z",
+      "failureClass": "content_validation",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-29T19:46Z",
+      "nextRetryUtc": "2027-01-01T05:18Z",
       "items": [
         {
           "url": "https://embraer.com/media-center/en?detail=12936-Cabin-Connectivity-Onboard-Embraer-Executive-Jets&mediatype=Insights&page=46",
@@ -25394,10 +25394,11 @@
       ],
       "title": "Cabin Connectivity Onboard Embraer Executive Jets",
       "editorialHold": {
-        "groupId": "g-20261229-1846-4",
-        "reason": "unavailable",
+        "groupId": "g-20270101-0317-12",
+        "reason": "issues",
         "groupKind": "event",
-        "revision": false
+        "revision": false,
+        "check": "missing_release_date"
       }
     },
     "bf05421a517e2b12664ea249": {
@@ -25960,47 +25961,6 @@
       ],
       "evidenceDigest": "3ca29e76a8ae763b5f50fdf6b6a1945f0b0a262cb37fd0b486d5e21b3c410ca8",
       "recheckDraftUtc": "2026-12-31T08:46Z"
-    },
-    "7228ef4c30f1306816d5407b": {
-      "sourceUrls": [
-        "https://news.yahoo.co.jp/articles/f18e5fe8ee02bbc2e42bd1ed21237d657c638976",
-        "https://news.yahoo.co.jp/articles/f9d01240d693ffda31b01edf79aa663460fb37d4"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-30T06:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-30T20:46Z",
-      "nextRetryUtc": "2026-12-31T02:46Z",
-      "failureClass": "source_insufficient",
-      "title": "【記事・画像ともに差し替え】 アリゾナ州空港でF-16同士事故（AP通信）",
-      "evidenceDigest": "23cdf4c372634fa93f51b9377fe8b5967549f34186c064149cb101766977c068",
-      "recheckDraftUtc": "2026-12-31T07:46Z",
-      "items": [
-        {
-          "url": "https://news.yahoo.co.jp/articles/f18e5fe8ee02bbc2e42bd1ed21237d657c638976",
-          "title": "【記事・画像ともに差し替え】 アリゾナ州空港でF-16同士事故（AP通信）",
-          "summary": "",
-          "publishedUtc": "2026-12-30T06:52Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://news.yahoo.co.jp/articles/f9d01240d693ffda31b01edf79aa663460fb37d4",
-          "title": "アリゾナ州空港でF-16同士事故 訓練中の戦闘機が滑走路で追突（AP通信）",
-          "summary": "",
-          "publishedUtc": "2026-12-30T06:06Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        }
-      ]
     },
     "1ac19f1127727c2aa806dc2c": {
       "sourceUrls": [
@@ -26859,91 +26819,6 @@
         }
       ]
     },
-    "68e929b897af58a64d53dd7b": {
-      "sourceUrls": [
-        "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
-        "https://www.sanyonews.jp/article/2024554?kw=%E3%83%AA",
-        "https://www.sanyonews.jp/article/2024554?kw=%E7%9A%84%E5%90%8D",
-        "https://www.sanyonews.jp/article/2024554?kw=%E8%B1%9A%E7%86%B1",
-        "https://www.sanyonews.jp/article/2024554?kw=1%E8%87%AA",
-        "https://www.sanyonews.jp/article/2024554?rct=global_syakai_c&kw=%EF%BC%88%E3%81%AA"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 2,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-19T09:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-22T21:20Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 2,
-          "updatedUtc": "2026-12-27T18:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-31T00:07Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-31T05:46Z"
-        }
-      ],
-      "updatedUtc": "2026-12-31T19:46Z",
-      "nextRetryUtc": "2027-01-01T01:46Z",
-      "failureClass": "source_insufficient",
-      "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
-      "evidenceDigest": "8a74341f557ff65158481bf1bcf73c8c1a08428e069b74b6bb852142bfb54a14",
-      "recheckDraftUtc": "2027-01-01T10:46Z",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/2024554?kw=1%E8%87%AA",
-          "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
-          "summary": "",
-          "publishedUtc": "2026-12-31T01:23Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024554?kw=%E8%B1%9A%E7%86%B1",
-          "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
-          "summary": "",
-          "publishedUtc": "2026-12-31T01:21Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024554?rct=global_syakai_c&kw=%EF%BC%88%E3%81%AA",
-          "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
-          "summary": "",
-          "publishedUtc": "2026-12-30T22:20Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2024554?kw=%E7%9A%84%E5%90%8D",
-          "title": "高知空港に米軍機緊急着陸 けが人なしか、理由不明",
-          "summary": "",
-          "publishedUtc": "2026-12-27T01:15Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "9b821f93f56d49368a4c28e8": {
       "sourceUrls": [
         "https://simpleflying.com/how-much-money-do-us-marine-corps-fighter-pilots-earn-in-2026"
@@ -26966,107 +26841,6 @@
           "publishedUtc": "2026-12-31T11:21Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
-        }
-      ]
-    },
-    "9a63410709b0af691f38b39f": {
-      "sourceUrls": [
-        "http://www.shikoku-np.co.jp/national/international/photo.aspx?id=20261229000221&no=1",
-        "https://373news.com/news/national/photo/2026122901000386",
-        "https://news.livedoor.com/article/image_detail/33180038?img_id=58591460",
-        "https://news.yahoo.co.jp/articles/1c872c44bb0f19358208ba1ca0c890543b27be10",
-        "https://news.yahoo.co.jp/articles/1c872c44bb0f19358208ba1ca0c890543b27be10/images/000",
-        "https://topics.smt.docomo.ne.jp/amp/article/kyodo_nor/world/kyodo_nor-2026122901000386",
-        "https://www.47news.jp/15449668.html",
-        "https://www.chunichi.co.jp/article/1359657?rct=world",
-        "https://www.fukuishimbun.co.jp/articles/-/2784239",
-        "https://www.hokkaido-np.co.jp/article/1435233",
-        "https://www.nagasaki-np.co.jp/kijis?kijiid=667746267b8242e38d5358ae17b7c2d3",
-        "https://www.niigata-nippo.co.jp/articles/-/970193",
-        "https://www.nishinippon.co.jp/image/1117997",
-        "https://www.nishinippon.co.jp/item/1577185",
-        "https://www.nnn.co.jp/articles/-/853233",
-        "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA",
-        "https://www.sanyonews.jp/article/2046238?kw=%EF%BC%91",
-        "https://www.sanyonews.jp/article/2046238?kw=4",
-        "https://www.sanyonews.jp/article/2046238?kw=NIB",
-        "https://www.sanyonews.jp/article/2046238?rct=global_kokusai&kw=%EF%BC%91",
-        "https://www.shikoku-np.co.jp/national/international/20261229000221",
-        "https://www.shikoku-np.co.jp/national/international/photo.aspx?id=20261229000221&no=1"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "status": "waiting",
-      "history": [
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-29T12:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-29T13:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-29T16:46Z"
-        },
-        {
-          "status": "waiting",
-          "contentFailures": 0,
-          "serviceFailures": 1,
-          "updatedUtc": "2026-12-31T06:46Z"
-        },
-        {
-          "status": "ready",
-          "contentFailures": 0,
-          "serviceFailures": 0,
-          "updatedUtc": "2026-12-31T10:46Z"
-        }
-      ],
-      "updatedUtc": "2027-01-01T01:46Z",
-      "nextRetryUtc": "2027-01-01T07:46Z",
-      "failureClass": "source_insufficient",
-      "title": "韓国航空機事故２年、深まる溝 遺族ら追悼式典、政府に不信感",
-      "evidenceDigest": "c6c0a6cab1c33bd7e740bfbaf0d0827b6bb1242d05c1562021a4efb5357834e2",
-      "recheckDraftUtc": "2027-01-02T01:46Z",
-      "items": [
-        {
-          "url": "https://www.niigata-nippo.co.jp/articles/-/970193",
-          "title": "韓国航空機事故２年、深まる溝 遺族ら追悼式典、政府に不信感",
-          "summary": "",
-          "publishedUtc": "2026-12-29T02:57Z",
-          "source": "新潟日報",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://www.sanyonews.jp/article/2046238?kw=4",
-          "title": "韓国航空機事故２年、深まる溝 遺族ら追悼式典、政府に不信感",
-          "summary": "",
-          "publishedUtc": "2026-12-29T02:58Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://news.yahoo.co.jp/articles/1c872c44bb0f19358208ba1ca0c890543b27be10/images/000",
-          "title": "韓国航空機事故2年、深まる溝 遺族ら追悼式典、政府に不信感 (共同通信)",
-          "summary": "",
-          "publishedUtc": "2026-12-29T02:57Z",
-          "source": "Yahoo!ニュース",
-          "sourceKey": "japansafety"
-        },
-        {
-          "url": "https://373news.com/news/national/photo/2026122901000386/",
-          "title": "【写真】韓国航空機事故２年、深まる溝 遺族ら追悼式典、政府に不信感",
-          "summary": "",
-          "publishedUtc": "2026-12-29T02:57Z",
-          "source": "南日本新聞",
-          "sourceKey": "japansafety"
         }
       ]
     },
@@ -27512,12 +27286,12 @@
         "https://simpleflying.com/11-us-nonstop-flights-taking-off-in-2027-and-landing-in-2026"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-31T19:46Z",
+      "updatedUtc": "2027-01-01T03:18Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-01T01:46Z",
+      "nextRetryUtc": "2027-01-01T09:18Z",
       "title": "11 US Nonstop Flights Taking Off In 2027 & Landing In 2026 (United, Cathay Pacific & More)",
       "evidenceDigest": "82366485fbbb76277d4f36b8191e6182a0d033e93496f2ccc5b58b64fbb011eb",
       "recheckDraftUtc": "2027-01-01T19:46Z",
@@ -28032,6 +27806,220 @@
           "title": "Why The Same Emirates Airbus A380 Business Class Seat Can Cost $2,500 Or $10,000 Depending On When You Book",
           "summary": "The answer largely comes down to the pricing strategy the airline uses.",
           "publishedUtc": "2027-01-01T02:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "68e929b897af58a64d53dd7b": {
+      "sourceUrls": [
+        "https://www.fukuishimbun.co.jp/articles/dkan-gallery/2752130",
+        "https://www.saga-s.co.jp/articles/gallery/1834298?ph=1",
+        "https://www.sanyonews.jp/article/2024554?kw=%E3%83%AA",
+        "https://www.sanyonews.jp/article/2024554?kw=%E7%9A%84%E5%90%8D",
+        "https://www.sanyonews.jp/article/2024554?kw=%E8%B1%9A%E7%86%B1",
+        "https://www.sanyonews.jp/article/2024554?kw=1%E8%87%AA",
+        "https://www.sanyonews.jp/article/2024554?rct=global_syakai_c&kw=%EF%BC%88%E3%81%AA"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-22T21:20Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-27T18:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-31T00:07Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-31T05:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-31T19:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T03:17Z",
+      "nextRetryUtc": null
+    },
+    "7228ef4c30f1306816d5407b": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/f18e5fe8ee02bbc2e42bd1ed21237d657c638976",
+        "https://news.yahoo.co.jp/articles/f18e5fe8ee02bbc2e42bd1ed21237d657c638976/images/000",
+        "https://news.yahoo.co.jp/articles/f18e5fe8ee02bbc2e42bd1ed21237d657c638976?source=rss",
+        "https://news.yahoo.co.jp/articles/f9d01240d693ffda31b01edf79aa663460fb37d4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-30T06:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 2,
+          "updatedUtc": "2026-12-30T20:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T03:17Z",
+      "nextRetryUtc": null
+    },
+    "9a63410709b0af691f38b39f": {
+      "sourceUrls": [
+        "http://www.shikoku-np.co.jp/national/international/photo.aspx?id=20261229000221&no=1",
+        "https://373news.com/news/national/photo/2026122901000386",
+        "https://news.livedoor.com/article/image_detail/33180038?img_id=58591460",
+        "https://news.yahoo.co.jp/articles/1c872c44bb0f19358208ba1ca0c890543b27be10",
+        "https://news.yahoo.co.jp/articles/1c872c44bb0f19358208ba1ca0c890543b27be10/images/000",
+        "https://topics.smt.docomo.ne.jp/amp/article/kyodo_nor/world/kyodo_nor-2026122901000386",
+        "https://www.47news.jp/15449668.html",
+        "https://www.chunichi.co.jp/article/1359657?rct=world",
+        "https://www.fukuishimbun.co.jp/articles/-/2784239",
+        "https://www.hokkaido-np.co.jp/article/1435233",
+        "https://www.hokkaido-np.co.jp/article_photo/list?article_id=1435233&pid=16036727",
+        "https://www.nagasaki-np.co.jp/kijis?kijiid=667746267b8242e38d5358ae17b7c2d3",
+        "https://www.niigata-nippo.co.jp/articles/-/970193",
+        "https://www.nishinippon.co.jp/image/1117997",
+        "https://www.nishinippon.co.jp/item/1577185",
+        "https://www.nnn.co.jp/articles/-/853233",
+        "https://www.sankei.com/article/20261229-PSTOPR7OQZJBBJWN4E6324ATNA",
+        "https://www.sanyonews.jp/article/2046238?kw=%EF%BC%91",
+        "https://www.sanyonews.jp/article/2046238?kw=4",
+        "https://www.sanyonews.jp/article/2046238?kw=NIB",
+        "https://www.sanyonews.jp/article/2046238?rct=global_kokusai&kw=%EF%BC%91",
+        "https://www.shikoku-np.co.jp/national/international/20261229000221",
+        "https://www.shikoku-np.co.jp/national/international/photo.aspx?id=20261229000221&no=1"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-29T13:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-29T16:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2026-12-31T06:46Z"
+        },
+        {
+          "status": "ready",
+          "contentFailures": 0,
+          "serviceFailures": 0,
+          "updatedUtc": "2026-12-31T10:46Z"
+        },
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T01:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-01T03:17Z",
+      "nextRetryUtc": null
+    },
+    "d3633c1f31442cc5470728f9": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/b926fc160694857986a6f935bf61686fe79f577a"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T03:18Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T09:18Z",
+      "title": "154回の不具合を放置し飛行、旅客機が急降下し102人犠牲に パイロット2人に警告届かず アダム航空574便墜落事故、20年の教訓",
+      "evidenceDigest": "124899952c3c2393daf1f170637e5b3aaacfced47edacd2f694fb9428d5fdd1f",
+      "recheckDraftUtc": "2027-01-02T03:18Z",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/b926fc160694857986a6f935bf61686fe79f577a",
+          "title": "154回の不具合を放置し飛行、旅客機が急降下し102人犠牲に パイロット2人に警告届かず アダム航空574便墜落事故、20年の教訓",
+          "summary": "",
+          "publishedUtc": "2027-01-01T01:43Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "0ce167d42ed90b6b8d14b7f7": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1999701?kw=118"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T03:18Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T09:18Z",
+      "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+      "evidenceDigest": "24984f3dc2894ce71a8f04c093589369d81df40f2c80c94fd38c798b0d1890c1",
+      "recheckDraftUtc": "2027-01-02T03:18Z",
+      "items": [
+        {
+          "url": "https://www.sanyonews.jp/article/1999701?kw=118",
+          "title": "小松空港、滑走路に亀裂見つかる 航空機の離着陸に影響",
+          "summary": "",
+          "publishedUtc": "2027-01-01T01:10Z",
+          "source": "山陽新聞",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "5801fb2fbf6dcf28822d0cbf": {
+      "sourceUrls": [
+        "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-01T03:18Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-01T09:18Z",
+      "title": "The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year",
+      "evidenceDigest": "2d8d0daeac1d9a831f9a8abe9e0628e70bb99125e85d2143b7917221d31fbefb",
+      "recheckDraftUtc": "2027-01-02T03:18Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year/",
+          "title": "The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year",
+          "summary": "Rolls-Royce engines have had their fair share of issues and controversy over recent years. Now, the manufacturer has regained the trust of customers.",
+          "publishedUtc": "2027-01-01T03:00Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
         }
