@@ -92,13 +92,13 @@
       "schemaMode": null
     },
     "gemini:gemini-3.8-flash": {
-      "status": "waiting",
-      "untilUtc": "2027-01-01T04:36Z",
-      "checkedUtc": "2027-01-01T03:46Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "status": "verified",
+      "checkedUtc": "2027-01-01T22:46Z",
+      "untilUtc": "2027-01-02T22:46Z",
+      "failureClass": null,
+      "diagnostic": null,
       "probeVersion": 3,
-      "schemaMode": null
+      "schemaMode": "prompt"
     },
     "gemini:gemini-3.5-flash-lite": {
       "status": "waiting",
@@ -363,8 +363,8 @@
     },
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "status": "verified",
-      "checkedUtc": "2027-01-01T21:46Z",
       "untilUtc": "2027-01-02T21:46Z",
+      "checkedUtc": "2027-01-01T21:46Z",
       "failureClass": null,
       "diagnostic": null,
       "probeVersion": 4,
