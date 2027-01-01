@@ -56,20 +56,20 @@
       "schemaMode": null
     },
     "cloudflare:@cf/openai/gpt-oss-120b": {
-      "status": "verified",
-      "untilUtc": "2027-01-01T07:27Z",
-      "checkedUtc": "2026-12-31T07:27Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2027-01-01T10:46Z",
+      "untilUtc": "2027-01-01T11:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T04:46Z",
-      "checkedUtc": "2026-12-31T22:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2027-01-01T11:36Z",
+      "checkedUtc": "2027-01-01T10:46Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7047",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -219,8 +219,8 @@
     },
     "cloudflare:@cf/qwen/qwen3.8-27b": {
       "status": "waiting",
-      "checkedUtc": "2027-01-01T09:46Z",
       "untilUtc": "2027-01-01T10:36Z",
+      "checkedUtc": "2027-01-01T09:46Z",
       "failureClass": "http_error",
       "diagnostic": "HTTP 408",
       "probeVersion": 3,
@@ -228,8 +228,8 @@
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "status": "waiting",
-      "untilUtc": "2026-12-31T08:46Z",
-      "checkedUtc": "2026-12-31T02:46Z",
+      "untilUtc": "2027-01-01T16:46Z",
+      "checkedUtc": "2027-01-01T10:46Z",
       "failureClass": "truncated",
       "diagnostic": "response truncated (length)",
       "probeVersion": 3,
