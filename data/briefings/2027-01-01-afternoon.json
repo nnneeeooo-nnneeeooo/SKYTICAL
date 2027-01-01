@@ -1,0 +1,651 @@
+{
+  "content_type": "daily_transport_briefing",
+  "briefing_id": "2027-01-01-afternoon",
+  "date": "2027-01-01",
+  "edition": "afternoon",
+  "edition_label": "午後快報",
+  "timezone": "Asia/Taipei",
+  "window_start": "2026-12-31T15:00:00+08:00",
+  "window_end": "2027-01-01T15:00:00+08:00",
+  "cutoff_time": "2027-01-01T15:00:00+08:00",
+  "scheduled_time": "2027-01-01T15:15:00+08:00",
+  "generated_at": "2027-01-01T15:15:33.460630+08:00",
+  "status": "partial",
+  "item_count": 9,
+  "sections": {
+    "aviation_incidents": [
+      {
+        "event_id": "ev-46dd571a25b11979",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-46dd571a25b11979",
+        "category": "aviation_incident",
+        "headline": "厄瓜多空軍King Air 350i於昆卡機場衝出跑道　2死3傷",
+        "summary": "厄瓜多空軍一架King Air於12月30日發生事故，空軍已成立事故調查委員會，原因尚未確定。",
+        "headline_en": "Ecuadorian Air Force King Air 350i overruns runway at Cuenca Airport; two killed, three injured",
+        "summary_en": "An Ecuadorian Air Force King Air was involved in an accident on December 30. An investigation board has been established; the cause is not known.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T17:30:00+00:00",
+        "source_updated_at": null,
+        "location": "Cuenca, Ecuador",
+        "entities": [
+          "Ecuadorian Air Force",
+          "FAE",
+          "Beechcraft King Air 350i",
+          "Mariscal La Mar Airport (CUE)",
+          "Cuenca, Ecuador",
+          "Ecuador",
+          "FAE-1141",
+          "December 30, 2026"
+        ],
+        "severity": "fatal",
+        "taiwan_priority": false,
+        "military": true,
+        "sources": [
+          {
+            "name": "AeroTime — Cuenca accident report",
+            "url": "https://www.aerotime.aero/articles/king-air-crash-ecuador-cuenca-airport-two-killed"
+          },
+          {
+            "name": "Primicias — airport reopening and municipal statement",
+            "url": "https://www.primicias.ec/sociedad/aeropuerto-cuenca-cierre-suspension-accidente-avioneta-fae-vuelos-140625/"
+          },
+          {
+            "name": "El Universo — FAE investigation board announcement",
+            "url": "https://www.eluniverso.com/politica/ejecutivo/fae-conforma-junta-investigadora-para-esclarecer-accidente-aereo-que-dejo-dos-militares-fallecidos-en-cuenca-nota/"
+          }
+        ],
+        "risk_flags": [
+          "accident_or_serious_incident",
+          "casualties_or_injuries",
+          "investigation"
+        ],
+        "article_id": "a-20261231-1746-ecuadorian-air-force-king-air-350i-overr",
+        "article_copy_digest": "e5e628744b41bbd3ea7c2ff7416ee7eca2e8325c969f1e934d0649eefc7498c9",
+        "keyword_zh": "厄瓜多空軍KingAir350i於昆卡",
+        "keyword_en": "Ecuadorian Air Force King Air 350i"
+      }
+    ],
+    "taiwan_aviation": [
+      {
+        "event_id": "ev-4131a5f85b30ac39",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-4131a5f85b30ac39",
+        "category": "taiwan_aviation",
+        "headline": "經濟部元旦起調整無人機零組件貨號　增列10項、刪除5項",
+        "summary": "國際貿易署自2027年1月1日起細分無人機零組件貨號，未增訂輸出入規定。",
+        "headline_en": "Taiwan revises drone component trade codes from January 1, adding 10 and deleting five",
+        "summary_en": "Taiwan will distinguish drone parts in its commodity classification from January 1, without introducing new import-export requirements.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T10:30:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "無人機"
+        ],
+        "severity": "routine",
+        "taiwan_priority": true,
+        "military": false,
+        "sources": [
+          {
+            "name": "經濟部國際貿易署：貿管理字第1150669770號公告",
+            "url": "https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=823409"
+          },
+          {
+            "name": "中央社 CNA（12月31日18:30）",
+            "url": "https://www.cna.com.tw/news/afe/202612310265.aspx"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-taiwan-drone-component-aircraft-tariff-codes-20261231",
+        "article_copy_digest": "71df281f529fe81517a4a3591616490d2f77c9ea38397d68b5490a5840743caf",
+        "keyword_zh": "經濟部元旦起調整無人機零組件",
+        "keyword_en": "Taiwan revises drone component trade"
+      },
+      {
+        "event_id": "ev-b4055dcf91b8df38",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-b4055dcf91b8df38",
+        "category": "taiwan_aviation",
+        "headline": "星宇航空 A330neo 預計於元旦抵達松山機場",
+        "summary": "星宇航空註冊編號 B-58311 的全新 A330neo 客機預計於 2027 年元旦上午抵達松山機場。交機航班 JX2339 自法國土魯斯出發；考量松山機場的航權限制與宵禁規定，星宇航空未來是否能進駐該機場仍待確認。",
+        "headline_en": "STARLUX A330neo to Arrive at Songshan on New Year's Day",
+        "summary_en": "STARLUX Airlines' new A330neo, B-58311, is expected to arrive at Taipei Songshan Airport on New Year's Day 2027 via flight JX2339. Future operations at Songshan depend on traffic rights and airport curfew constraints.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T15:30:11+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [],
+        "severity": "routine",
+        "taiwan_priority": true,
+        "military": false,
+        "sources": [
+          {
+            "name": "JX2339即時航班追蹤",
+            "url": "https://fr.airnavradar.com/data/flights/JX2339"
+          },
+          {
+            "name": "松山機場抵達航班資訊",
+            "url": "https://www.avionio.com/fr/airport/TSA/arrivals"
+          },
+          {
+            "name": "松山機場國際定期班表",
+            "url": "https://www.tsa.gov.tw/flights/international/regular?culture=1&id=405402e8-1961-49f3-b2b7-13966e7b65a9"
+          },
+          {
+            "name": "星宇航空2024年股東會議事錄",
+            "url": "https://webassets2.starlux-airlines.com/zh-TW/Images/113%E5%B9%B4%E8%82%A1%E6%9D%B1%E5%B8%B8%E6%9C%83%E8%AD%B0%E4%BA%8B%E9%8C%84_tcm5-9824.pdf#page=5"
+          },
+          {
+            "name": "長榮航空2023年787-10松山首航新聞稿",
+            "url": "https://www.evaair.com/zh-tw/about-eva-air/news/news-releases/2023-08-22-787-10-tsa-hnd.html"
+          },
+          {
+            "name": "松山機場飛航營運實績",
+            "url": "https://www.tsa.gov.tw/page?id=8f964b8c-9d6b-4519-98df-8712cb07b617"
+          },
+          {
+            "name": "松山機場116年元旦疏運期間起降時間公告",
+            "url": "https://www.tsa.gov.tw/news/detail?culture=1&id=75ae4ee6-8c6e-48f7-bec9-392e6ed32533&pid=e1cb3b3a-33be-4075-bdf1-3c2acee829ab"
+          },
+          {
+            "name": "松山機場停機坪安全管理規定",
+            "url": "https://www.tsa.gov.tw/tsa/images/epost/files/9%20%E6%9D%BE%E5%B1%B1%E6%A9%9F%E5%A0%B4%E5%81%9C%E6%A9%9F%E5%9D%AA%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E8%A6%8F%E5%AE%9A-1091112%282%29.pdf#page=2"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-neo-starlux-a330neo-songshan-20261231",
+        "article_copy_digest": "b792bfaebaf9ef81aa15e3b6b6857d5b6a620cdd436ab1b8899e8f812a3fc913",
+        "keyword_zh": "星宇航空 A330neo JX2339",
+        "keyword_en": "STARLUX A330neo JX2339",
+        "writer_evidence": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    ],
+    "international_aviation": [
+      {
+        "event_id": "ev-17ba2aca846b696f",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-17ba2aca846b696f",
+        "category": "aviation_industry",
+        "headline": "美國航空業反對對巴西成機加徵 10% 關稅 恐影響 E175 交付與票價",
+        "summary": "美國航空業團體於 12 月 30 日向美國貿易代表署提交意見，反對對巴西進口成機加徵 10% 關稅。業界擔憂此舉將提高區域客機採購成本、妨礙 E175 交付並推升票價；美國航空估計至 2030 年將增加逾 1.2 億美元成本。",
+        "headline_en": "US Airlines Oppose Proposed 10% Tariff on Brazilian Aircraft",
+        "summary_en": "US aviation groups submitted comments on December 30 opposing a proposed 10% tariff on finished aircraft from Brazil. The industry warns the measure could raise regional aircraft costs, disrupt E175 deliveries, and increase fares.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T07:41:57+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "Airlines for America",
+          "Regional Airline Association",
+          "USTR",
+          "Embraer",
+          "American Airlines",
+          "Embraer E175",
+          "2026-12-30",
+          "2027-01-14"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Simple Flying",
+            "url": "https://simpleflying.com/us-airlines-warn-higher-fares-trump-embraer-tariff/"
+          },
+          {
+            "name": "Reuters via AOL",
+            "url": "https://www.aol.com/articles/us-airlines-urge-trump-not-002411000.html"
+          },
+          {
+            "name": "USTR",
+            "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-invites-public-comment-proposed-modifications-section-301-action-regarding-brazils-unreasonable"
+          },
+          {
+            "name": "Federal Register",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24231.pdf"
+          }
+        ],
+        "risk_flags": [
+          "unconfirmed_or_developing"
+        ],
+        "article_id": "a-us-airlines-oppose-brazil-aircraft-tariff-filing-20261230",
+        "article_copy_digest": "dc4d8ef4784622b53c89bec2abed28a47f87b9bd1c08d6d7da77a09a25c47587",
+        "keyword_zh": "美國航空業 巴西 E175",
+        "keyword_en": "US airlines Brazil E175",
+        "writer_evidence": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "event_id": "ev-bc7b479a372fe4e2",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-bc7b479a372fe4e2",
+        "category": "aviation_industry",
+        "headline": "航空媒體報導：墨西哥航空2026年準點率87.95%，據稱連續三年居全球首位",
+        "summary": "Aerospace Global News報導墨西哥航空2026年準點率達87.95%；Cirium官方公開頁面仍列2025年年報，最新年度數據尚待原報告確認。",
+        "headline_en": "Report: Aeromexico leads 2026 punctuality rankings at 87.95% for a third year",
+        "summary_en": "Aerospace Global News reports that Aeromexico led 2026 on-time rankings at 87.95%; Cirium’s public annual-review page still lists the 2025 report, and the latest figures await primary confirmation.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T09:01:00+00:00",
+        "source_updated_at": null,
+        "location": "Europe",
+        "entities": [
+          "Cirium",
+          "Aeromexico",
+          "Scandinavian Airlines (SAS)",
+          "SKY Airline",
+          "FlySafair",
+          "Delta Air Lines",
+          "Europe",
+          "Latin America",
+          "Middle East and Africa",
+          "North America"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Aerospace Global News",
+            "url": "https://aerospaceglobalnews.com/news/worlds-most-on-time-airlines-2026"
+          },
+          {
+            "name": "Cirium — 2025 Annual Review",
+            "url": "https://www.cirium.com/thoughtcloud/most-on-time-airlines-airports-2025-revealed-cirium/"
+          },
+          {
+            "name": "Cirium — Annual Review",
+            "url": "https://www.cirium.com/resources/on-time-performance/"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261231-0946-aeromexico-tops-cirium-s-2026-global-on",
+        "article_copy_digest": "a234f9e76466dcb05a37a03de818adda43ff33b21c89574d4e4fa1d771e07c09",
+        "keyword_zh": "航空媒體報導墨西哥航空2026年",
+        "keyword_en": "Report Aeromexico leads 2026"
+      },
+      {
+        "event_id": "ev-5207845e68ba90a1",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-5207845e68ba90a1",
+        "category": "aviation_industry",
+        "headline": "FAA要求檢查特定波音757-200機翼裂紋，美國估40架受影響",
+        "summary": "FAA發布適航指令AD 2026-26-02，預計影響40架美國註冊的757-200，2027年1月12日生效。",
+        "headline_en": "FAA orders wing-crack inspections on certain Boeing 757-200s, estimating 40 U.S. aircraft affected",
+        "summary_en": "FAA AD 2026-26-02 covers an estimated 40 U.S.-registered Boeing 757-200s and takes effect January 12, 2027.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T10:01:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "FAA",
+          "Boeing",
+          "Aviation Partners Boeing",
+          "Boeing 757-200",
+          "December 28, 2026",
+          "January 12, 2027",
+          "September 2026"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "AeroTime — FAA orders Boeing 757 wing inspections after multiple repor…",
+            "url": "https://www.aerotime.aero/articles/faa-boeing-757-wing-cracks-inspections-winglets"
+          },
+          {
+            "name": "Aerospace Global News — FAA orders Boeing 757-200 wing inspections after 13 crack f…",
+            "url": "https://aerospaceglobalnews.com/news/faa-boeing-757-wing-cracks-inspections/"
+          },
+          {
+            "name": "FAA / Federal Register — AD 2026-26-02",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26287.pdf"
+          }
+        ],
+        "risk_flags": [
+          "regulatory_action"
+        ],
+        "article_id": "a-20261231-1146-faa-issues-new-ad-ordering-inspections-o",
+        "article_copy_digest": "ff21fd09c7179e32f3313a500cc69d6abdf5cd137b294a7f694288f1b3134268",
+        "keyword_zh": "FAA要求檢查特定波音757-200機",
+        "keyword_en": "FAA orders wing-crack inspections on"
+      },
+      {
+        "event_id": "ev-e1fdb5e3109b8710",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-e1fdb5e3109b8710",
+        "category": "aviation_industry",
+        "headline": "川普簽署超音速航空現代化法，FAA須兩年內制訂噪音認證標準",
+        "summary": "白宮證實12月30日簽署S.1759，要求FAA兩年內發布民用超音速飛機噪音認證規則，並非立即核准超音速客運。",
+        "headline_en": "Trump signs Supersonic Aviation Modernization Act, requiring FAA noise standards within two years",
+        "summary_en": "The White House confirmed S.1759 was signed December 30; the law requires a civil supersonic noise certification rule within two years, not immediate approval of commercial service.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T11:24:15+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "FAA",
+          "NASA",
+          "White House",
+          "December 30, 2026"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "AeroTime — Trump gives supersonic flight major boost after signing bre…",
+            "url": "https://www.aerotime.aero/articles/trump-passes-supersonic-flight-law"
+          },
+          {
+            "name": "White House — signed legislation",
+            "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/"
+          },
+          {
+            "name": "U.S. Congress — S.1759 enrolled text",
+            "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1759enr/pdf/BILLS-119s1759enr.pdf"
+          }
+        ],
+        "risk_flags": [
+          "regulatory_action"
+        ],
+        "article_id": "a-20261231-1146-trump-signs-supersonic-aviation-moderniz",
+        "article_copy_digest": "37ddc1a6852cffd888be9a0aa52b359c67daffdcddac8b1a4e539b8fc22bb5e9",
+        "keyword_zh": "川普簽署超音速航空現代化法",
+        "keyword_en": "Trump signs Supersonic Aviation"
+      },
+      {
+        "event_id": "ev-c513eb44afb90403",
+        "item_type": "ongoing",
+        "previous_event_id": "ev-c513eb44afb90403",
+        "category": "aviation_industry",
+        "headline": "Simple Flying追蹤波音777-300ER　南航單機27航班、荷航128小時",
+        "summary": "媒體追蹤12月14至20日資料，南航B-209Y航班數最多，荷航PH-BVW在可計時航段的飛行時數最高。",
+        "headline_en": "Simple Flying tracks Boeing 777-300ERs: 27 flights for China Southern, 128 hours for KLM",
+        "summary_en": "In a December 14–20 tracker sample, B-209Y led flight counts and PH-BVW led measurable airborne time.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T12:00:00+00:00",
+        "source_updated_at": null,
+        "location": null,
+        "entities": [
+          "Boeing 777-300ERs"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Simple Flying — We Tracked The World's Busiest Boeing 777-300ERs For A Week…",
+            "url": "https://simpleflying.com/worlds-busiest-boeing-777-300ers-week/"
+          }
+        ],
+        "risk_flags": [],
+        "article_id": "a-20261231-1546-boeing-777-300ers-tracked-for-a-week-one",
+        "article_copy_digest": "d1761ccb152e851f0aced5ed1026c4b718403fc45e22f6fa254b6a712005f811",
+        "keyword_zh": "SimpleFlying追蹤波音",
+        "keyword_en": "Simple Flying tracks Boeing"
+      },
+      {
+        "event_id": "ev-7096e7c09aae0494",
+        "item_type": "update",
+        "previous_event_id": "ev-7096e7c09aae0494",
+        "category": "aviation_industry",
+        "headline": "航空媒體盤點四家航空公司2027年頭等艙更新計畫",
+        "summary": "新加坡航空、澳洲航空、阿提哈德航空與國泰航空的頭等艙計畫各自配合新機交付及客艙更新，並非均已確定投入營運日期。",
+        "headline_en": "AGN reviews four airlines’ first-class plans for 2027",
+        "summary_en": "Singapore Airlines, Qantas, Etihad and Cathay plan first-class cabin upgrades tied to aircraft deliveries and retrofits; service dates are not all confirmed.",
+        "event_time": null,
+        "source_published_at": "2026-12-31T12:13:00+00:00",
+        "source_updated_at": null,
+        "location": "Sydney",
+        "entities": [
+          "Singapore Airlines",
+          "Qantas",
+          "Etihad Airways",
+          "Cathay Pacific",
+          "Boeing 777-9",
+          "Airbus A350-900ULR",
+          "Airbus A350-1000ULR",
+          "Airbus A330",
+          "Sydney",
+          "London"
+        ],
+        "severity": "routine",
+        "taiwan_priority": false,
+        "military": false,
+        "sources": [
+          {
+            "name": "Aerospace Global News — The airlines bringing back first class in 2027 – and their…",
+            "url": "https://aerospaceglobalnews.com/news/airlines-bringing-back-first-class-2027-luxurious-new-cabins"
+          },
+          {
+            "name": "Singapore Airlines",
+            "url": "https://www.singaporeair.com/en_UK/th/corporate/newsroom/press-release/2026/oct-to-dec-2026/Next_generation_Long_Haul_cabin_products/"
+          },
+          {
+            "name": "Qantas",
+            "url": "https://www.qantas.com/en-gb/onboard/fleet/a350"
+          },
+          {
+            "name": "Etihad Airways",
+            "url": "https://www.etihad.com/en-ae/news/etihad-brings-beyond-borders-to-life-as-it-unveils-next-evolution-of-guest-experience-and-new-a330neo-cabins"
+          },
+          {
+            "name": "Cathay Pacific 2025 annual results",
+            "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/announcements/en/2025-cx-annual-results-en.pdf#page=7"
+          }
+        ],
+        "risk_flags": [
+          "financial_or_order_claim",
+          "unconfirmed_or_developing"
+        ],
+        "article_id": "a-20261231-2246-four-major-airlines-unveil-2027-firstcla",
+        "article_copy_digest": "1f62b41b18161d2a251d2f6f3109a85fc4686dab82ac773c0306fd308b3637bc",
+        "new_information": [
+          "SIA investment covers four cabin classes.",
+          "New products roll out progressively from second half 2027.",
+          "Qantas six suites, 1-1-1.",
+          "Qantas sales and operations conditional.",
+          "Etihad four first suites on A330 from September 2027.",
+          "Cathay expected first delivery late 2027, passenger service may follow later."
+        ],
+        "keyword_zh": "航空媒體盤點四家航空公司2027",
+        "keyword_en": "AGN reviews four airlines"
+      }
+    ]
+  },
+  "coverage_notes": {
+    "taiwan_military": {
+      "zh": "本期 24 小時資料窗口內，已查核來源未收錄國軍航空器事故、迫降或人員傷亡通報。",
+      "en": "No ROC military-aircraft accident, forced landing or casualty report was found in the checked sources during this 24-hour window.",
+      "sources": [
+        {
+          "name": "中央社 CNA",
+          "url": "https://www.cna.com.tw"
+        },
+        {
+          "name": "國防部・軍聞社",
+          "url": "https://www.mnd.gov.tw"
+        }
+      ]
+    }
+  },
+  "checked_sources": [
+    {
+      "name": "FAA",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.faa.gov"
+    },
+    {
+      "name": "STARLUX Airlines",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://latestnews.starlux-airlines.com"
+    },
+    {
+      "name": "American Airlines",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://news.aa.com"
+    },
+    {
+      "name": "BFU Germany",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.bfu-web.de"
+    },
+    {
+      "name": "NTSB",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.ntsb.gov"
+    },
+    {
+      "name": "ICAO",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.icao.int"
+    },
+    {
+      "name": "IATA",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.iata.org"
+    },
+    {
+      "name": "EASA",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.easa.europa.eu"
+    },
+    {
+      "name": "Eurocontrol",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.eurocontrol.int"
+    },
+    {
+      "name": "Reuters",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.reuters.com"
+    },
+    {
+      "name": "The Aviation Herald",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://avherald.com"
+    },
+    {
+      "name": "Aerospace Global News",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://aerospaceglobalnews.com/"
+    },
+    {
+      "name": "CAA Taiwan",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.caa.gov.tw"
+    },
+    {
+      "name": "長榮航空 EVA Air",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.evaair.com/zh-tw/about-eva-air/news/"
+    },
+    {
+      "name": "海南航空官方資訊",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.hnair.com"
+    },
+    {
+      "name": "日本突發飛安新聞索引",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": null
+    },
+    {
+      "name": "亞洲航空機隊新聞索引",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": null
+    },
+    {
+      "name": "Simple Flying",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://simpleflying.com"
+    },
+    {
+      "name": "AeroTime",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.aerotime.aero"
+    },
+    {
+      "name": "中央社 CNA",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.cna.com.tw"
+    },
+    {
+      "name": "中央社 CNA 產經證券",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.cna.com.tw/list/aie.aspx"
+    },
+    {
+      "name": "中央社 CNA 國籍航空",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.cna.com.tw"
+    },
+    {
+      "name": "國防部・軍聞社",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.mnd.gov.tw"
+    },
+    {
+      "name": "Airbus",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.airbus.com/en/newsroom"
+    },
+    {
+      "name": "Boeing",
+      "ok": true,
+      "last_fetch_utc": "2027-01-01T06:45Z",
+      "url": "https://www.boeing.com/"
+    }
+  ],
+  "warnings": [
+    "8 item(s) dropped by BRIEFING_MAX_ITEMS/_PER_SECTION caps",
+    "grounded sweep: 1 item(s) dropped by source-quality/limit checks"
+  ],
+  "generation_mode": "model_written",
+  "generation_model": {
+    "provider": "gemini",
+    "model": "gemma-4-26b-a4b-it",
+    "reasoning_effort": "automatic profile"
+  },
+  "grounded_beta": {
+    "used": true,
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "items": 0
+  },
+  "writer_input_digest": "e4f2fdf0cb9c96617202de9e83f33abef0a9ed45689262cc46346ec88064c42e"
+}
