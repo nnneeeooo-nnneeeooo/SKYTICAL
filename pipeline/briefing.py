@@ -41,7 +41,9 @@ from common import (  # noqa: E402
     DATA_DIR,
     iso_minute,
     is_google_news_url,
+    is_suppressed,
     load_json,
+    load_suppressions,
     norm_url,
     now_utc,
     parse_iso,
@@ -512,8 +514,19 @@ def select_items(articles: list[dict], window: BriefingWindow,
     """(section, item) pairs for this window; mutates event_index."""
     events = event_index["events"]
     briefing_id = window.briefing_id
+    suppressions = load_suppressions()
     in_window = []
     for article in articles:
+        titles = " ".join(str((article.get(lang) or {}).get("title") or "")
+                          for lang in ("zh", "en"))
+        src_urls = [str(s.get("url") or "") for s in article.get("sources") or []
+                    if isinstance(s, dict)]
+        if is_suppressed(suppressions, title=titles,
+                         article_id=str(article.get("id") or "")) or any(
+                is_suppressed(suppressions, url=u) for u in src_urls):
+            warnings.append(
+                f"article {article.get('id')} skipped: editorial suppression")
+            continue
         src_time = article_source_time(article)
         if src_time is None or not window.contains(src_time):
             continue

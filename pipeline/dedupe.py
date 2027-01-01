@@ -24,9 +24,11 @@ from common import (
     group_has_material,
     is_major_event_story,
     is_major_operational_event,
+    is_suppressed,
     is_taiwan_airline_story,
     iso_minute,
     load_json,
+    load_suppressions,
     norm_url,
     now_utc,
     parse_iso,
@@ -445,7 +447,14 @@ def main() -> None:
         tuple[bool, bool, bool, bool, datetime, list[dict], bool, str]
     ] = []
     active_items = 0
+    suppressions = load_suppressions()
     for members, group_kind in _group_with_kind(eligible, seen_urls=seen_urls, stats=stats):
+        if any(is_suppressed(suppressions,
+                             url=str(m.get("url") or ""),
+                             title=str(m.get("title") or ""))
+               for m in members):
+            stats["skipped_suppressed"] = stats.get("skipped_suppressed", 0) + len(members)
+            continue
         novelty = [_is_unseen(item, seen_urls, seen_titles) for item in members]
         if not any(is_new for is_new, _matched in novelty):
             stats["skipped_seen_url"] += sum(

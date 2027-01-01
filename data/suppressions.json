@@ -1,0 +1,15 @@
+{
+  "note": "Editorial suppressions: stories withdrawn after publication (e.g. embargo takedown 2027-01-01). dedupe.py drops matching source items/groups; briefing.py skips matching articles. Remove an entry only after the embargo lifts and the story is re-verified against the primary source.",
+  "urls": [
+    "https://aerospaceglobalnews.com/news/worlds-most-on-time-airlines-2026"
+  ],
+  "titlePatterns": [
+    "aeromexico.*cirium.*2026",
+    "cirium.*2026.*(on-time|on time|準點)",
+    "world'?s most on-time airlines 2026",
+    "墨航.*2026.*準點"
+  ],
+  "articleIds": [
+    "a-20261231-0946-aeromexico-tops-cirium-s-2026-global-on"
+  ]
+}

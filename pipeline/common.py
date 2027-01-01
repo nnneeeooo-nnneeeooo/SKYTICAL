@@ -1202,6 +1202,36 @@ def norm_url(url: str) -> str:
     )
 
 
+def load_suppressions() -> dict:
+    """Editorial suppression list (data/suppressions.json): withdrawn
+    stories that must not be republished or briefed again."""
+    data = load_json(DATA_DIR / "suppressions.json", {})
+    if not isinstance(data, dict):
+        return {"urls": set(), "patterns": [], "article_ids": set()}
+    patterns = []
+    for pat in data.get("titlePatterns") or []:
+        try:
+            patterns.append(re.compile(str(pat), re.I))
+        except re.error:
+            continue
+    return {
+        "urls": {norm_url(str(u)) for u in data.get("urls") or []},
+        "patterns": patterns,
+        "article_ids": {str(a) for a in data.get("articleIds") or []},
+    }
+
+
+def is_suppressed(suppressions: dict, *, url: str = "", title: str = "",
+                  article_id: str = "") -> bool:
+    if article_id and article_id in suppressions.get("article_ids", set()):
+        return True
+    if url and norm_url(url) in suppressions.get("urls", set()):
+        return True
+    if title:
+        return any(p.search(title) for p in suppressions.get("patterns", []))
+    return False
+
+
 def is_google_news_url(url: str) -> bool:
     """Return whether ``url`` is a Google News aggregator link.
 
