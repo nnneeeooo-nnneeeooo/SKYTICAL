@@ -46,8 +46,13 @@ run_cycle() {
   if [ "$refresh_env" -eq 1 ]; then
     if ! (cd "$REPO_ROOT" && "$PYTHON" pipeline/news_backup_seal_env.py \
         open --key "$HOST_KEY" --out "$ENV_FILE"); then
-      printf '[%s] sealed environment refresh failed\n' "$(date -u +%FT%TZ)"
-      env_ready=0
+      if [ -f "$ENV_FILE" ] && [ -r "$ENV_FILE" ]; then
+        printf '[%s] sealed environment refresh failed; using previous environment\n' \
+          "$(date -u +%FT%TZ)"
+      else
+        printf '[%s] sealed environment refresh failed\n' "$(date -u +%FT%TZ)"
+        env_ready=0
+      fi
     fi
   fi
 
