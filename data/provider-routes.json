@@ -84,8 +84,8 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "checkedUtc": "2027-01-02T15:46Z",
       "untilUtc": "2027-01-02T16:36Z",
+      "checkedUtc": "2027-01-02T15:46Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -138,8 +138,8 @@
     },
     "nvidia:z-ai/glm-5.3-flash": {
       "status": "waiting",
-      "untilUtc": "2027-01-02T10:36Z",
-      "checkedUtc": "2027-01-02T09:46Z",
+      "checkedUtc": "2027-01-02T16:05Z",
+      "untilUtc": "2027-01-02T16:55Z",
       "failureClass": "timeout",
       "diagnostic": "ReadTimeout",
       "probeVersion": 3,
@@ -183,8 +183,8 @@
     },
     "nvidia:google/gemma-4-31b-it": {
       "status": "unavailable",
-      "untilUtc": "2027-01-02T12:47Z",
-      "checkedUtc": "2027-01-01T12:47Z",
+      "untilUtc": "2027-01-03T16:05Z",
+      "checkedUtc": "2027-01-02T16:05Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
