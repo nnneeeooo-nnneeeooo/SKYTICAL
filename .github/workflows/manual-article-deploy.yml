@@ -59,29 +59,23 @@ jobs:
           python pipeline/scheduled_news.py --chronology-base "$BASE"
 
   build:
-    needs: chronology
-    if: always() && github.event_name != 'pull_request' && (needs.chronology.result == 'success' || needs.chronology.result == 'skipped')
+    # Validation is read-only and can start alongside the timestamp check.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     concurrency:
       group: skytical-manual-article-build
       cancel-in-progress: true
     permissions:
       contents: read
-      pages: write
     steps:
       - uses: actions/checkout@v5
-
-      - name: Enable GitHub Pages
-        uses: actions/configure-pages@v6
-        with:
-          enablement: true
 
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pytest
 
       - name: Validate ChatGPT scheduled news
         run: |
@@ -100,7 +94,6 @@ jobs:
       - name: Test headline priority and subject scope
         run: |
           python tests/test_headline_rotation.py
-          pip install pytest
           python -m pytest -q tests/test_major_operational_news.py
 
       - name: Test image relevance and fallback guards
@@ -114,9 +107,12 @@ jobs:
           python tests/test_recent_image_quality.py
 
   deploy:
-    needs: build
-    # Wait for validation before holding the shared Pages queue.
-    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+    needs: [chronology, build]
+    # Only manual dispatch skips chronology. Never publish failed or cancelled checks.
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success' &&
+      (needs.chronology.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && needs.chronology.result == 'skipped'))
     runs-on: ubuntu-latest
     concurrency:
       group: skytical-pages-publish
@@ -135,6 +131,12 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
+
+      - name: Enable GitHub Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
