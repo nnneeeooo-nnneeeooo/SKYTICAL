@@ -22489,15 +22489,15 @@
         "https://simpleflying.com/flight-attendants-treat-standby-fliers-different-paying-passengers"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T15:46Z",
+      "updatedUtc": "2027-01-02T13:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T21:46Z",
+      "nextRetryUtc": "2027-01-02T19:46Z",
       "title": "Do Flight Attendants Treat Standby Flyers Different From Paying Passengers?",
       "evidenceDigest": "c7825c462287e7c6510b2c3a661a65b2f9f6de33cdaf63bcabbd5634f154f919",
-      "recheckDraftUtc": "2026-12-29T15:46Z",
+      "recheckDraftUtc": "2027-01-03T13:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/flight-attendants-treat-standby-fliers-different-paying-passengers/",
@@ -28132,11 +28132,12 @@
     },
     "623e52e9a2987a96580c3170": {
       "sourceUrls": [
+        "https://avherald.com/h?article=54d90270",
         "https://avherald.com/h?article=54d90270&opt=0",
         "https://simpleflying.com/breaking-jetblue-airbus-a320-emergency-lands-without-nose-gear-in-fort-lauderdale"
       ],
       "contentFailures": 0,
-      "serviceFailures": 0,
+      "serviceFailures": 1,
       "status": "waiting",
       "history": [
         {
@@ -28146,35 +28147,30 @@
           "updatedUtc": "2027-01-01T22:46Z"
         }
       ],
-      "updatedUtc": "2027-01-02T09:46Z",
-      "nextRetryUtc": null,
-      "failureClass": "editorial_protected",
+      "updatedUtc": "2027-01-02T13:46Z",
+      "nextRetryUtc": "2027-01-02T19:46Z",
+      "failureClass": "source_insufficient",
       "items": [
-        {
-          "url": "https://simpleflying.com/breaking-jetblue-airbus-a320-emergency-lands-without-nose-gear-in-fort-lauderdale/",
-          "title": "Breaking: 24-Year-Old JetBlue Airbus A320 Emergency Lands Without Nose Gear In Fort Lauderdale",
-          "summary": "The aircraft reportedly suffered hydraulic issues, prompting a go-around.",
-          "publishedUtc": "2027-01-01T22:35Z",
-          "source": "Simple Flying",
-          "sourceKey": "simpleflying"
-        },
         {
           "url": "https://avherald.com/h?article=54d90270&opt=0",
           "title": "Accident: Jetblue A320 at Fort Lauderdale on Jan 1st 2027, nose gear up landing",
           "summary": "",
-          "publishedUtc": "2027-01-02T08:59Z",
+          "publishedUtc": "2027-01-02T11:48Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54d90270",
+          "title": "Accident: Jetblue A320 at Fort Lauderdale on Jan 1st 2027, nose gear up landing",
+          "summary": "",
+          "publishedUtc": "2027-01-02T11:43Z",
           "source": "The Aviation Herald",
           "sourceKey": "avherald"
         }
       ],
-      "editorialHold": {
-        "groupId": "g-20270102-0946-2",
-        "reason": "issues",
-        "groupKind": "event",
-        "revision": true,
-        "check": "protected_update",
-        "articleId": "a-jetblue-a320-nose-gear-fort-lauderdale-20270101"
-      }
+      "title": "Accident: Jetblue A320 at Fort Lauderdale on Jan 1st 2027, nose gear up landing",
+      "evidenceDigest": "e7f3146e1679d5a6f79e6f6adf2c08eb030d4a389f1803d37dd20f6b62c050d5",
+      "recheckDraftUtc": "2027-01-03T13:46Z"
     },
     "90f29a43c5867ec227679bbf": {
       "sourceUrls": [
@@ -28556,7 +28552,7 @@
         "https://avherald.com/h?article=54d6416f",
         "https://avherald.com/h?article=54d957df"
       ],
-      "contentFailures": 0,
+      "contentFailures": 1,
       "serviceFailures": 1,
       "status": "waiting",
       "history": [
@@ -28567,9 +28563,9 @@
           "updatedUtc": "2027-01-02T01:44Z"
         }
       ],
-      "updatedUtc": "2027-01-02T12:46Z",
-      "nextRetryUtc": "2027-01-02T13:46Z",
-      "failureClass": "transport",
+      "updatedUtc": "2027-01-02T13:46Z",
+      "nextRetryUtc": "2027-01-02T15:46Z",
+      "failureClass": "content_validation",
       "items": [
         {
           "url": "https://avherald.com/h?article=54d957df",
@@ -28590,8 +28586,8 @@
       ],
       "title": "Incident: ABX B763 at Miami on Jan 1st 2027, engine shut down in flight",
       "editorialHold": {
-        "groupId": "g-20270102-1246-2",
-        "reason": "unavailable",
+        "groupId": "g-20270102-1346-8",
+        "reason": "issues",
         "groupKind": "safety_roundup",
         "revision": false
       }
@@ -28643,6 +28639,56 @@
           "publishedUtc": "2027-01-02T12:01Z",
           "source": "Simple Flying",
           "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "aee970f9b0e3cacb2db9a01c": {
+      "sourceUrls": [
+        "https://news.yahoo.co.jp/articles/1d23dfabcfd09c6ee27c548b6b45c1c22b763dc4"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T19:46Z",
+      "title": "米旅客機、前輪が出ないまま着陸 乗客5人搬送 フロリダ州（CNN.co.jp）",
+      "evidenceDigest": "dbe4a2409b6d9a67bf550850407480f17239a1854d2a2025d6fadb6793bc38a4",
+      "recheckDraftUtc": "2027-01-03T13:46Z",
+      "items": [
+        {
+          "url": "https://news.yahoo.co.jp/articles/1d23dfabcfd09c6ee27c548b6b45c1c22b763dc4",
+          "title": "米旅客機、前輪が出ないまま着陸 乗客5人搬送 フロリダ州（CNN.co.jp）",
+          "summary": "",
+          "publishedUtc": "2027-01-02T06:23Z",
+          "source": "Yahoo!ニュース",
+          "sourceKey": "japansafety"
+        }
+      ]
+    },
+    "ab12053e5784ec62647f885b": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/middle-east/airlines-cancel-flights-after-us-israeli-strikes-iran-2027-01-02"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T13:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T19:46Z",
+      "title": "Airlines cancel flights after US-Israeli strikes on Iran",
+      "evidenceDigest": "330a5180d7fb4b29e9e3bcb2c889475ab5ee1ac9a85ebc5d8796879f9849726a",
+      "recheckDraftUtc": "2027-01-03T13:46Z",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/middle-east/airlines-cancel-flights-after-us-israeli-strikes-iran-2027-01-02/",
+          "title": "Airlines cancel flights after US-Israeli strikes on Iran",
+          "summary": "",
+          "publishedUtc": "2027-01-02T12:16Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
         }
       ]
     }
