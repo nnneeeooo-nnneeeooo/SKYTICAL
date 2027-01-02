@@ -137,18 +137,18 @@
       "schemaMode": null
     },
     "nvidia:z-ai/glm-5.3-flash": {
-      "status": "verified",
-      "untilUtc": "2027-01-02T02:51Z",
-      "checkedUtc": "2027-01-01T02:51Z",
-      "failureClass": null,
-      "diagnostic": null,
+      "status": "waiting",
+      "checkedUtc": "2027-01-02T09:46Z",
+      "untilUtc": "2027-01-02T10:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
     "nvidia:z-ai/glm-5.2": {
       "status": "unavailable",
-      "untilUtc": "2027-01-02T01:46Z",
-      "checkedUtc": "2027-01-01T01:46Z",
+      "untilUtc": "2027-01-03T09:46Z",
+      "checkedUtc": "2027-01-02T09:46Z",
       "failureClass": "model_unavailable",
       "diagnostic": "model absent from account catalog",
       "probeVersion": 3,
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2027-01-02T08:35Z",
       "untilUtc": "2027-01-02T09:25Z",
+      "checkedUtc": "2027-01-02T08:35Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
