@@ -26757,31 +26757,6 @@
         }
       ]
     },
-    "0aa990e2961d32221e5d9a8f": {
-      "sourceUrls": [
-        "https://www.sanyonews.jp/article/1993399?kw=29"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2027-01-01T03:46Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2027-01-01T09:46Z",
-      "title": "全日空機から緊急脱出、３人軽傷 那覇空港、重大インシデント認定",
-      "evidenceDigest": "a89987691ab9d04ccefa7f3eb9d7071d93844183918eb6d2e116c16e646b64bc",
-      "recheckDraftUtc": "2027-01-02T03:46Z",
-      "items": [
-        {
-          "url": "https://www.sanyonews.jp/article/1993399?kw=29",
-          "title": "全日空機から緊急脱出、３人軽傷 那覇空港、重大インシデント認定",
-          "summary": "",
-          "publishedUtc": "2026-12-31T05:42Z",
-          "source": "山陽新聞",
-          "sourceKey": "japansafety"
-        }
-      ]
-    },
     "2b69364f3bca353f5a688c86": {
       "sourceUrls": [
         "https://japan.focustaiwan.tw/politics/202612300001",
@@ -27275,7 +27250,7 @@
         "https://www.sanyonews.jp/article/2024273?rct=global_syakai_c&kw=%E5%8C%97%E6%88%BF"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "status": "waiting",
       "history": [
         {
@@ -27309,8 +27284,8 @@
           "updatedUtc": "2027-01-01T06:46Z"
         }
       ],
-      "updatedUtc": "2027-01-01T11:46Z",
-      "nextRetryUtc": "2027-01-01T17:46Z",
+      "updatedUtc": "2027-01-02T02:46Z",
+      "nextRetryUtc": "2027-01-02T08:46Z",
       "failureClass": "source_insufficient",
       "title": "新千歳空港で除雪訓練 滑走路閉鎖、本番さながら",
       "evidenceDigest": "856aa0767192becb904ce58f2766a592a9d68fd5f5941f562441cd02543bf015",
@@ -27544,12 +27519,12 @@
         "https://simpleflying.com/icelandair-expands-airbus-a321xlr-order-boeing-757-retirement"
       ],
       "contentFailures": 1,
-      "serviceFailures": 2,
+      "serviceFailures": 3,
       "history": [],
-      "updatedUtc": "2027-01-02T01:44Z",
-      "failureClass": "transport",
+      "updatedUtc": "2027-01-02T02:46Z",
+      "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-02T02:44Z",
+      "nextRetryUtc": "2027-01-02T08:46Z",
       "title": "New Era: Icelandair Expands Airbus A321XLR Order To 17 Jets As Boeing 757s Bow Out",
       "items": [
         {
@@ -27561,12 +27536,8 @@
           "sourceKey": "simpleflying"
         }
       ],
-      "editorialHold": {
-        "groupId": "g-20270102-0143-7",
-        "reason": "unavailable",
-        "groupKind": "event",
-        "revision": false
-      }
+      "evidenceDigest": "23d5d98c63ab18e441242ec6304f8306c501ead5732c8538c7206e86e7d2afdf",
+      "recheckDraftUtc": "2027-01-03T02:46Z"
     },
     "3748f4c446f64d54cdc13d72": {
       "sourceUrls": [
@@ -28315,6 +28286,104 @@
           "publishedUtc": "2026-12-31T08:00Z",
           "source": "The Aviation Herald",
           "sourceKey": "avherald"
+        }
+      ]
+    },
+    "0aa990e2961d32221e5d9a8f": {
+      "sourceUrls": [
+        "https://www.sanyonews.jp/article/1993399",
+        "https://www.sanyonews.jp/article/1993399?kw=29"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 0,
+      "status": "ready",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-01T03:46Z"
+        }
+      ],
+      "updatedUtc": "2027-01-02T02:46Z",
+      "nextRetryUtc": null
+    },
+    "2088cd3a8c17fc5bc3b61380": {
+      "sourceUrls": [
+        "https://simpleflying.com/southwest-airlines-flyer-praises-ceo-cold-email-still-faults-lack-empathy"
+      ],
+      "contentFailures": 1,
+      "serviceFailures": 0,
+      "history": [],
+      "updatedUtc": "2027-01-02T02:46Z",
+      "failureClass": "content_validation",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T04:46Z",
+      "title": "Southwest Airlines Flyer Praises CEO After Cold Email, But Still Faults “Lack Of Empathy\"",
+      "items": [
+        {
+          "url": "https://simpleflying.com/southwest-airlines-flyer-praises-ceo-cold-email-still-faults-lack-empathy/",
+          "title": "Southwest Airlines Flyer Praises CEO After Cold Email, But Still Faults “Lack Of Empathy\"",
+          "summary": "Southwest has made amends with the passenger, but he still intends to raise concerns with senior management.",
+          "publishedUtc": "2027-01-02T02:40Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ],
+      "editorialHold": {
+        "groupId": "g-20270102-0246-1",
+        "reason": "issues",
+        "groupKind": "event",
+        "revision": false
+      }
+    },
+    "c3d7a0930dd89a8eca1e0058": {
+      "sourceUrls": [
+        "https://simpleflying.com/where-delta-air-lines-boeing-747s-came-from"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T08:46Z",
+      "title": "Where Did Delta Air Lines' Boeing 747s Come From?",
+      "evidenceDigest": "bbcac9ab32c3bcec06c1ea80c8d7030505133115e6a4a817aee20870350284f6",
+      "recheckDraftUtc": "2027-01-03T02:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/where-delta-air-lines-boeing-747s-came-from/",
+          "title": "Where Did Delta Air Lines' Boeing 747s Come From?",
+          "summary": "Delta Air Lines retired the Boeing 747 for good in December 2017.",
+          "publishedUtc": "2027-01-02T02:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
+        }
+      ]
+    },
+    "13ccb751d48f7d766bdf43b9": {
+      "sourceUrls": [
+        "https://simpleflying.com/7-united-airlines-washington-dulles-routes-no-other-dc-area-nonstop-daily-toulouse-seasonal-nice"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T02:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T08:46Z",
+      "title": "7 United Airlines Washington Dulles Routes With No Other DC-Area Nonstop, From Daily Toulouse To Seasonal Nice",
+      "evidenceDigest": "4cefb40ed1457d98fd836d7d5cf7a3635c1092bfb99e7719b9fa77d9873070a4",
+      "recheckDraftUtc": "2027-01-03T02:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/7-united-airlines-washington-dulles-routes-no-other-dc-area-nonstop-daily-toulouse-seasonal-nice/",
+          "title": "7 United Airlines Washington Dulles Routes With No Other DC-Area Nonstop, From Daily Toulouse To Seasonal Nice",
+          "summary": "The new services give Washington travelers more direct access to Europe, Africa, and the Caribbean while strengthening United’s international hub.",
+          "publishedUtc": "2027-01-02T02:00Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }

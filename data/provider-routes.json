@@ -84,10 +84,10 @@
     },
     "gemini:gemini-4-hydrogen": {
       "status": "waiting",
-      "untilUtc": "2027-01-01T15:41Z",
-      "checkedUtc": "2027-01-01T14:51Z",
-      "failureClass": "http_error",
-      "diagnostic": "HTTP 503 code=UNAVAILABLE",
+      "checkedUtc": "2027-01-02T02:46Z",
+      "untilUtc": "2027-01-02T03:36Z",
+      "failureClass": "timeout",
+      "diagnostic": "ReadTimeout",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -282,8 +282,8 @@
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "status": "waiting",
-      "checkedUtc": "2027-01-02T02:06Z",
       "untilUtc": "2027-01-02T02:56Z",
+      "checkedUtc": "2027-01-02T02:06Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
