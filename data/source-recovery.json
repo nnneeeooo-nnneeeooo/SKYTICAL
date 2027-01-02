@@ -17707,13 +17707,21 @@
     "diagnostics": []
   },
   "5103fb5d60464cf2c0079012": {
-    "checkedUtc": "2027-01-02T09:49Z",
-    "nextRetryUtc": "2027-01-02T15:49Z",
+    "checkedUtc": "2027-01-02T15:50Z",
+    "nextRetryUtc": "2027-01-02T21:50Z",
     "status": "waiting",
     "diagnostics": [
       {
         "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20261231.aspx",
         "status": "page_unavailable_or_date_unverified"
+      },
+      {
+        "url": "https://apnews.com/article/410c6a682ced69c37760077cb6135cde",
+        "status": "page_unavailable_or_date_unverified"
+      },
+      {
+        "url": "https://www.aerotime.aero/articles/us-president-donald-trump-signs-rotor-act-dca-midair-tragedy",
+        "status": "topic_mismatch"
       }
     ]
   },
@@ -17797,5 +17805,11 @@
         "status": "page_unavailable_or_date_unverified"
       }
     ]
+  },
+  "1fe50cd00ac34283c496025c": {
+    "checkedUtc": "2027-01-02T15:50Z",
+    "nextRetryUtc": "2027-01-02T21:50Z",
+    "status": "waiting",
+    "diagnostics": []
   }
 }
