@@ -22589,15 +22589,15 @@
         "https://simpleflying.com/why-southwest-airlines-heavily-reliant-boeing-737-max-7-other-airlines-arent"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2026-12-28T17:46Z",
+      "updatedUtc": "2027-01-02T12:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2026-12-28T23:46Z",
+      "nextRetryUtc": "2027-01-02T18:46Z",
       "title": "Why Is Southwest Airlines Heavily Reliant On The Boeing 737 MAX 7 When Other Airlines Aren't?",
       "evidenceDigest": "4fa3e6e2ba23dafbbe206ad895d3e54a501d8931dd67adbca4955f6cf7547de3",
-      "recheckDraftUtc": "2026-12-29T17:46Z",
+      "recheckDraftUtc": "2027-01-03T12:46Z",
       "items": [
         {
           "url": "https://simpleflying.com/why-southwest-airlines-heavily-reliant-boeing-737-max-7-other-airlines-arent/",
@@ -27605,31 +27605,6 @@
         }
       ]
     },
-    "d749443daa70622599f3d8b3": {
-      "sourceUrls": [
-        "https://avherald.com/h?article=54d6416f"
-      ],
-      "contentFailures": 0,
-      "serviceFailures": 1,
-      "history": [],
-      "updatedUtc": "2027-01-02T01:44Z",
-      "failureClass": "source_insufficient",
-      "status": "waiting",
-      "nextRetryUtc": "2027-01-02T07:44Z",
-      "title": "Incident: Envoy E175 at Dallas on Dec 31st 2026, both cargo fire systems failed",
-      "evidenceDigest": "82e1b6bba152213b1bf2e6982df9cddf9f7925bb318c0f32e9d93222c9fdc712",
-      "recheckDraftUtc": "2027-01-03T01:44Z",
-      "items": [
-        {
-          "url": "https://avherald.com/h?article=54d6416f",
-          "title": "Incident: Envoy E175 at Dallas on Dec 31st 2026, both cargo fire systems failed",
-          "summary": "",
-          "publishedUtc": "2026-12-31T08:00Z",
-          "source": "The Aviation Herald",
-          "sourceKey": "avherald"
-        }
-      ]
-    },
     "0aa990e2961d32221e5d9a8f": {
       "sourceUrls": [
         "https://www.sanyonews.jp/article/1993399",
@@ -27846,12 +27821,12 @@
         "https://go2senkyo.com/seijika/201054/posts/1633186"
       ],
       "contentFailures": 0,
-      "serviceFailures": 1,
+      "serviceFailures": 2,
       "history": [],
-      "updatedUtc": "2027-01-02T05:46Z",
+      "updatedUtc": "2027-01-02T12:46Z",
       "failureClass": "source_insufficient",
       "status": "waiting",
-      "nextRetryUtc": "2027-01-02T11:46Z",
+      "nextRetryUtc": "2027-01-02T18:46Z",
       "title": "伊丹空港なのに住所は大阪府？羽田空港衝突事故から3年、安全の価値を考える｜石井ナオト（大阪・都島区）",
       "evidenceDigest": "da3d04ca1557bf072132fdbc959808ada53447512f5c513f5640bff99f8ce481",
       "recheckDraftUtc": "2027-01-03T05:46Z",
@@ -28573,6 +28548,101 @@
           "publishedUtc": "2027-01-02T11:43Z",
           "source": "The Aviation Herald",
           "sourceKey": "avherald"
+        }
+      ]
+    },
+    "d749443daa70622599f3d8b3": {
+      "sourceUrls": [
+        "https://avherald.com/h?article=54d6416f",
+        "https://avherald.com/h?article=54d957df"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "status": "waiting",
+      "history": [
+        {
+          "status": "waiting",
+          "contentFailures": 0,
+          "serviceFailures": 1,
+          "updatedUtc": "2027-01-02T01:44Z"
+        }
+      ],
+      "updatedUtc": "2027-01-02T12:46Z",
+      "nextRetryUtc": "2027-01-02T13:46Z",
+      "failureClass": "transport",
+      "items": [
+        {
+          "url": "https://avherald.com/h?article=54d957df",
+          "title": "Incident: ABX B763 at Miami on Jan 1st 2027, engine shut down in flight",
+          "summary": "",
+          "publishedUtc": "2027-01-02T11:43Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        },
+        {
+          "url": "https://avherald.com/h?article=54d6416f",
+          "title": "Incident: Envoy E175 at Dallas on Dec 31st 2026, both cargo fire systems failed",
+          "summary": "",
+          "publishedUtc": "2026-12-31T08:00Z",
+          "source": "The Aviation Herald",
+          "sourceKey": "avherald"
+        }
+      ],
+      "title": "Incident: ABX B763 at Miami on Jan 1st 2027, engine shut down in flight",
+      "editorialHold": {
+        "groupId": "g-20270102-1246-2",
+        "reason": "unavailable",
+        "groupKind": "safety_roundup",
+        "revision": false
+      }
+    },
+    "06f76714dc487f4ef9c216b0": {
+      "sourceUrls": [
+        "https://www.reuters.com/world/middle-east/air-france-halts-middle-east-flights-following-new-iran-strikes-2027-01-02"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T18:46Z",
+      "title": "Air France halts Middle East flights following new Iran strikes",
+      "evidenceDigest": "433e9d2f1654e7e45f3d0e7a58e3932262e1630f9f0939192256a13af6ae1197",
+      "recheckDraftUtc": "2027-01-03T12:46Z",
+      "items": [
+        {
+          "url": "https://www.reuters.com/world/middle-east/air-france-halts-middle-east-flights-following-new-iran-strikes-2027-01-02/",
+          "title": "Air France halts Middle East flights following new Iran strikes",
+          "summary": "",
+          "publishedUtc": "2027-01-02T10:40Z",
+          "source": "Reuters",
+          "sourceKey": "reuters"
+        }
+      ]
+    },
+    "7b1eb67ae52c780b842da2b3": {
+      "sourceUrls": [
+        "https://simpleflying.com/how-much-delta-air-lines-captain-earns-today-compared-2004-inflation"
+      ],
+      "contentFailures": 0,
+      "serviceFailures": 1,
+      "history": [],
+      "updatedUtc": "2027-01-02T12:46Z",
+      "failureClass": "source_insufficient",
+      "status": "waiting",
+      "nextRetryUtc": "2027-01-02T18:46Z",
+      "title": "How Much A Delta Air Lines Captain Earns Today Compared With 2004 After Inflation",
+      "evidenceDigest": "b21d19c50e388716c9870bc29cb0d26e38c0a61fdc0a5cb722fca63080dd1481",
+      "recheckDraftUtc": "2027-01-03T12:46Z",
+      "items": [
+        {
+          "url": "https://simpleflying.com/how-much-delta-air-lines-captain-earns-today-compared-2004-inflation/",
+          "title": "How Much A Delta Air Lines Captain Earns Today Compared With 2004 After Inflation",
+          "summary": "The surprising truth behind the hefty sums Delta pays its pilots in 2026.",
+          "publishedUtc": "2027-01-02T12:01Z",
+          "source": "Simple Flying",
+          "sourceKey": "simpleflying"
         }
       ]
     }
