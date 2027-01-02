@@ -23568,15 +23568,16 @@
       "status": "none",
       "attempts": 3,
       "rejection_reasons": [
+        "source-photo:no-event-photo",
         "lookup_official_source_photo:no-result",
-        "commons:empty",
+        "commons:api-error:cirrussearch-too-busy-error",
         "lookup_commons:no-result",
         "lookup_commons_airline_exterior:no-result",
         "lookup_commons_category:no-result",
         "topic_image:no-result"
       ],
-      "checked_utc": "2027-01-02T01:04:48.882923+00:00",
-      "next_retry_utc": "2027-01-02T07:04:48.882923+00:00"
+      "checked_utc": "2027-01-02T08:04:54.759314+00:00",
+      "next_retry_utc": "2027-01-02T09:04:54.759314+00:00"
     },
     "a-vietnam-airport-smoke-dust-fire-fines-decree-453-20261230": {
       "status": "none",
@@ -29655,7 +29656,7 @@
       "image": null,
       "rejection_reason": "no-event-photo",
       "parser_version": 7,
-      "next_retry_utc": "2027-01-02T07:54:26.546887+00:00"
+      "next_retry_utc": "2027-01-02T14:04:54.759314+00:00"
     }
   }
 }
