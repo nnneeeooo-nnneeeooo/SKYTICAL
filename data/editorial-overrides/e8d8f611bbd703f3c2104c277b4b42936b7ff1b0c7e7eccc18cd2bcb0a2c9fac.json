@@ -2,7 +2,7 @@
   "id": "a-jetblue-a320-nose-gear-fort-lauderdale-20270101",
   "articleFormat": "full",
   "publishedUtc": "2027-01-01T23:23:38Z",
-  "updatedUtc": "2027-01-02T00:06:24Z",
+  "updatedUtc": "2027-01-02T10:07:51Z",
   "sourcePublishedUtc": "2027-01-01T22:35Z",
   "sortUtc": "2027-01-01T22:35Z",
   "sortDateOnly": false,
@@ -23,7 +23,7 @@
     "body": [
       "美國聯邦航空總署（FAA）表示，捷藍航空（B6）B61784航班於2027年1月1日當地時間約下午4:50，在佛羅里達州勞德岱堡—好萊塢國際機場（FLL）以前起落架未伸出的狀態降落。客機部分滑出跑道，乘客利用逃生滑梯撤離。",
       "航空公司向媒體表示，涉事A320自哥倫比亞卡塔赫納拉斐爾·努涅斯國際機場（CTG）出發，機上有135名乘客及6名機組員，5名乘客被送往當地醫院。航班追蹤紀錄顯示，涉事客機註冊編號為N536JB。",
-      "機場在事發後宣布暫停運作；FAA表示將調查。據媒體取得的航管通話，機組曾通報液壓問題，但前起落架異常的確切成因仍未獲證實，送醫乘客的最終傷勢亦有待更新。"
+      "機場在事發後宣布暫停運作；FAA表示將調查。據媒體取得的航管通話，機組曾通報液壓問題，但前起落架異常的確切成因仍未獲證實，送醫乘客的最終傷勢亦有待更新。 機場其後恢復南跑道運作，北跑道仍暫時關閉；The Aviation Herald引述當地警長辦公室通報有3名乘客受傷，與航空公司所稱5人送醫並非同一統計口徑。"
     ]
   },
   "en": {
@@ -32,7 +32,7 @@
     "body": [
       "The FAA said JetBlue (B6) flight B61784 landed at Fort Lauderdale–Hollywood International Airport (FLL) in Florida around 4:50 p.m. local time on January 1, 2027 with its nose gear not extended. The aircraft slid partly off the runway and passengers evacuated using slides.",
       "The airline told media that the A320 originated from Rafael Núñez International Airport (CTG) in Cartagena, Colombia, with 135 passengers and six crew members aboard; five passengers were taken to a local hospital. Flight tracking identifies the aircraft as N536JB.",
-      "The airport announced a temporary suspension of operations following the accident, and the FAA said it would investigate. Air traffic control audio obtained by media indicates the pilots reported a hydraulic issue, but the exact cause of the nose gear problem remains unconfirmed, as does the final extent of the passengers’ injuries."
+      "The airport announced a temporary suspension of operations following the accident, and the FAA said it would investigate. Air traffic control audio obtained by media indicates the pilots reported a hydraulic issue, but the exact cause of the nose gear problem remains unconfirmed, as does the final extent of the passengers’ injuries. The airport subsequently resumed operations on the south runway while the north runway remained closed. The Aviation Herald cited the local sheriff’s office as reporting three injured passengers, a distinct count from the airline’s five hospital transports."
     ]
   },
   "sources": [
@@ -59,6 +59,14 @@
     {
       "name": "Flightradar24 — N536JB flight history",
       "url": "https://www.flightradar24.com/data/aircraft/N536JB"
+    },
+    {
+      "name": "The Aviation Herald",
+      "url": "https://avherald.com/h?article=54d90270&opt=0"
+    },
+    {
+      "name": "CBS Miami",
+      "url": "https://www.cbsnews.com/miami/news/fort-lauderdale-airport-jetblue-flight-emergency-landing-jan-1-2027/"
     }
   ],
   "entities": {
@@ -82,7 +90,7 @@
   "scheduledNews": {
     "version": 1,
     "eventKey": "jetblue-a320-nose-gear-fort-lauderdale-20270101",
-    "checkedUtc": "2027-01-02T00:06:24Z",
+    "checkedUtc": "2027-01-02T10:07:51Z",
     "modelAttribution": {
       "kind": "user_requested_label",
       "verifiedRuntimeModel": false
@@ -122,6 +130,16 @@
         "claim": "Airport closed after incident.",
         "sourceQuote": "The airport was closed because of the incident.",
         "sourceUrl": "https://apnews.com/article/96dd96c595ef5ec8664e4c79d938bd27"
+      },
+      {
+        "claim": "The south runway reopened while the north runway remained closed.",
+        "sourceUrl": "https://www.cbsnews.com/miami/news/fort-lauderdale-airport-jetblue-flight-emergency-landing-jan-1-2027/",
+        "sourceQuote": "has reopened flight operations on its South Runway only"
+      },
+      {
+        "claim": "The local sheriff office reported three passengers received injuries, while the airline reported five passengers were taken to hospital.",
+        "sourceUrl": "https://avherald.com/h?article=54d90270&opt=0",
+        "sourceQuote": "The local Sheriff Office reported three passengers received injuries."
       }
     ]
   },
