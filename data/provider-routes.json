@@ -3,10 +3,10 @@
   "routes": {
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "status": "waiting",
-      "untilUtc": "2027-01-02T06:46Z",
-      "checkedUtc": "2027-01-02T00:46Z",
-      "failureClass": "unexpected",
-      "diagnostic": "summarySupportedBy references a fact that did not verify",
+      "checkedUtc": "2027-01-02T06:47Z",
+      "untilUtc": "2027-01-02T07:37Z",
+      "failureClass": "connection",
+      "diagnostic": "ConnectionError",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -66,10 +66,10 @@
     },
     "groq:qwen/qwen3.8-27b": {
       "status": "waiting",
-      "untilUtc": "2027-01-02T06:46Z",
-      "checkedUtc": "2027-01-02T00:46Z",
-      "failureClass": "quota",
-      "diagnostic": "HTTP 429 (credits exhausted?)",
+      "untilUtc": "2027-01-02T07:37Z",
+      "checkedUtc": "2027-01-02T06:47Z",
+      "failureClass": "http_error",
+      "diagnostic": "HTTP 413 request too large token_limit=7000 requested_tokens=7047",
       "probeVersion": 3,
       "schemaMode": null
     },
@@ -309,8 +309,8 @@
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "status": "waiting",
-      "checkedUtc": "2027-01-02T05:46Z",
       "untilUtc": "2027-01-02T06:36Z",
+      "checkedUtc": "2027-01-02T05:46Z",
       "failureClass": "connection",
       "diagnostic": "ConnectionError",
       "probeVersion": 3,
