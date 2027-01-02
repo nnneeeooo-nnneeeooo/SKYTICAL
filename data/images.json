@@ -23793,6 +23793,36 @@
         "subjectEn": "File photo: Starlux Airlines Airbus A350-900 B-58509 at Taoyuan February 2026"
       },
       "checked_utc": "2027-01-02T12:01:29.825192+00:00"
+    },
+    "a-envoy-e175-dallas-cargo-fire-systems-aa3859-20261231": {
+      "status": "none",
+      "attempts": 0,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "lookup_planespotters:no-result",
+        "commons:api-error:cirrussearch-too-busy-error",
+        "lookup_commons:no-result",
+        "commons:empty",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2027-01-02T14:50:50.585222+00:00",
+      "next_retry_utc": "2027-01-02T15:50:50.585222+00:00"
+    },
+    "a-abx-air-boeing-767-miami-engine-shutdown-gb183-20270101": {
+      "status": "none",
+      "attempts": 1,
+      "rejection_reasons": [
+        "lookup_official_source_photo:no-result",
+        "lookup_planespotters:airframe-not-airport-facility",
+        "commons:cargo-role-unverified",
+        "commons:all-filtered",
+        "lookup_commons:no-result",
+        "lookup_commons_category:no-result",
+        "topic_image:no-result"
+      ],
+      "checked_utc": "2027-01-02T14:50:50.585222+00:00",
+      "next_retry_utc": "2027-01-02T20:50:50.585222+00:00"
     }
   },
   "sources": {
