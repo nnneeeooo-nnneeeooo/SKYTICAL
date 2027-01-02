@@ -14,11 +14,13 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
+from itertools import product
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -97,6 +99,52 @@ def test_norm_title_and_tiebreak() -> None:
         {"title": "y", "summary": "same size", "sourceKey": "faa", "source": "FAA"},
     ]
     assert dedupe._best_first(tie)[0]["sourceKey"] == "faa"
+
+
+def test_seen_title_bounds() -> None:
+    # Same LCS length, but SequenceMatcher is asymmetric at the threshold.
+    assert dedupe._SeenTitles(["baaa"]).matches("aaba")
+    assert not dedupe._SeenTitles(["aaba"]).matches("baaa")
+    assert dedupe._SeenTitles(["abcde"]).matches("abc")  # both bounds equal 0.75
+    assert not dedupe._SeenTitles([]).matches("abc")
+    samples = ["".join(chars) for n in range(1, 6)
+               for chars in product("航a", repeat=n)]
+    samples.extend(["華航航班 784", "華航航班 785", "a" * 200, "a" * 201,
+                    "臺北" * 256, "臺北" * 257, "臺北" * 256 + "a"])
+    histories = [dedupe._SeenTitles([other]) for other in samples]
+    for title in samples:
+        prepared = dedupe._Title(title)
+        for other, history in zip(samples, histories):
+            expected = dedupe._similar(title, other)
+            assert history.matches(title) == (expected >= dedupe.SEEN_TITLE_SIM)
+            for floor in (dedupe.GROUP_TITLE_SIM, dedupe.SEEN_TITLE_SIM):
+                assert (prepared.score(other, floor) >= floor) == (expected >= floor), (title, other)
+
+    seen = {"https://example.org/old"}
+    for url, expected in [("", (False, True)), ("https://example.org/old", (False, False)),
+                          ("https://example.org/new", (True, True))]:
+        item = {"url": url, "title": "Aaba - Source"}
+        assert dedupe._is_unseen(item, seen, ["other", "baaa"]) == expected
+        assert dedupe._is_unseen(item, seen, ("other", "baaa")) == expected
+        item["title"] = "!!!"
+        assert dedupe._is_unseen(item, seen, ["baaa"]) == (expected[0], False)
+
+
+def test_seen_title_counts() -> None:
+    # Saturating a slot cannot spill into the next character's count.
+    assert dedupe._ascii_counts("航" * 64 + "a" * 18 + "b") == dedupe._ascii_counts("a" * 16 + "b")
+    assert dedupe._SeenTitles(["a" * 18 + "b" * 6]).matches("a" * 24)
+    assert not dedupe._SeenTitles(["a" * 17 + "b" * 7]).matches("a" * 24)
+    rng = random.Random(27)
+    alphabet = "abcde0123456789 航空㐀𠀀臺灣機場運輸é"
+    for _ in range(200):
+        title = "".join(rng.choices(alphabet, k=rng.randrange(1, 160)))
+        other = list(title)
+        for i in rng.sample(range(len(title)), rng.randrange(len(title) + 1)):
+            other[i] = rng.choice(alphabet)
+        other = "".join(other)
+        expected = dedupe._similar(title, other) >= dedupe.SEEN_TITLE_SIM
+        assert dedupe._SeenTitles([other]).matches(title) == expected, (title, other)
 
 
 def test_filtering_grouping_and_ranking() -> None:
@@ -191,6 +239,16 @@ def test_structured_event_matching() -> None:
     }
     assert dedupe.same_event(aerotime, agn)
     assert not dedupe.same_event(aerotime, unrelated)
+
+    # Three shared tokens with an action allow the lower 0.60 threshold.
+    left = {"title": "order abcd def " + "a" * 10, "url": "https://example.org/a"}
+    right = {"title": "order abcd def " + "b" * 10, "url": "https://example.org/b"}
+    assert dedupe._similar(left["title"], right["title"]) == dedupe.GROUP_TITLE_SIM
+    assert dedupe.same_event(left, right)
+    assert dedupe._group([left, right]) == [[left, right]]
+    right["title"] += "b"
+    assert not dedupe.same_event(left, right)
+    assert dedupe._group([left, right]) == [[left], [right]]
 
 
 def test_publisher_only_pages_never_enter_drafting():
@@ -519,6 +577,8 @@ def test_material_groups_rank_first() -> None:
 def main() -> None:
     tests = [
         test_norm_title_and_tiebreak,
+        test_seen_title_bounds,
+        test_seen_title_counts,
         test_structured_event_matching,
         test_publisher_only_pages_never_enter_drafting,
         test_avherald_incidents_become_an_explicit_roundup,
